@@ -43,6 +43,30 @@ from the SDRF schemas; you can add your own.</p>
 
 <p><strong>Column Templates</strong> searches templates by name, schema, lab group and visibility. The grouped view gathers the
 templates of the same column name. <strong>New Template</strong> creates one; each template's actions edit, duplicate or delete it.</p>
+<p>To add a column template:</p>
+<ol>
+<li>Click <strong>New Template</strong>.</li>
+<li>
+<p>Enter the template's name and its SDRF <strong>Column Name</strong>, such as <code>characteristics[disease]</code>. Choose the <strong>Column
+   Type</strong>, the <strong>Ontology Type</strong> that suggests values, such as <strong>MONDO Disease</strong>, and a <strong>Default Value</strong>. Click
+   <strong>Save</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--column-template-01-new.webp" alt="A column template: its SDRF column, type, ontology and default value" loading="lazy"><figcaption>A column template: its SDRF column, type, ontology and default value</figcaption></figure>
+
+<ol>
+<li>
+<p>The template is listed with its column, type and ontology.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--column-template-02-listed.webp" alt="The column templates, with their columns, types and ontologies" loading="lazy"><figcaption>The column templates, with their columns, types and ontologies</figcaption></figure>
+
+<p>To change a column template, click <strong>Edit template</strong>, change it, and save.</p>
+<figure class="shot"><img src="img/steps-vanilla--column-template-03-edit.webp" alt="Changing the column template&#x27;s default value" loading="lazy"><figcaption>Changing the column template&#x27;s default value</figcaption></figure>
+
+<p>To delete one, click <strong>Delete template</strong> and confirm.</p>
+<figure class="shot"><img src="img/steps-vanilla--column-template-04-delete.webp" alt="Deleting a column template asks for confirmation" loading="lazy"><figcaption>Deleting a column template asks for confirmation</figcaption></figure>
+
 <h2 id="table-templates">Table templates</h2>
 <p>A table template is a set of columns to start tables from.</p>
 <figure class="shot"><img src="img/gui-vanilla--vanilla-table-templates.webp" alt="Table templates" loading="lazy"><figcaption>Table templates</figcaption></figure>
@@ -54,8 +78,37 @@ templates of the same column name. <strong>New Template</strong> creates one; ea
 </ul>
 <p>A template can belong to a lab group, and can be the default template for new tables. Its actions create a table from
 it, edit, duplicate or delete it, reorder its columns by schema, and add the columns its schemas have gained since.</p>
-<p>To create a table from a template, choose <strong>Create metadata table from this template</strong>, then enter the table's name
-and number of samples.</p></article>
+<p>To build a template from schemas:</p>
+<ol>
+<li>
+<p>Click <strong>New Template</strong> and choose <strong>Create from Schemas</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-template-01-choice.webp" alt="A table template starts from schemas or from scratch" loading="lazy"><figcaption>A table template starts from schemas or from scratch</figcaption></figure>
+
+<ol>
+<li>
+<p>Enter the template's name and description, and select its schemas: a technology schema, such as <strong>ms
+   proteomics</strong>, then the sample or organism schemas, such as <strong>human</strong>. Click <strong>Create Template</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-template-02-schemas.webp" alt="Naming the template and choosing the schemas its columns come from: MS proteomics and human samples" loading="lazy"><figcaption>Naming the template and choosing the schemas its columns come from: MS proteomics and human samples</figcaption></figure>
+
+<ol>
+<li>
+<p>The template is listed with its number of columns.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-template-03-listed.webp" alt="The table templates, with their columns and who can see them" loading="lazy"><figcaption>The table templates, with their columns and who can see them</figcaption></figure>
+
+<p>To create a table from a template:</p>
+<ol>
+<li>Click <strong>Create metadata table from this template</strong> in the template's actions.</li>
+<li>
+<p>Enter the table's name and number of samples, and click <strong>Create Table</strong>. The table gets the template's columns.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-template-04-table.webp" alt="Creating a metadata table from the template, for the study&#x27;s samples" loading="lazy"><figcaption>Creating a metadata table from the template, for the study&#x27;s samples</figcaption></figure></article>
 </div>
     </main>
   </div>

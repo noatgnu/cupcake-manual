@@ -19,6 +19,7 @@
         <li><a href="./getting-started.html" >Getting started</a></li>
         <li><a href="./projects.html" >Projects</a></li>
         <li><a href="./protocols.html" aria-current="page">Protocols</a></li>
+        <li><a href="./step-templates.html" >Reagent templates in steps</a></li>
         <li><a href="./sessions.html" >Sessions</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./protocols-io.html" >protocols.io</a></li>
@@ -85,9 +86,40 @@ number of steps, ratings of complexity and duration, and where it came from.</p>
 
 <h2 id="reagents-in-steps">Reagents in steps</h2>
 <p>A step can list the reagents it needs, with a quantity and unit. A <strong>scalable</strong> reagent's quantity is multiplied by
-its scaling factor. In the step's description, <code>%ID.name%</code>, <code>%ID.quantity%</code>, <code>%ID.scaled_quantity%</code> and <code>%ID.unit%</code>
-are replaced by the reagent's name, quantity, scaled quantity and unit, where <code>ID</code> is the step reagent's id; type a
-space and <code>%</code> in the description to insert them.</p>
+its scaling factor. The step's text can name its reagents with templates such as <code>%12.quantity%</code>; see
+<a href="./step-templates.html">Reagent templates in steps</a>.</p>
+<h2 id="sharing-rating-and-deleting">Sharing, rating and deleting</h2>
+<p>Selecting a protocol shows its statistics and ratings.</p>
+<figure class="shot"><img src="img/steps-cupcake--protocol-12-selected.webp" alt="A protocol&#x27;s details: its statistics, ratings and actions" loading="lazy"><figcaption>A protocol&#x27;s details: its statistics, ratings and actions</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Make public</strong> lets everyone view and use the protocol.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--protocol-13-public.webp" alt="Making the protocol public, for everyone to view and use" loading="lazy"><figcaption>Making the protocol public, for everyone to view and use</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Your rating</strong> rates how complex it is and how long it takes, from 0 to 10; its averages are shown with it.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--protocol-14-rating.webp" alt="Rating how complex the protocol is and how long it takes" loading="lazy"><figcaption>Rating how complex the protocol is and how long it takes</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>All</strong>, <strong>My Protocols</strong>, <strong>Shared</strong> and <strong>Public</strong> filter the list.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--protocol-15-public-list.webp" alt="The Public tab lists the protocols everyone can use" loading="lazy"><figcaption>The Public tab lists the protocols everyone can use</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Delete</strong> removes a protocol, after asking for confirmation.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--protocol-16-delete.webp" alt="Deleting a protocol asks for confirmation" loading="lazy"><figcaption>Deleting a protocol asks for confirmation</figcaption></figure>
+
 <h2 id="from-a-protocol">From a protocol</h2>
 <p><strong>Start Session</strong> starts a session from the protocol; see <a href="./sessions.html">Sessions</a>. <strong>Export to
 protocols.io</strong> copies it to protocols.io; see <a href="./protocols-io.html">protocols.io</a>.</p></article>

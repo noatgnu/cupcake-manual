@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reagent templates in steps · Cupcake manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./projects.html" >Projects</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./step-templates.html" aria-current="page">Reagent templates in steps</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./protocols-io.html" >protocols.io</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./metadata.html" >Sample metadata</a></li>
+        <li><a href="./messages.html" >Messages and notifications</a></li>
+        <li><a href="./lab-groups.html" >Lab groups</a></li>
+        <li><a href="./profile-and-devices.html" >Your profile and device tokens</a></li>
+        <li><a href="./billing.html" >Billing</a></li>
+        <li><a href="./administration.html" >Administration</a></li>
+        <li><a href="./appliance.html" >Running the appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Reagent templates in steps</h1>
+<article class="manual"><p>A step's text can name the reagents of the step through templates, which are filled in with the reagent's name,
+quantity or unit wherever the step is shown. Changing the reagent changes the text with it.</p>
+<h2 id="the-syntax">The syntax</h2>
+<p>A template is <code>%ID.property%</code>, where <code>ID</code> is the id of the reagent on the step: the step reagent, not the reagent in
+storage. The same reagent added to two steps has a different id on each.</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%ID.name%</code></td>
+<td>the reagent's name</td>
+</tr>
+<tr>
+<td><code>%ID.quantity%</code></td>
+<td>the quantity the step uses</td>
+</tr>
+<tr>
+<td><code>%ID.scaled_quantity%</code></td>
+<td>the quantity multiplied by the scaling factor, for a scalable reagent; otherwise the quantity</td>
+</tr>
+<tr>
+<td><code>%ID.unit%</code></td>
+<td>the reagent's unit</td>
+</tr>
+</tbody>
+</table>
+<p>For example, with trypsin added to a step as reagent 12, 5 µL, the text</p>
+<pre><code>Add %12.quantity% %12.unit% of %12.name% to the lysate.
+</code></pre>
+<p>shows as "Add 5 µL of Trypsin to the lysate."</p>
+<h2 id="using-templates">Using templates</h2>
+<ol>
+<li>
+<p>In the protocol editor, select the step and choose <strong>Add Reagent</strong>: the reagent's name, unit and quantity, and
+   whether it is <strong>scalable</strong>, with its scaling factor.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--template-01-reagent.webp" alt="Adding a reagent to the step: 2 ug of trypsin, scalable by a factor of 2" loading="lazy"><figcaption>Adding a reagent to the step: 2 ug of trypsin, scalable by a factor of 2</figcaption></figure>
+
+<ol>
+<li>
+<p>Beside the reagent, <strong>Insert Template</strong> shows its templates with its id, and copies one to paste into the text.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--template-02-insert-menu.webp" alt="Insert Template beside the reagent copies one of its templates" loading="lazy"><figcaption>Insert Template beside the reagent copies one of its templates</figcaption></figure>
+
+<ol>
+<li>
+<p>Edit the step with <strong>Edit Step</strong>. <strong>Step Reagents</strong> lists the step's reagents with their ids, and buttons that insert
+   their quantity, unit, name and scaled quantity at the cursor. <strong>Template Help</strong> explains the syntax.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--template-03-written.webp" alt="Writing the step with the insert buttons of Step Reagents" loading="lazy"><figcaption>Writing the step with the insert buttons of Step Reagents</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Preview</strong> shows the text with the templates filled in. Save the step.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--template-04-preview.webp" alt="Preview shows the step with its templates filled in" loading="lazy"><figcaption>Preview shows the step with its templates filled in</figcaption></figure>
+
+<p>A new step has no reagents yet, so write its templates afterwards: create the step, add its reagents, then edit its
+text.</p>
+<h2 id="where-templates-are-filled-in">Where templates are filled in</h2>
+<ul>
+<li>
+<p>In the protocol editor and in sessions, where each filled-in value is highlighted and names its reagent when the
+  pointer rests on it.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--template-05-filled.webp" alt="The protocol shows the reagent&#x27;s quantity, unit and name in the step" loading="lazy"><figcaption>The protocol shows the reagent&#x27;s quantity, unit and name in the step</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--template-06-session.webp" alt="The filled-in step in a session" loading="lazy"><figcaption>The filled-in step in a session</figcaption></figure>
+
+<ul>
+<li>In a session exported as HTML.</li>
+<li>On protocols.io, when a protocol or session is exported: a quantity followed by the unit of the same reagent
+  becomes a protocols.io amount, and the export's scaling factor multiplies the scaled quantities again.</li>
+</ul>
+<p>A template naming a reagent that is not on the step is shown as written, and the protocols.io export lists it among
+its warnings.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

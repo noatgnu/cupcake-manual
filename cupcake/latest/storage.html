@@ -19,6 +19,7 @@
         <li><a href="./getting-started.html" >Getting started</a></li>
         <li><a href="./projects.html" >Projects</a></li>
         <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./step-templates.html" >Reagent templates in steps</a></li>
         <li><a href="./sessions.html" >Sessions</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./protocols-io.html" >protocols.io</a></li>
@@ -39,25 +40,122 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Storage and reagents</h1>
-<article class="manual"><p><strong>Storage Management</strong> shows storage locations as a tree, such as rooms, freezers, racks and boxes, and the reagents
-kept in each.</p>
-<figure class="shot"><img src="img/gui-cupcake--cupcake-storage.webp" alt="A storage location" loading="lazy"><figcaption>A storage location</figcaption></figure>
+<article class="manual"><p><strong>Storage Management</strong> shows storage locations as a tree, such as buildings, rooms, freezers, shelves and boxes, and
+the reagents kept in each. You can use the locations you created, and those shared with your lab groups.</p>
+<figure class="shot"><img src="img/steps-cupcake--storage-01-root.webp" alt="Storage Management, starting from the top-level locations" loading="lazy"><figcaption>Storage Management, starting from the top-level locations</figcaption></figure>
 
-<h2 id="locations">Locations</h2>
-<p><strong>Add Storage</strong> adds a location, inside the selected one when one is selected. <strong>Manage Access</strong> chooses the lab groups
-that can use a location.</p>
-<h2 id="reagents">Reagents</h2>
-<p><strong>Add Reagent</strong> adds a reagent to the selected location with its quantity, unit, molecular weight, expiry date and
-notes. <strong>Notify on low stock</strong> sends a notification when its quantity falls below the threshold.</p>
-<p>Each reagent's actions:</p>
+<h2 id="organising-locations">Organising locations</h2>
+<ol>
+<li>
+<p>At the top level, choose <strong>Add Storage</strong>. Give the location's name, description and type.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-02-new.webp" alt="Adding a room as a top-level location" loading="lazy"><figcaption>Adding a room as a top-level location</figcaption></figure>
+
+<ol>
+<li>
+<p>Open the location by clicking its name.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-03-opened.webp" alt="The room opened, empty so far" loading="lazy"><figcaption>The room opened, empty so far</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Add child storage</strong> (the <strong>+</strong> beside <strong>Storage Locations</strong>) adds a location inside the one that is open.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-04-child.webp" alt="Adding a freezer inside the room" loading="lazy"><figcaption>Adding a freezer inside the room</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--storage-05-nested.webp" alt="The freezer inside the room" loading="lazy"><figcaption>The freezer inside the room</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Manage Access</strong> chooses the lab groups whose members can use the location and everything inside it.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-06-access.webp" alt="Letting a lab group use the room and everything in it" loading="lazy"><figcaption>Letting a lab group use the room and everything in it</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Edit</strong> changes the location's name and description.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-07-edit.webp" alt="Changing the room&#x27;s description" loading="lazy"><figcaption>Changing the room&#x27;s description</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Delete</strong> removes the open location, after asking for confirmation, and shows the location it was in.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--storage-08-delete.webp" alt="Deleting a location asks for confirmation" loading="lazy"><figcaption>Deleting a location asks for confirmation</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--storage-09-deleted.webp" alt="After deleting the freezer, its room is shown again" loading="lazy"><figcaption>After deleting the freezer, its room is shown again</figcaption></figure>
+
+<h2 id="keeping-a-reagent">Keeping a reagent</h2>
+<ol>
+<li>
+<p>Open a location and choose <strong>Add Reagent</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--reagent-01-location.webp" alt="A storage location, with Add Reagent" loading="lazy"><figcaption>A storage location, with Add Reagent</figcaption></figure>
+
+<ol>
+<li>
+<p>Type the reagent's name, choosing an existing reagent or giving a new one, and its quantity and unit. Optionally
+   give its molecular weight, barcode, notes, expiry date and an image. <strong>Notify on low stock</strong> sends a notification
+   when the stock falls below the <strong>Low Stock Threshold</strong>. <strong>Shareable</strong> and <strong>Allow Everyone to Access</strong> share it
+   beyond you.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--reagent-02-new.webp" alt="Adding 10 mg of trypsin, with its expiry date and a low stock warning below 2 mg" loading="lazy"><figcaption>Adding 10 mg of trypsin, with its expiry date and a low stock warning below 2 mg</figcaption></figure>
+
+<ol>
+<li>
+<p>Choose <strong>Add Reagent</strong>. The reagent is listed in the location with its stock.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-cupcake--reagent-03-added.webp" alt="The reagent in the freezer" loading="lazy"><figcaption>The reagent in the freezer</figcaption></figure>
+
+<h2 id="its-stock">Its stock</h2>
 <ul>
-<li><strong>Add Quantity</strong> and <strong>Reserve Quantity</strong> record what is added and taken; <strong>Usage Journal</strong> lists every change.</li>
-<li><strong>Documents</strong> keeps its safety data sheets, certificates and other files.</li>
-<li><strong>Manage Metadata</strong> describes it with SDRF fields.</li>
-<li><strong>Copy Share Link</strong> copies a link to it, and its access settings share it with lab groups, users or everyone.</li>
+<li>
+<p><strong>Add Quantity</strong> records what is added, such as a new vial.</p>
+</li>
 </ul>
-<p><strong>Search reagents</strong> finds reagents by name, optionally in nested locations and by molecular weight. <strong>Scan Barcode</strong>
-finds them with the camera.</p></article>
+<figure class="shot"><img src="img/steps-cupcake--reagent-04-add.webp" alt="Recording 5 mg added to the stock" loading="lazy"><figcaption>Recording 5 mg added to the stock</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Reserve Quantity</strong> records what is taken for an experiment. A reagent can also be booked from a session step;
+  see <a href="./sessions.html">Sessions</a>.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--reagent-05-reserve.webp" alt="Reserving 3 mg for an experiment" loading="lazy"><figcaption>Reserving 3 mg for an experiment</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Usage Journal</strong> lists every quantity added and reserved, newest first, with who did it and their notes.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--reagent-07-journal.webp" alt="The usage journal: every quantity added and reserved, newest first" loading="lazy"><figcaption>The usage journal: every quantity added and reserved, newest first</figcaption></figure>
+
+<p>The stock is the starting quantity plus what was added, minus what was reserved.</p>
+<h2 id="its-other-actions">Its other actions</h2>
+<ul>
+<li><strong>Documents</strong> keeps its safety data sheets, certificates and manuals, in folders of those names.</li>
+<li><strong>Manage Metadata</strong> describes it with SDRF fields.</li>
+<li><strong>Manage Access</strong> shares it with lab groups, single users or everyone.</li>
+<li><strong>Copy Share Link</strong> copies a link that opens it.</li>
+<li><strong>Edit</strong> changes its notes, expiry date, molecular weight, low stock warning and access.</li>
+</ul>
+<h2 id="finding-reagents">Finding reagents</h2>
+<p>In a location, <strong>Search reagents</strong> finds its reagents by name; <strong>Nested</strong> includes the locations inside it, and
+<strong>MW</strong> limits the search to a range of molecular weights. <strong>Scan Barcode</strong> finds a reagent with the camera.</p>
+<figure class="shot"><img src="img/steps-cupcake--reagent-06-search.webp" alt="Searching the reagents of a location; Nested includes the locations inside it" loading="lazy"><figcaption>Searching the reagents of a location; Nested includes the locations inside it</figcaption></figure></article>
 </div>
     </main>
   </div>

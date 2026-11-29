@@ -19,6 +19,7 @@
         <li><a href="./getting-started.html" >Getting started</a></li>
         <li><a href="./projects.html" >Projects</a></li>
         <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./step-templates.html" >Reagent templates in steps</a></li>
         <li><a href="./sessions.html" >Sessions</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./protocols-io.html" >protocols.io</a></li>
@@ -42,8 +43,41 @@
 <article class="manual"><ul>
 <li><strong>Records</strong> lists billing records by status (pending, approved, billed, paid, disputed, cancelled), cost centre,
   funder and period. Select records to approve them, or export them as CSV.</li>
-<li><strong>Service Tiers</strong> sets tiers such as standard or premium, with a price multiplier, a discount, and booking limits.</li>
-<li><strong>Item Types</strong> are what is billed, such as instrument time, with a default unit and whether records need approval.</li>
+<li>
+<p><strong>Service Tiers</strong> sets tiers such as standard or premium, with a price multiplier, a discount, and booking limits.
+  <strong>Create Service Tier</strong> adds one, and its actions edit or delete it.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--billing-01-tier.webp" alt="A service tier: its priority, price multiplier, discount and booking limits" loading="lazy"><figcaption>A service tier: its priority, price multiplier, discount and booking limits</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--billing-02-tiers.webp" alt="The service tiers, with their multipliers and discounts" loading="lazy"><figcaption>The service tiers, with their multipliers and discounts</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--billing-03-delete.webp" alt="Deleting a service tier asks for confirmation" loading="lazy"><figcaption>Deleting a service tier asks for confirmation</figcaption></figure>
+
+<ul>
+<li>
+<p><strong>Item Types</strong> are what is billed, each one of three kinds, with a default unit and whether records need approval:</p>
+<ul>
+<li><strong>Staff time</strong>: the staff hours of a completed instrument job, by the hour.</li>
+<li><strong>Instrument time</strong>: the hours of a finished, approved booking, and the instrument hours of a completed job, by
+  the hour.</li>
+<li><strong>Reagent cost</strong>: each quantity reserved from a stored reagent, by the unit. Deleting the reservation removes
+  its charge while it is still pending.</li>
+</ul>
+<p><strong>Add Item Type</strong> adds one: its name, what it is billed as, and its unit, which follows from what is billed.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-cupcake--billing-04-item-type.webp" alt="What is billed: reagent cost, by the unit reserved from storage" loading="lazy"><figcaption>What is billed: reagent cost, by the unit reserved from storage</figcaption></figure>
+
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-cupcake--billing-05-item-types.webp" alt="The item types, with what each is billed as" loading="lazy"><figcaption>The item types, with what each is billed as</figcaption></figure>
+
+<ul>
 <li><strong>Prices</strong> sets the price of each item type for each tier: base price, currency, unit, minimum charge, setup fee,
   bulk discount and the period it applies to.</li>
 </ul>
@@ -53,6 +87,8 @@
 
 <figure class="shot"><img src="img/gui-cupcake--cupcake-billing-prices.webp" alt="Service prices" loading="lazy"><figcaption>Service prices</figcaption></figure>
 
+<p>Billing records are created automatically, priced for the user's service tier. A kind with no current price for that
+tier is not billed.</p>
 <p>A quote for a service is worked out from an instrument, a tier, an item type and a quantity, and downloaded.</p></article>
 </div>
     </main>

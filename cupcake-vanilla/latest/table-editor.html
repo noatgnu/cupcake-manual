@@ -50,23 +50,167 @@ hidden or filled automatically.</p>
 <li><strong>Edit default value</strong>: the value of every sample that has no value of its own.</li>
 <li><strong>Auto-fill values</strong>: fill samples from a template such as <code>sample {n}</code> or a numeric range (<strong>Basic</strong>), or generate
   combinations of several columns' values for many samples (<strong>Advanced</strong>).</li>
-<li><strong>Edit column settings</strong>: its template, type, ontology, and whether it is mandatory, hidden, read-only or staff only.</li>
+<li>
+<p><strong>Edit column settings</strong>: its template, type, ontology, and whether it is mandatory, hidden, read-only or staff only.
+  <strong>Advanced Mode</strong> shows the ontology and the column's options; a required column is marked <strong>Required</strong>.</p>
+</li>
+</ul>
+<figure class="shot"><img src="img/steps-vanilla--table-settings-01-column.webp" alt="A column&#x27;s settings: required, hidden, read-only, staff only and its ontology" loading="lazy"><figcaption>A column&#x27;s settings: required, hidden, read-only, staff only and its ontology</figcaption></figure>
+
+<ul>
 <li><strong>View column history</strong>: every change, with its old and new values.</li>
 </ul>
-<p><strong>Filter columns</strong> shows only the columns whose names match.</p>
+<p><strong>Filter columns</strong> shows only the columns whose names match, and the list's headers sort it by position, name, type
+or value. Columns can be dragged only while the list shows them in their order, unfiltered.</p>
+<p>To add a column and fill it:</p>
+<ol>
+<li>
+<p>Click <strong>Add Column</strong>, search for the column's template, such as <code>developmental stage</code>, and select it. Each
+   template shows the schema it comes from, such as <strong>human schema</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-column-01-add.webp" alt="Adding a column from a column template, found by searching its name" loading="lazy"><figcaption>Adding a column from a column template, found by searching its name</figcaption></figure>
+
+<ol>
+<li>
+<p>Click <strong>Add Column</strong>. Switch to <strong>List</strong> to see the columns with their actions.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-column-02-list.webp" alt="The column list: each column&#x27;s badges and actions" loading="lazy"><figcaption>The column list: each column&#x27;s badges and actions</figcaption></figure>
+
+<p><strong>View column details</strong> opens the column's details under its row: its template, ontology, default value and
+   settings. Click it again to close them.</p>
+<pre><code>
+</code></pre>
+<figure class="shot"><img src="img/steps-vanilla--table-column-02b-details.webp" alt="A column&#x27;s details, shown under its row" loading="lazy"><figcaption>A column&#x27;s details, shown under its row</figcaption></figure>
+
+<ol>
+<li>
+<p>Click the column's <strong>Edit default value</strong>, enter the value, and click <strong>Save Value</strong>. <strong>Apply to Samples</strong> has every
+   sample selected.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-column-03-value.webp" alt="Setting the column&#x27;s value for every sample" loading="lazy"><figcaption>Setting the column&#x27;s value for every sample</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>View column history</strong> shows each change, with its old and new values.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-column-04-history.webp" alt="The column&#x27;s history: who changed it, when, and from what" loading="lazy"><figcaption>The column&#x27;s history: who changed it, when, and from what</figcaption></figure>
+
+<p>To auto-fill a column:</p>
+<ol>
+<li>
+<p>Click the column's <strong>Auto-fill values</strong>. On <strong>Basic</strong>, choose <strong>Template</strong> and enter the value; <code>{sample_index}</code>
+   numbers the samples, as in <code>run {sample_index}</code>. <strong>Numeric Range</strong> counts up from a start value instead. Choose the
+   samples under <strong>Apply to Samples</strong>; all are selected at first.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-autofill-01.webp" alt="Auto-filling a column for every sample from a template; Apply is below the samples" loading="lazy"><figcaption>Auto-filling a column for every sample from a template; Apply is below the samples</figcaption></figure>
+
+<ol>
+<li>
+<p>Click <strong>Apply to 13 samples</strong> (the button counts the samples chosen). Each sample gets its own value.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-autofill-02-done.webp" alt="The column filled for every sample" loading="lazy"><figcaption>The column filled for every sample</figcaption></figure>
+
+<p><strong>Advanced</strong> generates the values of several columns for many samples from template samples, as combinations, in
+sequence or interleaved; click <strong>Apply</strong> to fill them.</p>
+<p>To hide a column, click its hide button; it is marked <strong>Hidden</strong>. Click it again to show the column.</p>
+<figure class="shot"><img src="img/steps-vanilla--table-column-05-hidden.webp" alt="A hidden column stays in the table but is not shown" loading="lazy"><figcaption>A hidden column stays in the table but is not shown</figcaption></figure>
+
+<p>To remove a column, click its remove button in the <strong>Table</strong> view and confirm. This removes its data too.</p>
+<figure class="shot"><img src="img/steps-vanilla--table-column-06-remove.webp" alt="Removing a column asks for confirmation" loading="lazy"><figcaption>Removing a column asks for confirmation</figcaption></figure>
+
 <h2 id="values">Values</h2>
+<figure class="shot"><img src="img/steps-vanilla--table-edit-01-table.webp" alt="A table filled from an SDRF file: one row per sample, one column per field" loading="lazy"><figcaption>A table filled from an SDRF file: one row per sample, one column per field</figcaption></figure>
+
+<p>To change one sample's value:</p>
+<ol>
+<li>
+<p>Click the cell. An age has its own editor for years, months and days.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-edit-02-value.webp" alt="Changing one sample&#x27;s value; an age has its own editor for years, months and days" loading="lazy"><figcaption>Changing one sample&#x27;s value; an age has its own editor for years, months and days</figcaption></figure>
+
+<ol>
+<li>
+<p>Click <strong>Save Value</strong>. Only that sample changes.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-edit-03-changed.webp" alt="The sample&#x27;s new value; the other samples keep the column&#x27;s value" loading="lazy"><figcaption>The sample&#x27;s new value; the other samples keep the column&#x27;s value</figcaption></figure>
+
 <p>Click a cell to edit its value. The editor suggests terms from the column's ontology as you type, offers your
 favourite values and those of your lab group, and has quick choices such as <strong>Not Applicable</strong> and <strong>Not Available</strong>.
 Columns such as modifications, cleavage agents, ages, spiked compounds and m/z ranges have a structured editor that
 writes the SDRF value for you; turn it off to type the value directly. <strong>Apply to Samples</strong> writes the value to
 several samples at once, and <strong>Add to Favorites</strong> keeps it for later; see <a href="./favourites.html">Favourites</a>.</p>
-<p><strong>Search and Replace</strong> replaces every cell holding exactly one value, in one column or all of them, and optionally in
-the sample pools. It cannot be undone.</p>
+<p><strong>Replace</strong> replaces every cell holding exactly one value, in one column or all of them, and optionally in the sample
+pools. It cannot be undone.</p>
+<p>To correct a value everywhere:</p>
+<ol>
+<li>
+<p>Click <strong>Replace</strong>. Enter the value to find and its replacement, choose the column or leave <strong>All Columns</strong>, and
+   choose whether to update the sample pools too.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-replace-01.webp" alt="Correcting a misspelt value in one column, and in the sample pools too" loading="lazy"><figcaption>Correcting a misspelt value in one column, and in the sample pools too</figcaption></figure>
+
+<ol>
+<li>
+<p>Click <strong>Replace All</strong>. The table shows the new value.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-replace-02-done.webp" alt="The corrected value in the table" loading="lazy"><figcaption>The corrected value in the table</figcaption></figure>
+
 <h2 id="sample-pools">Sample pools</h2>
-<p><strong>Create Pool</strong> groups samples into a pool: choose the samples, or a range, and whether each is only pooled or also
-run on its own. A reference pool is marked as such. Pools are exported with the table.</p>
+<p>A pool is a sample made by mixing other samples, such as a TMT reference channel. In the SDRF file it is its own row:
+its pooled sample value lists its samples' source names (<code>SN=a;SN=b</code>), and its other fields are filled in for you:</p>
+<ul>
+<li>a value its samples share is copied, such as the organism or the instrument;</li>
+<li>a sample property they differ in, such as age or biological replicate, is <code>pooled</code>;</li>
+<li>a run field they differ in, such as the label or data file, is left empty for the pool's own value. The pool is
+  its own run, so its label and data file are not its samples'.</li>
+</ul>
+<p>A sample is <strong>Pooled Only</strong> when it exists only inside the pool: it has no row of its own in the exported file. It is
+<strong>Pooled &amp; Independent</strong> when it is also run on its own. A row whose pooled sample value is just <code>pooled</code>, a pool
+whose samples are not known, is kept as an ordinary sample.</p>
+<p>To create a pool:</p>
+<ol>
+<li>
+<p>Click <strong>Create Pool</strong>, name the pool, mark it as a reference pool if it is one, and tick its samples. Ticked
+   samples are Pooled Only.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-pool-01-new.webp" alt="Naming the pool and ticking the samples it is made from" loading="lazy"><figcaption>Naming the pool and ticking the samples it is made from</figcaption></figure>
+
+<ol>
+<li>
+<p>To have them run on their own as well, click <strong>Pooled &amp; Independent</strong>; <strong>Pooled Only</strong> moves them back. Click
+   <strong>Create Pool</strong>.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-pool-01b-assigned.webp" alt="The samples assigned as pooled and independent: they are also run on their own" loading="lazy"><figcaption>The samples assigned as pooled and independent: they are also run on their own</figcaption></figure>
+
+<ol>
+<li>
+<p>In the <strong>Sample Pool Table</strong>, click the pool's empty run fields, such as its data file or label, and enter its
+   own values.</p>
+</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--table-pool-02-own-run.webp" alt="Giving the pool its own data file; values its samples share are filled in" loading="lazy"><figcaption>Giving the pool its own data file; values its samples share are filled in</figcaption></figure>
+
+<p>The pool is listed with its values. It is exported as its own row.</p>
+<figure class="shot"><img src="img/steps-vanilla--table-pool-03-pools.webp" alt="The pool in the Sample Pool table: pooled where its samples differ" loading="lazy"><figcaption>The pool in the Sample Pool table: pooled where its samples differ</figcaption></figure>
+
 <h2 id="the-table-itself">The table itself</h2>
-<p><strong>Edit</strong> changes the table's name, description, sample count, version and lab group. <strong>Delete Table</strong> removes it.</p></article>
+<p><strong>Edit</strong> changes the table's name, description, sample count, version and lab group.</p>
+<figure class="shot"><img src="img/steps-vanilla--table-details-01-edit.webp" alt="Changing the table&#x27;s description and version" loading="lazy"><figcaption>Changing the table&#x27;s description and version</figcaption></figure>
+
+<p><strong>Delete Table</strong>, under the table's menu, removes the table with its columns, values and pools after you confirm.</p>
+<figure class="shot"><img src="img/steps-vanilla--table-details-02-delete.webp" alt="Deleting the table asks for confirmation; its columns, values and pools go with it" loading="lazy"><figcaption>Deleting the table asks for confirmation; its columns, values and pools go with it</figcaption></figure></article>
 </div>
     </main>
   </div>
