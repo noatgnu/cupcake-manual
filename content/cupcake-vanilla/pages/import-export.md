@@ -43,3 +43,14 @@ add-in, choose **Use Launch Code** and enter the code.
 headers and the values. **Skip Ontology Validation** is faster but does not look up ontology terms, and **Include
 Sample Pools** checks the pools too. Errors must be fixed before the table is valid SDRF; warnings point at possible
 problems.
+
+To validate a table:
+
+1. In the list of tables, click the table's **Validate**. **ms proteomics** is chosen at first; add the schemas for
+   your samples, such as **human**.
+
+    ![](shot:steps-vanilla/table-validate-01-schemas)
+
+2. Click **Validate**. The results open when the check is done: each error and warning, with what to change.
+
+    ![](shot:steps-vanilla/table-validate-02-results)

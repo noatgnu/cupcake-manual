@@ -37,9 +37,30 @@ number of steps, ratings of complexity and duration, and where it came from.
 ## Reagents in steps
 
 A step can list the reagents it needs, with a quantity and unit. A **scalable** reagent's quantity is multiplied by
-its scaling factor. In the step's description, `%ID.name%`, `%ID.quantity%`, `%ID.scaled_quantity%` and `%ID.unit%`
-are replaced by the reagent's name, quantity, scaled quantity and unit, where `ID` is the step reagent's id; type a
-space and `%` in the description to insert them.
+its scaling factor. The step's text can name its reagents with templates such as `%12.quantity%`; see
+[Reagent templates in steps]({filename}step-templates.md).
+
+## Sharing, rating and deleting
+
+Selecting a protocol shows its statistics and ratings.
+
+![](shot:steps-cupcake/protocol-12-selected)
+
+- **Make public** lets everyone view and use the protocol.
+
+    ![](shot:steps-cupcake/protocol-13-public)
+
+- **Your rating** rates how complex it is and how long it takes, from 0 to 10; its averages are shown with it.
+
+    ![](shot:steps-cupcake/protocol-14-rating)
+
+- **All**, **My Protocols**, **Shared** and **Public** filter the list.
+
+    ![](shot:steps-cupcake/protocol-15-public-list)
+
+- **Delete** removes a protocol, after asking for confirmation.
+
+    ![](shot:steps-cupcake/protocol-16-delete)
 
 ## From a protocol
 

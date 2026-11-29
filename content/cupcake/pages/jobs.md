@@ -37,16 +37,47 @@ its samples.
 
     ![](shot:steps-cupcake/job-07-submitted)
 
-Until it is submitted, a job is a draft: **Continue Editing Draft** returns to it.
+## Carrying on with a draft
 
-![](shot:gui-cupcake/cupcake-job-submit)
+Until it is submitted, a job is a draft that only you can change.
+
+1. Open **Jobs**, search for the job and select it.
+
+    ![](shot:steps-cupcake/job-09-draft)
+
+2. Click **Continue Editing Draft**. The submission opens where you left it.
+
+    ![](shot:steps-cupcake/job-10-continue)
 
 ## After submitting
 
-Staff review the job and fill in the columns only they edit, such as the instrument settings.
+After submission, the job is changed by the people who run it: its assigned staff or, with none assigned, the members
+of its lab group, and site staff. If you are one of them, you can change jobs you submitted yourself.
+
+They fill in the columns only they edit, such as the instrument settings.
 
 ![](shot:steps-cupcake/job-08-staff-columns)
 
-**Instrument Jobs** lists jobs by status (draft, submitted, pending, in progress, completed, cancelled) and type. A
-job's page shows its information, assigned staff, metadata table and timeline, and its annotations: notes, files,
-recordings and calculations, from you and from staff.
+To change the job's details:
+
+1. Open the job and click **Edit Job Details**.
+2. Change the details, such as the method or where it runs, and click **Save**.
+
+    ![](shot:steps-cupcake/job-14-staff-edit)
+
+**Instrument Jobs** lists jobs by status (draft, submitted, pending, in progress, completed, cancelled) and type.
+
+## Adding a note to a job
+
+A job's page shows its information, assigned staff, metadata table, timeline and annotations.
+
+![](shot:steps-cupcake/job-11-detail)
+
+1. Under **User Annotations**, click **Add**. Staff add theirs under **Staff Annotations**.
+2. Write the note and click **Save**. You can also add a file, a recording or a calculation.
+
+    ![](shot:steps-cupcake/job-12-note)
+
+The note is listed with the job's annotations.
+
+![](shot:steps-cupcake/job-13-noted)

@@ -82,6 +82,48 @@
       "caption": "Vocabularies"
     },
     {
+      "name": "column-template-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/column-template-01-new.png",
+      "caption": "A column template: its SDRF column, type, ontology and default value"
+    },
+    {
+      "name": "column-template-02-listed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/column-template-02-listed.png",
+      "caption": "The column templates, with their columns, types and ontologies"
+    },
+    {
+      "name": "column-template-03-edit",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/column-template-03-edit.png",
+      "caption": "Changing the column template's default value"
+    },
+    {
+      "name": "column-template-04-delete",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/column-template-04-delete.png",
+      "caption": "Deleting a column template asks for confirmation"
+    },
+    {
+      "name": "favourite-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/favourite-01-new.png",
+      "caption": "A favourite value for a column, for yourself; it can also be for your lab group"
+    },
+    {
+      "name": "favourite-02-listed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/favourite-02-listed.png",
+      "caption": "Your favourites, suggested when you fill in that column"
+    },
+    {
+      "name": "favourite-03-delete",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/favourite-03-delete.png",
+      "caption": "Deleting a favourite asks for confirmation"
+    },
+    {
       "name": "table-01-list",
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/table-01-list.png",
@@ -130,6 +172,192 @@
       "caption": "Exporting the table as SDRF or Excel"
     },
     {
+      "name": "table-autofill-01",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-autofill-01.png",
+      "caption": "Auto-filling a column for every sample from a template; Apply is below the samples"
+    },
+    {
+      "name": "table-autofill-02-done",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-autofill-02-done.png",
+      "caption": "The column filled for every sample"
+    },
+    {
+      "name": "table-column-01-add",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-01-add.png",
+      "caption": "Adding a column from a column template, found by searching its name"
+    },
+    {
+      "name": "table-column-02-list",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-02-list.png",
+      "caption": "The column list: each column's badges and actions"
+    },
+    {
+      "name": "table-column-02b-details",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-02b-details.png",
+      "caption": "A column's details, shown under its row"
+    },
+    {
+      "name": "table-column-03-value",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-03-value.png",
+      "caption": "Setting the column's value for every sample"
+    },
+    {
+      "name": "table-column-04-history",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-04-history.png",
+      "caption": "The column's history: who changed it, when, and from what"
+    },
+    {
+      "name": "table-column-05-hidden",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-05-hidden.png",
+      "caption": "A hidden column stays in the table but is not shown"
+    },
+    {
+      "name": "table-column-06-remove",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-column-06-remove.png",
+      "caption": "Removing a column asks for confirmation"
+    },
+    {
+      "name": "table-details-01-edit",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-details-01-edit.png",
+      "caption": "Changing the table's description and version"
+    },
+    {
+      "name": "table-details-02-delete",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-details-02-delete.png",
+      "caption": "Deleting the table asks for confirmation; its columns, values and pools go with it"
+    },
+    {
+      "name": "table-edit-01-table",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-edit-01-table.png",
+      "caption": "A table filled from an SDRF file: one row per sample, one column per field"
+    },
+    {
+      "name": "table-edit-02-value",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-edit-02-value.png",
+      "caption": "Changing one sample's value; an age has its own editor for years, months and days"
+    },
+    {
+      "name": "table-edit-03-changed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-edit-03-changed.png",
+      "caption": "The sample's new value; the other samples keep the column's value"
+    },
+    {
+      "name": "table-pool-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-pool-01-new.png",
+      "caption": "Naming the pool and ticking the samples it is made from"
+    },
+    {
+      "name": "table-pool-01b-assigned",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-pool-01b-assigned.png",
+      "caption": "The samples assigned as pooled and independent: they are also run on their own"
+    },
+    {
+      "name": "table-pool-02-own-run",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-pool-02-own-run.png",
+      "caption": "Giving the pool its own data file; values its samples share are filled in"
+    },
+    {
+      "name": "table-pool-03-pools",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-pool-03-pools.png",
+      "caption": "The pool in the Sample Pool table: pooled where its samples differ"
+    },
+    {
+      "name": "table-replace-01",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-replace-01.png",
+      "caption": "Correcting a misspelt value in one column, and in the sample pools too"
+    },
+    {
+      "name": "table-replace-02-done",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-replace-02-done.png",
+      "caption": "The corrected value in the table"
+    },
+    {
+      "name": "table-settings-01-column",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-settings-01-column.png",
+      "caption": "A column's settings: required, hidden, read-only, staff only and its ontology"
+    },
+    {
+      "name": "table-settings-02-required",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-settings-02-required.png",
+      "caption": "The column marked Required"
+    },
+    {
+      "name": "table-share-01-link",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-share-01-link.png",
+      "caption": "A share link: anyone with it can view the table without signing in"
+    },
+    {
+      "name": "table-share-02-visitor",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-share-02-visitor.png",
+      "caption": "The table as someone opening the link sees it, without signing in"
+    },
+    {
+      "name": "table-share-03-revoke",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-share-03-revoke.png",
+      "caption": "Revoking the link asks for confirmation; the link stops working"
+    },
+    {
+      "name": "table-template-01-choice",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-template-01-choice.png",
+      "caption": "A table template starts from schemas or from scratch"
+    },
+    {
+      "name": "table-template-02-schemas",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-template-02-schemas.png",
+      "caption": "Naming the template and choosing the schemas its columns come from: MS proteomics and human samples"
+    },
+    {
+      "name": "table-template-03-listed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-template-03-listed.png",
+      "caption": "The table templates, with their columns and who can see them"
+    },
+    {
+      "name": "table-template-04-table",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-template-04-table.png",
+      "caption": "Creating a metadata table from the template, for the study's samples"
+    },
+    {
+      "name": "table-validate-01-schemas",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-validate-01-schemas.png",
+      "caption": "Choosing the schemas to check the table against"
+    },
+    {
+      "name": "table-validate-02-results",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-validate-02-results.png",
+      "caption": "The validation results: each error and warning, with its column and samples"
+    },
+    {
       "name": "vocabulary-01-list",
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vocabulary-01-list.png",
@@ -170,6 +398,102 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vocabulary-07-delete.png",
       "caption": "Deleting a vocabulary that no column uses"
+    },
+    {
+      "name": "vanilla-device-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-device-01-new.png",
+      "caption": "Naming a device token for an instrument or display"
+    },
+    {
+      "name": "vanilla-device-02-created",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-device-02-created.png",
+      "caption": "The new token, shown once: copy it into the device now"
+    },
+    {
+      "name": "vanilla-device-03-rotate",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-device-03-rotate.png",
+      "caption": "Rotating a token replaces it; the device needs the new one"
+    },
+    {
+      "name": "vanilla-device-04-delete",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-device-04-delete.png",
+      "caption": "Deleting a token asks for confirmation; devices using it stop working"
+    },
+    {
+      "name": "vanilla-group-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-01-new.png",
+      "caption": "Creating a lab group: its name and description"
+    },
+    {
+      "name": "vanilla-group-02-members",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-02-members.png",
+      "caption": "A lab group's members, with Add Member for staff"
+    },
+    {
+      "name": "vanilla-group-03-add",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-03-add.png",
+      "caption": "Staff find a user and add them to the group directly, without an invitation"
+    },
+    {
+      "name": "vanilla-group-04-added",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-04-added.png",
+      "caption": "The new member in the group"
+    },
+    {
+      "name": "vanilla-group-05-invite",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-05-invite.png",
+      "caption": "Inviting a colleague by email address; staff add members directly"
+    },
+    {
+      "name": "vanilla-group-06-invited",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-group-06-invited.png",
+      "caption": "The invitation, as the invited colleague sees it"
+    },
+    {
+      "name": "vanilla-profile-01-name",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-profile-01-name.png",
+      "caption": "Changing your name; email, password and appearance have their own tabs"
+    },
+    {
+      "name": "vanilla-profile-02-saved",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-profile-02-saved.png",
+      "caption": "The change saved"
+    },
+    {
+      "name": "vanilla-site-01-settings",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-site-01-settings.png",
+      "caption": "Site settings: the name, logo, colour, sign-in and transcription model"
+    },
+    {
+      "name": "vanilla-site-02-changed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-site-02-changed.png",
+      "caption": "Changing the site's name"
+    },
+    {
+      "name": "vanilla-user-01-new",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-user-01-new.png",
+      "caption": "Creating an account: name, email address, password and roles"
+    },
+    {
+      "name": "vanilla-user-02-listed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/vanilla-user-02-listed.png",
+      "caption": "The account in the list, with its status and actions"
     }
   ]
 }

@@ -11,9 +11,24 @@ Transcription** chooses the Whisper model used to transcribe recordings and show
 
 ![](shot:gui-vanilla/vanilla-admin-site)
 
+To change a setting, such as the site's name, edit it and click **Save Configuration**.
+
+![](shot:steps-vanilla/vanilla-site-02-changed)
+
 ## Users
 
 **User Management** searches accounts by name, staff status and account status, and creates, edits and deletes them.
 **Reset password** sets a new password, optionally asking the user to change it at the next sign-in.
 
 ![](shot:gui-vanilla/vanilla-admin-users)
+
+To create an account:
+
+1. Click **Create User**, enter the name, email address and password twice, and choose whether it is staff. New
+   accounts are active.
+
+    ![](shot:steps-vanilla/vanilla-user-01-new)
+
+2. Click **Create User**. The account is listed; if the server refuses it, the reason is shown in the dialog.
+
+    ![](shot:steps-vanilla/vanilla-user-02-listed)

@@ -8,5 +8,16 @@ selecting one shows its information, jobs and sessions.
 
 ![](shot:gui-cupcake/cupcake-projects)
 
-**Create Project** creates one with a name and an optional description, and **Edit Project** changes them. A job's
-project can also be created while submitting the job; see [Instrument jobs]({filename}jobs.md).
+1. Choose **Create Project**, then give its name and an optional description.
+
+    ![](shot:steps-cupcake/project-01-new)
+
+2. Save, and select the project. **Create Job** submits a job in it; see [Instrument jobs]({filename}jobs.md).
+
+    ![](shot:steps-cupcake/project-02-details)
+
+3. **Edit Project** changes its name and description.
+
+    ![](shot:steps-cupcake/project-03-edit)
+
+A job's project can also be created while submitting the job.
