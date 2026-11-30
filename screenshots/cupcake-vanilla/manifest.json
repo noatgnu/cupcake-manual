@@ -494,6 +494,54 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vanilla-user-02-listed.png",
       "caption": "The account in the list, with its status and actions"
+    },
+    {
+      "name": "excel-01-options",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-01-options.png",
+      "caption": "Exporting the table as an Excel workbook, with the favourites of a chosen lab group as well as your own and the site's"
+    },
+    {
+      "name": "excel-02-opened",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-02-opened.png",
+      "caption": "The workbook in a spreadsheet editor: one row per sample, one column per field"
+    },
+    {
+      "name": "excel-03-dropdown",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-03-dropdown.png",
+      "caption": "A cell's dropdown: favourites shown by their names, yours [*], your lab group's [**] and the site's [***]"
+    },
+    {
+      "name": "excel-04-chosen",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-04-chosen.png",
+      "caption": "Samples 3, 4 and 5 given a lab group's, the site's and your own favourite"
+    },
+    {
+      "name": "excel-05-typed",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-05-typed.png",
+      "caption": "Typing a value into a cell without a dropdown, such as sample 1's age"
+    },
+    {
+      "name": "excel-06-import-menu",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-06-import-menu.png",
+      "caption": "Importing the edited workbook with Import Excel Template"
+    },
+    {
+      "name": "excel-07-confirm",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-07-confirm.png",
+      "caption": "Confirming the import into the table"
+    },
+    {
+      "name": "excel-08-imported",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/excel-08-imported.png",
+      "caption": "The table with the values changed in the spreadsheet: each favourite stored as its value, such as mus musculus for mouse"
     }
   ]
 }

@@ -37,6 +37,48 @@ Excel export can include the value recommendations of your lab groups and a shee
 **Open in Excel** gives a code that the Cupcake Vanilla add-in for Excel opens the table with: in Excel, open the
 add-in, choose **Use Launch Code** and enter the code.
 
+## Editing a table in a spreadsheet
+
+An exported workbook can be edited in Excel, LibreOffice or another spreadsheet editor, and imported again. Its
+**main** sheet has one row per sample and one column per field. Columns with recommended values have a dropdown in
+each cell: your favourites, marked `[*]`, your lab groups' (`[**]`), and the site's (`[***]`), with **not
+applicable** or **not available** where the column allows them. A favourite is shown by its display name, such as
+`[50] mouse[**]`; when the workbook is imported, the table gets the favourite's value, such as `mus musculus`. A
+value is offered once, at its most personal level. The marks are explained under the samples. Keep the other sheets:
+they link the columns back to the table and hold the dropdowns' choices.
+
+1. Open the table, click **Export**, then **Export as Excel**. Under **Lab Group Recommendations**, choose **Selected
+   groups** and tick the lab groups whose favourites to offer; yours and the site's are always offered. A table that
+   belongs to a lab group has that group already selected. Choose whether to include the sample pools, then click
+   **Export Excel**.
+
+    ![](shot:steps-vanilla/excel-01-options)
+
+2. Open the workbook in your spreadsheet editor.
+
+    ![](shot:steps-vanilla/excel-02-opened)
+
+3. To choose a recommended value, select the cell and open its dropdown (Alt+Down), then click the value, for example
+   a lab group's **mouse**, the site's **rat** or your own **human**.
+
+    ![](shot:steps-vanilla/excel-03-dropdown)
+
+    ![](shot:steps-vanilla/excel-04-chosen)
+
+4. Type other values into their cells, such as an age. Then save the workbook as .xlsx.
+
+    ![](shot:steps-vanilla/excel-05-typed)
+
+5. In the table, click **Import**, then **Import Excel Template**, and choose the saved workbook.
+
+    ![](shot:steps-vanilla/excel-06-import-menu)
+
+6. Confirm the import. The table shows the values changed in the spreadsheet, each favourite as its value.
+
+    ![](shot:steps-vanilla/excel-07-confirm)
+
+    ![](shot:steps-vanilla/excel-08-imported)
+
 ## Validating
 
 **Validate** checks a table against the SDRF format and the schemas you choose: the required columns, the column
