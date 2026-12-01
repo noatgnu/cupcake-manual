@@ -15,3 +15,4 @@ from. Host names, addresses and passwords are replaced:
 | `cupcake-1.your-tailnet.ts.net` | an appliance |
 | `100.x.y.z` | a Tailscale address |
 | `<password from cupcake-credentials.txt>` | a password read from a credentials file |
+| `<your email>` | the email of your cupcake-master account |

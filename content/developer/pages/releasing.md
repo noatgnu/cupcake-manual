@@ -62,7 +62,7 @@ poetry run python tools/set_tag.py https://cupcake-k3s-1.your-tailnet.ts.net doc
 
 ```text
 18:08 200 {"id":"...","slug":"docs-cupcake","state":"active","image_tag":"0.0.47","frontend_image_tag":"0.0.47",...}
-18:10  Succeeded Update admin@cupcake-k3s.local 2026-12-01 18:08 18:10:39 ...
+18:10  Succeeded Update <your email> 2026-12-01 18:08 18:10:39 ...
 ```
 
 ## A new instance for the tests
