@@ -22,15 +22,15 @@ A host name can only be used once. Under the cluster's domain an instance may us
 
 1. On the instance's page, Domains lists its host names.
 
-   ![](shot:steps-instance-domain/1-domains)
+    ![](shot:steps-instance-domain/1-domains)
 
 2. Enter the host name and how it is reached, then choose **Add domain**.
 
-   ![](shot:steps-instance-domain/2-filled)
+    ![](shot:steps-instance-domain/2-filled)
 
 3. The instance is updated to answer on it; its programs restart briefly.
 
-   ![](shot:steps-instance-domain/3-added)
+    ![](shot:steps-instance-domain/3-added)
 
 **Remove** takes a domain away again. The main domain cannot be removed; make another one the main domain first.
 

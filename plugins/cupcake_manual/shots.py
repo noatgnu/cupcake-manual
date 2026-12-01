@@ -32,6 +32,8 @@ def reset():
 
 
 class ShotPreprocessor(Preprocessor):
+    """Replace each screenshot reference with its figure, in place, so it stays inside the list item it belongs to."""
+
     def run(self, lines):
         shots = manifest()
 
@@ -42,10 +44,12 @@ class ShotPreprocessor(Preprocessor):
                 return ""
             STATE["used"].add(name)
             caption = alt or shots[name]["caption"]
-            return (f'\n<figure class="shot"><img src="img/{shot_file(name)}" alt="{html.escape(caption, quote=True)}"'
-                    f' loading="lazy"><figcaption>{html.escape(caption)}</figcaption></figure>\n')
+            return self.md.htmlStash.store(
+                f'<figure class="shot"><img src="img/{shot_file(name)}" alt="{html.escape(caption, quote=True)}"'
+                f' loading="lazy"><figcaption>{html.escape(caption)}</figcaption></figure>'
+            )
 
-        return SHOT.sub(figure, "\n".join(lines)).split("\n")
+        return [SHOT.sub(figure, line) for line in lines]
 
 
 class ShotExtension(Extension):

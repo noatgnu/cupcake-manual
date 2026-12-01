@@ -71,3 +71,13 @@ def test_a_broken_link_stops_the_build(project):
     shots, pages, out = project
     write(pages, "instances", "Title: Instances\nOrder: 01\n\n[gone]({filename}nowhere.md)\n")
     assert build(shots, out) != 0
+
+
+def test_screenshots_between_numbered_steps_keep_them_in_one_list(project):
+    shots, pages, out = project
+    write(pages, "instances", "Title: Instances\nOrder: 01\n\n1. Open the instances.\n\n    ![](shot:screens/01-instances)\n\n"
+          "2. Back one up.\n\n    ![](shot:steps-backup/1-instance)\n\n3. Wait for it to finish.\n")
+    assert build(shots, out) == 0
+    article = (out / "instances.html").read_text().split('<article class="manual">')[1].split("</article>")[0]
+    assert article.count("<ol>") == 1 and article.count("<li>") == 3, article
+    assert article.count('<figure class="shot">') == 2 and "<p><figure" not in article

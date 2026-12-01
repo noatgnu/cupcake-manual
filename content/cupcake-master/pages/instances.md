@@ -9,25 +9,25 @@ Screens: dashboard:index, dashboard:new_instance, dashboard:instance_detail
 
 1. Choose **New instance** on the Instances page.
 
-   ![](shot:steps-new-instance/1-form)
+    ![](shot:steps-new-instance/1-form)
 
 2. Enter a slug: 4 to 32 lower-case letters, digits and hyphens. It names the instance's address, for example
    `lab1` becomes `https://lab1.local` on a Pi cluster. Leave the image tag empty for the current release.
 
-   ![](shot:steps-new-instance/2-filled)
+    ![](shot:steps-new-instance/2-filled)
 
 3. Choose **Create**. The instance's page opens and its provisioning starts.
 
-   ![](shot:steps-new-instance/3-queued)
+    ![](shot:steps-new-instance/3-queued)
 
    While it runs, the task history shows the step it is on and how long it has been running, and the log below
    follows it live.
 
-   ![](shot:steps-new-instance/4-provisioning)
+    ![](shot:steps-new-instance/4-provisioning)
 
 4. Once it is **active**, the instance answers at the address under Domains.
 
-   ![](shot:steps-new-instance/5-active)
+    ![](shot:steps-new-instance/5-active)
 
 On a Raspberry Pi the instance is usually active after about 5 minutes. Its ontologies and column templates are then
 imported from the cluster's reference snapshot as a task of its own, while the instance can already be used.
