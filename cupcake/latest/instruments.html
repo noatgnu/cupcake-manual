@@ -43,7 +43,6 @@
 <article class="manual"><p><strong>Instruments</strong> lists the instruments you can see; selecting one shows its details on tabs: <strong>Overview</strong>, <strong>Support
 Information</strong> (for staff), <strong>Maintenance Logs</strong> (for those who manage it) and <strong>Bookings</strong>.</p>
 <figure class="shot"><img src="img/steps-cupcake--instrument-01-list.webp" alt="Instruments, with New Instrument at the top for staff" loading="lazy"><figcaption>Instruments, with New Instrument at the top for staff</figcaption></figure>
-
 <h2 id="setting-up-an-instrument">Setting up an instrument</h2>
 <p>Staff create instruments.</p>
 <ol>
@@ -51,145 +50,96 @@ Information</strong> (for staff), <strong>Maintenance Logs</strong> (for those w
 <p>Choose <strong>New Instrument</strong>. Give its name and description, and an image if you like. <strong>Accepts Bookings</strong> lets it be
    booked, and <strong>Allow Overlapping Bookings</strong> lets bookings overlap. <strong>Max Days Ahead</strong> and <strong>Max Days Within Usage</strong>
    set which bookings are approved straight away; see <a href="#booking-an-instrument">Booking an instrument</a>.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--instrument-02-new.webp" alt="Naming the instrument, letting it be booked, and approving bookings that start within a day and last no longer than a day" loading="lazy"><figcaption>Naming the instrument, letting it be booked, and approving bookings that start within a day and last no longer than a day</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Choose <strong>Create</strong>. The instrument's overview opens.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--instrument-03-created.webp" alt="The new instrument&#x27;s overview" loading="lazy"><figcaption>The new instrument&#x27;s overview</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p><strong>Add Support Information</strong> records its serial number, vendor, manufacturer, location, how often it is maintained,
    and its warranty. Cupcake notifies before maintenance is due and before the warranty ends.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--instrument-04-support.webp" alt="Its serial number, vendor, manufacturer and how often it is maintained" loading="lazy"><figcaption>Its serial number, vendor, manufacturer and how often it is maintained</figcaption></figure>
-
-<pre><code>
-</code></pre>
 <figure class="shot"><img src="img/steps-cupcake--instrument-05-support-shown.webp" alt="The support information on its tab" loading="lazy"><figcaption>The support information on its tab</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p><strong>Manage Permissions</strong> gives users one of three levels: <strong>View</strong> to see the instrument, <strong>Book</strong> to also book it,
    and <strong>Manage</strong> to also change its settings, maintenance logs and permissions.</p>
+<figure class="shot"><img src="img/steps-cupcake--instrument-06-permissions.webp" alt="Letting a user view and book the instrument" loading="lazy"><figcaption>Letting a user view and book the instrument</figcaption></figure>
 </li>
 </ol>
-<figure class="shot"><img src="img/steps-cupcake--instrument-06-permissions.webp" alt="Letting a user view and book the instrument" loading="lazy"><figcaption>Letting a user view and book the instrument</figcaption></figure>
-
 <h2 id="describing-it-with-metadata">Describing it with metadata</h2>
 <p><strong>Manage Metadata</strong> describes the instrument with SDRF fields, such as <code>comment[instrument]</code>, chosen from the official
 fields or column templates, or typed. These values are used in the metadata of the jobs run on it.</p>
 <figure class="shot"><img src="img/steps-cupcake--instrument-07-metadata.webp" alt="Describing the instrument with an SDRF field, used in the metadata of its jobs" loading="lazy"><figcaption>Describing the instrument with an SDRF field, used in the metadata of its jobs</figcaption></figure>
-
 <figure class="shot"><img src="img/steps-cupcake--instrument-08-metadata-added.webp" alt="The instrument&#x27;s metadata" loading="lazy"><figcaption>The instrument&#x27;s metadata</figcaption></figure>
-
 <h2 id="booking-an-instrument">Booking an instrument</h2>
 <ol>
 <li>
 <p>Open the instrument's <strong>Bookings</strong> tab and choose <strong>New Booking</strong>.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--booking-01-tab.webp" alt="The instrument&#x27;s bookings, with New Booking" loading="lazy"><figcaption>The instrument&#x27;s bookings, with New Booking</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Choose the start and end time and describe the booking. <strong>This is a maintenance booking</strong> books it for
    maintenance.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--booking-02-new.webp" alt="Booking the instrument for a morning three days ahead" loading="lazy"><figcaption>Booking the instrument for a morning three days ahead</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Choose <strong>Create Booking</strong>. A booking is approved straight away when it starts within the instrument's <strong>Max Days
    Ahead</strong>, lasts no longer than its <strong>Max Days Within Usage</strong>, and overlaps no other booking. Otherwise it waits for
    approval. An instrument that does not allow overlapping bookings refuses a booking that overlaps another.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--booking-03-pending.webp" alt="The booking waits for approval: it starts more than a day ahead" loading="lazy"><figcaption>The booking waits for approval: it starts more than a day ahead</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Staff, and those who manage the instrument, approve it with <strong>Approve</strong>, or withdraw an approval with
    <strong>Unapprove</strong>.</p>
+<figure class="shot"><img src="img/steps-cupcake--booking-04-to-approve.webp" alt="Staff see the booking with Approve beside it" loading="lazy"><figcaption>Staff see the booking with Approve beside it</figcaption></figure>
+<figure class="shot"><img src="img/steps-cupcake--booking-05-approved.webp" alt="The approved booking" loading="lazy"><figcaption>The approved booking</figcaption></figure>
 </li>
 </ol>
-<figure class="shot"><img src="img/steps-cupcake--booking-04-to-approve.webp" alt="Staff see the booking with Approve beside it" loading="lazy"><figcaption>Staff see the booking with Approve beside it</figcaption></figure>
-
-<pre><code>
-</code></pre>
-<figure class="shot"><img src="img/steps-cupcake--booking-05-approved.webp" alt="The approved booking" loading="lazy"><figcaption>The approved booking</figcaption></figure>
-
 <p>A booking can also be made from a session step; see <a href="./sessions.html">Sessions</a>.</p>
 <h2 id="logging-maintenance">Logging maintenance</h2>
 <ol>
 <li>
 <p>Open the <strong>Maintenance Logs</strong> tab and choose <strong>Add Log</strong>.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--maintenance-01-tab.webp" alt="The instrument&#x27;s maintenance history, with Add Log" loading="lazy"><figcaption>The instrument&#x27;s maintenance history, with Add Log</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Give the date, the type (routine, emergency or other), a description and notes. <strong>Save as Template</strong> keeps the
    log to start the next one from.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--maintenance-02-new.webp" alt="Logging routine maintenance, and keeping it as a template for next time" loading="lazy"><figcaption>Logging routine maintenance, and keeping it as a template for next time</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Choose <strong>Create</strong>. Click a log to show its description and notes.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--maintenance-03-logged.webp" alt="The log in the instrument&#x27;s maintenance history, opened to show its description" loading="lazy"><figcaption>The log in the instrument&#x27;s maintenance history, opened to show its description</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p><strong>Edit</strong> changes a log, such as its status once the work is done.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--maintenance-04-completed.webp" alt="Editing the log to mark the maintenance completed" loading="lazy"><figcaption>Editing the log to mark the maintenance completed</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>The next new log offers the saved templates; choosing one fills the log in.</p>
+<figure class="shot"><img src="img/steps-cupcake--maintenance-05-templates.webp" alt="The next log offers the saved template" loading="lazy"><figcaption>The next log offers the saved template</figcaption></figure>
+<figure class="shot"><img src="img/steps-cupcake--maintenance-06-from-template.webp" alt="The new log filled in from the template" loading="lazy"><figcaption>The new log filled in from the template</figcaption></figure>
 </li>
 </ol>
-<figure class="shot"><img src="img/steps-cupcake--maintenance-05-templates.webp" alt="The next log offers the saved template" loading="lazy"><figcaption>The next log offers the saved template</figcaption></figure>
-
-<pre><code>
-</code></pre>
-<figure class="shot"><img src="img/steps-cupcake--maintenance-06-from-template.webp" alt="The new log filled in from the template" loading="lazy"><figcaption>The new log filled in from the template</figcaption></figure>
-
 <h2 id="documents-and-contacts">Documents and contacts</h2>
 <p><strong>Manage Documents</strong> keeps the instrument's manuals, certificates and maintenance documents, in folders of those
 names; only staff add to Maintenance.</p>
 <ol>
 <li>
 <p>Open the folder, choose <strong>Upload New Document</strong>, pick the file and describe it.</p>
-</li>
-</ol>
 <figure class="shot"><img src="img/steps-cupcake--document-01-upload.webp" alt="Uploading the instrument&#x27;s manual to its Manuals folder" loading="lazy"><figcaption>Uploading the instrument&#x27;s manual to its Manuals folder</figcaption></figure>
-
-<ol>
+</li>
 <li>
 <p>Choose <strong>Upload</strong>. The document is listed in its folder, to download or delete.</p>
+<figure class="shot"><img src="img/steps-cupcake--document-02-listed.webp" alt="The instrument&#x27;s documents, by folder" loading="lazy"><figcaption>The instrument&#x27;s documents, by folder</figcaption></figure>
 </li>
 </ol>
-<figure class="shot"><img src="img/steps-cupcake--document-02-listed.webp" alt="The instrument&#x27;s documents, by folder" loading="lazy"><figcaption>The instrument&#x27;s documents, by folder</figcaption></figure>
-
 <p><strong>Manage Contacts</strong>, on the support information, keeps the people to contact about it.</p>
 <h2 id="disabling-and-deleting">Disabling and deleting</h2>
 <p><strong>Toggle Enabled</strong> disables an instrument: only staff can then see or book it.</p>
 <figure class="shot"><img src="img/steps-cupcake--instrument-09-disabled.webp" alt="A disabled instrument is visible to staff only" loading="lazy"><figcaption>A disabled instrument is visible to staff only</figcaption></figure>
-
 <p><strong>Delete Instrument</strong> removes it, after asking for confirmation.</p>
 <figure class="shot"><img src="img/steps-cupcake--instrument-10-delete.webp" alt="Deleting the instrument asks for confirmation" loading="lazy"><figcaption>Deleting the instrument asks for confirmation</figcaption></figure></article>
 </div>
