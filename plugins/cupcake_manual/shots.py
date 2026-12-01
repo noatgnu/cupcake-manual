@@ -20,8 +20,9 @@ def shot_file(name):
 def manifest():
     """The screenshots the client tests wrote, by folder/name, read once per build from MANUAL_SCREENSHOTS."""
     if STATE["shots"] is None:
-        folder = Path(os.environ.get("MANUAL_SCREENSHOTS", ""))
-        data = json.loads((folder / "manifest.json").read_text()) if (folder / "manifest.json").is_file() else {}
+        folder = os.environ.get("MANUAL_SCREENSHOTS", "")
+        manifest_file = Path(folder) / "manifest.json" if folder else None
+        data = json.loads(manifest_file.read_text()) if manifest_file and manifest_file.is_file() else {}
         STATE["shots"] = {shot["file"].removesuffix(".png"): shot for shot in data.get("screenshots", [])}
         STATE["label"] = data.get("label")
     return STATE["shots"]

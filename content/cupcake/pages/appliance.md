@@ -40,7 +40,10 @@ To install a plugin:
 
     ![](shot:steps-cupcake/plugin-03-installed)
 
-3. Click **Open** to see its page; its pages are also listed under **Plugins** in the side menu.
+3. Click **Open** to see its page; its pages are also listed under **Plugins** in the side menu. The device
+   temperature plugin, for example, shows the appliance's temperature now, over the last ten minutes, and its alerts.
+
+    ![](shot:steps-cupcake/plugin-04-opened)
 
 To stop a plugin, click **Stop**; **Start** runs it again.
 

@@ -34,7 +34,8 @@ MARKDOWN = {
     "extension_configs": {
         "cupcake_manual.shots:ShotExtension": {},
         "markdown.extensions.tables": {},
-        "markdown.extensions.fenced_code": {},
+        "pymdownx.superfences": {},
+        "markdown.extensions.codehilite": {"css_class": "highlight", "guess_lang": False},
         "markdown.extensions.toc": {},
         "markdown.extensions.attr_list": {},
     },

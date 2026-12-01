@@ -4,6 +4,84 @@
   "taken": "2026-11-27T17:36:28+0000",
   "screenshots": [
     {
+      "name": "cupcake-admin-backup",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-backup.png",
+      "caption": "Backups"
+    },
+    {
+      "name": "cupcake-admin-plugins",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-plugins.png",
+      "caption": "Plugins"
+    },
+    {
+      "name": "cupcake-admin-power",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-power.png",
+      "caption": "Restarting or shutting down the appliance"
+    },
+    {
+      "name": "cupcake-admin-remote-access",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-remote-access.png",
+      "caption": "Remote access"
+    },
+    {
+      "name": "cupcake-admin-storage",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-storage.png",
+      "caption": "Appliance storage"
+    },
+    {
+      "name": "cupcake-admin-wifi",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-wifi.png",
+      "caption": "WiFi"
+    },
+    {
+      "name": "plugin-01-page",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-01-page.png",
+      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
+    },
+    {
+      "name": "plugin-02-preview",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-02-preview.png",
+      "caption": "What the package adds, before it is installed"
+    },
+    {
+      "name": "plugin-03-installed",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-03-installed.png",
+      "caption": "The plugin installed, registered with the backend and running"
+    },
+    {
+      "name": "plugin-04-opened",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-04-opened.png",
+      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
+    },
+    {
+      "name": "plugin-05-stopped",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-05-stopped.png",
+      "caption": "A stopped plugin, with Start to run it again"
+    },
+    {
+      "name": "plugin-06-uninstall",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-06-uninstall.png",
+      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
+    },
+    {
+      "name": "plugin-07-uninstalled",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-07-uninstalled.png",
+      "caption": "The plugin is gone from the list"
+    },
+    {
       "name": "cupcake-admin-site",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-admin-site.png",
@@ -494,12 +572,6 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/job-13-noted.png",
       "caption": "The note among the job's annotations"
-    },
-    {
-      "name": "job-14-staff-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-14-staff-edit.png",
-      "caption": "The group's staff change a submitted job's details, such as the method and where it runs"
     },
     {
       "name": "labgroup-01-new",
@@ -1000,82 +1072,34 @@
       "caption": "Making the user staff"
     },
     {
-      "name": "cupcake-admin-backup",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "cupcake-admin-plugins",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-plugins.png",
-      "caption": "Plugins"
-    },
-    {
-      "name": "cupcake-admin-power",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
-    },
-    {
-      "name": "cupcake-admin-remote-access",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-remote-access.png",
-      "caption": "Remote access"
-    },
-    {
-      "name": "cupcake-admin-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
-      "name": "cupcake-admin-wifi",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-wifi.png",
-      "caption": "WiFi"
-    },
-    {
-      "name": "plugin-01-page",
+      "name": "job-14-more-samples",
       "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-01-page.png",
-      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
+      "file": "steps-cupcake/job-14-more-samples.png",
+      "caption": "Two more samples for a draft job whose metadata table is already started"
     },
     {
-      "name": "plugin-02-preview",
+      "name": "job-14-staff-edit",
       "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-02-preview.png",
-      "caption": "What the package adds, before it is installed"
+      "file": "steps-cupcake/job-14-staff-edit.png",
+      "caption": "The group's staff change a submitted job's details, such as the method and where it runs"
     },
     {
-      "name": "plugin-03-installed",
+      "name": "job-15-remove",
       "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-03-installed.png",
-      "caption": "The plugin installed, registered with the backend and running"
+      "file": "steps-cupcake/job-15-remove.png",
+      "caption": "Fewer samples: choosing which three to remove from the table"
     },
     {
-      "name": "plugin-04-opened",
+      "name": "job-16-chosen",
       "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-04-opened.png",
-      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
+      "file": "steps-cupcake/job-16-chosen.png",
+      "caption": "Three samples chosen; the others keep their values"
     },
     {
-      "name": "plugin-05-stopped",
+      "name": "job-17-collapsed",
       "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-05-stopped.png",
-      "caption": "A stopped plugin, with Start to run it again"
-    },
-    {
-      "name": "plugin-06-uninstall",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-06-uninstall.png",
-      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
-    },
-    {
-      "name": "plugin-07-uninstalled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-07-uninstalled.png",
-      "caption": "The plugin is gone from the list"
+      "file": "steps-cupcake/job-17-collapsed.png",
+      "caption": "The steps hidden to give the metadata table more room"
     }
   ]
 }

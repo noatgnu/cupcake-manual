@@ -10,6 +10,78 @@
       "caption": "Each k3s node shows its setup steps at http://<host name>.local:8080 while it sets up."
     },
     {
+      "name": "1-warning",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/1-warning.png",
+      "caption": "Delete instance, at the bottom of an instance's page, says what is removed and when; only staff see it."
+    },
+    {
+      "name": "2-confirm",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/2-confirm.png",
+      "caption": "Type the instance's slug to confirm; Delete instance is only available once it matches."
+    },
+    {
+      "name": "3-scheduled",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/3-scheduled.png",
+      "caption": "The instance is stopped at once and kept until the date shown; its owner is told."
+    },
+    {
+      "name": "4-listed",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/4-listed.png",
+      "caption": "On the Instances page it is marked with the day it will be deleted."
+    },
+    {
+      "name": "5-recovered",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/5-recovered.png",
+      "caption": "Recover, before that date, cancels the deletion and starts the instance again."
+    },
+    {
+      "name": "6-delete-now",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/6-delete-now.png",
+      "caption": "To delete it without waiting, type its slug again under the date and choose Delete now."
+    },
+    {
+      "name": "7-deleted",
+      "lineup": "steps-delete-instance",
+      "file": "steps-delete-instance/7-deleted.png",
+      "caption": "Once deleted, its programs, database and files are gone; the page keeps its history."
+    },
+    {
+      "name": "1-form",
+      "lineup": "steps-new-instance",
+      "file": "steps-new-instance/1-form.png",
+      "caption": "Choose New instance on the Instances page."
+    },
+    {
+      "name": "2-filled",
+      "lineup": "steps-new-instance",
+      "file": "steps-new-instance/2-filled.png",
+      "caption": "Enter a slug of 4 to 32 lower-case letters, digits and hyphens; it names the instance's address. Leave the image tag empty for the current release."
+    },
+    {
+      "name": "3-queued",
+      "lineup": "steps-new-instance",
+      "file": "steps-new-instance/3-queued.png",
+      "caption": "The new instance's page opens; its provisioning is queued."
+    },
+    {
+      "name": "4-provisioning",
+      "lineup": "steps-new-instance",
+      "file": "steps-new-instance/4-provisioning.png",
+      "caption": "While it is provisioned, the task history shows the running task."
+    },
+    {
+      "name": "5-active",
+      "lineup": "steps-new-instance",
+      "file": "steps-new-instance/5-active.png",
+      "caption": "Once active, the instance answers at its address, shown under Domains."
+    },
+    {
       "name": "01-instances",
       "lineup": "screens",
       "file": "screens/01-instances.png",
@@ -86,6 +158,18 @@
       "lineup": "screens",
       "file": "screens/13-backups.png",
       "caption": "Backups sets where every night's backups are copied off the node, and lists the backups kept on it."
+    },
+    {
+      "name": "20-instance-docs-cupcake",
+      "lineup": "screens",
+      "file": "screens/20-instance-docs-cupcake.png",
+      "caption": "The page of the instance docs-cupcake: its state, actions, domains, API access, backups, configuration and task history."
+    },
+    {
+      "name": "21-instance-docs-cupcake-logs",
+      "lineup": "screens",
+      "file": "screens/21-instance-docs-cupcake-logs.png",
+      "caption": "The logs of the instance docs-cupcake, by component."
     },
     {
       "name": "01-instances",
@@ -196,48 +280,6 @@
       "caption": "Remove takes the domain and its certificate away."
     },
     {
-      "name": "1-warning",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/1-warning.png",
-      "caption": "Delete instance, at the bottom of an instance's page, says what is removed and when; only staff see it."
-    },
-    {
-      "name": "2-confirm",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/2-confirm.png",
-      "caption": "Type the instance's slug to confirm; Delete instance is only available once it matches."
-    },
-    {
-      "name": "3-scheduled",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/3-scheduled.png",
-      "caption": "The instance is stopped at once and kept until the date shown; its owner is told."
-    },
-    {
-      "name": "4-listed",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/4-listed.png",
-      "caption": "On the Instances page it is marked with the day it will be deleted."
-    },
-    {
-      "name": "5-recovered",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/5-recovered.png",
-      "caption": "Recover, before that date, cancels the deletion and starts the instance again."
-    },
-    {
-      "name": "6-delete-now",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/6-delete-now.png",
-      "caption": "To delete it without waiting, type its slug again under the date and choose Delete now."
-    },
-    {
-      "name": "7-deleted",
-      "lineup": "steps-delete-instance",
-      "file": "steps-delete-instance/7-deleted.png",
-      "caption": "Once deleted, its programs, database and files are gone; the page keeps its history."
-    },
-    {
       "name": "1-domains",
       "lineup": "steps-instance-domain",
       "file": "steps-instance-domain/1-domains.png",
@@ -247,7 +289,7 @@
       "name": "2-filled",
       "lineup": "steps-instance-domain",
       "file": "steps-instance-domain/2-filled.png",
-      "caption": "Enter another host name, such as ct-b9c044-docs.local, and how it is reached, then choose Add domain. Under the cluster's domain an instance may use its slug followed by -<name>."
+      "caption": "Enter another host name, such as docs-cupcake-docs.local, and how it is reached, then choose Add domain. Under the cluster's domain an instance may use its slug followed by -<name>."
     },
     {
       "name": "3-added",
@@ -260,36 +302,6 @@
       "lineup": "steps-instance-domain",
       "file": "steps-instance-domain/4-removed.png",
       "caption": "Remove takes the domain away again; the main domain cannot be removed."
-    },
-    {
-      "name": "1-form",
-      "lineup": "steps-new-instance",
-      "file": "steps-new-instance/1-form.png",
-      "caption": "Choose New instance on the Instances page."
-    },
-    {
-      "name": "2-filled",
-      "lineup": "steps-new-instance",
-      "file": "steps-new-instance/2-filled.png",
-      "caption": "Enter a slug of 4 to 32 lower-case letters, digits and hyphens; it names the instance's address. Leave the image tag empty for the current release."
-    },
-    {
-      "name": "3-queued",
-      "lineup": "steps-new-instance",
-      "file": "steps-new-instance/3-queued.png",
-      "caption": "The new instance's page opens; its provisioning is queued."
-    },
-    {
-      "name": "4-provisioning",
-      "lineup": "steps-new-instance",
-      "file": "steps-new-instance/4-provisioning.png",
-      "caption": "While it is provisioned, the task history shows the running task."
-    },
-    {
-      "name": "5-active",
-      "lineup": "steps-new-instance",
-      "file": "steps-new-instance/5-active.png",
-      "caption": "Once active, the instance answers at its address, shown under Domains."
     },
     {
       "name": "0-wrong-password",

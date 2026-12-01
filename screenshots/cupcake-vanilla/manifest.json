@@ -4,6 +4,30 @@
   "taken": "2026-11-27T17:36:28+0000",
   "screenshots": [
     {
+      "name": "vanilla-admin-backup",
+      "lineup": "gui-vanilla",
+      "file": "gui-vanilla/vanilla-admin-backup.png",
+      "caption": "Backups"
+    },
+    {
+      "name": "vanilla-admin-power",
+      "lineup": "gui-vanilla",
+      "file": "gui-vanilla/vanilla-admin-power.png",
+      "caption": "Restarting or shutting down the appliance"
+    },
+    {
+      "name": "vanilla-admin-storage",
+      "lineup": "gui-vanilla",
+      "file": "gui-vanilla/vanilla-admin-storage.png",
+      "caption": "Appliance storage"
+    },
+    {
+      "name": "vanilla-admin-wifi",
+      "lineup": "gui-vanilla",
+      "file": "gui-vanilla/vanilla-admin-wifi.png",
+      "caption": "WiFi"
+    },
+    {
       "name": "vanilla-admin-site",
       "lineup": "gui-vanilla",
       "file": "gui-vanilla/vanilla-admin-site.png",
@@ -542,30 +566,6 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vocabulary-07-delete.png",
       "caption": "Deleting a vocabulary that no column uses"
-    },
-    {
-      "name": "vanilla-admin-backup",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "vanilla-admin-power",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
-    },
-    {
-      "name": "vanilla-admin-storage",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
-      "name": "vanilla-admin-wifi",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-wifi.png",
-      "caption": "WiFi"
     }
   ]
 }

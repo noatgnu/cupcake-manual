@@ -81,3 +81,15 @@ def test_screenshots_between_numbered_steps_keep_them_in_one_list(project):
     article = (out / "instances.html").read_text().split('<article class="manual">')[1].split("</article>")[0]
     assert article.count("<ol>") == 1 and article.count("<li>") == 3, article
     assert article.count('<figure class="shot">') == 2 and "<p><figure" not in article
+
+
+def test_a_manual_without_screenshots_builds_with_highlighted_code(project):
+    _, pages, out = project
+    write(pages, "releasing", "Title: Releasing\nOrder: 01\n\n```bash\npoetry run python manage.py test ccv.tests\n```\n\n"
+          "1. Build it:\n\n    ```bash\n    npx ng build @noatgnu/cupcake-vanilla\n    ```\n\n2. Publish it.\n")
+    assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) == 0
+    article = (out / "releasing.html").read_text().split('<article class="manual">')[1].split("</article>")[0]
+    assert article.count('<div class="highlight">') == 2 and '<span class="' in article, article
+    assert "<p><code>bash" not in article and article.count("<li>") == 2
+    write(pages, "releasing", "Title: Releasing\nOrder: 01\n\n![](shot:screens/01-instances)\n")
+    assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) != 0

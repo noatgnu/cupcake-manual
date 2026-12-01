@@ -49,6 +49,27 @@ Until it is submitted, a job is a draft that only you can change.
 
     ![](shot:steps-cupcake/job-10-continue)
 
+A draft can be started at the beginning of an experiment and filled in as it goes: every value entered in its
+metadata table is saved straight away, and the job is only sent for processing when you click **Submit**.
+
+## Changing the number of samples in a draft
+
+1. Go back to **Samples**, enter the new number and click **Save & Continue**.
+
+    ![](shot:steps-cupcake/job-14-more-samples)
+
+2. With more samples, rows are added to the metadata table, with each column's default value. With fewer, choose
+   the samples to remove; the others keep their values. **Cancel** keeps the number of samples as it was.
+
+    ![](shot:steps-cupcake/job-15-remove)
+
+    ![](shot:steps-cupcake/job-16-chosen)
+
+To give the metadata table more room, click the arrow at the top of **Submission Steps** to hide the steps; click it
+again to show them.
+
+![](shot:steps-cupcake/job-17-collapsed)
+
 ## After submitting
 
 After submission, the job is changed by the people who run it: its assigned staff or, with none assigned, the members
