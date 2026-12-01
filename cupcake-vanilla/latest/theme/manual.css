@@ -1,6 +1,8 @@
-:root { color-scheme: light dark; --bg: #fff; --fg: #1f2933; --muted: #5f6b7a; --line: #e1e5ea; --panel: #f5f6f8; --link: #1565c0; }
+:root { color-scheme: light dark; --bg: #fff; --fg: #1f2933; --muted: #5f6b7a; --line: #e1e5ea; --panel: #f5f6f8; --link: #1565c0;
+  --code-keyword: #8250df; --code-string: #0a6b3d; --code-comment: #6e7781; --code-number: #b35900; --code-name: #0550ae; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #12161c; --fg: #e8eef2; --muted: #8a96a3; --line: #2a323d; --panel: #1a2028; --link: #64b5f6; }
+  :root { --bg: #12161c; --fg: #e8eef2; --muted: #8a96a3; --line: #2a323d; --panel: #1a2028; --link: #64b5f6;
+    --code-keyword: #d2a8ff; --code-string: #7ee2a8; --code-comment: #8b949e; --code-number: #ffb86b; --code-name: #79c0ff; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
@@ -32,3 +34,11 @@ figure.shot figcaption { font-size: 0.8125rem; color: var(--muted); margin-top: 
 .version { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.5rem; }
 #manual-versions { font-size: 0.8125rem; padding: 0.15rem 0.3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); }
 .notice { padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 0.875rem; }
+.highlight { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; margin: 0.6rem 0; }
+.highlight pre { margin: 0; padding: 0.55rem 0.75rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; }
+.highlight code { background: none; padding: 0; font-size: inherit; }
+.highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .ow, .highlight .nt { color: var(--code-keyword); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sd, .highlight .se, .highlight .si, .highlight .sb { color: var(--code-string); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: var(--code-comment); font-style: italic; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: var(--code-number); }
+.highlight .nf, .highlight .nb, .highlight .nc, .highlight .nv, .highlight .na, .highlight .bp { color: var(--code-name); }
