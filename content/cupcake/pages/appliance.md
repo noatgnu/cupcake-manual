@@ -28,6 +28,28 @@ set them up.
 **Plugins** lists the installed plugins and their state, starts, stops and restarts them, installs one from a
 `.tar.gz` file, and uninstalls them.
 
+![](shot:steps-cupcake/plugin-01-page)
+
+To install a plugin:
+
+1. Click **Choose plugin package** and pick the plugin's `.tar.gz` file. The page shows what the plugin adds.
+
+    ![](shot:steps-cupcake/plugin-02-preview)
+
+2. Click **Install**. The plugin is installed, registered and started, and appears in the list as **Running**.
+
+    ![](shot:steps-cupcake/plugin-03-installed)
+
+3. Click **Open** to see its page; its pages are also listed under **Plugins** in the side menu.
+
+To stop a plugin, click **Stop**; **Start** runs it again.
+
+![](shot:steps-cupcake/plugin-05-stopped)
+
+To uninstall a plugin, click **Uninstall** and confirm. Its service, files and registration are removed.
+
+![](shot:steps-cupcake/plugin-06-uninstall)
+
 ## Power
 
 **Power** restarts the backend or the appliance, or shuts it down. After shutting down, wait until its lights stop

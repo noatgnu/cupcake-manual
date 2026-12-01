@@ -1034,6 +1034,48 @@
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-admin-wifi.png",
       "caption": "WiFi"
+    },
+    {
+      "name": "plugin-01-page",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-01-page.png",
+      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
+    },
+    {
+      "name": "plugin-02-preview",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-02-preview.png",
+      "caption": "What the package adds, before it is installed"
+    },
+    {
+      "name": "plugin-03-installed",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-03-installed.png",
+      "caption": "The plugin installed, registered with the backend and running"
+    },
+    {
+      "name": "plugin-04-opened",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-04-opened.png",
+      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
+    },
+    {
+      "name": "plugin-05-stopped",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-05-stopped.png",
+      "caption": "A stopped plugin, with Start to run it again"
+    },
+    {
+      "name": "plugin-06-uninstall",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-06-uninstall.png",
+      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
+    },
+    {
+      "name": "plugin-07-uninstalled",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-07-uninstalled.png",
+      "caption": "The plugin is gone from the list"
     }
   ]
 }
