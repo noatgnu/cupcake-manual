@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About this manual · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" aria-current="page">About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>About this manual</h1>
+<article class="manual"><p>The developer manual covers what spans the Cupcake repositories: how they fit together, how they are released and
+how they are tested. What belongs to one repository stays there: its README, an npm library's README, and the client
+tests' settings in <code>cupcake/provision/client-tests/conftest.py</code>. These pages link to them.</p>
+<p>The commands and code on these pages come from runs that passed. Each one names the file, test or workflow it comes
+from. Host names, addresses and passwords are replaced:</p>
+<table>
+<thead>
+<tr>
+<th>In the examples</th>
+<th>Stands for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cupcake-k3s-1.your-tailnet.ts.net</code></td>
+<td>the k3s node running cupcake-master</td>
+</tr>
+<tr>
+<td><code>cupcake-1.your-tailnet.ts.net</code></td>
+<td>an appliance</td>
+</tr>
+<tr>
+<td><code>100.x.y.z</code></td>
+<td>a Tailscale address</td>
+</tr>
+<tr>
+<td><code>&lt;password from cupcake-credentials.txt&gt;</code></td>
+<td>a password read from a credentials file</td>
+</tr>
+<tr>
+<td><code>&lt;your email&gt;</code></td>
+<td>the email of your cupcake-master account</td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

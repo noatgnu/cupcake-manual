@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshots for the manuals · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" aria-current="page">Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Screenshots for the manuals</h1>
+<article class="manual"><h2 id="taking-them">Taking them</h2>
+<p>A step test saves a screenshot at each step with <code>tab.step(name, caption)</code>. With <code>CUPCAKE_SCREENSHOTS_DIR</code> set,
+each one is written to <code>&lt;folder&gt;/&lt;lineup&gt;/&lt;name&gt;.png</code> and listed with its caption in <code>&lt;folder&gt;/manifest.json</code>. From
+<code>test_gui_steps_plugins.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">preview</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">&quot;button.install&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">tab</span><span class="o">.</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tr[data-plugin=&#39;</span><span class="si">{</span><span class="n">PLUGIN</span><span class="si">}</span><span class="s2">&#39;]&quot;</span><span class="p">)</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">&quot;.service&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">to_contain_text</span><span class="p">(</span><span class="s2">&quot;Running&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">180000</span><span class="p">)</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">&quot;.status&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">to_contain_text</span><span class="p">(</span><span class="s2">&quot;running&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60000</span><span class="p">)</span>
+<span class="n">tab</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="s2">&quot;plugin-03-installed&quot;</span><span class="p">,</span> <span class="s2">&quot;The plugin installed, registered with the backend and running&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Before each screenshot, tailnet names and Tailscale addresses on the page are replaced by <code>your-tailnet.ts.net</code>,
+<code>100.x.y.z</code> and <code>fd7a:115c:a1e0::</code>, and put back after it. The manifest's host is masked the same way.</p>
+<h2 id="step-test-patterns">Step test patterns</h2>
+<ul>
+<li><code>modal(tab)</code> returns the open dialog once the requests it made on opening have finished.</li>
+<li>A search field is filled once it has the class <code>ng-pristine</code>.</li>
+<li>A step's screenshot is taken once the page shows the step's result, such as <code>running</code>.</li>
+<li><code>tab.step(name, caption, busy_ok=True)</code> allows a loading indicator that belongs to the step, such as a button
+  waiting on a dialog.</li>
+<li>Buttons are found by their label on the page, such as <strong>New Lab Group</strong>.</li>
+</ul>
+<h2 id="putting-them-in-a-manual">Putting them in a manual</h2>
+<p><code>tools/sync_shots.py</code> copies a run's screenshots into one manual, replacing those with the same file:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/sync_shots.py<span class="w"> </span>/tmp/docs-run/cupcake-shots<span class="w"> </span>cupcake-vanilla<span class="w"> </span><span class="s1">&#39;^(gui|steps)-vanilla/&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--manual-repo<span class="w"> </span>../../../cupcake-manual
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>90 screenshots copied into .../cupcake-manual/screenshots/cupcake-vanilla
+</code></pre></div>
+<p>A page shows one with <code>![](shot:&lt;lineup&gt;/&lt;name&gt;)</code>, such as <code>steps-vanilla/excel-03-dropdown</code>; inside a numbered step, indent it by four spaces.
+Then build the manual, which stops on a screenshot that is not there or a broken link:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>manual<span class="w"> </span>--app<span class="w"> </span>cupcake-vanilla<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Cupcake Vanilla manual&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--screenshots<span class="w"> </span>screenshots/cupcake-vanilla<span class="w"> </span>--out<span class="w"> </span>site/cupcake-vanilla
+</code></pre></div>
+<p><code>tools/contact.py</code> makes a contact sheet of a run's screenshots to look over before syncing them.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

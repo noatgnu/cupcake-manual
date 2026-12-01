@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" aria-current="page">Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Architecture</h1>
+<article class="manual"><h2 id="repositories">Repositories</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noatgnu/cupcake_vanilla</code></td>
+<td>The Django backend and the Dockerfiles of every image</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-vanilla-ng</code></td>
+<td>The Angular libraries, the Cupcake Vanilla app, its desktop app (<code>cupcake-vanilla-wails</code>) and the Excel add-in</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-webgui</code></td>
+<td>The Cupcake app, its desktop app (<code>cupcake-wails</code>), the appliance and k3s node provisioning, and the client tests</td>
+</tr>
+<tr>
+<td>cupcake-master (private)</td>
+<td>The manager of instances on a k3s cluster, with its Helm chart and Ansible playbooks</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-manual</code></td>
+<td>The manuals, built with Pelican from Markdown and the client tests' screenshots</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-plugin-temperature</code></td>
+<td>The reference plugin, used to test the plugin system</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backend-apps">Backend apps</h2>
+<p>The backend is one Django project of several apps:</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Module name</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ccc</code></td>
+<td>core</td>
+<td>Users, lab groups, site settings, notifications, the appliance API and plugins</td>
+</tr>
+<tr>
+<td><code>ccv</code></td>
+<td>Vanilla</td>
+<td>Metadata tables, templates, schemas, vocabularies, SDRF import and export</td>
+</tr>
+<tr>
+<td><code>ccm</code></td>
+<td>Macaron</td>
+<td>Instruments, bookings, storage, reagents and instrument jobs</td>
+</tr>
+<tr>
+<td><code>ccmc</code></td>
+<td>Mint Chocolate</td>
+<td>Messages and live sessions over WebRTC</td>
+</tr>
+<tr>
+<td><code>ccsc</code></td>
+<td>Salted Caramel</td>
+<td>Billing</td>
+</tr>
+<tr>
+<td><code>ccrv</code></td>
+<td>Red Velvet</td>
+<td>Projects, protocols and sessions</td>
+</tr>
+</tbody>
+</table>
+<p>An app's API is served only when its setting is on. From <code>cupcake_vanilla/urls.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">&quot;ENABLE_CUPCAKE_MINT_CHOCOLATE&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+    <span class="n">urlpatterns</span> <span class="o">+=</span> <span class="p">[</span>
+        <span class="n">path</span><span class="p">(</span><span class="s2">&quot;api/v1/&quot;</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">&quot;ccmc.urls&quot;</span><span class="p">)),</span>
+    <span class="p">]</span>
+</code></pre></div>
+<p>The settings come from environment variables of the same name, <code>ENABLE_CUPCAKE_MACARON</code> and so on.</p>
+<h2 id="angular-libraries">Angular libraries</h2>
+<p>The libraries in <code>cupcake-vanilla-ng/projects/</code> are published to npm under <code>@noatgnu/</code>: <code>cupcake-core</code>,
+<code>cupcake-vanilla</code>, <code>cupcake-macaron</code>, <code>cupcake-mint-chocolate</code>, <code>cupcake-salted-caramel</code>, <code>cupcake-red-velvet</code> and
+<code>cupcake-protocols-io</code>. Everything that calls the backend is in a library; the apps use them. Cupcake Vanilla uses
+core and vanilla; Cupcake uses all of them.</p>
+<h2 id="images-and-deployment">Images and deployment</h2>
+<p>Every image is built from the backend repository, by <code>publish-images.yml</code> when a release is published. The frontend
+images clone their app at <code>FRONTEND_COMMIT</code>: the app repository's <code>HEAD</code> at that moment, read with <code>git ls-remote</code>.</p>
+<p>On cupcake-master an instance runs either the full Cupcake app or Cupcake Vanilla only. The provisioner turns that
+choice into the module settings. From <code>provisioner/jobs.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="s2">&quot;frontend_variant&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">frontend_variant</span><span class="p">,</span>
+<span class="s2">&quot;enable_macaron&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">modules_enabled</span><span class="p">,</span>
+<span class="s2">&quot;enable_mint_chocolate&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">modules_enabled</span><span class="p">,</span>
+<span class="s2">&quot;enable_salted_caramel&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">modules_enabled</span><span class="p">,</span>
+<span class="s2">&quot;enable_red_velvet&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">modules_enabled</span><span class="p">,</span>
+</code></pre></div>
+<p><code>modules_enabled</code> is true for the full frontend. The Helm chart passes them to the backend as
+<code>ENABLE_CUPCAKE_MACARON</code> and the others, in <code>helm/cupcake/templates/configmap.yaml</code>.</p>
+<p>An appliance runs everything on one Raspberry Pi, from an image built by <code>build-appliance-images.yml</code> in
+cupcake-webgui: the backend and its workers as systemd services, both apps behind nginx, PostgreSQL and Redis.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing on an instance · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" aria-current="page">Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Testing on an instance</h1>
+<article class="manual"><h2 id="the-client-tests">The client tests</h2>
+<p><code>tools/run_instance.py</code> in <code>provision/client-tests</code> signs in to cupcake-master, resets the instance's admin
+password, waits for the instance's tasks, reads the new password from the instance's page, saves the cluster's
+certificate authority and runs the tests. The instance needs the full app, its <code>&lt;instance&gt;-vanilla.local</code> host and its
+schemas and column templates; see <a href="./releasing.html">Releasing</a>.</p>
+<p>From the check of the tool against docs-cupcake:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/run_instance.py<span class="w"> </span>https://cupcake-k3s-1.your-tailnet.ts.net<span class="w"> </span>docs-cupcake<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--credentials<span class="w"> </span>cupcake-k3s-credentials.txt<span class="w"> </span>--node<span class="w"> </span><span class="m">100</span>.x.y.z<span class="w"> </span>--work<span class="w"> </span>/tmp/docs-run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--reset-admin<span class="w"> </span>--label<span class="w"> </span><span class="m">0</span>.0.47<span class="w"> </span><span class="s2">&quot;test_gui.py::test_signing_in_through_the_login_form&quot;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>18:28 instance tasks finished
+18:28 running test_gui.py::test_signing_in_through_the_login_form
+2 passed in 9.41s
+</code></pre></div>
+<p><code>--node</code> is the k3s node's address: <code>docs-cupcake.local</code> and <code>docs-cupcake-vanilla.local</code> are resolved to it. Without
+test names, the run takes <code>test_gui.py</code> and <code>test_gui_steps.py</code>; the screenshots for the manuals come from the screen
+tour and every step test:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/run_instance.py<span class="w"> </span>https://cupcake-k3s-1.your-tailnet.ts.net<span class="w"> </span>docs-cupcake<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--credentials<span class="w"> </span>cupcake-k3s-credentials.txt<span class="w"> </span>--node<span class="w"> </span><span class="m">100</span>.x.y.z<span class="w"> </span>--work<span class="w"> </span>/tmp/docs-run<span class="w"> </span>--reset-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--label<span class="w"> </span><span class="m">0</span>.0.47<span class="w"> </span>test_api.py<span class="w"> </span>test_gui.py<span class="w"> </span>test_gui_steps*.py
+</code></pre></div>
+<p>The screens only an appliance has are skipped. The admin password is shown on the instance's page once; run with
+<code>--reset-admin</code> to get a new one.</p>
+<h2 id="cupcake-masters-own-tests">cupcake-master's own tests</h2>
+<p>The client tests of cupcake-master, in its <code>client-tests</code> folder, sign in to the master and take its manual's
+screenshots. With <code>MASTER_ALLOW_WRITES=1</code> they also run the operations that change it and undo them; with
+<code>MASTER_INSTANCE</code> they use an existing instance for those, and suspend and resume it:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">MASTER_URL</span><span class="o">=</span>https://cupcake-k3s-1.your-tailnet.ts.net<span class="w"> </span><span class="nv">MASTER_CREDENTIALS_FILE</span><span class="o">=</span>cupcake-k3s-credentials.txt<span class="w"> </span><span class="se">\</span>
+<span class="nv">MASTER_ALLOW_WRITES</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MASTER_INSTANCE</span><span class="o">=</span>docs-cupcake<span class="w"> </span><span class="nv">MASTER_SCREENSHOTS_DIR</span><span class="o">=</span>/tmp/master-run<span class="w"> </span><span class="se">\</span>
+<span class="nv">MASTER_SCREENSHOTS_LABEL</span><span class="o">=</span><span class="s2">&quot;cupcake-master v0.0.6&quot;</span><span class="w"> </span>poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-rfEs<span class="w"> </span>client-tests
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>22 passed, 3 skipped
+</code></pre></div>
+<p>Creating an instance is skipped without <code>MASTER_ALLOW_PROVISIONING=1</code>, and the k3s node's setup page without
+<code>MASTER_PROGRESS_URL</code>.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

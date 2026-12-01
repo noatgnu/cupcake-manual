@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Releasing · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" aria-current="page">Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Releasing</h1>
+<article class="manual"><h2 id="backend-and-images">Backend and images</h2>
+<p>Publishing a release <code>0.0.N</code> of <code>noatgnu/cupcake_vanilla</code> starts <code>publish-images.yml</code>. It builds every image for
+amd64 and arm64, joins each pair into one tag, then saves the images to the download mirror. A run can also be
+started by hand with a tag.</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Dockerfile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cupcake-vanilla</code></td>
+<td><code>dockerfiles/Dockerfile</code></td>
+</tr>
+<tr>
+<td><code>cupcake-vanilla-ng</code></td>
+<td><code>dockerfiles/Dockerfile-caprover-frontend</code></td>
+</tr>
+<tr>
+<td><code>cupcake-webgui</code></td>
+<td><code>dockerfiles/Dockerfile-caprover-lims-frontend</code></td>
+</tr>
+<tr>
+<td><code>cupcake-transcribe-worker</code></td>
+<td><code>dockerfiles/Dockerfile-transcribe-worker</code></td>
+</tr>
+<tr>
+<td><code>cupcake-nfs-server</code></td>
+<td><code>dockerfiles/Dockerfile-nfs-server</code></td>
+</tr>
+</tbody>
+</table>
+<p>A build that fails on a download, such as a prebuilt binary that GitHub does not serve that moment, can be run again
+on its own:</p>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="w"> </span>publish-images.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span>
+gh<span class="w"> </span>run<span class="w"> </span>rerun<span class="w"> </span>&lt;run<span class="w"> </span>id&gt;<span class="w"> </span>--failed
+</code></pre></div>
+<h2 id="npm-libraries">npm libraries</h2>
+<ol>
+<li>
+<p>Raise the version in <code>projects/&lt;library&gt;/package.json</code> of cupcake-vanilla-ng and build it:</p>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>ng<span class="w"> </span>build<span class="w"> </span>@noatgnu/cupcake-vanilla
+</code></pre></div>
+</li>
+<li>
+<p>The maintainer publishes it to npm by hand. Scripts and agents do not publish.</p>
+</li>
+<li>
+<p>Wait until npm serves the new version:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>view<span class="w"> </span>@noatgnu/cupcake-vanilla<span class="w"> </span>version<span class="w"> </span>--prefer-online
+</code></pre></div>
+</li>
+<li>
+<p>Update the apps with npm 10.9.8, the npm of Node 22.23.2, and check them. From the Cupcake update to 1.4.23:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>~/.nvm/nvm.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>nvm<span class="w"> </span>use<span class="w"> </span><span class="m">22</span>.23.2
+npm<span class="w"> </span>install<span class="w"> </span>@noatgnu/cupcake-vanilla@^1.4.23<span class="w"> </span>--prefer-online
+npx<span class="w"> </span>ng<span class="w"> </span>build
+npx<span class="w"> </span>ng<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--watch<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--browsers<span class="o">=</span>ChromeHeadlessNoSandbox
+</code></pre></div>
+</li>
+</ol>
+<p>Lockfiles are written with npm 10.9.8 only, never npm 11.</p>
+<h2 id="deploying-to-an-instance">Deploying to an instance</h2>
+<p><code>tools/set_tag.py</code> in <code>provision/client-tests</code> deploys a tag to an instance on cupcake-master and waits for the
+update. The instance must be active. From the 0.0.47 deploy to docs-cupcake:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/set_tag.py<span class="w"> </span>https://cupcake-k3s-1.your-tailnet.ts.net<span class="w"> </span>docs-cupcake<span class="w"> </span><span class="m">0</span>.0.47<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--credentials<span class="w"> </span>cupcake-k3s-credentials.txt
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>18:08 200 {&quot;id&quot;:&quot;...&quot;,&quot;slug&quot;:&quot;docs-cupcake&quot;,&quot;state&quot;:&quot;active&quot;,&quot;image_tag&quot;:&quot;0.0.47&quot;,&quot;frontend_image_tag&quot;:&quot;0.0.47&quot;,...}
+18:10  Succeeded Update &lt;your email&gt; 2026-12-01 18:08 18:10:39 ...
+</code></pre></div>
+<h2 id="a-new-instance-for-the-tests">A new instance for the tests</h2>
+<ol>
+<li>On cupcake-master, create the instance with <strong>Frontend</strong> set to the full app.</li>
+<li>
+<p>Add the Cupcake Vanilla host, <code>&lt;instance&gt;-vanilla.local</code>:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/configure_instance.py<span class="w"> </span>https://cupcake-k3s-1.your-tailnet.ts.net<span class="w"> </span>docs-cupcake<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--credentials<span class="w"> </span>cupcake-k3s-credentials.txt
+</code></pre></div>
+</li>
+<li>
+<p>On the instance's page, run <strong>Sync Schemas</strong> and <strong>Load Column Templates</strong> under <strong>Maintenance</strong>. A new instance has
+   neither, and creating a table template from schemas fails without them.</p>
+</li>
+</ol>
+<h2 id="appliance-images">Appliance images</h2>
+<p><code>build-appliance-images.yml</code> in cupcake-webgui is started by hand, with the branches or tags of the backend, Cupcake
+and Cupcake Vanilla to build. It loads the ontologies into a database on the runner, dumps it as the seed database,
+and restores it in the image. The schema files are written in the image after the restore:</p>
+<div class="highlight"><pre><span></span><code>/opt/cupcake/venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>sync_schemas
+<span class="nb">test</span><span class="w"> </span>-s<span class="w"> </span>/opt/cupcake/backend/media/schemas/ms-proteomics.pkl
+</code></pre></div></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

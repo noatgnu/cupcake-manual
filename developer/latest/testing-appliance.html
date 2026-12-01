@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing on an appliance · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" aria-current="page">Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Testing on an appliance</h1>
+<article class="manual"><p>An appliance serves Cupcake Vanilla on port 443 and Cupcake on 8443 of its Tailscale name. Its web login is the
+first <code>username:</code> and <code>password:</code> in the <code>cupcake-credentials.txt</code> it writes on first boot. From the run on an
+appliance, in <code>provision/client-tests</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">C</span><span class="o">=</span>cupcake-credentials.txt
+<span class="nv">H</span><span class="o">=</span>cupcake-1.your-tailnet.ts.net
+<span class="nv">CUPCAKE_HOST</span><span class="o">=</span><span class="nv">$H</span><span class="w"> </span><span class="nv">CUPCAKE_VANILLA_URL</span><span class="o">=</span>https://<span class="nv">$H</span>/<span class="w"> </span><span class="nv">CUPCAKE_URL</span><span class="o">=</span>https://<span class="nv">$H</span>:8443/<span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_USERNAME</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>awk<span class="w"> </span><span class="s1">&#39;/username:/{print $2; exit}&#39;</span><span class="w"> </span><span class="nv">$C</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_PASSWORD</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>awk<span class="w"> </span><span class="s1">&#39;/password:/{print $2; exit}&#39;</span><span class="w"> </span><span class="nv">$C</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_ALLOW_WRITES</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">CUPCAKE_ALLOW_RESTART</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">CUPCAKE_VOCABULARY_TERMS</span><span class="o">=</span><span class="m">100000</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_SDRF_FILE</span><span class="o">=</span><span class="s2">&quot;PXD030304.sdrf(1).tsv&quot;</span><span class="w"> </span><span class="nv">CUPCAKE_PLUGIN_PACKAGE</span><span class="o">=</span>device-temperature-1.0.0.tar.gz<span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_TIMINGS_FILE</span><span class="o">=</span>/tmp/appliance-timings.json<span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_SCREENSHOTS_DIR</span><span class="o">=</span>/tmp/appliance-run<span class="w"> </span><span class="nv">CUPCAKE_SCREENSHOTS_LABEL</span><span class="o">=</span><span class="s2">&quot;appliance image of 2026-12-01&quot;</span><span class="w"> </span><span class="se">\</span>
+poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-rfEs<span class="w"> </span>--tb<span class="o">=</span>short<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>229 passed, 3 failed, 7 skipped in 1388.67s (0:23:08)
+</code></pre></div>
+<p>The three failed tests of that run pass with <code>modal()</code>, which waits for a dialog's requests (see
+<a href="./screenshots.html">Screenshots for the manuals</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CUPCAKE_APPLIANCE</code></td>
+<td>Left unset on an appliance; <code>0</code> skips storage, backup, Wi-Fi, remote access, plugins and power</td>
+</tr>
+<tr>
+<td><code>CUPCAKE_ALLOW_RESTART=1</code></td>
+<td>Restarts the backend once; rebooting and shutting down are never run</td>
+</tr>
+<tr>
+<td><code>CUPCAKE_VOCABULARY_TERMS</code></td>
+<td>Size of the large vocabulary imported by the vocabulary tests</td>
+</tr>
+<tr>
+<td><code>CUPCAKE_SDRF_FILE</code></td>
+<td>The large SDRF file for the performance tests, such as PXD030304 with 6862 samples</td>
+</tr>
+<tr>
+<td><code>CUPCAKE_PLUGIN_PACKAGE</code></td>
+<td>The device temperature plugin's package, for the plugin install steps</td>
+</tr>
+</tbody>
+</table>
+<p>The full list is in the docstring of <code>conftest.py</code>.</p>
+<h2 id="the-self-test">The self-test</h2>
+<p>An appliance can test itself on first boot: with <code>cupcake-selftest.txt</code> on its config stick or boot partition, it
+runs the first-boot, service, transcription and storage checks, reboots once to check that storage survives, and
+writes <code>cupcake-selftest-report.txt</code> and <code>.json</code> next to the request. The JSON report keeps the last NetworkManager
+lines of each stage, including Wi-Fi's authentication and connection steps.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

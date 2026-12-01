@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing on a local stack · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" aria-current="page">Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Testing on a local stack</h1>
+<article class="manual"><p>When no instance or appliance is free, the client tests run against a local stack: the backend on SQLite, an RQ
+worker, Redis, and both apps served by nginx. The screens only an appliance has are skipped.</p>
+<h2 id="backend">Backend</h2>
+<p>A settings module on top of the desktop app's settings, which use SQLite, with the messaging app's API on and the
+host name nginx uses:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">cupcake_vanilla.settings_wails</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>  <span class="c1"># noqa: F401,F403</span>
+
+<span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="n">ALLOWED_HOSTS</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;host.docker.internal&quot;</span><span class="p">]</span>  <span class="c1"># noqa: F405</span>
+
+<span class="n">ENABLE_CUPCAKE_MINT_CHOCOLATE</span> <span class="o">=</span> <span class="kc">True</span>
+</code></pre></div>
+<p>With that file in a folder <code>settings/</code> and the data in <code>data/</code>, from <code>cupcake_vanilla</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>localstack-redis<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:16380:6379<span class="w"> </span>redis:7-alpine
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>settings<span class="w"> </span><span class="nv">DJANGO_SETTINGS_MODULE</span><span class="o">=</span>settings_localstack<span class="w"> </span><span class="nv">WAILS_APP_DATA</span><span class="o">=</span>data
+<span class="nb">export</span><span class="w"> </span><span class="nv">REDIS_HOST</span><span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="nv">REDIS_PORT</span><span class="o">=</span><span class="m">16380</span>
+poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate<span class="w"> </span>--noinput
+<span class="nv">DJANGO_SUPERUSER_PASSWORD</span><span class="o">=</span>&lt;password&gt;<span class="w"> </span>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser<span class="w"> </span>--noinput<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--email<span class="w"> </span>admin@example.org
+poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_schemas
+poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>load_column_templates
+poetry<span class="w"> </span>run<span class="w"> </span>uvicorn<span class="w"> </span>cupcake_vanilla.asgi:application<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">18766</span>
+poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>rqworker<span class="w"> </span>default<span class="w"> </span>high<span class="w"> </span>low
+</code></pre></div>
+<p>The last two run side by side. <code>load_column_templates</code> loads 1113 column templates from the 22 schemas.</p>
+<h2 id="apps">Apps</h2>
+<p>Both apps are built with their <code>appliance</code> configuration, which calls the API by a relative path, and served by
+nginx, one container each. Cupcake Vanilla on port 4302:</p>
+<div class="highlight"><pre><span></span><code><span class="k">map</span><span class="w"> </span><span class="nv">$http_upgrade</span><span class="w"> </span><span class="nv">$connection_upgrade</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kn">default</span><span class="w"> </span><span class="s">upgrade</span><span class="p">;</span><span class="w"> </span><span class="kn">&#39;&#39;</span><span class="w"> </span><span class="s">close</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">4302</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">client_max_body_size</span><span class="w"> </span><span class="s">2G</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">root</span><span class="w"> </span><span class="s">/usr/share/nginx/html</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/api/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://host.docker.internal:18766</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$http_host</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_read_timeout</span><span class="w"> </span><span class="s">300s</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/ws/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://host.docker.internal:18766</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_http_version</span><span class="w"> </span><span class="mi">1</span><span class="s">.1</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Upgrade</span><span class="w"> </span><span class="nv">$http_upgrade</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Connection</span><span class="w"> </span><span class="nv">$connection_upgrade</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$http_host</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/internal/media/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">internal</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">alias</span><span class="w"> </span><span class="s">/media/</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="nv">$uri/</span><span class="w"> </span><span class="s">/index.html</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>ng<span class="w"> </span>build<span class="w"> </span>cupcake-vanilla-ng<span class="w"> </span>--configuration<span class="o">=</span>appliance<span class="w"> </span>--base-href<span class="w"> </span>/<span class="w"> </span>--output-path<span class="w"> </span>vanilla-local
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>vanilla-local-frontend<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:4302:4302<span class="w"> </span>-v<span class="w"> </span><span class="nv">$PWD</span>/local-vanilla.conf:/etc/nginx/conf.d/default.conf:ro<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span><span class="nv">$PWD</span>/vanilla-local/browser:/usr/share/nginx/html:ro<span class="w"> </span>-v<span class="w"> </span>&lt;data&gt;/cupcake-vanilla/media:/media:ro<span class="w"> </span>nginx:1.31.9-alpine
+</code></pre></div>
+<p>Cupcake is the same on port 4301, built with <code>npx ng build --configuration=appliance</code> in <code>cupcake-webgui</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Without</th>
+<th>Fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENABLE_CUPCAKE_MINT_CHOCOLATE = True</code></td>
+<td>Creating a message thread: 404</td>
+</tr>
+<tr>
+<td>The column templates</td>
+<td>The column template steps</td>
+</tr>
+<tr>
+<td><code>/internal/media/</code></td>
+<td>Downloads: the backend hands files to nginx with <code>X-Accel-Redirect</code></td>
+</tr>
+<tr>
+<td><code>Host $http_host</code></td>
+<td>Download links, which are built from the host name and its port</td>
+</tr>
+</tbody>
+</table>
+<p>An edited nginx file is only read by a new container: <code>sed -i</code> replaces the file, and a container keeps the old one.</p>
+<h2 id="running-the-tests">Running the tests</h2>
+<div class="highlight"><pre><span></span><code><span class="nv">CUPCAKE_APPLIANCE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">CUPCAKE_HOST</span><span class="o">=</span>localhost<span class="w"> </span><span class="nv">CUPCAKE_VANILLA_URL</span><span class="o">=</span>http://localhost:4302/<span class="w"> </span><span class="nv">CUPCAKE_URL</span><span class="o">=</span>http://localhost:4301/<span class="w"> </span><span class="se">\</span>
+<span class="nv">CUPCAKE_USERNAME</span><span class="o">=</span>admin<span class="w"> </span><span class="nv">CUPCAKE_PASSWORD</span><span class="o">=</span>&lt;password&gt;<span class="w"> </span><span class="nv">CUPCAKE_ALLOW_WRITES</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">CUPCAKE_SCREENSHOTS_DIR</span><span class="o">=</span>/tmp/local-run<span class="w"> </span><span class="se">\</span>
+poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-rfEs<span class="w"> </span>test_gui.py<span class="w"> </span>test_gui_steps*.py
+</code></pre></div></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

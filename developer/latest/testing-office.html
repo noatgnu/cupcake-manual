@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing with a spreadsheet editor · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" aria-current="page">Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Testing with a spreadsheet editor</h1>
+<article class="manual"><p><code>test_excel_round_trip.py</code> exports a table as an Excel workbook, changes it with openpyxl and imports it.
+<code>test_gui_steps_excel.py</code> does the same through the apps and edits the workbook in Collabora Online, taking the
+manual's screenshots of the spreadsheet.</p>
+<p>Collabora and a small WOPI host for its files run from <code>office-compose.yml</code> in <code>provision/client-tests</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>office-compose.yml<span class="w"> </span>up<span class="w"> </span>-d
+curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>http://localhost:9980/hosting/discovery
+</code></pre></div>
+<p>The editor is opened at <code>http://localhost:8765</code>, the WOPI host, which Collabora allows to frame it. Without the
+containers, <code>test_gui_steps_excel.py</code> is skipped. From a run on an appliance:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-rfEs<span class="w"> </span>test_gui_steps_excel.py<span class="w"> </span>test_excel_round_trip.py
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>3 passed in 59.71s
+</code></pre></div>
+<p>The tests make favourites at each level, each shown by a name other than its value, and check that a choice made by
+its name is imported as its value:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Shown as</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal</td>
+<td><code>[id] human[*]</code></td>
+<td>homo sapiens</td>
+</tr>
+<tr>
+<td>Lab group</td>
+<td><code>[id] mouse[**]</code></td>
+<td>mus musculus</td>
+</tr>
+<tr>
+<td>Global</td>
+<td><code>[id] rat[***]</code></td>
+<td>rattus norvegicus</td>
+</tr>
+</tbody>
+</table>
+<p>The workbook's dropdown choices are on a very hidden sheet, <code>options</code>; each dropdown refers to its range.</p>
+<p>Stop the containers with <code>docker compose -f office-compose.yml down</code>.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
