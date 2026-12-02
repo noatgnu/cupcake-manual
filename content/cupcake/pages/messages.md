@@ -10,7 +10,8 @@ Screens: home/messages, home/messages/:id, home/notifications
 You can message, and add to threads, the people who share a lab group with you; the members of a sub-group count as
 members of its parent groups. Staff can message anyone, and only staff send system messages and broadcasts.
 
-The messages button in the sidebar shows how many messages you have not read yet.
+Your name at the bottom of the sidebar shows how many notifications, messages and running tasks are new. Click it
+for Notifications, Messages and Tasks, each with its own count; Messages shows how many messages you have not read yet.
 
 ![](shot:steps-cupcake/message-00-unread)
 
@@ -35,7 +36,7 @@ invitations, newest first. Filter them by type, priority and whether you have re
 
 ![](shot:steps-cupcake/notification-02-read)
 
-The bell in the sidebar shows the latest unread notifications.
+Notifications, under your name in the sidebar, shows the latest unread notifications.
 
 You can notify the people who share a lab group with you. Staff can notify anyone, and only staff send system
 notifications.

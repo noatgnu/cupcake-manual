@@ -1,1105 +1,1111 @@
 {
-  "host": "docs-cupcake.local",
-  "label": "0.0.34",
-  "taken": "2026-11-27T17:36:28+0000",
-  "screenshots": [
-    {
-      "name": "cupcake-admin-backup",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "cupcake-admin-plugins",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-plugins.png",
-      "caption": "Plugins"
-    },
-    {
-      "name": "cupcake-admin-power",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
-    },
-    {
-      "name": "cupcake-admin-remote-access",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-remote-access.png",
-      "caption": "Remote access"
-    },
-    {
-      "name": "cupcake-admin-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
-      "name": "cupcake-admin-wifi",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-wifi.png",
-      "caption": "WiFi"
-    },
-    {
-      "name": "plugin-01-page",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-01-page.png",
-      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
-    },
-    {
-      "name": "plugin-02-preview",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-02-preview.png",
-      "caption": "What the package adds, before it is installed"
-    },
-    {
-      "name": "plugin-03-installed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-03-installed.png",
-      "caption": "The plugin installed, registered with the backend and running"
-    },
-    {
-      "name": "plugin-04-opened",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-04-opened.png",
-      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
-    },
-    {
-      "name": "plugin-05-stopped",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-05-stopped.png",
-      "caption": "A stopped plugin, with Start to run it again"
-    },
-    {
-      "name": "plugin-06-uninstall",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-06-uninstall.png",
-      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
-    },
-    {
-      "name": "plugin-07-uninstalled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-07-uninstalled.png",
-      "caption": "The plugin is gone from the list"
-    },
-    {
-      "name": "cupcake-admin-site",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-site.png",
-      "caption": "Site settings"
-    },
-    {
-      "name": "cupcake-admin-workers",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-workers.png",
-      "caption": "Background workers"
-    },
-    {
-      "name": "cupcake-billing-prices",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-billing-prices.png",
-      "caption": "Service prices"
-    },
-    {
-      "name": "cupcake-billing-records",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-billing-records.png",
-      "caption": "Billing records"
-    },
-    {
-      "name": "cupcake-billing-tiers",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-billing-tiers.png",
-      "caption": "Service tiers"
-    },
-    {
-      "name": "cupcake-column-templates",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-column-templates.png",
-      "caption": "Metadata column templates"
-    },
-    {
-      "name": "cupcake-devices",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-devices.png",
-      "caption": "Device tokens"
-    },
-    {
-      "name": "cupcake-home",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-home.png",
-      "caption": "The home dashboard"
-    },
-    {
-      "name": "cupcake-instrument",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-instrument.png",
-      "caption": "An instrument"
-    },
-    {
-      "name": "cupcake-job-submit",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-job-submit.png",
-      "caption": "Submitting an instrument job"
-    },
-    {
-      "name": "cupcake-jobs",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-jobs.png",
-      "caption": "Instrument jobs"
-    },
-    {
-      "name": "cupcake-lab-groups",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-lab-groups.png",
-      "caption": "Lab groups"
-    },
-    {
-      "name": "cupcake-login",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-login.png",
-      "caption": "Signing in"
-    },
-    {
-      "name": "cupcake-messages",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-messages.png",
-      "caption": "Reading a message thread"
-    },
-    {
-      "name": "cupcake-notifications",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-notifications.png",
-      "caption": "Notifications"
-    },
-    {
-      "name": "cupcake-profile",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-profile.png",
-      "caption": "Your profile"
-    },
-    {
-      "name": "cupcake-projects",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-projects.png",
-      "caption": "Projects"
-    },
-    {
-      "name": "cupcake-protocol-editor",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-protocol-editor.png",
-      "caption": "Editing a protocol's sections and steps"
-    },
-    {
-      "name": "cupcake-protocols",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-protocols.png",
-      "caption": "Protocols"
-    },
-    {
-      "name": "cupcake-session",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-session.png",
-      "caption": "Working through a session step by step"
-    },
-    {
-      "name": "cupcake-session-timer",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-session-timer.png",
-      "caption": "A step timer running in a session"
-    },
-    {
-      "name": "cupcake-sessions",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-sessions.png",
-      "caption": "Sessions"
-    },
-    {
-      "name": "cupcake-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-storage.png",
-      "caption": "A storage location"
-    },
-    {
-      "name": "cupcake-table-templates",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-table-templates.png",
-      "caption": "Metadata table templates"
-    },
-    {
-      "name": "cupcake-timers",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-timers.png",
-      "caption": "Timers"
-    },
-    {
-      "name": "cupcake-users",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-users.png",
-      "caption": "Managing users"
-    },
-    {
-      "name": "cupcake-vocabularies",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-vocabularies.png",
-      "caption": "Vocabularies"
-    },
-    {
-      "name": "annotation-01-upload",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-01-upload.png",
-      "caption": "Attaching a file, here a photo of the gel, with a description"
-    },
-    {
-      "name": "annotation-02-sketch",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-02-sketch.png",
-      "caption": "Drawing a sketch with the mouse, a pen or a finger"
-    },
-    {
-      "name": "annotation-03-calculator",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-03-calculator.png",
-      "caption": "A calculation; the calculator keeps its history with the step"
-    },
-    {
-      "name": "annotation-04-molarity",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-04-molarity.png",
-      "caption": "Working out how much sodium chloride makes 10 mL of a 1 M solution"
-    },
-    {
-      "name": "annotation-05-booking",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-05-booking.png",
-      "caption": "Booking an instrument for the step, with its other bookings on a timeline"
-    },
-    {
-      "name": "annotation-06-annotations",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/annotation-06-annotations.png",
-      "caption": "The step's annotations: a file, a sketch, calculations and a booking"
-    },
-    {
-      "name": "billing-01-tier",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/billing-01-tier.png",
-      "caption": "A service tier: its priority, price multiplier, discount and booking limits"
-    },
-    {
-      "name": "billing-02-tiers",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/billing-02-tiers.png",
-      "caption": "The service tiers, with their multipliers and discounts"
-    },
-    {
-      "name": "billing-03-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/billing-03-delete.png",
-      "caption": "Deleting a service tier asks for confirmation"
-    },
-    {
-      "name": "billing-04-item-type",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/billing-04-item-type.png",
-      "caption": "What is billed: reagent cost, by the unit reserved from storage"
-    },
-    {
-      "name": "billing-05-item-types",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/billing-05-item-types.png",
-      "caption": "The item types, with what each is billed as"
-    },
-    {
-      "name": "block-01-confirm",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/block-01-confirm.png",
-      "caption": "Blocking someone from their message asks first, and says what it does"
-    },
-    {
-      "name": "block-02-hidden",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/block-02-hidden.png",
-      "caption": "Their messages are hidden from you"
-    },
-    {
-      "name": "block-03-list",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/block-03-list.png",
-      "caption": "Your profile lists the people you blocked"
-    },
-    {
-      "name": "block-04-unblocked",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/block-04-unblocked.png",
-      "caption": "Unblock removes the block"
-    },
-    {
-      "name": "booking-01-tab",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/booking-01-tab.png",
-      "caption": "The instrument's bookings, with New Booking"
-    },
-    {
-      "name": "booking-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/booking-02-new.png",
-      "caption": "Booking the instrument for a morning three days ahead"
-    },
-    {
-      "name": "booking-03-pending",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/booking-03-pending.png",
-      "caption": "The booking waits for approval: it starts more than a day ahead"
-    },
-    {
-      "name": "booking-04-to-approve",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/booking-04-to-approve.png",
-      "caption": "Staff see the booking with Approve beside it"
-    },
-    {
-      "name": "booking-05-approved",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/booking-05-approved.png",
-      "caption": "The approved booking"
-    },
-    {
-      "name": "column-template-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/column-template-01-new.png",
-      "caption": "A column template: its SDRF column, type, ontology and default value"
-    },
-    {
-      "name": "column-template-02-listed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/column-template-02-listed.png",
-      "caption": "The column templates, with their columns, types and ontologies"
-    },
-    {
-      "name": "column-template-03-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/column-template-03-edit.png",
-      "caption": "Changing the column template's default value"
-    },
-    {
-      "name": "column-template-04-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/column-template-04-delete.png",
-      "caption": "Deleting a column template asks for confirmation"
-    },
-    {
-      "name": "device-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/device-01-new.png",
-      "caption": "A token for a lab display: its label, what it may do and when it expires"
-    },
-    {
-      "name": "device-02-shown",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/device-02-shown.png",
-      "caption": "The token is shown once; copy it into the device"
-    },
-    {
-      "name": "device-03-listed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/device-03-listed.png",
-      "caption": "The token in your list, with when it was last used"
-    },
-    {
-      "name": "document-01-upload",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/document-01-upload.png",
-      "caption": "Uploading the instrument's manual to its Manuals folder"
-    },
-    {
-      "name": "document-02-listed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/document-02-listed.png",
-      "caption": "The instrument's documents, by folder"
-    },
-    {
-      "name": "favourite-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/favourite-01-new.png",
-      "caption": "A favourite value for a column, for yourself; it can also be for your lab group"
-    },
-    {
-      "name": "favourite-02-listed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/favourite-02-listed.png",
-      "caption": "Your favourites, suggested when you fill in that column"
-    },
-    {
-      "name": "favourite-03-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/favourite-03-delete.png",
-      "caption": "Deleting a favourite asks for confirmation"
-    },
-    {
-      "name": "instrument-01-list",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-01-list.png",
-      "caption": "Instruments, with New Instrument at the top for staff"
-    },
-    {
-      "name": "instrument-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-02-new.png",
-      "caption": "Naming the instrument, letting it be booked, and approving bookings that start within a day and last no longer than a day"
-    },
-    {
-      "name": "instrument-03-created",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-03-created.png",
-      "caption": "The new instrument's overview"
-    },
-    {
-      "name": "instrument-04-support",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-04-support.png",
-      "caption": "Its serial number, vendor, manufacturer and how often it is maintained"
-    },
-    {
-      "name": "instrument-05-support-shown",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-05-support-shown.png",
-      "caption": "The support information on its tab"
-    },
-    {
-      "name": "instrument-06-permissions",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-06-permissions.png",
-      "caption": "Letting a user view and book the instrument"
-    },
-    {
-      "name": "instrument-07-metadata",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-07-metadata.png",
-      "caption": "Describing the instrument with an SDRF field, used in the metadata of its jobs"
-    },
-    {
-      "name": "instrument-08-metadata-added",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-08-metadata-added.png",
-      "caption": "The instrument's metadata"
-    },
-    {
-      "name": "instrument-09-disabled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-09-disabled.png",
-      "caption": "A disabled instrument is visible to staff only"
-    },
-    {
-      "name": "instrument-10-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/instrument-10-delete.png",
-      "caption": "Deleting the instrument asks for confirmation"
-    },
-    {
-      "name": "job-01-title",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-01-title.png",
-      "caption": "Naming the job and the project it belongs to"
-    },
-    {
-      "name": "job-02-lab-group",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-02-lab-group.png",
-      "caption": "Choosing the lab group and the staff who will run the job"
-    },
-    {
-      "name": "job-03-samples",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-03-samples.png",
-      "caption": "Giving the number of samples"
-    },
-    {
-      "name": "job-04-template",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-04-template.png",
-      "caption": "Searching for and choosing the metadata template for the samples"
-    },
-    {
-      "name": "job-05-review",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-05-review.png",
-      "caption": "Reviewing the job before submitting it"
-    },
-    {
-      "name": "job-06-ready",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-06-ready.png",
-      "caption": "The job's metadata table created, ready to submit"
-    },
-    {
-      "name": "job-07-submitted",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-07-submitted.png",
-      "caption": "The job after it was submitted"
-    },
-    {
-      "name": "job-08-staff-columns",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-08-staff-columns.png",
-      "caption": "The submitted job's metadata table showing only the columns staff fill in"
-    },
-    {
-      "name": "job-09-draft",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-09-draft.png",
-      "caption": "A draft job in your jobs, with Continue Editing Draft"
-    },
-    {
-      "name": "job-10-continue",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-10-continue.png",
-      "caption": "The submission opens where the draft was left"
-    },
-    {
-      "name": "job-11-detail",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-11-detail.png",
-      "caption": "A job's page: its information, staff, metadata table, timeline and annotations"
-    },
-    {
-      "name": "job-12-note",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-12-note.png",
-      "caption": "Adding a note to the job; files, recordings and calculations can be added too"
-    },
-    {
-      "name": "job-13-noted",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-13-noted.png",
-      "caption": "The note among the job's annotations"
-    },
-    {
-      "name": "labgroup-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-01-new.png",
-      "caption": "Staff create a lab group; here its members may invite others"
-    },
-    {
-      "name": "labgroup-02-add",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-02-add.png",
-      "caption": "Staff add a member straight away, without an invitation"
-    },
-    {
-      "name": "labgroup-03-opened",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-03-opened.png",
-      "caption": "The lab group, with its members and sub-groups"
-    },
-    {
-      "name": "labgroup-04-invite",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-04-invite.png",
-      "caption": "A member invites a colleague by their username or email address"
-    },
-    {
-      "name": "labgroup-05-invitation",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-05-invitation.png",
-      "caption": "The colleague opens the invitation from its notification"
-    },
-    {
-      "name": "labgroup-06-permissions",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/labgroup-06-permissions.png",
-      "caption": "Letting the colleague process the group's jobs"
-    },
-    {
-      "name": "maintenance-01-tab",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-01-tab.png",
-      "caption": "The instrument's maintenance history, with Add Log"
-    },
-    {
-      "name": "maintenance-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-02-new.png",
-      "caption": "Logging routine maintenance, and keeping it as a template for next time"
-    },
-    {
-      "name": "maintenance-03-logged",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-03-logged.png",
-      "caption": "The log in the instrument's maintenance history, opened to show its description"
-    },
-    {
-      "name": "maintenance-04-completed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-04-completed.png",
-      "caption": "Editing the log to mark the maintenance completed"
-    },
-    {
-      "name": "maintenance-05-templates",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-05-templates.png",
-      "caption": "The next log offers the saved template"
-    },
-    {
-      "name": "maintenance-06-from-template",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/maintenance-06-from-template.png",
-      "caption": "The new log filled in from the template"
-    },
-    {
-      "name": "message-00-unread",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/message-00-unread.png",
-      "caption": "The messages button counts the messages you have not read yet"
-    },
-    {
-      "name": "message-01-thread",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/message-01-thread.png",
-      "caption": "A message thread you take part in; opening it marks it read"
-    },
-    {
-      "name": "message-02-reply",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/message-02-reply.png",
-      "caption": "Writing a reply; Ctrl+Enter sends it"
-    },
-    {
-      "name": "message-03-sent",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/message-03-sent.png",
-      "caption": "The reply in the thread, for everyone in it"
-    },
-    {
-      "name": "notification-01-list",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/notification-01-list.png",
-      "caption": "Your notifications, newest first, filtered by type, priority and whether read"
-    },
-    {
-      "name": "notification-02-read",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/notification-02-read.png",
-      "caption": "A notification marked as read"
-    },
-    {
-      "name": "profile-01-page",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/profile-01-page.png",
-      "caption": "Your profile: your account, personal information, password and appearance"
-    },
-    {
-      "name": "profile-02-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/profile-02-edit.png",
-      "caption": "Changing your name; your current password confirms it"
-    },
-    {
-      "name": "profile-03-dark",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/profile-03-dark.png",
-      "caption": "Choosing dark colours under Appearance"
-    },
-    {
-      "name": "project-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/project-01-new.png",
-      "caption": "Naming and describing a new project"
-    },
-    {
-      "name": "project-02-details",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/project-02-details.png",
-      "caption": "The project, with its jobs and sessions"
-    },
-    {
-      "name": "project-03-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/project-03-edit.png",
-      "caption": "Changing the project's description"
-    },
-    {
-      "name": "protocol-01-list",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-01-list.png",
-      "caption": "Your protocols, with Create Protocol at the top"
-    },
-    {
-      "name": "protocol-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-02-new.png",
-      "caption": "Naming and describing a new protocol"
-    },
-    {
-      "name": "protocol-03-editor",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-03-editor.png",
-      "caption": "The protocol editor, ready for sections and steps"
-    },
-    {
-      "name": "protocol-04-section",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-04-section.png",
-      "caption": "Adding a section and giving it a title and duration"
-    },
-    {
-      "name": "protocol-05-step",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-05-step.png",
-      "caption": "Writing a step of the section"
-    },
-    {
-      "name": "protocol-06-written",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-06-written.png",
-      "caption": "The protocol with its section and step"
-    },
-    {
-      "name": "protocol-07-new-session",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-07-new-session.png",
-      "caption": "Starting a session from the protocol"
-    },
-    {
-      "name": "protocol-08-sessions",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-08-sessions.png",
-      "caption": "The new session in your sessions, with Open Session beside it"
-    },
-    {
-      "name": "protocol-09-session",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-09-session.png",
-      "caption": "The session, showing the first step to carry out"
-    },
-    {
-      "name": "protocol-10-note",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-10-note.png",
-      "caption": "Writing a note on the step"
-    },
-    {
-      "name": "protocol-11-noted",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-11-noted.png",
-      "caption": "The note saved on the step for everyone in the session"
-    },
-    {
-      "name": "protocol-12-selected",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-12-selected.png",
-      "caption": "A protocol's details: its statistics, ratings and actions"
-    },
-    {
-      "name": "protocol-13-public",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-13-public.png",
-      "caption": "Making the protocol public, for everyone to view and use"
-    },
-    {
-      "name": "protocol-14-rating",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-14-rating.png",
-      "caption": "Rating how complex the protocol is and how long it takes"
-    },
-    {
-      "name": "protocol-15-public-list",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-15-public-list.png",
-      "caption": "The Public tab lists the protocols everyone can use"
-    },
-    {
-      "name": "protocol-16-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/protocol-16-delete.png",
-      "caption": "Deleting a protocol asks for confirmation"
-    },
-    {
-      "name": "reagent-01-location",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-01-location.png",
-      "caption": "A storage location, with Add Reagent"
-    },
-    {
-      "name": "reagent-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-02-new.png",
-      "caption": "Adding 10 mg of trypsin, with its expiry date and a low stock warning below 2 mg"
-    },
-    {
-      "name": "reagent-03-added",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-03-added.png",
-      "caption": "The reagent in the freezer"
-    },
-    {
-      "name": "reagent-04-add",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-04-add.png",
-      "caption": "Recording 5 mg added to the stock"
-    },
-    {
-      "name": "reagent-05-reserve",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-05-reserve.png",
-      "caption": "Reserving 3 mg for an experiment"
-    },
-    {
-      "name": "reagent-06-search",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-06-search.png",
-      "caption": "Searching the reagents of a location; Nested includes the locations inside it"
-    },
-    {
-      "name": "reagent-07-journal",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/reagent-07-journal.png",
-      "caption": "The usage journal: every quantity added and reserved, newest first"
-    },
-    {
-      "name": "share-01-search",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/share-01-search.png",
-      "caption": "Finding a user to add as an editor or a viewer"
-    },
-    {
-      "name": "share-02-viewer",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/share-02-viewer.png",
-      "caption": "The user added as a viewer: they can open the session but not change it"
-    },
-    {
-      "name": "share-03-export",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/share-03-export.png",
-      "caption": "Export HTML downloads the session, with its protocols and annotations, as a web page"
-    },
-    {
-      "name": "site-01-settings",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/site-01-settings.png",
-      "caption": "Site settings: the name, logo, colour, sign-in and which parts are shown"
-    },
-    {
-      "name": "site-02-changed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/site-02-changed.png",
-      "caption": "Changing the reagent booking deletion window and hiding live sessions"
-    },
-    {
-      "name": "storage-01-root",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-01-root.png",
-      "caption": "Storage Management, starting from the top-level locations"
-    },
-    {
-      "name": "storage-02-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-02-new.png",
-      "caption": "Adding a room as a top-level location"
-    },
-    {
-      "name": "storage-03-opened",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-03-opened.png",
-      "caption": "The room opened, empty so far"
-    },
-    {
-      "name": "storage-04-child",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-04-child.png",
-      "caption": "Adding a freezer inside the room"
-    },
-    {
-      "name": "storage-05-nested",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-05-nested.png",
-      "caption": "The freezer inside the room"
-    },
-    {
-      "name": "storage-06-access",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-06-access.png",
-      "caption": "Letting a lab group use the room and everything in it"
-    },
-    {
-      "name": "storage-07-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-07-edit.png",
-      "caption": "Changing the room's description"
-    },
-    {
-      "name": "storage-08-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-08-delete.png",
-      "caption": "Deleting a location asks for confirmation"
-    },
-    {
-      "name": "storage-09-deleted",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/storage-09-deleted.png",
-      "caption": "After deleting the freezer, its room is shown again"
-    },
-    {
-      "name": "table-template-01-choice",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/table-template-01-choice.png",
-      "caption": "A table template starts from schemas or from scratch"
-    },
-    {
-      "name": "table-template-02-schemas",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/table-template-02-schemas.png",
-      "caption": "Naming the template and choosing the schemas its columns come from: MS proteomics and human samples"
-    },
-    {
-      "name": "table-template-03-listed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/table-template-03-listed.png",
-      "caption": "The table templates, with their columns and who can see them"
-    },
-    {
-      "name": "table-template-04-table",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/table-template-04-table.png",
-      "caption": "Creating a metadata table from the template, for the study's samples"
-    },
-    {
-      "name": "template-01-reagent",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-01-reagent.png",
-      "caption": "Adding a reagent to the step: 2 ug of trypsin, scalable by a factor of 2"
-    },
-    {
-      "name": "template-02-insert-menu",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-02-insert-menu.png",
-      "caption": "Insert Template beside the reagent copies one of its templates"
-    },
-    {
-      "name": "template-03-written",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-03-written.png",
-      "caption": "Writing the step with the insert buttons of Step Reagents"
-    },
-    {
-      "name": "template-04-preview",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-04-preview.png",
-      "caption": "Preview shows the step with its templates filled in"
-    },
-    {
-      "name": "template-05-filled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-05-filled.png",
-      "caption": "The protocol shows the reagent's quantity, unit and name in the step"
-    },
-    {
-      "name": "template-06-session",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/template-06-session.png",
-      "caption": "The filled-in step in a session"
-    },
-    {
-      "name": "timer-01-step",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-01-step.png",
-      "caption": "A timed step shows its timer, with Start beside it"
-    },
-    {
-      "name": "timer-02-running",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-02-running.png",
-      "caption": "The running timer, the same for everyone in the session"
-    },
-    {
-      "name": "timer-03-paused",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-03-paused.png",
-      "caption": "Paused: Start carries on from where it stopped"
-    },
-    {
-      "name": "timer-04-reset",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-04-reset.png",
-      "caption": "Reset puts the timer back to the step's duration"
-    },
-    {
-      "name": "timer-11-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-11-new.png",
-      "caption": "A standalone timer: its name and its duration in seconds"
-    },
-    {
-      "name": "timer-12-created",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-12-created.png",
-      "caption": "The timer's details: its duration, status and history"
-    },
-    {
-      "name": "timer-13-running",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-13-running.png",
-      "caption": "The timer running"
-    },
-    {
-      "name": "timer-14-history",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-14-history.png",
-      "caption": "Its history records every start, pause and reset"
-    },
-    {
-      "name": "timer-15-delete",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/timer-15-delete.png",
-      "caption": "Deleting a timer asks for confirmation"
-    },
-    {
-      "name": "user-01-new",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/user-01-new.png",
-      "caption": "Creating an account: its name, email address, password and roles"
-    },
-    {
-      "name": "user-02-selected",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/user-02-selected.png",
-      "caption": "The account's details"
-    },
-    {
-      "name": "user-03-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/user-03-edit.png",
-      "caption": "Making the user staff"
-    },
-    {
-      "name": "job-14-more-samples",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-14-more-samples.png",
-      "caption": "Two more samples for a draft job whose metadata table is already started"
-    },
-    {
-      "name": "job-14-staff-edit",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-14-staff-edit.png",
-      "caption": "The group's staff change a submitted job's details, such as the method and where it runs"
-    },
-    {
-      "name": "job-15-remove",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-15-remove.png",
-      "caption": "Fewer samples: choosing which three to remove from the table"
-    },
-    {
-      "name": "job-16-chosen",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-16-chosen.png",
-      "caption": "Three samples chosen; the others keep their values"
-    },
-    {
-      "name": "job-17-collapsed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-17-collapsed.png",
-      "caption": "The steps hidden to give the metadata table more room"
-    }
-  ]
+ "host": "docs-cupcake.local",
+ "label": "0.0.34",
+ "taken": "2026-11-27T17:36:28+0000",
+ "screenshots": [
+  {
+   "name": "cupcake-admin-backup",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-backup.png",
+   "caption": "Backups"
+  },
+  {
+   "name": "cupcake-admin-plugins",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-plugins.png",
+   "caption": "Plugins"
+  },
+  {
+   "name": "cupcake-admin-power",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-power.png",
+   "caption": "Restarting or shutting down the appliance"
+  },
+  {
+   "name": "cupcake-admin-remote-access",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-remote-access.png",
+   "caption": "Remote access"
+  },
+  {
+   "name": "cupcake-admin-storage",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-storage.png",
+   "caption": "Appliance storage"
+  },
+  {
+   "name": "cupcake-admin-wifi",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-wifi.png",
+   "caption": "WiFi"
+  },
+  {
+   "name": "plugin-01-page",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-01-page.png",
+   "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
+  },
+  {
+   "name": "plugin-02-preview",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-02-preview.png",
+   "caption": "What the package adds, before it is installed"
+  },
+  {
+   "name": "plugin-03-installed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-03-installed.png",
+   "caption": "The plugin installed, registered with the backend and running"
+  },
+  {
+   "name": "plugin-04-opened",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-04-opened.png",
+   "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
+  },
+  {
+   "name": "plugin-05-stopped",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-05-stopped.png",
+   "caption": "A stopped plugin, with Start to run it again"
+  },
+  {
+   "name": "plugin-06-uninstall",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-06-uninstall.png",
+   "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
+  },
+  {
+   "name": "plugin-07-uninstalled",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/plugin-07-uninstalled.png",
+   "caption": "The plugin is gone from the list"
+  },
+  {
+   "name": "cupcake-admin-site",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-site.png",
+   "caption": "Site settings"
+  },
+  {
+   "name": "cupcake-admin-workers",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-admin-workers.png",
+   "caption": "Background workers"
+  },
+  {
+   "name": "cupcake-billing-prices",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-billing-prices.png",
+   "caption": "Service prices"
+  },
+  {
+   "name": "cupcake-billing-records",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-billing-records.png",
+   "caption": "Billing records"
+  },
+  {
+   "name": "cupcake-billing-tiers",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-billing-tiers.png",
+   "caption": "Service tiers"
+  },
+  {
+   "name": "cupcake-column-templates",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-column-templates.png",
+   "caption": "Metadata column templates"
+  },
+  {
+   "name": "cupcake-devices",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-devices.png",
+   "caption": "Device tokens"
+  },
+  {
+   "name": "cupcake-instrument",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-instrument.png",
+   "caption": "An instrument"
+  },
+  {
+   "name": "cupcake-job-submit",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-job-submit.png",
+   "caption": "Submitting an instrument job"
+  },
+  {
+   "name": "cupcake-jobs",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-jobs.png",
+   "caption": "Instrument jobs"
+  },
+  {
+   "name": "cupcake-lab-groups",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-lab-groups.png",
+   "caption": "Lab groups"
+  },
+  {
+   "name": "cupcake-login",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-login.png",
+   "caption": "Signing in"
+  },
+  {
+   "name": "cupcake-messages",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-messages.png",
+   "caption": "Reading a message thread"
+  },
+  {
+   "name": "cupcake-notifications",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-notifications.png",
+   "caption": "Notifications"
+  },
+  {
+   "name": "cupcake-profile",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-profile.png",
+   "caption": "Your profile"
+  },
+  {
+   "name": "cupcake-projects",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-projects.png",
+   "caption": "Projects"
+  },
+  {
+   "name": "cupcake-protocol-editor",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-protocol-editor.png",
+   "caption": "Editing a protocol's sections and steps"
+  },
+  {
+   "name": "cupcake-protocols",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-protocols.png",
+   "caption": "Protocols"
+  },
+  {
+   "name": "cupcake-session",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-session.png",
+   "caption": "Working through a session step by step"
+  },
+  {
+   "name": "cupcake-session-timer",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-session-timer.png",
+   "caption": "A step timer running in a session"
+  },
+  {
+   "name": "cupcake-sessions",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-sessions.png",
+   "caption": "Sessions"
+  },
+  {
+   "name": "cupcake-storage",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-storage.png",
+   "caption": "A storage location"
+  },
+  {
+   "name": "cupcake-table-templates",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-table-templates.png",
+   "caption": "Metadata table templates"
+  },
+  {
+   "name": "cupcake-timers",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-timers.png",
+   "caption": "Timers"
+  },
+  {
+   "name": "cupcake-users",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-users.png",
+   "caption": "Managing users"
+  },
+  {
+   "name": "cupcake-vocabularies",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-vocabularies.png",
+   "caption": "Vocabularies"
+  },
+  {
+   "name": "annotation-01-upload",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-01-upload.png",
+   "caption": "Attaching a file, here a photo of the gel, with a description"
+  },
+  {
+   "name": "annotation-02-sketch",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-02-sketch.png",
+   "caption": "Drawing a sketch with the mouse, a pen or a finger"
+  },
+  {
+   "name": "annotation-03-calculator",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-03-calculator.png",
+   "caption": "A calculation; the calculator keeps its history with the step"
+  },
+  {
+   "name": "annotation-04-molarity",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-04-molarity.png",
+   "caption": "Working out how much sodium chloride makes 10 mL of a 1 M solution"
+  },
+  {
+   "name": "annotation-05-booking",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-05-booking.png",
+   "caption": "Booking an instrument for the step, with its other bookings on a timeline"
+  },
+  {
+   "name": "annotation-06-annotations",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/annotation-06-annotations.png",
+   "caption": "The step's annotations: a file, a sketch, calculations and a booking"
+  },
+  {
+   "name": "billing-01-tier",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/billing-01-tier.png",
+   "caption": "A service tier: its priority, price multiplier, discount and booking limits"
+  },
+  {
+   "name": "billing-02-tiers",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/billing-02-tiers.png",
+   "caption": "The service tiers, with their multipliers and discounts"
+  },
+  {
+   "name": "billing-03-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/billing-03-delete.png",
+   "caption": "Deleting a service tier asks for confirmation"
+  },
+  {
+   "name": "billing-04-item-type",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/billing-04-item-type.png",
+   "caption": "What is billed: reagent cost, by the unit reserved from storage"
+  },
+  {
+   "name": "billing-05-item-types",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/billing-05-item-types.png",
+   "caption": "The item types, with what each is billed as"
+  },
+  {
+   "name": "block-01-confirm",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/block-01-confirm.png",
+   "caption": "Blocking someone from their message asks first, and says what it does"
+  },
+  {
+   "name": "block-02-hidden",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/block-02-hidden.png",
+   "caption": "Their messages are hidden from you"
+  },
+  {
+   "name": "block-03-list",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/block-03-list.png",
+   "caption": "Your profile lists the people you blocked"
+  },
+  {
+   "name": "block-04-unblocked",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/block-04-unblocked.png",
+   "caption": "Unblock removes the block"
+  },
+  {
+   "name": "booking-01-tab",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/booking-01-tab.png",
+   "caption": "The instrument's bookings, with New Booking"
+  },
+  {
+   "name": "booking-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/booking-02-new.png",
+   "caption": "Booking the instrument for a morning three days ahead"
+  },
+  {
+   "name": "booking-03-pending",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/booking-03-pending.png",
+   "caption": "The booking waits for approval: it starts more than a day ahead"
+  },
+  {
+   "name": "booking-04-to-approve",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/booking-04-to-approve.png",
+   "caption": "Staff see the booking with Approve beside it"
+  },
+  {
+   "name": "booking-05-approved",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/booking-05-approved.png",
+   "caption": "The approved booking"
+  },
+  {
+   "name": "column-template-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/column-template-01-new.png",
+   "caption": "A column template: its SDRF column, type, ontology and default value"
+  },
+  {
+   "name": "column-template-02-listed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/column-template-02-listed.png",
+   "caption": "The column templates, with their columns, types and ontologies"
+  },
+  {
+   "name": "column-template-03-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/column-template-03-edit.png",
+   "caption": "Changing the column template's default value"
+  },
+  {
+   "name": "column-template-04-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/column-template-04-delete.png",
+   "caption": "Deleting a column template asks for confirmation"
+  },
+  {
+   "name": "device-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/device-01-new.png",
+   "caption": "A token for a lab display: its label, what it may do and when it expires"
+  },
+  {
+   "name": "device-02-shown",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/device-02-shown.png",
+   "caption": "The token is shown once; copy it into the device"
+  },
+  {
+   "name": "device-03-listed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/device-03-listed.png",
+   "caption": "The token in your list, with when it was last used"
+  },
+  {
+   "name": "document-01-upload",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/document-01-upload.png",
+   "caption": "Uploading the instrument's manual to its Manuals folder"
+  },
+  {
+   "name": "document-02-listed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/document-02-listed.png",
+   "caption": "The instrument's documents, by folder"
+  },
+  {
+   "name": "favourite-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/favourite-01-new.png",
+   "caption": "A favourite value for a column, for yourself; it can also be for your lab group"
+  },
+  {
+   "name": "favourite-02-listed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/favourite-02-listed.png",
+   "caption": "Your favourites, suggested when you fill in that column"
+  },
+  {
+   "name": "favourite-03-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/favourite-03-delete.png",
+   "caption": "Deleting a favourite asks for confirmation"
+  },
+  {
+   "name": "instrument-01-list",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-01-list.png",
+   "caption": "Instruments, with New Instrument at the top for staff"
+  },
+  {
+   "name": "instrument-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-02-new.png",
+   "caption": "Naming the instrument, letting it be booked, and approving bookings that start within a day and last no longer than a day"
+  },
+  {
+   "name": "instrument-03-created",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-03-created.png",
+   "caption": "The new instrument's overview"
+  },
+  {
+   "name": "instrument-04-support",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-04-support.png",
+   "caption": "Its serial number, vendor, manufacturer and how often it is maintained"
+  },
+  {
+   "name": "instrument-05-support-shown",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-05-support-shown.png",
+   "caption": "The support information on its tab"
+  },
+  {
+   "name": "instrument-06-permissions",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-06-permissions.png",
+   "caption": "Letting a user view and book the instrument"
+  },
+  {
+   "name": "instrument-07-metadata",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-07-metadata.png",
+   "caption": "Describing the instrument with an SDRF field, used in the metadata of its jobs"
+  },
+  {
+   "name": "instrument-08-metadata-added",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-08-metadata-added.png",
+   "caption": "The instrument's metadata"
+  },
+  {
+   "name": "instrument-09-disabled",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-09-disabled.png",
+   "caption": "A disabled instrument is visible to staff only"
+  },
+  {
+   "name": "instrument-10-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/instrument-10-delete.png",
+   "caption": "Deleting the instrument asks for confirmation"
+  },
+  {
+   "name": "job-01-title",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-01-title.png",
+   "caption": "Naming the job and the project it belongs to"
+  },
+  {
+   "name": "job-02-lab-group",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-02-lab-group.png",
+   "caption": "Choosing the lab group and the staff who will run the job"
+  },
+  {
+   "name": "job-03-samples",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-03-samples.png",
+   "caption": "Giving the number of samples"
+  },
+  {
+   "name": "job-04-template",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-04-template.png",
+   "caption": "Searching for and choosing the metadata template for the samples"
+  },
+  {
+   "name": "job-05-review",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-05-review.png",
+   "caption": "Reviewing the job before submitting it"
+  },
+  {
+   "name": "job-06-ready",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-06-ready.png",
+   "caption": "The job's metadata table created, ready to submit"
+  },
+  {
+   "name": "job-07-submitted",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-07-submitted.png",
+   "caption": "The job after it was submitted"
+  },
+  {
+   "name": "job-08-staff-columns",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-08-staff-columns.png",
+   "caption": "The submitted job's metadata table showing only the columns staff fill in"
+  },
+  {
+   "name": "job-09-draft",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-09-draft.png",
+   "caption": "A draft job in your jobs, with Continue Editing Draft"
+  },
+  {
+   "name": "job-10-continue",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-10-continue.png",
+   "caption": "The submission opens where the draft was left"
+  },
+  {
+   "name": "job-11-detail",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-11-detail.png",
+   "caption": "A job's page: its information, staff, metadata table, timeline and annotations"
+  },
+  {
+   "name": "job-12-note",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-12-note.png",
+   "caption": "Adding a note to the job; files, recordings and calculations can be added too"
+  },
+  {
+   "name": "job-13-noted",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-13-noted.png",
+   "caption": "The note among the job's annotations"
+  },
+  {
+   "name": "labgroup-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-01-new.png",
+   "caption": "Staff create a lab group; here its members may invite others"
+  },
+  {
+   "name": "labgroup-02-add",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-02-add.png",
+   "caption": "Staff add a member straight away, without an invitation"
+  },
+  {
+   "name": "labgroup-03-opened",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-03-opened.png",
+   "caption": "The lab group, with its members and sub-groups"
+  },
+  {
+   "name": "labgroup-04-invite",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-04-invite.png",
+   "caption": "A member invites a colleague by their username or email address"
+  },
+  {
+   "name": "labgroup-05-invitation",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-05-invitation.png",
+   "caption": "The colleague opens the invitation from its notification"
+  },
+  {
+   "name": "labgroup-06-permissions",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/labgroup-06-permissions.png",
+   "caption": "Letting the colleague process the group's jobs"
+  },
+  {
+   "name": "maintenance-01-tab",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-01-tab.png",
+   "caption": "The instrument's maintenance history, with Add Log"
+  },
+  {
+   "name": "maintenance-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-02-new.png",
+   "caption": "Logging routine maintenance, and keeping it as a template for next time"
+  },
+  {
+   "name": "maintenance-03-logged",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-03-logged.png",
+   "caption": "The log in the instrument's maintenance history, opened to show its description"
+  },
+  {
+   "name": "maintenance-04-completed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-04-completed.png",
+   "caption": "Editing the log to mark the maintenance completed"
+  },
+  {
+   "name": "maintenance-05-templates",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-05-templates.png",
+   "caption": "The next log offers the saved template"
+  },
+  {
+   "name": "maintenance-06-from-template",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/maintenance-06-from-template.png",
+   "caption": "The new log filled in from the template"
+  },
+  {
+   "name": "profile-01-page",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/profile-01-page.png",
+   "caption": "Your profile: your account, personal information, password and appearance"
+  },
+  {
+   "name": "profile-02-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/profile-02-edit.png",
+   "caption": "Changing your name; your current password confirms it"
+  },
+  {
+   "name": "profile-03-dark",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/profile-03-dark.png",
+   "caption": "Choosing dark colours under Appearance"
+  },
+  {
+   "name": "project-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/project-01-new.png",
+   "caption": "Naming and describing a new project"
+  },
+  {
+   "name": "project-02-details",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/project-02-details.png",
+   "caption": "The project, with its jobs and sessions"
+  },
+  {
+   "name": "project-03-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/project-03-edit.png",
+   "caption": "Changing the project's description"
+  },
+  {
+   "name": "protocol-01-list",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-01-list.png",
+   "caption": "Your protocols, with Create Protocol at the top"
+  },
+  {
+   "name": "protocol-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-02-new.png",
+   "caption": "Naming and describing a new protocol"
+  },
+  {
+   "name": "protocol-03-editor",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-03-editor.png",
+   "caption": "The protocol editor, ready for sections and steps"
+  },
+  {
+   "name": "protocol-04-section",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-04-section.png",
+   "caption": "Adding a section and giving it a title and duration"
+  },
+  {
+   "name": "protocol-05-step",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-05-step.png",
+   "caption": "Writing a step of the section"
+  },
+  {
+   "name": "protocol-06-written",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-06-written.png",
+   "caption": "The protocol with its section and step"
+  },
+  {
+   "name": "protocol-07-new-session",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-07-new-session.png",
+   "caption": "Starting a session from the protocol"
+  },
+  {
+   "name": "protocol-08-sessions",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-08-sessions.png",
+   "caption": "The new session in your sessions, with Open Session beside it"
+  },
+  {
+   "name": "protocol-09-session",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-09-session.png",
+   "caption": "The session, showing the first step to carry out"
+  },
+  {
+   "name": "protocol-10-note",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-10-note.png",
+   "caption": "Writing a note on the step"
+  },
+  {
+   "name": "protocol-11-noted",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-11-noted.png",
+   "caption": "The note saved on the step for everyone in the session"
+  },
+  {
+   "name": "protocol-12-selected",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-12-selected.png",
+   "caption": "A protocol's details: its statistics, ratings and actions"
+  },
+  {
+   "name": "protocol-13-public",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-13-public.png",
+   "caption": "Making the protocol public, for everyone to view and use"
+  },
+  {
+   "name": "protocol-14-rating",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-14-rating.png",
+   "caption": "Rating how complex the protocol is and how long it takes"
+  },
+  {
+   "name": "protocol-15-public-list",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-15-public-list.png",
+   "caption": "The Public tab lists the protocols everyone can use"
+  },
+  {
+   "name": "protocol-16-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/protocol-16-delete.png",
+   "caption": "Deleting a protocol asks for confirmation"
+  },
+  {
+   "name": "reagent-01-location",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-01-location.png",
+   "caption": "A storage location, with Add Reagent"
+  },
+  {
+   "name": "reagent-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-02-new.png",
+   "caption": "Adding 10 mg of trypsin, with its expiry date and a low stock warning below 2 mg"
+  },
+  {
+   "name": "reagent-03-added",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-03-added.png",
+   "caption": "The reagent in the freezer"
+  },
+  {
+   "name": "reagent-04-add",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-04-add.png",
+   "caption": "Recording 5 mg added to the stock"
+  },
+  {
+   "name": "reagent-05-reserve",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-05-reserve.png",
+   "caption": "Reserving 3 mg for an experiment"
+  },
+  {
+   "name": "reagent-06-search",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-06-search.png",
+   "caption": "Searching the reagents of a location; Nested includes the locations inside it"
+  },
+  {
+   "name": "reagent-07-journal",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/reagent-07-journal.png",
+   "caption": "The usage journal: every quantity added and reserved, newest first"
+  },
+  {
+   "name": "share-01-search",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/share-01-search.png",
+   "caption": "Finding a user to add as an editor or a viewer"
+  },
+  {
+   "name": "share-02-viewer",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/share-02-viewer.png",
+   "caption": "The user added as a viewer: they can open the session but not change it"
+  },
+  {
+   "name": "share-03-export",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/share-03-export.png",
+   "caption": "Export HTML downloads the session, with its protocols and annotations, as a web page"
+  },
+  {
+   "name": "site-01-settings",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/site-01-settings.png",
+   "caption": "Site settings: the name, logo, colour, sign-in and which parts are shown"
+  },
+  {
+   "name": "site-02-changed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/site-02-changed.png",
+   "caption": "Changing the reagent booking deletion window and hiding live sessions"
+  },
+  {
+   "name": "storage-01-root",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-01-root.png",
+   "caption": "Storage Management, starting from the top-level locations"
+  },
+  {
+   "name": "storage-02-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-02-new.png",
+   "caption": "Adding a room as a top-level location"
+  },
+  {
+   "name": "storage-03-opened",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-03-opened.png",
+   "caption": "The room opened, empty so far"
+  },
+  {
+   "name": "storage-04-child",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-04-child.png",
+   "caption": "Adding a freezer inside the room"
+  },
+  {
+   "name": "storage-05-nested",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-05-nested.png",
+   "caption": "The freezer inside the room"
+  },
+  {
+   "name": "storage-06-access",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-06-access.png",
+   "caption": "Letting a lab group use the room and everything in it"
+  },
+  {
+   "name": "storage-07-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-07-edit.png",
+   "caption": "Changing the room's description"
+  },
+  {
+   "name": "storage-08-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-08-delete.png",
+   "caption": "Deleting a location asks for confirmation"
+  },
+  {
+   "name": "storage-09-deleted",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/storage-09-deleted.png",
+   "caption": "After deleting the freezer, its room is shown again"
+  },
+  {
+   "name": "table-template-01-choice",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/table-template-01-choice.png",
+   "caption": "A table template starts from schemas or from scratch"
+  },
+  {
+   "name": "table-template-02-schemas",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/table-template-02-schemas.png",
+   "caption": "Naming the template and choosing the schemas its columns come from: MS proteomics and human samples"
+  },
+  {
+   "name": "table-template-03-listed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/table-template-03-listed.png",
+   "caption": "The table templates, with their columns and who can see them"
+  },
+  {
+   "name": "table-template-04-table",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/table-template-04-table.png",
+   "caption": "Creating a metadata table from the template, for the study's samples"
+  },
+  {
+   "name": "timer-01-step",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-01-step.png",
+   "caption": "A timed step shows its timer, with Start beside it"
+  },
+  {
+   "name": "timer-02-running",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-02-running.png",
+   "caption": "The running timer, the same for everyone in the session"
+  },
+  {
+   "name": "timer-03-paused",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-03-paused.png",
+   "caption": "Paused: Start carries on from where it stopped"
+  },
+  {
+   "name": "timer-04-reset",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-04-reset.png",
+   "caption": "Reset puts the timer back to the step's duration"
+  },
+  {
+   "name": "timer-11-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-11-new.png",
+   "caption": "A standalone timer: its name and its duration in seconds"
+  },
+  {
+   "name": "timer-12-created",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-12-created.png",
+   "caption": "The timer's details: its duration, status and history"
+  },
+  {
+   "name": "timer-13-running",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-13-running.png",
+   "caption": "The timer running"
+  },
+  {
+   "name": "timer-14-history",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-14-history.png",
+   "caption": "Its history records every start, pause and reset"
+  },
+  {
+   "name": "timer-15-delete",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/timer-15-delete.png",
+   "caption": "Deleting a timer asks for confirmation"
+  },
+  {
+   "name": "user-01-new",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/user-01-new.png",
+   "caption": "Creating an account: its name, email address, password and roles"
+  },
+  {
+   "name": "user-02-selected",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/user-02-selected.png",
+   "caption": "The account's details"
+  },
+  {
+   "name": "user-03-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/user-03-edit.png",
+   "caption": "Making the user staff"
+  },
+  {
+   "name": "job-14-more-samples",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-14-more-samples.png",
+   "caption": "Two more samples for a draft job whose metadata table is already started"
+  },
+  {
+   "name": "job-14-staff-edit",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-14-staff-edit.png",
+   "caption": "The group's staff change a submitted job's details, such as the method and where it runs"
+  },
+  {
+   "name": "job-15-remove",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-15-remove.png",
+   "caption": "Fewer samples: choosing which three to remove from the table"
+  },
+  {
+   "name": "job-16-chosen",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-16-chosen.png",
+   "caption": "Three samples chosen; the others keep their values"
+  },
+  {
+   "name": "job-17-collapsed",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/job-17-collapsed.png",
+   "caption": "The steps hidden to give the metadata table more room"
+  },
+  {
+   "name": "cupcake-home",
+   "lineup": "gui-cupcake",
+   "file": "gui-cupcake/cupcake-home.png",
+   "caption": "The home dashboard"
+  },
+  {
+   "name": "message-00-unread",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/message-00-unread.png",
+   "caption": "Your name opens Notifications, Messages and Tasks; each counts what is new"
+  },
+  {
+   "name": "message-01-thread",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/message-01-thread.png",
+   "caption": "A message thread you take part in; opening it marks it read"
+  },
+  {
+   "name": "message-02-reply",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/message-02-reply.png",
+   "caption": "Writing a reply; Ctrl+Enter sends it"
+  },
+  {
+   "name": "message-03-sent",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/message-03-sent.png",
+   "caption": "The reply in the thread, for everyone in it"
+  },
+  {
+   "name": "notification-01-list",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/notification-01-list.png",
+   "caption": "Your notifications, newest first, filtered by type, priority and whether read"
+  },
+  {
+   "name": "notification-02-read",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/notification-02-read.png",
+   "caption": "A notification marked as read"
+  },
+  {
+   "name": "template-01-reagent",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-01-reagent.png",
+   "caption": "Adding a reagent to the step: 2 ug of trypsin, scalable by a factor of 2"
+  },
+  {
+   "name": "template-02-insert-menu",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-02-insert-menu.png",
+   "caption": "Insert Template beside the reagent copies one of its templates"
+  },
+  {
+   "name": "template-03-suggest",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-03-suggest.png",
+   "caption": "Typing a space, % and part of a reagent's name suggests its templates"
+  },
+  {
+   "name": "template-04-written",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-04-written.png",
+   "caption": "The rest written with the insert buttons of Step Reagents"
+  },
+  {
+   "name": "template-05-preview",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-05-preview.png",
+   "caption": "Preview shows the step with its templates filled in"
+  },
+  {
+   "name": "template-06-filled",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-06-filled.png",
+   "caption": "The protocol shows the reagent's quantity, unit and name in the step"
+  },
+  {
+   "name": "template-07-session",
+   "lineup": "steps-cupcake",
+   "file": "steps-cupcake/template-07-session.png",
+   "caption": "The filled-in step in a session"
+  }
+ ]
 }

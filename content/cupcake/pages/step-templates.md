@@ -34,14 +34,19 @@ shows as "Add 5 µL of Trypsin to the lysate."
 
     ![](shot:steps-cupcake/template-02-insert-menu)
 
-3. Edit the step with **Edit Step**. **Step Reagents** lists the step's reagents with their ids, and buttons that insert
-   their quantity, unit, name and scaled quantity at the cursor. **Template Help** explains the syntax.
+3. Edit the step with **Edit Step**. While you write, type a space and `%` to see the step's reagents and their
+   templates; keep typing part of a reagent's name or id to narrow the list, and click a template to insert it.
 
-    ![](shot:steps-cupcake/template-03-written)
+    ![](shot:steps-cupcake/template-03-suggest)
 
-4. **Preview** shows the text with the templates filled in. Save the step.
+4. **Step Reagents**, below the text, lists the step's reagents with their ids, and buttons that insert their quantity,
+   unit, name and scaled quantity at the cursor. **Template Help** explains the syntax.
 
-    ![](shot:steps-cupcake/template-04-preview)
+    ![](shot:steps-cupcake/template-04-written)
+
+5. **Preview** shows the text with the templates filled in. Save the step.
+
+    ![](shot:steps-cupcake/template-05-preview)
 
 A new step has no reagents yet, so write its templates afterwards: create the step, add its reagents, then edit its
 text.
@@ -51,9 +56,9 @@ text.
 - In the protocol editor and in sessions, where each filled-in value is highlighted and names its reagent when the
   pointer rests on it.
 
-    ![](shot:steps-cupcake/template-05-filled)
+    ![](shot:steps-cupcake/template-06-filled)
 
-    ![](shot:steps-cupcake/template-06-session)
+    ![](shot:steps-cupcake/template-07-session)
 
 - In a session exported as HTML.
 - On protocols.io, when a protocol or session is exported: a quantity followed by the unit of the same reagent
