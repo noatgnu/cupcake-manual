@@ -93,3 +93,43 @@ def test_a_manual_without_screenshots_builds_with_highlighted_code(project):
     assert "<p><code>bash" not in article and article.count("<li>") == 2
     write(pages, "releasing", "Title: Releasing\nOrder: 01\n\n![](shot:screens/01-instances)\n")
     assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) != 0
+
+
+SCHEMA = """
+openapi: 3.0.3
+info: {title: CUPCAKE API, version: '1', description: REST API of the CUPCAKE backend.}
+paths:
+  /api/v1/metadata-tables/{id}/remove_samples/:
+    post:
+      tags: [metadata-tables]
+      description: Remove the chosen samples from the table.
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody: {content: {application/json: {schema: {$ref: '#/components/schemas/RemoveSamplesRequest'}}}}
+      responses:
+        '200': {content: {application/json: {schema: {$ref: '#/components/schemas/SamplesRemoved'}}}, description: ''}
+components:
+  schemas:
+    RemoveSamplesRequest:
+      type: object
+      required: [sample_indices]
+      properties: {sample_indices: {type: array, items: {type: integer}, description: 1-based indices}}
+    SamplesRemoved:
+      type: object
+      properties: {new_sample_count: {type: integer}}
+  securitySchemes: {jwtAuth: {type: http, scheme: bearer, bearerFormat: JWT}}
+"""
+
+
+def test_the_api_reference_is_written_from_the_openapi_schema(project, tmp_path):
+    _, pages, out = project
+    write(pages, "about", "Title: About\nOrder: 01\n\nThe developer manual.\n")
+    schema = tmp_path / "openapi.yaml"
+    schema.write_text(SCHEMA)
+    assert main(["--app", "test-app", "--title", "Test manual", "--openapi", str(schema), "--out", str(out)]) == 0
+    index = (out / "api-reference.html").read_text()
+    assert 'href="./api-metadata-tables.html"' in index or 'href="api-metadata-tables.html"' in index
+    tag = (out / "api-metadata-tables.html").read_text()
+    assert "POST /api/v1/metadata-tables/{id}/remove_samples/" in tag and "sample_indices" in tag
+    navigation = index.split('aria-label="Manual pages"')[1].split("</nav>")[0]
+    assert "api-reference.html" in navigation and "api-metadata-tables.html" not in navigation
+    assert "remove_samples" in (out / "search-index.js").read_text()

@@ -1,5 +1,5 @@
 Title: Releasing
-Order: 03
+Order: 11
 Summary: Releasing the backend and its images, the npm libraries and the appliance images, and deploying a release.
 
 ## Backend and images
@@ -75,8 +75,9 @@ poetry run python tools/set_tag.py https://cupcake-k3s-1.your-tailnet.ts.net doc
         --credentials cupcake-k3s-credentials.txt
     ```
 
-3. On the instance's page, run **Sync Schemas** and **Load Column Templates** under **Maintenance**. A new instance has
-   neither, and creating a table template from schemas fails without them.
+3. Wait for the tasks provisioning queues: **Sync schemas**, then **Load column templates**. An instance provisioned
+   by a cupcake-master without them gets both from **Sync Schemas** and **Load Column Templates** under
+   **Maintenance**.
 
 ## Appliance images
 

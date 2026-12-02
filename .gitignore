@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .idea/
 site/
+content/developer/pages/api/
+content/developer/pages/api-reference.md
+api/

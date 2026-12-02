@@ -1,5 +1,5 @@
 Title: Testing on an instance
-Order: 05
+Order: 13
 Summary: Running the client tests against an instance on cupcake-master, and cupcake-master's own tests.
 
 ## The client tests
@@ -34,7 +34,7 @@ poetry run python tools/run_instance.py https://cupcake-k3s-1.your-tailnet.ts.ne
 ```
 
 The screens only an appliance has are skipped. The admin password is shown on the instance's page once; run with
-`--reset-admin` to get a new one.
+`--reset-admin` to get a new one. Other options, such as `-s`, `-k` or `-x`, are passed to pytest.
 
 ## cupcake-master's own tests
 

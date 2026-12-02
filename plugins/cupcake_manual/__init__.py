@@ -25,7 +25,7 @@ def _start(pelican):
 
 
 def _collect(generator):
-    COLLECTED["pages"] = sorted(generator.pages, key=lambda page: getattr(page, "order", "99"))
+    COLLECTED["pages"] = sorted(generator.pages + generator.hidden_pages, key=lambda page: getattr(page, "order", "99"))
 
 
 def _plain(content):

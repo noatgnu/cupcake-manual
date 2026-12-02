@@ -1,5 +1,5 @@
 Title: Testing with a spreadsheet editor
-Order: 08
+Order: 16
 Summary: The Excel export and import tests, with Collabora Online for editing a workbook in a browser.
 
 `test_excel_round_trip.py` exports a table as an Excel workbook, changes it with openpyxl and imports it.

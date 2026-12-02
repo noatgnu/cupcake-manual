@@ -53,6 +53,17 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      - name: Fetch the backend's API schema
+        if: contains(steps.which.outputs.apps, 'developer')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download --repo noatgnu/cupcake_vanilla --pattern openapi.yaml --dir api; then
+            echo "API reference from the backend release $(gh release view --repo noatgnu/cupcake_vanilla --json tagName --jq .tagName)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The newest backend release has no openapi.yaml; the developer manual is built without the API reference" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build the manuals
         env:
           APPS: ${{ steps.which.outputs.apps }}
@@ -61,8 +72,10 @@ jobs:
           declare -A titles=([cupcake-master]="cupcake-master manual" [cupcake]="Cupcake manual" [cupcake-vanilla]="Cupcake Vanilla manual" [developer]="Cupcake developer manual")
           for app in $APPS; do
             if [ "$app" = developer ]; then
+              openapi=()
+              [ -f api/openapi.yaml ] && openapi=(--openapi api/openapi.yaml)
               poetry run python -m manual --app "$app" --title "${titles[$app]}" --version "$VERSION" \
-                --out "publish/$app/$VERSION"
+                "${openapi[@]}" --out "publish/$app/$VERSION"
             else
               poetry run python -m manual --app "$app" --title "${titles[$app]}" --version "$VERSION" \
                 --screenshots "screenshots/$app" --out "publish/$app/$VERSION" --archive "$app-manual.tar.gz"

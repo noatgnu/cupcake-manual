@@ -29,8 +29,9 @@ Screens: dashboard:index, dashboard:new_instance, dashboard:instance_detail
 
     ![](shot:steps-new-instance/5-active)
 
-On a Raspberry Pi the instance is usually active after about 5 minutes. Its ontologies and column templates are then
-imported from the cluster's reference snapshot as a task of its own, while the instance can already be used.
+On a Raspberry Pi the instance is usually active after about 5 minutes. Its ontologies are then imported from the
+cluster's reference snapshot, and its SDRF schemas synced and its column templates loaded, each as a task of its own,
+while the instance can already be used.
 
 ## The admin account
 

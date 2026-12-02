@@ -1,5 +1,5 @@
 Title: Testing
-Order: 04
+Order: 12
 Summary: The unit tests of each repository, and the client tests run against a running Cupcake.
 
 Each repository has its own unit tests. The client tests in `cupcake-webgui/provision/client-tests` run against a

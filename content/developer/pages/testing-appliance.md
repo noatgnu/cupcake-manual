@@ -1,5 +1,5 @@
 Title: Testing on an appliance
-Order: 06
+Order: 14
 Summary: Running every client test against an appliance, including the screens only an appliance has.
 
 An appliance serves Cupcake Vanilla on port 443 and Cupcake on 8443 of its Tailscale name. Its web login is the

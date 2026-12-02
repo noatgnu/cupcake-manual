@@ -1,5 +1,5 @@
 Title: Testing on a local stack
-Order: 07
+Order: 15
 Summary: Running the backend, a worker, Redis and both apps on one machine for the client tests.
 
 When no instance or appliance is free, the client tests run against a local stack: the backend on SQLite, an RQ

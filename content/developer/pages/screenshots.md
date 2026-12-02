@@ -1,5 +1,5 @@
 Title: Screenshots for the manuals
-Order: 09
+Order: 17
 Summary: How the step tests take the manuals' screenshots, and how they reach a manual.
 
 ## Taking them
