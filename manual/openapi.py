@@ -101,6 +101,25 @@ def _operation(method, path, operation, components):
     return lines
 
 
+def links_to_reference(pages):
+    """Whether a page in the folder pages links to the API reference."""
+    return any("api-reference.md" in page.read_text() for page in Path(pages).glob("*.md")
+               if page.name != "api-reference.md")
+
+
+def write_placeholder(pages):
+    """Write an API reference page for a build without a schema, removing any reference written before."""
+    shutil.rmtree(Path(pages) / "api", ignore_errors=True)
+    (Path(pages) / "api-reference.md").write_text("\n".join([
+        "Title: API reference",
+        f"Order: {ORDER}",
+        "Summary: Every endpoint of the backend's API, from its OpenAPI schema.",
+        "",
+        "This build of the manual had no OpenAPI schema. The backend serves it at `/api/schema/` to signed-in users, and "
+        "each backend release attaches it as `openapi.yaml`.",
+    ]) + "\n")
+
+
 def write_reference(schema_file, pages):
     """
     Write the API reference for the schema in schema_file into the folder pages/api, replacing what is there: an index

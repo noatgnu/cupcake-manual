@@ -4,7 +4,8 @@
     --out dist/cupcake-master
 
 A manual without screenshots, such as the developer manual, is built without --screenshots. With --openapi, the
-backend's OpenAPI schema is turned into the manual's API reference pages first.
+backend's OpenAPI schema is turned into the manual's API reference pages first; without it, a manual whose pages link to
+the API reference gets a page saying the build had no schema.
 """
 
 import argparse
@@ -14,7 +15,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-from manual.openapi import write_reference
+from manual.openapi import links_to_reference, write_placeholder, write_reference
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,8 +30,12 @@ def main(argv=None):
     parser.add_argument("--out", required=True)
     parser.add_argument("--archive", help="also write the site as a .tar.gz with index.html at its top")
     args = parser.parse_args(argv)
+    pages = ROOT / "content" / args.app / "pages"
     if args.openapi:
-        print(f"manual: {write_reference(args.openapi, ROOT / 'content' / args.app / 'pages')} API operations")
+        print(f"manual: {write_reference(args.openapi, pages)} API operations")
+    elif links_to_reference(pages):
+        write_placeholder(pages)
+        print("manual: no OpenAPI schema; the API reference says so")
     env = {**os.environ, "MANUAL_APP": args.app, "MANUAL_TITLE": args.title, "MANUAL_VERSION": args.version,
            "MANUAL_SCREENSHOTS": str(Path(args.screenshots).resolve()) if args.screenshots else ""}
     out = Path(args.out).resolve()

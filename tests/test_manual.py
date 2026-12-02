@@ -133,3 +133,13 @@ def test_the_api_reference_is_written_from_the_openapi_schema(project, tmp_path)
     navigation = index.split('aria-label="Manual pages"')[1].split("</nav>")[0]
     assert "api-reference.html" in navigation and "api-metadata-tables.html" not in navigation
     assert "remove_samples" in (out / "search-index.js").read_text()
+
+
+def test_a_manual_linking_to_the_api_reference_builds_without_a_schema(project, tmp_path):
+    _, pages, out = project
+    write(pages, "api", "Title: Using the API\nOrder: 01\n\nSee the [API reference]({filename}api-reference.md).\n")
+    (pages / "api").mkdir()
+    write(pages / "api", "old", "Title: API: old\nSlug: api-old\nOrder: 22\nStatus: hidden\n\nOld.\n")
+    assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) == 0
+    assert "had no OpenAPI schema" in (out / "api-reference.html").read_text()
+    assert not (out / "api-old.html").exists()
