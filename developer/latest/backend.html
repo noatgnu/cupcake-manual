@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The backend · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" aria-current="page">The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The backend</h1>
+<article class="manual"><h2 id="layout">Layout</h2>
+<p>Each app (<code>ccc</code>, <code>ccv</code>, <code>ccm</code>, <code>ccmc</code>, <code>ccsc</code>, <code>ccrv</code>) has <code>models.py</code>, <code>serializers.py</code>, <code>viewsets.py</code>, <code>urls.py</code>,
+<code>permissions.py</code>, <code>tasks/</code> for background jobs, <code>management/commands/</code> and <code>tests/</code>. The project, <code>cupcake_vanilla</code>,
+has the settings:</p>
+<table>
+<thead>
+<tr>
+<th>Settings</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings.py</code></td>
+<td>A server, with PostgreSQL and Redis from environment variables</td>
+</tr>
+<tr>
+<td><code>settings_test.py</code></td>
+<td>The tests: <code>--settings=cupcake_vanilla.settings_test</code></td>
+</tr>
+<tr>
+<td><code>settings_wails.py</code></td>
+<td>The desktop apps and local runs, with SQLite in <code>WAILS_APP_DATA</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="resources-and-access">Resources and access</h2>
+<p>Tables, templates, annotations and the like extend <code>AbstractResource</code> in <code>ccc/models.py</code>: an <code>owner</code>, a <code>lab_group</code>,
+a <code>visibility</code> of <code>private</code>, <code>group</code> or <code>public</code>, and <code>is_active</code> and <code>is_locked</code>. A model answers who may see or
+change it with <code>can_view(user)</code> and <code>can_edit(user)</code>; viewsets and permission classes in each app's
+<code>permissions.py</code> call them.</p>
+<h2 id="an-endpoint">An endpoint</h2>
+<p>An action on a viewset, with a request serializer, its OpenAPI schema and a permission check. From
+<code>MetadataTableViewSet</code> in <code>ccv/viewsets.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@extend_schema</span><span class="p">(</span>
+    <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;metadata-tables&quot;</span><span class="p">],</span>
+    <span class="n">request</span><span class="o">=</span><span class="n">RemoveSamplesSerializer</span><span class="p">,</span>
+    <span class="n">responses</span><span class="o">=</span><span class="p">{</span><span class="mi">200</span><span class="p">:</span> <span class="n">SamplesRemovedSerializer</span><span class="p">,</span> <span class="mi">400</span><span class="p">:</span> <span class="n">ErrorOrFieldErrors</span><span class="p">,</span> <span class="mi">403</span><span class="p">:</span> <span class="n">ErrorSerializer</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;post&quot;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_samples</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove the chosen samples from the table, numbering the remaining ones in their current order.&quot;&quot;&quot;</span>
+    <span class="n">metadata_table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">metadata_table</span><span class="o">.</span><span class="n">can_edit</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">&quot;You don&#39;t have permission to edit this metadata table&quot;</span><span class="p">)</span>
+    <span class="n">serializer</span> <span class="o">=</span> <span class="n">RemoveSamplesSerializer</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">serializer</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>The work is a method of the model, <code>MetadataTable.remove_samples</code>, and the tests are in
+<code>ccv/tests/test_remove_samples.py</code>.</p>
+<h2 id="a-background-job">A background job</h2>
+<p>Long work runs in an RQ worker. The view records an <code>AsyncTaskStatus</code> and queues the job with its id; the job
+reports its progress and result there, and the frontend follows it at <code>/api/v1/async-tasks/</code>. From
+<code>ccv/async_views.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">task</span> <span class="o">=</span> <span class="n">AsyncTaskStatus</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">task_type</span><span class="o">=</span><span class="s2">&quot;EXPORT_EXCEL&quot;</span><span class="p">,</span>
+    <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+    <span class="n">metadata_table</span><span class="o">=</span><span class="n">metadata_table</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;metadata_column_ids&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;metadata_column_ids&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;include_pools&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;include_pools&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+<span class="n">job</span> <span class="o">=</span> <span class="n">export_excel_template_task</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span>
+    <span class="n">metadata_table_id</span><span class="o">=</span><span class="n">metadata_table</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+    <span class="n">metadata_column_ids</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;metadata_column_ids&quot;</span><span class="p">),</span>
+    <span class="n">include_pools</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;include_pools&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="n">lab_group_ids</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lab_group_ids&quot;</span><span class="p">),</span>
+    <span class="n">task_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The job itself is a function with <code>@job("default", timeout=3600)</code> in <code>ccv/tasks/export_tasks.py</code>. Workers run with
+<code>python manage.py rqworker default high low</code>.</p>
+<h2 id="schema-and-data-commands">Schema and data commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Loads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sync_schemas</code></td>
+<td>The built-in SDRF schemas from sdrf-pipelines, with their files in media</td>
+</tr>
+<tr>
+<td><code>load_column_templates</code></td>
+<td>The column templates of every schema</td>
+</tr>
+<tr>
+<td><code>load_ontologies</code>, <code>load_species</code>, <code>load_tissue</code> and others</td>
+<td>Ontology and vocabulary tables</td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

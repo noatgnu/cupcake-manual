@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Excel add-in · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" aria-current="page">The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The Excel add-in</h1>
+<article class="manual"><p>The add-in is the Angular project <code>cupcake-excel-addin</code> in cupcake-vanilla-ng, built on <code>cupcake-core</code> and
+<code>cupcake-vanilla</code>. It opens as a task pane in Excel and works on metadata tables in the workbook: signing in, browsing
+tables, importing and exporting them, editing columns and values with ontology search, pools, favourites,
+autofill, validation and sync. Its screens are in <code>projects/cupcake-excel-addin/src/app/components</code>.</p>
+<h2 id="running-it">Running it</h2>
+<p>From the top of cupcake-vanilla-ng:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run excel:generate-certs</code></td>
+<td>Installs a local development certificate for serving the task pane over HTTPS</td>
+</tr>
+<tr>
+<td><code>npm run excel:start</code></td>
+<td>Builds the libraries and serves the add-in on port 3000</td>
+</tr>
+<tr>
+<td><code>npm run excel:sideload</code></td>
+<td>Opens Excel with the add-in from <code>manifest.xml</code></td>
+</tr>
+<tr>
+<td><code>npm run excel:stop</code></td>
+<td>Stops the sideloaded add-in</td>
+</tr>
+<tr>
+<td><code>npm run excel:validate-manifest</code></td>
+<td>Checks <code>manifest.xml</code></td>
+</tr>
+<tr>
+<td><code>npm run excel:test</code></td>
+<td>The add-in's Playwright tests in <code>projects/cupcake-excel-addin/e2e</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>projects/cupcake-excel-addin/.env.example</code> lists its settings: the certificate's files, the default cloud and local
+API addresses, and which of the two it connects to first. The addresses can be changed in the add-in.</p>
+<h2 id="ci-and-publishing">CI and publishing</h2>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>excel-addin-test.yml</code></td>
+<td>Type-checks the add-in, runs its unit tests, builds it for production and validates <code>manifest.xml</code></td>
+</tr>
+<tr>
+<td><code>deploy-pages.yml</code></td>
+<td>Builds it with the base <code>/cupcake-vanilla-ng/excel-addin/</code> and publishes it to GitHub Pages with <code>manifest.prod.xml</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>manifest.prod.xml</code> points Excel at the published add-in, <code>https://noatgnu.github.io/cupcake-vanilla-ng/excel-addin/</code>.
+The tooling for sideloading pulls in <code>keytar</code>, a native module; the image builds of Cupcake Vanilla install the tools
+to compile it.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

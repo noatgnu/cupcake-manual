@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The frontend · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" aria-current="page">The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The frontend</h1>
+<article class="manual"><h2 id="libraries">Libraries</h2>
+<p>Each library in <code>cupcake-vanilla-ng/projects/&lt;library&gt;/src/lib</code> has <code>models/</code>, <code>services/</code> and <code>components/</code>, each
+with an <code>index.ts</code> that exports its files, and <code>src/public-api.ts</code> exports them all. A service extends
+<code>BaseApiService</code> from <code>cupcake-core</code>, which gives it <code>get</code>, <code>post</code>, <code>put</code>, <code>patch</code> and <code>delete</code> with the field names turned
+between camelCase and snake_case. From <code>MetadataTableService</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">removeSamples</span><span class="p">(</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">sampleIndices</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[])</span><span class="o">:</span><span class="w"> </span><span class="nx">Observable</span><span class="o">&lt;</span><span class="nx">SamplesRemovedResponse</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">post</span><span class="o">&lt;</span><span class="nx">SamplesRemovedResponse</span><span class="o">&gt;</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="k">this</span><span class="p">.</span><span class="nx">apiUrl</span><span class="si">}</span><span class="sb">/metadata-tables/</span><span class="si">${</span><span class="nx">id</span><span class="si">}</span><span class="sb">/remove_samples/`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sampleIndices</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>and its model, in <code>models/metadata-table.ts</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">SamplesRemovedResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">oldSampleCount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">newSampleCount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">removed</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The Angular projects of <code>cupcake-vanilla-ng</code> are the libraries, named <code>@noatgnu/&lt;library&gt;</code>, the app
+<code>cupcake-vanilla-ng</code> and <code>cupcake-excel-addin</code>.</p>
+<h2 id="apps">Apps</h2>
+<p>Screens are in <code>src/app/features/&lt;area&gt;/</code>, with their routes in <code>app.routes.ts</code>. Cupcake's areas are admin, billing,
+home, instruments, jobs, lab-groups, metadata, plugins, protocols, storage and users. A new component is made with
+<code>ng generate</code>, which also makes its spec. From Cupcake:</p>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>ng<span class="w"> </span>generate<span class="w"> </span>component<span class="w"> </span>features/jobs/job-submission/sample-removal-modal
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>CREATE src/app/features/jobs/job-submission/sample-removal-modal/sample-removal-modal.scss (0 bytes)
+CREATE src/app/features/jobs/job-submission/sample-removal-modal/sample-removal-modal.spec.ts (618 bytes)
+CREATE src/app/features/jobs/job-submission/sample-removal-modal/sample-removal-modal.ts (240 bytes)
+CREATE src/app/features/jobs/job-submission/sample-removal-modal/sample-removal-modal.html (35 bytes)
+</code></pre></div>
+<p>In a library, <code>ng generate</code> takes <code>--project @noatgnu/&lt;library&gt;</code>. Components use signals for their state,
+<code>ChangeDetectionStrategy.OnPush</code>, and <code>inject()</code> for their services.</p>
+<h2 id="configurations">Configurations</h2>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Calls the API at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>development</code></td>
+<td>Cupcake Vanilla: <code>http://localhost:8000/api/v1</code>; Cupcake: <code>https://localhost/api/v1</code></td>
+</tr>
+<tr>
+<td><code>appliance</code></td>
+<td><code>/api/v1</code> on the same host, as served by nginx</td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -62,8 +62,9 @@
 <figure class="shot"><img src="img/steps-new-instance--5-active.webp" alt="Once active, the instance answers at its address, shown under Domains." loading="lazy"><figcaption>Once active, the instance answers at its address, shown under Domains.</figcaption></figure>
 </li>
 </ol>
-<p>On a Raspberry Pi the instance is usually active after about 5 minutes. Its ontologies and column templates are then
-imported from the cluster's reference snapshot as a task of its own, while the instance can already be used.</p>
+<p>On a Raspberry Pi the instance is usually active after about 5 minutes. Its ontologies are then imported from the
+cluster's reference snapshot, and its SDRF schemas synced and its column templates loaded, each as a task of its own,
+while the instance can already be used.</p>
 <h2 id="the-admin-account">The admin account</h2>
 <p>Provisioning creates a superuser in the new instance for its owner. The username is the part of the owner's email
 address before the @. The owner sees the password <strong>once</strong>, at the top of the Admin account section of the instance's

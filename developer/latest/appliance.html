@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The appliance · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" aria-current="page">The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The appliance</h1>
+<article class="manual"><h2 id="image">Image</h2>
+<p><code>build-appliance-images.yml</code> in cupcake-webgui builds the Raspberry Pi image with pi-gen, from the branches or tags
+of the backend, Cupcake and Cupcake Vanilla it is given. The image has the backend and its RQ and transcription
+workers as systemd services, both apps behind nginx, PostgreSQL, Redis, Tailscale, and the managers that let the
+backend change storage, Wi-Fi, plugins and power. The provisioning scripts are in <code>provision/scripts</code>, numbered in
+the order they run.</p>
+<h2 id="first-boot">First boot</h2>
+<p><code>first-boot.sh</code>, written by <code>provision/scripts/04-backend.sh</code>, reads its settings from the boot partition or a USB
+stick labelled <code>CUPCAKECFG</code>, and removes each file once it is applied:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Sets up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cupcake-wifi.txt</code></td>
+<td>The Wi-Fi network, including WPA2 Enterprise networks</td>
+</tr>
+<tr>
+<td><code>cupcake-tailscale.txt</code></td>
+<td>Joining a tailnet with an auth key</td>
+</tr>
+<tr>
+<td><code>cupcake-storage.txt</code></td>
+<td>Media and backups on a USB drive, an NFS share or an SMB share</td>
+</tr>
+<tr>
+<td><code>cupcake-cloudflared.txt</code></td>
+<td>A Cloudflare tunnel</td>
+</tr>
+<tr>
+<td><code>cupcake-selftest.txt</code></td>
+<td>The self-test, see <a href="./testing-appliance.html">Testing on an appliance</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each setting is described in its example in <code>provision/config-examples</code>. First boot also makes the machine's own
+secrets and passwords, and writes the logins to <code>cupcake-credentials.txt</code> next to the settings.</p>
+<h2 id="storage">Storage</h2>
+<p><code>configure-storage.sh</code> mounts the drive at <code>/mnt/cupcake-data</code>, copies the media folder onto it, checks that every
+file arrived, and replaces <code>/opt/cupcake/backend/media</code> with a link to it. The backend and both workers wait for the
+mount at boot and stop before it is unmounted.</p>
+<h2 id="tailscale">Tailscale</h2>
+<p>With an auth key, first boot tries to join the tailnet once, and <code>cupcake-tailscale-join.timer</code> tries again every
+minute until it has joined; the key is deleted after that. Once joined, <code>cupcake-tailscale-https.timer</code> keeps an HTTPS
+certificate for the appliance's Tailscale name and serves both apps with it.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

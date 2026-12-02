@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The desktop apps · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" aria-current="page">The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The desktop apps</h1>
+<article class="manual"><p>The desktop apps are Wails v3 apps: <code>cupcake-wails</code> in cupcake-webgui and <code>cupcake-vanilla-wails</code> in
+cupcake-vanilla-ng. Each has two Angular frontends embedded in the binary, from <code>main.go</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">//go:embed all:frontend/dist/browser</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">setupAssets</span><span class="w"> </span><span class="nx">embed</span><span class="p">.</span><span class="nx">FS</span>
+
+<span class="c1">//go:embed all:mainapp/dist/browser</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">mainAppAssets</span><span class="w"> </span><span class="nx">embed</span><span class="p">.</span><span class="nx">FS</span>
+</code></pre></div>
+<p><code>frontend</code> is the setup window that downloads and starts the backend; <code>mainapp</code> is the app itself.</p>
+<h2 id="go-backend">Go backend</h2>
+<p><code>backend/services</code> installs and runs everything the app needs on the user's machine:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend_downloader</code>, <code>backend_updater</code></td>
+<td>Fetches the backend's releases and updates it</td>
+</tr>
+<tr>
+<td><code>uv_manager</code>, <code>python_manager</code></td>
+<td>Installs Python with uv and makes the backend's virtual environment</td>
+</tr>
+<tr>
+<td><code>backend_manager</code>, <code>process_tracker</code></td>
+<td>Starts, watches and stops the backend and its workers</td>
+</tr>
+<tr>
+<td><code>redis_manager</code>, <code>valkey_downloader</code></td>
+<td>Runs Valkey for the backend's cache and queues</td>
+</tr>
+<tr>
+<td><code>backup_manager</code>, <code>database</code></td>
+<td>Backs up and restores the app's database and media</td>
+</tr>
+<tr>
+<td><code>log_handler</code></td>
+<td>Writes, rotates and lists the app's log files</td>
+</tr>
+</tbody>
+</table>
+<h2 id="building">Building</h2>
+<p><code>build.sh</code> in the app's folder takes a mode: <code>dev</code>, <code>release</code>, <code>debug</code>, <code>test</code>, <code>integration</code>, <code>all</code>,
+<code>all-platforms</code>, <code>all-platforms-debug</code>, <code>clean</code> or <code>bindings</code>. It installs the Wails CLI it needs. The Go tests:</p>
+<div class="highlight"><pre><span></span><code>go<span class="w"> </span><span class="nb">test</span><span class="w"> </span>./backend/services/<span class="w"> </span>-count<span class="o">=</span><span class="m">1</span>
+go<span class="w"> </span>vet<span class="w"> </span>./backend/services/
+</code></pre></div>
+<p><code>wails.json</code> is at the top of the app's folder.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

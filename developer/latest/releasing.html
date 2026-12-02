@@ -18,6 +18,14 @@
       <ul>
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
         <li><a href="./releasing.html" aria-current="page">Releasing</a></li>
         <li><a href="./testing.html" >Testing</a></li>
         <li><a href="./testing-instance.html" >Testing on an instance</a></li>
@@ -25,6 +33,10 @@
         <li><a href="./testing-local.html" >Testing on a local stack</a></li>
         <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
         <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
       </ul>
     </nav>
     <main>
@@ -114,8 +126,9 @@ update. The instance must be active. From the 0.0.47 deploy to docs-cupcake:</p>
 </code></pre></div>
 </li>
 <li>
-<p>On the instance's page, run <strong>Sync Schemas</strong> and <strong>Load Column Templates</strong> under <strong>Maintenance</strong>. A new instance has
-   neither, and creating a table template from schemas fails without them.</p>
+<p>Wait for the tasks provisioning queues: <strong>Sync schemas</strong>, then <strong>Load column templates</strong>. An instance provisioned
+   by a cupcake-master without them gets both from <strong>Sync Schemas</strong> and <strong>Load Column Templates</strong> under
+   <strong>Maintenance</strong>.</p>
 </li>
 </ol>
 <h2 id="appliance-images">Appliance images</h2>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cupcake-master · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" aria-current="page">cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>cupcake-master</h1>
+<article class="manual"><p>cupcake-master is a Django site in a private repository. It runs on the k3s node and keeps Cupcake instances on the
+cluster, one namespace and Helm release each.</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instances</code></td>
+<td>Instances, their configuration and domains, and the API at <code>/api/instances/</code> and <code>/api/domains/</code></td>
+</tr>
+<tr>
+<td><code>provisioner</code></td>
+<td>Provisioning tasks, the RQ job that runs them, backups, quotas, logs and remote access</td>
+</tr>
+<tr>
+<td><code>dashboard</code></td>
+<td>The web pages</td>
+</tr>
+<tr>
+<td><code>service_accounts</code></td>
+<td>API tokens</td>
+</tr>
+<tr>
+<td><code>model_cache</code></td>
+<td>Whisper models kept for the instances</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>Notifications to staff and owners</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<p>Every change to an instance is a <code>ProvisioningTask</code>: <code>provision</code>, <code>update</code>, <code>backup</code>, <code>restore</code>, <code>teardown</code>,
+<code>restart</code>, <code>suspend</code>, <code>resume</code>, <code>rotate_secret_key</code>, <code>sync_schemas</code>, <code>load_column_templates</code>, <code>load_reference_data</code>,
+<code>load_ontology_snapshot</code> and <code>apply_whisper_model</code>. <code>run_provisioning_task</code> in <code>provisioner/jobs.py</code> runs the
+Ansible playbook of the task's type from <code>ansible/</code>, such as <code>provision.yml</code>, with the instance's configuration as
+variables. The playbooks apply the Helm chart in <code>helm/cupcake</code>. A successful <code>provision</code> queues <code>sync_schemas</code>, and that sync
+queues <code>load_column_templates</code> once it has succeeded.</p>
+<h2 id="configuration">Configuration</h2>
+<p>An instance's configuration is <code>InstanceConfig</code>: the frontend, full or Cupcake Vanilla only, whether Whisper runs,
+upload and time zone settings. Creating an instance with <code>POST /api/instances/</code> needs <code>config.frontend_variant</code>, <code>full</code> or
+<code>metadata</code>; the other settings are optional:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;slug&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lab&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;image_tag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.0.47&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;frontend_variant&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;full&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enable_whisper&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;time_zone&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Europe/London&quot;</span><span class="p">}}</span>
+</code></pre></div>
+<p>The New Instance page offers the frontend, with the full app chosen. Changing it with <code>PATCH /api/instances/&lt;instance&gt;/config/</code> queues an <code>update</code> task. An
+instance is changed only while it is active.</p>
+<p>The tests:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider<span class="w"> </span>--ignore<span class="o">=</span>client-tests
+</code></pre></div></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

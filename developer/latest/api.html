@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using the API · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" aria-current="page">Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Using the API</h1>
+<article class="manual"><p>The apps and the Excel add-in use the backend's REST API under <code>/api/v1/</code>; scripts can use it the same way. Every
+endpoint is listed in the <a href="./api-reference.html">API reference</a>. The examples below come from the client tests in
+<code>cupcake/provision/client-tests</code>, which run them against real instances.</p>
+<h2 id="signing-in">Signing in</h2>
+<p><code>POST /api/v1/auth/token/</code> with a username and password answers with an <code>access</code> and a <code>refresh</code> token. Requests send
+the access token as a bearer token. From the <code>tokens</code> and <code>api</code> fixtures in <code>conftest.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="s2">&quot;auth/token/&quot;</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="n">username</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="n">password</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">tokens</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span><span class="p">()</span>
+<span class="n">session</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">tokens</span><span class="p">[</span><span class="s1">&#39;access&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p><code>POST /api/v1/auth/token/refresh/</code> with <code>{"refresh": ...}</code> gives a new access token once the old one expires.</p>
+<table>
+<thead>
+<tr>
+<th>Sign-in</th>
+<th>Header</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JWT</td>
+<td><code>Authorization: Bearer &lt;access&gt;</code></td>
+<td>The apps, the add-in and scripts</td>
+</tr>
+<tr>
+<td>Device token</td>
+<td><code>Authorization: DeviceToken &lt;token&gt;</code></td>
+<td>Devices registered at <code>/api/v1/device-tokens/</code></td>
+</tr>
+<tr>
+<td>Plugin token</td>
+<td><code>Plugin-Token: &lt;token&gt;</code></td>
+<td>Plugins, with the token issued at registration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="field-names-and-lists">Field names and lists</h2>
+<p>Field names are snake_case in requests and answers; the npm libraries convert them to camelCase for the apps.</p>
+<p>Lists are paged with <code>limit</code> and <code>offset</code>, 50 rows when no <code>limit</code> is given. An answer holds <code>count</code>, <code>next</code>,
+<code>previous</code> and <code>results</code>. Most lists also take <code>search</code>. From <code>test_gui_steps.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">body</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="s2">&quot;metadata-tables/&quot;</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;search&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;limit&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="n">tables</span> <span class="o">=</span> <span class="n">body</span><span class="p">[</span><span class="s2">&quot;results&quot;</span><span class="p">]</span>
+</code></pre></div>
+<h2 id="errors">Errors</h2>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A field of the request is not valid</td>
+<td>Each field mapped to its messages, <code>{"name": ["This field is required."]}</code></td>
+</tr>
+<tr>
+<td>An action refuses the request</td>
+<td><code>{"error": "..."}</code></td>
+</tr>
+<tr>
+<td>Not signed in, not allowed, or not found</td>
+<td><code>{"detail": "..."}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each operation in the API reference lists which of these it answers with.</p>
+<h2 id="a-table-from-an-sdrf-file">A table from an SDRF file</h2>
+<p><code>POST /api/v1/metadata-tables/</code> creates a table, and <code>POST /api/v1/metadata-management/import_sdrf_file/</code> fills it from
+an SDRF file sent as a form upload. From the <code>study_table</code> fixture in <code>test_gui_steps_tables.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">table</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="s2">&quot;metadata-tables/&quot;</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Liver study&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_count&quot;</span><span class="p">:</span> <span class="mi">12</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;liver.sdrf.tsv&quot;</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">imported</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="s2">&quot;metadata-management/import_sdrf_file/&quot;</span><span class="p">,</span>
+                          <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;metadata_table_id&quot;</span><span class="p">:</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">],</span> <span class="s2">&quot;replace_existing&quot;</span><span class="p">:</span> <span class="s2">&quot;true&quot;</span><span class="p">},</span>
+                          <span class="n">files</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;liver.sdrf.tsv&quot;</span><span class="p">,</span> <span class="n">handle</span><span class="p">,</span> <span class="s2">&quot;text/tab-separated-values&quot;</span><span class="p">)},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;metadata-tables/</span><span class="si">{</span><span class="n">table</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="background-tasks">Background tasks</h2>
+<p>Exports and large imports run as background tasks. The request answers with a <code>task_id</code>; the task is read at
+<code>/api/v1/async-tasks/&lt;id&gt;/</code> until its <code>status</code> is <code>SUCCESS</code> or <code>FAILURE</code>, and <code>download_url/</code> gives a signed link to
+the file it produced, valid for 10 minutes. From <code>async_files.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">queued</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="s2">&quot;async-export/excel_template/&quot;</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">&quot;metadata_table_id&quot;</span><span class="p">:</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">],</span> <span class="s2">&quot;metadata_column_ids&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">column</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;columns&quot;</span><span class="p">]],</span>
+    <span class="s2">&quot;sample_number&quot;</span><span class="p">:</span> <span class="n">table</span><span class="p">[</span><span class="s2">&quot;sample_count&quot;</span><span class="p">],</span> <span class="s2">&quot;include_pools&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;export_format&quot;</span><span class="p">:</span> <span class="s2">&quot;excel&quot;</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">task_id</span> <span class="o">=</span> <span class="n">queued</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;task_id&quot;</span><span class="p">]</span>
+<span class="k">while</span> <span class="p">(</span><span class="n">task</span> <span class="o">:=</span> <span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;async-tasks/</span><span class="si">{</span><span class="n">task_id</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">())[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;SUCCESS&quot;</span><span class="p">,</span> <span class="s2">&quot;FAILURE&quot;</span><span class="p">):</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">link</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;async-tasks/</span><span class="si">{</span><span class="n">task_id</span><span class="si">}</span><span class="s2">/download_url/&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;download_url&quot;</span><span class="p">]</span>
+</code></pre></div>
+<p><code>async-export/sdrf_file/</code> exports an SDRF file the same way, and <code>async-import/excel_file/</code> imports an Excel file sent
+as a form upload with <code>metadata_table_id</code>.</p>
+<h2 id="the-schema">The schema</h2>
+<p>The backend serves its OpenAPI schema at <code>/api/schema/</code> and Swagger at <code>/api/docs/</code> to signed-in users. Each backend
+release attaches the schema as <code>openapi.yaml</code>, exported by the <code>openapi</code> job of <code>publish-images.yml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">ENABLE_CUPCAKE_MINT_CHOCOLATE</span><span class="o">=</span>True<span class="w"> </span>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>spectacular<span class="w"> </span>--file<span class="w"> </span>openapi.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="o">=</span>cupcake_vanilla.settings_test<span class="w"> </span>--validate
+</code></pre></div>
+<p>The manual's workflow downloads it from the newest release and builds the API reference with
+<code>python -m manual --app developer --openapi openapi.yaml</code>. Without <code>--openapi</code>, the API reference page says the
+build had no schema. <code>ccc.tests.test_openapi_schema</code> checks that every action is
+described, and the client tests' <code>test_api.py</code> checks real answers against the schema.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changes across repositories · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" aria-current="page">Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Changes across repositories</h1>
+<article class="manual"><h2 id="order-of-work">Order of work</h2>
+<p>A feature that needs a new API call goes through the repositories in order:</p>
+<ol>
+<li>Backend: the endpoint, its serializer and schema, and its tests.</li>
+<li>Library: the service method and model in <code>cupcake-vanilla-ng/projects/&lt;library&gt;</code>, a version bump, and a build.</li>
+<li>App: the screen, its spec, and a build against the library.</li>
+<li>Client tests: a step test for the user action, with its screenshots.</li>
+<li>Manual: the steps and screenshots on the user manual's page.</li>
+</ol>
+<p>From the change that lets a draft job's table lose chosen samples:</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cupcake_vanilla</td>
+<td><code>MetadataTable.remove_samples</code>, <code>POST /api/v1/metadata-tables/{id}/remove_samples/</code>, <code>test_remove_samples.py</code></td>
+</tr>
+<tr>
+<td>cupcake-vanilla-ng</td>
+<td><code>MetadataTableService.removeSamples</code> and <code>SamplesRemovedResponse</code>, cupcake-vanilla 1.4.23</td>
+</tr>
+<tr>
+<td>cupcake-webgui</td>
+<td><code>SampleRemovalModal</code> and the job wizard's resize, with their specs</td>
+</tr>
+<tr>
+<td>client tests</td>
+<td><code>test_drafting_a_job_and_changing_its_samples</code></td>
+</tr>
+<tr>
+<td>cupcake-manual</td>
+<td>"Changing the number of samples in a draft" on the jobs page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="an-app-against-an-unpublished-library">An app against an unpublished library</h2>
+<p>The Vanilla app builds against <code>dist</code> in its own repository. For Cupcake, the built library is copied over the
+published one for the run:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>node_modules/@noatgnu/cupcake-vanilla<span class="w"> </span>/tmp/published-cupcake-vanilla
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/@noatgnu/cupcake-vanilla
+cp<span class="w"> </span>-r<span class="w"> </span>../cupcake-vanilla-ng/dist/cupcake-vanilla<span class="w"> </span>node_modules/@noatgnu/cupcake-vanilla
+npx<span class="w"> </span>ng<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>ng<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--watch<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--browsers<span class="o">=</span>ChromeHeadlessNoSandbox
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/@noatgnu/cupcake-vanilla
+cp<span class="w"> </span>-r<span class="w"> </span>/tmp/published-cupcake-vanilla<span class="w"> </span>node_modules/@noatgnu/cupcake-vanilla
+</code></pre></div>
+<p>The app is moved to the new version with <code>npm install</code> once it is on npm; see <a href="./releasing.html">Releasing</a>.</p>
+<h2 id="ci">CI</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Workflow</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cupcake_vanilla</td>
+<td><code>ci.yml</code></td>
+<td>The backend tests, the desktop integration, the plugin integration and lint, on every push to master</td>
+</tr>
+<tr>
+<td>cupcake_vanilla</td>
+<td><code>publish-images.yml</code>, <code>build-portable.yml</code></td>
+<td>The images and the portable build, for each release</td>
+</tr>
+<tr>
+<td>cupcake-vanilla-ng</td>
+<td><code>unit-tests.yml</code></td>
+<td>Every library built and its unit tests, then the Vanilla app's unit tests and build</td>
+</tr>
+<tr>
+<td>cupcake-vanilla-ng</td>
+<td><code>ci.yml</code></td>
+<td>The desktop app: its Go tests, its UI tests and its builds</td>
+</tr>
+<tr>
+<td>cupcake-vanilla-ng</td>
+<td><code>e2e.yml</code>, <code>excel-addin-test.yml</code></td>
+<td>The Vanilla app built for the appliance and its end-to-end tests, and the Excel add-in's tests</td>
+</tr>
+<tr>
+<td>cupcake-webgui</td>
+<td><code>unit-tests.yml</code></td>
+<td>The Cupcake app's unit tests and build</td>
+</tr>
+<tr>
+<td>cupcake-webgui</td>
+<td><code>ci.yml</code>, <code>e2e.yml</code></td>
+<td>The desktop app's tests and builds, and the Cupcake app's end-to-end tests</td>
+</tr>
+<tr>
+<td>cupcake-webgui</td>
+<td><code>build-appliance-images.yml</code></td>
+<td>The appliance and k3s node images, started by hand</td>
+</tr>
+<tr>
+<td>cupcake-manual</td>
+<td><code>manual.yml</code></td>
+<td>The manuals' tests, the build of every manual, and their publication</td>
+</tr>
+</tbody>
+</table>
+<p>The unit tests run on every push and pull request; the same commands run them locally, see
+<a href="./testing.html">Testing</a>.</p>
+<p>A job that failed on a download is run again with <code>gh run rerun &lt;run id&gt; --failed</code>.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conventions · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" aria-current="page">Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Conventions</h1>
+<article class="manual"><h2 id="code">Code</h2>
+<ul>
+<li>Docstrings describe what a function or class does. Code has no comments, except where one says something the code
+  cannot.</li>
+<li>Imports are at the top of the file, never inside a function.</li>
+<li>Documentation says what things are and do, never why: no history, no reasons, no "so that".</li>
+<li>Lists from the API are paginated with <code>limit</code> and <code>offset</code>, never <code>page_size</code>; the frontend asks for at most 10.</li>
+<li>Permission and visibility rules are not merged or changed without the maintainer. A gap found in them is reported.</li>
+<li>A change leaves every test passing, and comes with tests for what it changes.</li>
+</ul>
+<h2 id="backend">Backend</h2>
+<ul>
+<li>Python is run with Poetry: <code>poetry run python manage.py ...</code>.</li>
+<li>Models, serializers and viewsets keep their docstrings and OpenAPI schemas up to date; <code>ccc.tests.test_openapi_schema</code>
+  checks the schema and <code>test_api.py</code> in the client tests checks answers against it.</li>
+<li>The pre-commit hooks pass: <code>poetry run pre-commit run --files &lt;changed files&gt;</code>.</li>
+</ul>
+<h2 id="frontend">Frontend</h2>
+<ul>
+<li>The latest Angular syntax: standalone components, signals and <code>computed</code>, <code>@if</code> and <code>@for</code>. The apps are zoneless.</li>
+<li>New components, services and the like are made with <code>ng generate</code>, with their spec files.</li>
+<li>Everything that talks to the backend is in a library. The apps hold only what is their own.</li>
+<li>Field names are camelCase in TypeScript. <code>BaseApiService</code> in <code>cupcake-core</code> turns request bodies into snake_case and
+  answers into camelCase; services and models use the camelCase names.</li>
+<li>Notifications to the user are toasts from <code>ToastService</code>.</li>
+<li>Screens are compact: Cupcake is also a desktop app.</li>
+<li>In the desktop apps, the frontend's log goes to the backend's log file; the web apps keep the browser's console.</li>
+</ul>
+<h2 id="releases-and-dependencies">Releases and dependencies</h2>
+<ul>
+<li>npm packages are published by the maintainer by hand. The apps are moved to a new version after it is on npm.</li>
+<li>Lockfiles are written with npm 10.9.8.</li>
+</ul>
+<h2 id="manuals">Manuals</h2>
+<ul>
+<li>Every user action in Cupcake and Cupcake Vanilla has a step-by-step GUI test whose screenshots illustrate it in the
+  user manual.</li>
+<li>No em dashes. Steps are numbered; a screenshot inside a step is indented by four spaces.</li>
+<li>No private details: host names, addresses, tailnet names, emails and passwords are replaced, in text and in
+  screenshots.</li>
+</ul></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

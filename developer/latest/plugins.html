@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugins · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" aria-current="page">Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Plugins</h1>
+<article class="manual"><p>A plugin is a small web service the backend talks to. Browsers never call a plugin: the backend fetches what a
+plugin's page shows and passes it on. <code>noatgnu/cupcake-plugin-temperature</code> is the reference plugin and is used by
+the client tests.</p>
+<h2 id="package">Package</h2>
+<p>A <code>.tar.gz</code> with <code>run.sh</code> and <code>manifest.json</code> at its top level. The manifest of the temperature plugin:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;device-temperature&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;displayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Device temperature&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8102</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Reports the temperature of the appliance every few seconds&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;nav&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Device temperature&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;icon&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bi bi-thermometer-half&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;temperature&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;pages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Device temperature&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;widgets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;current&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;card&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Now&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;endpoint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/current&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;history&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chart&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Last 10 minutes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;endpoint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/history&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;alerts&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Alerts&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;endpoint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/alerts&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;message&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Each page is listed under <strong>Plugins</strong> in Cupcake's side menu. A widget's <code>endpoint</code> is fetched through the backend;
+the widget types are <code>card</code>, <code>chart</code>, <code>list</code>, <code>table</code> and <code>form</code>.</p>
+<h2 id="installing">Installing</h2>
+<p>On an appliance, staff install a package from <strong>Admin</strong>, <strong>Plugins</strong>: the package is checked and shown, then
+installed, registered and started. Through the API, as <code>test_gui_steps_plugins.py</code> checks it:</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/v1/appliance/plugin-upload/</code> with the file</td>
+<td>Checks the package and returns an <code>upload_id</code> and what it adds</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/appliance/plugin-install-upload/</code> with the <code>upload_id</code></td>
+<td>Installs it on a free local port, registers it, writes its settings and starts it</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/appliance/plugin-control/</code></td>
+<td>Starts, stops or restarts it</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/appliance/plugin-uninstall/</code></td>
+<td>Removes its service, files and registration</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/{id}/call/?endpoint=/api/current</code></td>
+<td>Calls an endpoint of its manifest and returns the answer</td>
+</tr>
+</tbody>
+</table>
+<p>The settings written for a plugin are <code>PLUGIN_TOKEN</code>, <code>CUPCAKE_BACKEND</code>, <code>PLUGIN_BASE_URL</code>, <code>PLUGIN_HOST</code> and
+<code>PLUGIN_PORT</code>, in <code>/etc/cupcake/plugins/&lt;name&gt;.env</code>.</p>
+<h2 id="talking-to-the-backend">Talking to the backend</h2>
+<p>On start, a plugin announces itself to <code>POST /api/v1/plugins/startup/</code>, signed with its token; the backend checks the
+plugin at its <code>PLUGIN_BASE_URL</code> and gives it a callback key. Every endpoint of a plugin except <code>/health</code> requires
+that key. A plugin sends live updates to the people viewing its page with <code>POST /api/v1/plugins/push/</code>, and its
+progress with <code>POST /api/v1/plugins/report-progress/</code>.</p>
+<p>To run a plugin outside an appliance, register it first as staff with <code>POST /api/v1/plugins/register/</code> to get its
+token, then, from the temperature plugin's README:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PLUGIN_TOKEN</span><span class="o">=</span>&lt;token&gt;<span class="w"> </span><span class="nv">CUPCAKE_BACKEND</span><span class="o">=</span>http://localhost:8000<span class="w"> </span><span class="nv">PLUGIN_BASE_URL</span><span class="o">=</span>http://localhost:8102<span class="w"> </span>python3<span class="w"> </span>plugin.py
+</code></pre></div></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

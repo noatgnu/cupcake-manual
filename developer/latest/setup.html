@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setting up · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" aria-current="page">Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Setting up</h1>
+<article class="manual"><h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python and Poetry</td>
+<td>Python 3.12 or later</td>
+<td>The backend, cupcake-master, the client tests and the manuals</td>
+</tr>
+<tr>
+<td>Node through nvm</td>
+<td>22.23.2, with its npm 10.9.8</td>
+<td>The Angular libraries and apps</td>
+</tr>
+<tr>
+<td>Go and Wails</td>
+<td>Go 1.26, Wails v3.0.0</td>
+<td>The desktop apps; <code>build.sh</code> installs the Wails CLI</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td></td>
+<td>Redis, nginx and Collabora for local runs</td>
+</tr>
+<tr>
+<td>Playwright's Chromium</td>
+<td></td>
+<td>The browser tests of the libraries, the apps and the client tests</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>nvm<span class="w"> </span>install<span class="w"> </span><span class="m">22</span>.23.2<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>nvm<span class="w"> </span>use<span class="w"> </span><span class="m">22</span>.23.2
+npm<span class="w"> </span>--version
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>10.9.8
+</code></pre></div>
+<h2 id="repositories">Repositories</h2>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake_vanilla.git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-vanilla-ng.git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-webgui.git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-manual.git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-plugin-temperature.git
+</code></pre></div>
+<p>cupcake-master is in a private repository; the maintainer gives access to it.</p>
+<h2 id="first-builds">First builds</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Install</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cupcake_vanilla</td>
+<td><code>poetry install</code></td>
+<td>The backend tests in <a href="./testing.html">Testing</a></td>
+</tr>
+<tr>
+<td>cupcake-vanilla-ng</td>
+<td><code>npm ci</code></td>
+<td><code>npx ng build @noatgnu/cupcake-core</code>, then each library and <code>npx ng build cupcake-vanilla-ng</code></td>
+</tr>
+<tr>
+<td>cupcake-webgui</td>
+<td><code>npm ci</code></td>
+<td><code>npx ng build</code></td>
+</tr>
+<tr>
+<td>cupcake-webgui/provision/client-tests</td>
+<td><code>poetry install</code>, then <code>poetry run playwright install chromium</code></td>
+<td>A run against a <a href="./testing-local.html">local stack</a></td>
+</tr>
+<tr>
+<td>cupcake-manual</td>
+<td><code>poetry install</code></td>
+<td><code>poetry run pytest -q tests</code></td>
+</tr>
+</tbody>
+</table>
+<p>Libraries depend on <code>cupcake-core</code>; core is built first.</p>
+<h2 id="running-cupcake-for-development">Running Cupcake for development</h2>
+<p>The <a href="./testing-local.html">local stack</a> runs the backend, a worker, Redis and both apps on one machine, with
+the apps built from the working copy. It is the setup the client tests are checked against when no instance or
+appliance is free.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
