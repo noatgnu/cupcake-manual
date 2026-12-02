@@ -1,0 +1,2358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: instruments · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: instruments</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1instruments">GET /api/v1/instruments/</h2>
+<p>ViewSet for Instrument model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedInstrumentList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedInstrumentList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Instrument</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instruments">POST /api/v1/instruments/</h2>
+<p>ViewSet for Instrument model.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: InstrumentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>Instrument</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Instrument</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>maintenance_overdue</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if instrument maintenance is overdue.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrumentsid">GET /api/v1/instruments/{id}/</h2>
+<p>ViewSet for Instrument model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>InstrumentDetail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InstrumentDetail</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of SupportInformation</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>support_information_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>maintenance_overdue</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if instrument maintenance is overdue.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1instrumentsid">PUT /api/v1/instruments/{id}/</h2>
+<p>ViewSet for Instrument model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: InstrumentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Instrument</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Instrument</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>maintenance_overdue</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if instrument maintenance is overdue.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1instrumentsid">PATCH /api/v1/instruments/{id}/</h2>
+<p>ViewSet for Instrument model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedInstrumentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Instrument</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Instrument</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>max_days_ahead_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_days_within_usage_pre_approval</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>support_information_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_warranty_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_maintenance_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_warranty_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>days_before_maintenance_notification</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allow_overlapping_bookings</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Owner of this instrument</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this instrument is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing instrument specifications that jobs can reference</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>maintenance_overdue</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if instrument maintenance is overdue.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1instrumentsid">DELETE /api/v1/instruments/{id}/</h2>
+<p>ViewSet for Instrument model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrumentsidadd_metadata_column">POST /api/v1/instruments/{id}/add_metadata_column/</h2>
+<p>Add a column to the instrument's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataColumnFieldsRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mandatory</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>MetadataColumnAdded</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnAdded</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column</code></td>
+<td>MetadataColumn</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrumentsidcheck_maintenance">POST /api/v1/instruments/{id}/check_maintenance/</h2>
+<p>Check maintenance status for an instrument.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MaintenanceCheck</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MaintenanceCheck</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maintenanceRequired</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lastMaintenance</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrumentsidcheck_warranty">POST /api/v1/instruments/{id}/check_warranty/</h2>
+<p>Check warranty status for an instrument.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>WarrantyCheck</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: WarrantyCheck</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warrantyValid</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>warrantyExpiration</code></td>
+<td>string (date), or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrumentsidfolders">GET /api/v1/instruments/{id}/folders/</h2>
+<p>Get annotation folders for this instrument.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accepts_bookings</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationFolderList</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationFolderList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrumentsidmetadata">GET /api/v1/instruments/{id}/metadata/</h2>
+<p>Get metadata table details for this instrument.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataTable</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataTable</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the metadata table</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the metadata table</td>
+</tr>
+<tr>
+<td><code>sample_count</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Number of samples in this table</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td></td>
+<td>Version of the metadata table</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>is_published</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this table is published/finalized</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>array of MetadataColumn</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_pools</code></td>
+<td>array of SamplePool</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>column_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_range</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this table.</td>
+</tr>
+<tr>
+<td><code>source_app</code></td>
+<td>string</td>
+<td></td>
+<td>Django app that created this metadata table</td>
+</tr>
+<tr>
+<td><code>share_token</code></td>
+<td>string (uuid), or null</td>
+<td>yes</td>
+<td>Token for unauthenticated read-only access to this table</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1instrumentsidremove_metadata_columncolumn_id">DELETE /api/v1/instruments/{id}/remove_metadata_column/{column_id}/</h2>
+<p>Remove a column from the instrument's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrumentsidsend_test_notification">POST /api/v1/instruments/{id}/send_test_notification/</h2>
+<p>Send a test notification for this instrument.
+Only accessible by staff or admin users.</p>
+<p>Request body should contain:
+- notification_type: One of 'warranty_expiring', 'maintenance_due', 'maintenance_completed'
+- recipient_id: Optional user ID to send to (defaults to current user)</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: InstrumentTestNotificationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notification_type</code></td>
+<td>InstrumentAlertTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>recipient_id</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>TestNotificationSent</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: TestNotificationSent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1instrumentsidupdate_metadata_value">PATCH /api/v1/instruments/{id}/update_metadata_value/</h2>
+<p>Update default values in the instrument's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedMetadataValueUpdateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataValueUpdated</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataValueUpdated</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_value</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,1966 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: vocabularies · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: vocabularies</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1vocabularies">GET /api/v1/vocabularies/</h2>
+<p>Vocabularies columns can use as their ontology type, looked up by key; custom ones are managed here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include_unapproved</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td>Staff only: also list vocabularies waiting for approval</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Vocabularies limited to this lab group</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Also include the vocabularies of the lab group assigned to this table's job</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>query</td>
+<td>one of <code>addon</code>, <code>builtin</code>, <code>custom</code>, <code>plugin</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Text in the key, label or description</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>active</code>, <code>disabled</code>, <code>loading</code>, <code>unavailable</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedVocabularyList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedVocabularyList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Vocabulary</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1vocabularies">POST /api/v1/vocabularies/</h2>
+<p>Create a custom vocabulary.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: VocabularyCreateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slug</code></td>
+<td>string</td>
+<td></td>
+<td>Lower-case letters, digits and underscores; the key becomes custom.<slug>. Made from the label when omitted.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>Vocabulary</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Vocabulary</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Kind of term, for example reagent</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>ProviderEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>StorageEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VocabularyStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether users can see and use the vocabulary</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Lab group the vocabulary is limited to; available to everyone when empty</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology short name in SDRF values, for example MONDO</td>
+</tr>
+<tr>
+<td><code>min_term_length</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Shortest live search text</td>
+</tr>
+<tr>
+<td><code>filter_presets</code></td>
+<td>array of VocabularyFilterPreset</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>live_search</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether searches also ask the vocabulary's platform for terms.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can change the vocabulary and its terms.</td>
+</tr>
+<tr>
+<td><code>term_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_loaded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_error</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_version</code></td>
+<td>VocabularySourceVersion, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1vocabularieskey">GET /api/v1/vocabularies/{key}/</h2>
+<p>Vocabularies columns can use as their ontology type, looked up by key; custom ones are managed here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Also include the vocabularies of the lab group assigned to this table's job</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Vocabulary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Vocabulary</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Kind of term, for example reagent</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>ProviderEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>StorageEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VocabularyStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether users can see and use the vocabulary</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Lab group the vocabulary is limited to; available to everyone when empty</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology short name in SDRF values, for example MONDO</td>
+</tr>
+<tr>
+<td><code>min_term_length</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Shortest live search text</td>
+</tr>
+<tr>
+<td><code>filter_presets</code></td>
+<td>array of VocabularyFilterPreset</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>live_search</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether searches also ask the vocabulary's platform for terms.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can change the vocabulary and its terms.</td>
+</tr>
+<tr>
+<td><code>term_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_loaded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_error</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_version</code></td>
+<td>VocabularySourceVersion, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1vocabularieskey">PATCH /api/v1/vocabularies/{key}/</h2>
+<p>Change a custom vocabulary's details or availability.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedVocabularyUpdateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td></td>
+<td>Kind of term, for example reagent</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td></td>
+<td>Ontology short name in SDRF values, for example MONDO</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VocabularyUpdateStatusEnum</td>
+<td></td>
+<td>unavailable keeps existing columns working but hides the vocabulary from new ones * <code>active</code> - active * <code>unavailable</code> - unavailable</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Vocabulary</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Vocabulary</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Kind of term, for example reagent</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>ProviderEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>StorageEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VocabularyStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether users can see and use the vocabulary</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Lab group the vocabulary is limited to; available to everyone when empty</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology short name in SDRF values, for example MONDO</td>
+</tr>
+<tr>
+<td><code>min_term_length</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Shortest live search text</td>
+</tr>
+<tr>
+<td><code>filter_presets</code></td>
+<td>array of VocabularyFilterPreset</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>live_search</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether searches also ask the vocabulary's platform for terms.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can change the vocabulary and its terms.</td>
+</tr>
+<tr>
+<td><code>term_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_loaded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_error</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_version</code></td>
+<td>VocabularySourceVersion, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1vocabularieskey">DELETE /api/v1/vocabularies/{key}/</h2>
+<p>Delete a custom vocabulary and its terms, unless columns or templates still use it.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>409</td>
+<td></td>
+<td>VocabularyInUse</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1vocabularieskeyapprove">POST /api/v1/vocabularies/{key}/approve/</h2>
+<p>Let users see and use a plugin vocabulary, or withdraw it again (staff only).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: VocabularyApprovalRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>approved</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Vocabulary</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Vocabulary</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Kind of term, for example reagent</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>ProviderEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>StorageEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VocabularyStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether users can see and use the vocabulary</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Lab group the vocabulary is limited to; available to everyone when empty</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>plugin_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sdrf_short_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology short name in SDRF values, for example MONDO</td>
+</tr>
+<tr>
+<td><code>min_term_length</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Shortest live search text</td>
+</tr>
+<tr>
+<td><code>filter_presets</code></td>
+<td>array of VocabularyFilterPreset</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>live_search</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether searches also ask the vocabulary's platform for terms.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can change the vocabulary and its terms.</td>
+</tr>
+<tr>
+<td><code>term_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_loaded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_error</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_version</code></td>
+<td>VocabularySourceVersion, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1vocabularieskeyimport">POST /api/v1/vocabularies/{key}/import/</h2>
+<p>Queue the import of an OBO, OWL, CSV or TSV file into a custom vocabulary.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>multipart/form-data</code>: VocabularyImportRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>string (binary)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>VocabularyImportFormatEnum</td>
+<td></td>
+<td>Taken from the file extension when omitted * <code>obo</code> - obo * <code>owl</code> - owl * <code>csv</code> - csv * <code>tsv</code> - tsv</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>ModeEnum</td>
+<td></td>
+<td>replace removes terms that are not in the file * <code>merge</code> - merge * <code>replace</code> - replace</td>
+</tr>
+<tr>
+<td><code>name_column</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id_column</code></td>
+<td>string</td>
+<td></td>
+<td>Names are used as ids when empty</td>
+</tr>
+<tr>
+<td><code>description_column</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms_column</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonym_separator</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>202</td>
+<td></td>
+<td>TaskCreateResponse</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1vocabularieskeyimport_preview">POST /api/v1/vocabularies/{key}/import_preview/</h2>
+<p>The columns and first rows of a CSV or TSV file, to choose which columns to import.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>multipart/form-data</code>: VocabularyPreviewRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>string (binary)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>VocabularyPreviewRequestFormatEnum</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>VocabularyPreview</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: VocabularyPreview</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columns</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>array of array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1vocabulary-terms">GET /api/v1/vocabulary-terms/</h2>
+<p>Terms of vocabularies kept in the vocabulary terms table; terms of custom vocabularies are edited here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include_obsolete</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Also include the vocabularies of the lab group assigned to this table's job</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Text in the id, name, synonyms or description</td>
+</tr>
+<tr>
+<td><code>vocabulary</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Key of the vocabulary</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedVocabularyTermList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedVocabularyTermList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of VocabularyTerm</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1vocabulary-terms">POST /api/v1/vocabulary-terms/</h2>
+<p>Terms of vocabularies kept in the vocabulary terms table; terms of custom vocabularies are edited here.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: VocabularyTermRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vocabulary</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>external_id</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Identifier of the term in its vocabulary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>array of string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obsolete</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td></td>
+<td>Full record of the term</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>VocabularyTerm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: VocabularyTerm</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>vocabulary</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>external_id</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Identifier of the term in its vocabulary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>array of string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obsolete</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td></td>
+<td>Full record of the term</td>
+</tr>
+<tr>
+<td><code>fetched_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When the term was last loaded or received</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1vocabulary-termsid">GET /api/v1/vocabulary-terms/{id}/</h2>
+<p>Terms of vocabularies kept in the vocabulary terms table; terms of custom vocabularies are edited here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this vocabulary term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>VocabularyTerm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: VocabularyTerm</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>vocabulary</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>external_id</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Identifier of the term in its vocabulary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>array of string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obsolete</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td></td>
+<td>Full record of the term</td>
+</tr>
+<tr>
+<td><code>fetched_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When the term was last loaded or received</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1vocabulary-termsid">PATCH /api/v1/vocabulary-terms/{id}/</h2>
+<p>Terms of vocabularies kept in the vocabulary terms table; terms of custom vocabularies are edited here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this vocabulary term.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedVocabularyTermRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vocabulary</code></td>
+<td>string</td>
+<td></td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>external_id</code></td>
+<td>string</td>
+<td></td>
+<td>Identifier of the term in its vocabulary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>array of string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obsolete</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td></td>
+<td>Full record of the term</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>VocabularyTerm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: VocabularyTerm</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>vocabulary</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Ontology type key used by columns, for example mondo or custom.lab_strains</td>
+</tr>
+<tr>
+<td><code>external_id</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Identifier of the term in its vocabulary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>array of string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obsolete</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td></td>
+<td>Full record of the term</td>
+</tr>
+<tr>
+<td><code>fetched_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When the term was last loaded or received</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1vocabulary-termsid">DELETE /api/v1/vocabulary-terms/{id}/</h2>
+<p>Terms of vocabularies kept in the vocabulary terms table; terms of custom vocabularies are edited here.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this vocabulary term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

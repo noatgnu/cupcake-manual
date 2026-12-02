@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: async-tasks · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: async-tasks</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1async-tasks">GET /api/v1/async-tasks/</h2>
+<p>ViewSet for managing async tasks (export/import operations).</p>
+<p>Provides read-only access to user's async tasks with filtering and search capabilities.
+Users can list, retrieve, cancel, and download results from their tasks.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>CANCELLED</code>, <code>FAILURE</code>, <code>QUEUED</code>, <code>STARTED</code>, <code>SUCCESS</code></td>
+<td></td>
+<td>* <code>QUEUED</code> - Queued * <code>STARTED</code> - Started * <code>SUCCESS</code> - Success * <code>FAILURE</code> - Failure * <code>CANCELLED</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>task_type</code></td>
+<td>query</td>
+<td>one of <code>EXPORT_EXCEL</code>, <code>EXPORT_MULTIPLE_EXCEL</code>, <code>EXPORT_MULTIPLE_SDRF</code>, <code>EXPORT_PROTOCOLS_IO</code>, <code>EXPORT_RUN_PROTOCOLS_IO</code>, <code>EXPORT_SDRF</code>, <code>IMPORT_EXCEL</code>, <code>IMPORT_SDRF</code>, <code>IMPORT_VOCABULARY</code>, <code>REORDER_TABLE_COLUMNS</code>, <code>REORDER_TEMPLATE_COLUMNS</code>, <code>TRANSCRIBE_AUDIO</code>, <code>TRANSCRIBE_VIDEO</code>, <code>VALIDATE_TABLE</code></td>
+<td></td>
+<td>* <code>EXPORT_EXCEL</code> - Export Excel Template * <code>EXPORT_SDRF</code> - Export SDRF File * <code>IMPORT_SDRF</code> - Import SDRF File * <code>IMPORT_EXCEL</code> - Import Excel File * <code>EXPORT_MULTIPLE_SDRF</code> - Export Multiple SDRF Files * <code>EXPORT_MULTIPLE_EXCEL</code> - Export Multiple Excel Templates * <code>VALIDATE_TABLE</code> - Validate Metadata Table * <code>REORDER_TABLE_COLUMNS</code> - Reorder Table Columns * <code>REORDER_TEMPLATE_COLUMNS</code> - Reorder Template Columns * <code>TRANSCRIBE_AUDIO</code> - Transcribe Audio * <code>TRANSCRIBE_VIDEO</code> - Transcribe Video * <code>IMPORT_VOCABULARY</code> - Import Vocabulary * <code>EXPORT_PROTOCOLS_IO</code> - Export to protocols.io * <code>EXPORT_RUN_PROTOCOLS_IO</code> - Export session to protocols.io</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAsyncTaskListList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAsyncTaskListList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AsyncTaskList</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1async-taskscleanup_completed">DELETE /api/v1/async-tasks/cleanup_completed/</h2>
+<p>Delete all completed, failed, and cancelled tasks for the user.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1async-tasksid">GET /api/v1/async-tasks/{id}/</h2>
+<p>Get specific task details.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this async task status.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>AsyncTaskDetail</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AsyncTaskDetail</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>task_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>AsyncTaskStatusEnum</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>progress_percentage</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>progress_description</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Seconds since the task started, or until it ended</td>
+</tr>
+<tr>
+<td><code>error_message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>traceback</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1async-tasksidcancel">DELETE /api/v1/async-tasks/{id}/cancel/</h2>
+<p>Cancel a queued/running task or delete a completed task.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this async task status.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1async-tasksiddownload">GET /api/v1/async-tasks/{id}/download/</h2>
+<p>Direct download endpoint with signed token verification.</p>
+<p>No authentication required - token contains all necessary validation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this async task status.</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Signed token from download_url</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string (binary)</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Missing token</td>
+<td>string</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Invalid or expired token</td>
+<td>string</td>
+</tr>
+<tr>
+<td>404</td>
+<td>File not found</td>
+<td>string</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/octet-stream</code>: string (binary)</p>
+<h2 id="get-apiv1async-tasksiddownload_url">GET /api/v1/async-tasks/{id}/download_url/</h2>
+<p>Generate a signed download URL for task result file.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this async task status.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>TaskDownloadUrl</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>410</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: TaskDownloadUrl</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download_url</code></td>
+<td>string (uri)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When the file itself is removed</td>
+</tr>
+<tr>
+<td><code>expires_in_hours</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1cleanup-expired-files">POST /api/v1/cleanup-expired-files/</h2>
+<p>Management endpoint to clean up expired task result files.</p>
+<p>This should typically be called by a cron job or similar scheduled task.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>CleanupResult</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: CleanupResult</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>files_cleaned</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

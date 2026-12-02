@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: metadata-management · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: metadata-management</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1metadata-managementcollect_metadata">GET /api/v1/metadata-management/collect_metadata/</h2>
+<p>Collect metadata from metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata_names</code></td>
+<td>query</td>
+<td>array of string</td>
+<td></td>
+<td>Specific metadata names to filter (optional)</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td>ID of the metadata table to collect data from</td>
+</tr>
+<tr>
+<td><code>unique_values_only</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td>Return only unique values for filtered metadata</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>CollectedMetadata</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: CollectedMetadata</p>
+<h2 id="post-apiv1metadata-managementexport_excel_template">POST /api/v1/metadata-management/export_excel_template/</h2>
+<p>Export metadata as Excel template (matching original CUPCAKE).</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataExportRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>ID of the MetadataTable to export</td>
+</tr>
+<tr>
+<td><code>metadata_column_ids</code></td>
+<td>array of integer</td>
+<td>yes</td>
+<td>List of MetadataColumn IDs to export</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of samples</td>
+</tr>
+<tr>
+<td><code>export_format</code></td>
+<td>ExportFormatEnum</td>
+<td></td>
+<td>Export format * <code>excel</code> - excel * <code>csv</code> - csv * <code>sdrf</code> - sdrf</td>
+</tr>
+<tr>
+<td><code>include_pools</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to include sample pools in export</td>
+</tr>
+<tr>
+<td><code>async_processing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to process the export asynchronously via task queue</td>
+</tr>
+<tr>
+<td><code>validate_sdrf</code></td>
+<td>boolean</td>
+<td></td>
+<td>Validate the SDRF export and report the results in X-SDRF-Validation-* headers</td>
+</tr>
+<tr>
+<td><code>pool_ids</code></td>
+<td>array of integer</td>
+<td></td>
+<td>List of SamplePool IDs to include (if include_pools is True)</td>
+</tr>
+<tr>
+<td><code>lab_group_ids</code></td>
+<td>array of integer</td>
+<td></td>
+<td>List of lab group IDs for favourite options (can be empty for none, or multiple IDs)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string (binary)</td>
+</tr>
+<tr>
+<td>202</td>
+<td></td>
+<td>TaskCreateResponse</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</code>: string (binary)</p>
+<h2 id="post-apiv1metadata-managementexport_sdrf_file">POST /api/v1/metadata-management/export_sdrf_file/</h2>
+<p>Export a table as an SDRF file, the same way as the background export does.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataExportRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>ID of the MetadataTable to export</td>
+</tr>
+<tr>
+<td><code>metadata_column_ids</code></td>
+<td>array of integer</td>
+<td>yes</td>
+<td>List of MetadataColumn IDs to export</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of samples</td>
+</tr>
+<tr>
+<td><code>export_format</code></td>
+<td>ExportFormatEnum</td>
+<td></td>
+<td>Export format * <code>excel</code> - excel * <code>csv</code> - csv * <code>sdrf</code> - sdrf</td>
+</tr>
+<tr>
+<td><code>include_pools</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to include sample pools in export</td>
+</tr>
+<tr>
+<td><code>async_processing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to process the export asynchronously via task queue</td>
+</tr>
+<tr>
+<td><code>validate_sdrf</code></td>
+<td>boolean</td>
+<td></td>
+<td>Validate the SDRF export and report the results in X-SDRF-Validation-* headers</td>
+</tr>
+<tr>
+<td><code>pool_ids</code></td>
+<td>array of integer</td>
+<td></td>
+<td>List of SamplePool IDs to include (if include_pools is True)</td>
+</tr>
+<tr>
+<td><code>lab_group_ids</code></td>
+<td>array of integer</td>
+<td></td>
+<td>List of lab group IDs for favourite options (can be empty for none, or multiple IDs)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string</td>
+</tr>
+<tr>
+<td>202</td>
+<td></td>
+<td>TaskCreateResponse</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>text/tab-separated-values</code>: string</p>
+<h2 id="post-apiv1metadata-managementimport_excel_file">POST /api/v1/metadata-management/import_excel_file/</h2>
+<p>Import metadata from Excel file (matching original CUPCAKE).</p>
+<p><strong>Request</strong></p>
+<p><code>multipart/form-data</code>: MetadataImportRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>string (binary)</td>
+<td>yes</td>
+<td>SDRF file to import</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>ID of the metadata table to import data into</td>
+</tr>
+<tr>
+<td><code>import_type</code></td>
+<td>ImportTypeEnum</td>
+<td></td>
+<td>Which columns this import is allowed to create/overwrite: 'user_metadata' skips staff-only columns entirely (both on replace_existing delete and on value writes), 'staff_metadata'/'both' touch every column. * <code>user_metadata</code> - user_metadata * <code>staff_metadata</code> - staff_metadata * <code>both</code> - both</td>
+</tr>
+<tr>
+<td><code>create_pools</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to create sample pools from SDRF data</td>
+</tr>
+<tr>
+<td><code>replace_existing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to replace existing metadata columns</td>
+</tr>
+<tr>
+<td><code>apply_schema_templates</code></td>
+<td>boolean</td>
+<td></td>
+<td>When true and the target table is empty, parse the schema declared in the SDRF file (comment[sdrf template] column or legacy #template= header) and pre-populate the table's columns from the matching Schema's MetadataColumnTemplate definitions.</td>
+</tr>
+<tr>
+<td><code>async_processing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to process the import asynchronously via task queue</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ExcelImported</td>
+</tr>
+<tr>
+<td>202</td>
+<td></td>
+<td>TaskCreateResponse</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ExcelImported</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_columns</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_pools</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_rows</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_hidden_data</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_pool_data</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1metadata-managementimport_sdrf_file">POST /api/v1/metadata-management/import_sdrf_file/</h2>
+<p>Import metadata from an SDRF file into a table, the same way as the chunked upload does.</p>
+<p><strong>Request</strong></p>
+<p><code>multipart/form-data</code>: MetadataImportRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>string (binary)</td>
+<td>yes</td>
+<td>SDRF file to import</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>ID of the metadata table to import data into</td>
+</tr>
+<tr>
+<td><code>import_type</code></td>
+<td>ImportTypeEnum</td>
+<td></td>
+<td>Which columns this import is allowed to create/overwrite: 'user_metadata' skips staff-only columns entirely (both on replace_existing delete and on value writes), 'staff_metadata'/'both' touch every column. * <code>user_metadata</code> - user_metadata * <code>staff_metadata</code> - staff_metadata * <code>both</code> - both</td>
+</tr>
+<tr>
+<td><code>create_pools</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to create sample pools from SDRF data</td>
+</tr>
+<tr>
+<td><code>replace_existing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to replace existing metadata columns</td>
+</tr>
+<tr>
+<td><code>apply_schema_templates</code></td>
+<td>boolean</td>
+<td></td>
+<td>When true and the target table is empty, parse the schema declared in the SDRF file (comment[sdrf template] column or legacy #template= header) and pre-populate the table's columns from the matching Schema's MetadataColumnTemplate definitions.</td>
+</tr>
+<tr>
+<td><code>async_processing</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to process the import asynchronously via task queue</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SdrfImported</td>
+</tr>
+<tr>
+<td>202</td>
+<td></td>
+<td>TaskCreateResponse</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SdrfImported</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_columns</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_pools</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pools_detected</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sn_rows_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pooled_rows_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_rows</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

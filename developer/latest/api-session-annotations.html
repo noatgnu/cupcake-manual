@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: session-annotations · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: session-annotations</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1session-annotations">GET /api/v1/session-annotations/</h2>
+<p>ViewSet for managing session annotations with metadata support.</p>
+<p>Provides CRUD operations and metadata table management for session annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedSessionAnnotationList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedSessionAnnotationList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of SessionAnnotation</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1session-annotations">POST /api/v1/session-annotations/</h2>
+<p>Create session annotation, handling annotation_data if provided.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: SessionAnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>SessionAnnotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionAnnotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL for annotation file if exists.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_columns_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get the number of metadata columns for this session annotation.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1session-annotationsid">GET /api/v1/session-annotations/{id}/</h2>
+<p>ViewSet for managing session annotations with metadata support.</p>
+<p>Provides CRUD operations and metadata table management for session annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SessionAnnotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionAnnotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL for annotation file if exists.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_columns_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get the number of metadata columns for this session annotation.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1session-annotationsid">PUT /api/v1/session-annotations/{id}/</h2>
+<p>Update session annotation, handling annotation_data if provided.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: SessionAnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SessionAnnotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionAnnotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL for annotation file if exists.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_columns_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get the number of metadata columns for this session annotation.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1session-annotationsid">PATCH /api/v1/session-annotations/{id}/</h2>
+<p>ViewSet for managing session annotations with metadata support.</p>
+<p>Provides CRUD operations and metadata table management for session annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedSessionAnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td></td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td></td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SessionAnnotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionAnnotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Session this annotation is attached to</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Annotation attached to this session</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation_text</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL for annotation file if exists.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Display order of annotations within the session</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table for experimental data associated with this session annotation</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_columns_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get the number of metadata columns for this session annotation.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1session-annotationsid">DELETE /api/v1/session-annotations/{id}/</h2>
+<p>ViewSet for managing session annotations with metadata support.</p>
+<p>Provides CRUD operations and metadata table management for session annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1session-annotationsidadd_metadata_column">POST /api/v1/session-annotations/{id}/add_metadata_column/</h2>
+<p>Add a column to the session annotation's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationColumnRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mandatory</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>AnnotationColumnAdded</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationColumnAdded</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column</code></td>
+<td>MetadataColumn</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1session-annotationsidcreate_metadata_table">POST /api/v1/session-annotations/{id}/create_metadata_table/</h2>
+<p>Create a metadata table for this session annotation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>MetadataTableCreated</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataTableCreated</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>MetadataTable</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1session-annotationsidmetadata_columns">GET /api/v1/session-annotations/{id}/metadata_columns/</h2>
+<p>Get all metadata columns for this session annotation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedMetadataColumnList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedMetadataColumnList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of MetadataColumn</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1session-annotationsidmetadata_table">GET /api/v1/session-annotations/{id}/metadata_table/</h2>
+<p>Get the metadata table for this session annotation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataTable</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataTable</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the metadata table</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the metadata table</td>
+</tr>
+<tr>
+<td><code>sample_count</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Number of samples in this table</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td></td>
+<td>Version of the metadata table</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>is_published</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this table is published/finalized</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>array of MetadataColumn</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_pools</code></td>
+<td>array of SamplePool</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>column_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_range</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this table.</td>
+</tr>
+<tr>
+<td><code>source_app</code></td>
+<td>string</td>
+<td></td>
+<td>Django app that created this metadata table</td>
+</tr>
+<tr>
+<td><code>share_token</code></td>
+<td>string (uuid), or null</td>
+<td>yes</td>
+<td>Token for unauthenticated read-only access to this table</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1session-annotationsidremove_metadata_columncolumn_id">DELETE /api/v1/session-annotations/{id}/remove_metadata_column/{column_id}/</h2>
+<p>Remove a column from the session annotation's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1session-annotationsidupdate_column_valuecolumn_id">PATCH /api/v1/session-annotations/{id}/update_column_value/{column_id}/</h2>
+<p>Update the value of a metadata column.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedColumnValueRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

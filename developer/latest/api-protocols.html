@@ -1,0 +1,2804 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: protocols · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: protocols</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1protocols">GET /api/v1/protocols/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolModelList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolModelList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolModel</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1protocols">POST /api/v1/protocols/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ProtocolModelCreateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>ProtocolModelCreate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolModelCreate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsenabled_protocols">GET /api/v1/protocols/enabled_protocols/</h2>
+<p>Get all enabled protocols.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsmy_protocols">GET /api/v1/protocols/my_protocols/</h2>
+<p>Get protocols owned by the current user.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolspublic_protocols">GET /api/v1/protocols/public_protocols/</h2>
+<p>Get all publicly accessible protocols.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsshared_with_me">GET /api/v1/protocols/shared_with_me/</h2>
+<p>Get protocols shared with the current user (not owned by them).</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsvaulted_protocols">GET /api/v1/protocols/vaulted_protocols/</h2>
+<p>Get vaulted/imported protocols.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsid">GET /api/v1/protocols/{id}/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1protocolsid">PUT /api/v1/protocols/{id}/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ProtocolModelRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1protocolsid">PATCH /api/v1/protocols/{id}/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedProtocolModelRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolModel</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_created_on</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol_doi</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_title</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_url</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_version_uri</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model_hash</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ratings</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get total number of steps in protocol.</td>
+</tr>
+<tr>
+<td><code>average_complexity</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average complexity rating.</td>
+</tr>
+<tr>
+<td><code>average_duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get average duration rating.</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_vaulted</code></td>
+<td>boolean</td>
+<td></td>
+<td>True if this protocol is in a user's import vault</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1protocolsid">DELETE /api/v1/protocols/{id}/</h2>
+<p>ViewSet for managing experimental protocols.</p>
+<p>Preserves all original functionality including protocols.io integration.
+Supports filtering by access type: public, owned, or shared.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsidexport_html">GET /api/v1/protocols/{id}/export_html/</h2>
+<p>Export protocol as HTML document using signed token.</p>
+<p>Query parameters:
+    token: Required signed token for download</p>
+<p>Generates temporary HTML file and serves via X-Accel-Redirect.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Signed token from get_export_url</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Missing token</td>
+<td>string</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Invalid token or no access</td>
+<td>string</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Session not found</td>
+<td>string</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>text/html</code>: string</p>
+<h2 id="get-apiv1protocolsidget_export_url">GET /api/v1/protocols/{id}/get_export_url/</h2>
+<p>Generate a signed download URL for protocol HTML export.</p>
+<p>Query parameters:
+    session: Optional session ID to include session-specific annotations</p>
+<p _URL _download_url_: signed token_ with>Returns:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Include the annotations of this session</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ExportUrl</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ExportUrl</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download_url</code></td>
+<td>string (uri)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsidratings">GET /api/v1/protocols/{id}/ratings/</h2>
+<p>Get all ratings for this protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolRatingList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolRatingList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolRating</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsidsections">GET /api/v1/protocols/{id}/sections/</h2>
+<p>Get all sections for this protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolSectionList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolSectionList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1protocolsidsteps">GET /api/v1/protocols/{id}/steps/</h2>
+<p>Get all steps for this protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolStepList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolStepList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1protocolsidtoggle_enabled">POST /api/v1/protocols/{id}/toggle_enabled/</h2>
+<p>Toggle the enabled status of this protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol model.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolEnabled</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolEnabled</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

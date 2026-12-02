@@ -1,0 +1,2018 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: users · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: users</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1users">GET /api/v1/users/</h2>
+<p>ViewSet for user management operations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedUserList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedUserList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersadmin_create">POST /api/v1/users/admin_create/</h2>
+<p>Admin-only endpoint to create new users.
+Only users with admin/staff privileges can access this endpoint.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: UserCreateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password_confirm</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>UserMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: UserMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1usersauth_config">GET /api/v1/users/auth_config/</h2>
+<p>Get authentication configuration for the frontend.
+Returns which authentication methods are enabled and JWT token lifetimes.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>AuthConfig</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AuthConfig</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registration_enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orcid_login_enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>regular_login_enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jwt_token_lifetimes</code></td>
+<td>TokenLifetimes</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1userschange_password">POST /api/v1/users/change_password/</h2>
+<p>Change password for authenticated user.
+Requires current password for verification.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PasswordChangeRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>current_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirm_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersconfirm_email_change">POST /api/v1/users/confirm_email_change/</h2>
+<p>Confirm email change with verification token.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: EmailChangeConfirmRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>UserMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: UserMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersconfirm_password_reset">POST /api/v1/users/confirm_password_reset/</h2>
+<p>Confirm password reset with token.
+Public endpoint for completing password reset.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PasswordResetConfirmRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uid</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirm_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersdetect_duplicates">POST /api/v1/users/detect_duplicates/</h2>
+<p>Detect potential duplicate accounts based on email, ORCID, or name.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: DuplicateAccountDetectionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>orcid_id</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>DuplicateAccounts</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: DuplicateAccounts</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>potential_duplicates</code></td>
+<td>array of User</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1userslink_orcid">POST /api/v1/users/link_orcid/</h2>
+<p>Link ORCID account to existing user account.
+Authenticated users can link their ORCID ID to their account.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AccountLinkingRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orcid_id</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>OrcidLinked</td>
+</tr>
+<tr>
+<td>201</td>
+<td></td>
+<td>OrcidLinked</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: OrcidLinked</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>UserOrcidProfile</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersregister">POST /api/v1/users/register/</h2>
+<p>Public user registration endpoint.
+Access to this endpoint is controlled by the site configuration setting 'allow_user_registration'.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: UserRegistrationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password_confirm</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>UserMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: UserMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1usersregistration_status">GET /api/v1/users/registration_status/</h2>
+<p>Check if user registration is currently enabled.
+Public endpoint that returns the registration status from site configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>RegistrationStatus</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: RegistrationStatus</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registration_enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersrequest_email_change">POST /api/v1/users/request_email_change/</h2>
+<p>Request email change with verification.
+Sends verification email to new address.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: EmailChangeRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>EmailChangeRequested</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: EmailChangeRequested</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersrequest_merge">POST /api/v1/users/request_merge/</h2>
+<p>Request to merge current account with another account.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AccountMergeRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary_user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>The account to keep (target account)</td>
+</tr>
+<tr>
+<td><code>duplicate_user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>The account to merge and remove (source account)</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Reason for the merge request</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>AccountMergeRequestStatusEnum</td>
+<td></td>
+<td>Current status of the merge request * <code>pending</code> - Pending * <code>approved</code> - Approved * <code>rejected</code> - Rejected * <code>completed</code> - Completed</td>
+</tr>
+<tr>
+<td><code>reviewed_by</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Admin who reviewed this request</td>
+</tr>
+<tr>
+<td><code>admin_notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Notes from admin review</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>MergeRequestSubmitted</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MergeRequestSubmitted</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>AccountMergeRequest</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersrequest_password_reset">POST /api/v1/users/request_password_reset/</h2>
+<p>Request password reset via email.
+Public endpoint for forgotten passwords.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PasswordResetRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersunlink_orcid">POST /api/v1/users/unlink_orcid/</h2>
+<p>Unlink ORCID account from user account.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersupdate_profile">POST /api/v1/users/update_profile/</h2>
+<p>Update user profile (name and email).
+Authenticated users can update their own profile.
+Requires current password for email changes.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: UserProfileUpdateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>current_password</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>UserMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>401</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: UserMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1usersid">GET /api/v1/users/{id}/</h2>
+<p>ViewSet for user management operations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this user.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>User</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: User</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+<tr>
+<td><code>date_joined</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_login</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_orcid</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if user has ORCID profile linked.</td>
+</tr>
+<tr>
+<td><code>orcid_id</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID ID if available.</td>
+</tr>
+<tr>
+<td><code>orcid_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID name if available.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1usersid">PUT /api/v1/users/{id}/</h2>
+<p>Disable default update - use custom actions instead.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this user.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: UserRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+<tr>
+<td><code>date_joined</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_login</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>User</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: User</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+<tr>
+<td><code>date_joined</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_login</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_orcid</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if user has ORCID profile linked.</td>
+</tr>
+<tr>
+<td><code>orcid_id</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID ID if available.</td>
+</tr>
+<tr>
+<td><code>orcid_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID name if available.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1usersid">PATCH /api/v1/users/{id}/</h2>
+<p>Disable default partial update - use custom actions instead.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this user.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedUserRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td></td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+<tr>
+<td><code>date_joined</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_login</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>User</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: User</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string (email)</td>
+<td></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>first_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_staff</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether the user can log into this admin site.</td>
+</tr>
+<tr>
+<td><code>is_superuser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates that this user has all permissions without explicitly assigning them.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</td>
+</tr>
+<tr>
+<td><code>date_joined</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_login</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_orcid</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if user has ORCID profile linked.</td>
+</tr>
+<tr>
+<td><code>orcid_id</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID ID if available.</td>
+</tr>
+<tr>
+<td><code>orcid_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get user's ORCID name if available.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1usersid">DELETE /api/v1/users/{id}/</h2>
+<p>Disable default delete - admin should use Django admin for user deletion.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this user.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1usersidreset_password">POST /api/v1/users/{id}/reset_password/</h2>
+<p>Admin-only endpoint to reset user password.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this user.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AdminPasswordResetBodyRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirm_password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>force_password_change</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

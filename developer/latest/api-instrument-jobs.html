@@ -1,0 +1,2958 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: instrument-jobs · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: instrument-jobs</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1instrument-jobs">GET /api/v1/instrument-jobs/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assigned</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>query</td>
+<td>one of <code>analysis</code>, <code>maintenance</code>, <code>other</code></td>
+<td></td>
+<td>* <code>maintenance</code> - Maintenance * <code>analysis</code> - Analysis * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>query</td>
+<td>one of <code>ip</code>, <code>other</code>, <code>wcl</code></td>
+<td></td>
+<td>* <code>wcl</code> - Whole Cell Lysate * <code>ip</code> - Immunoprecipitate * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>cancelled</code>, <code>completed</code>, <code>draft</code>, <code>in_progress</code>, <code>pending</code>, <code>submitted</code></td>
+<td></td>
+<td>* <code>draft</code> - Draft * <code>submitted</code> - Submitted * <code>pending</code> - Pending * <code>completed</code> - Completed * <code>in_progress</code> - In Progress * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedInstrumentJobList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedInstrumentJobList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrument-jobs">POST /api/v1/instrument-jobs/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: InstrumentJobRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>InstrumentJob</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InstrumentJob</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>project_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table_template_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this job.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_metadata</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit metadata for this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_staff_only_columns</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can edit the job's staff-only columns and its details after submission. Site staff can, and so do the people who run the job: its assigned staff or, with none assigned, the direct members of its lab group. A job without a metadata table has no columns to edit.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrument-jobsassigned_jobs">GET /api/v1/instrument-jobs/assigned_jobs/</h2>
+<p>Get jobs assigned to current user (for staff).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assigned</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>query</td>
+<td>one of <code>analysis</code>, <code>maintenance</code>, <code>other</code></td>
+<td></td>
+<td>* <code>maintenance</code> - Maintenance * <code>analysis</code> - Analysis * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>query</td>
+<td>one of <code>ip</code>, <code>other</code>, <code>wcl</code></td>
+<td></td>
+<td>* <code>wcl</code> - Whole Cell Lysate * <code>ip</code> - Immunoprecipitate * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>cancelled</code>, <code>completed</code>, <code>draft</code>, <code>in_progress</code>, <code>pending</code>, <code>submitted</code></td>
+<td></td>
+<td>* <code>draft</code> - Draft * <code>submitted</code> - Submitted * <code>pending</code> - Pending * <code>completed</code> - Completed * <code>in_progress</code> - In Progress * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedInstrumentJobList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedInstrumentJobList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrument-jobsautocomplete_fields">GET /api/v1/instrument-jobs/autocomplete_fields/</h2>
+<p>Get distinct field values from user's existing jobs for autocomplete.</p>
+<p>Returns unique, non-null values that the current user has used in their previous jobs.
+Includes: funders, cost_centers, search_engines (with their versions)</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>JobAutocomplete</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: JobAutocomplete</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>funders</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_centers</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engines</code></td>
+<td>object</td>
+<td>yes</td>
+<td>Versions used, by search engine</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrument-jobsmy_jobs">GET /api/v1/instrument-jobs/my_jobs/</h2>
+<p>Get current user's jobs.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assigned</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>query</td>
+<td>one of <code>analysis</code>, <code>maintenance</code>, <code>other</code></td>
+<td></td>
+<td>* <code>maintenance</code> - Maintenance * <code>analysis</code> - Analysis * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>query</td>
+<td>one of <code>ip</code>, <code>other</code>, <code>wcl</code></td>
+<td></td>
+<td>* <code>wcl</code> - Whole Cell Lysate * <code>ip</code> - Immunoprecipitate * <code>other</code> - Other</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>cancelled</code>, <code>completed</code>, <code>draft</code>, <code>in_progress</code>, <code>pending</code>, <code>submitted</code></td>
+<td></td>
+<td>* <code>draft</code> - Draft * <code>submitted</code> - Submitted * <code>pending</code> - Pending * <code>completed</code> - Completed * <code>in_progress</code> - In Progress * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedInstrumentJobList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedInstrumentJobList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrument-jobsproject_column_values">GET /api/v1/instrument-jobs/project_column_values/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_name</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ColumnValues</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ColumnValues</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>values</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1instrument-jobsid">GET /api/v1/instrument-jobs/{id}/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>InstrumentJobDetail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InstrumentJobDetail</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>project_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table_template_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this job.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_metadata</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit metadata for this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_staff_only_columns</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can edit the job's staff-only columns and its details after submission. Site staff can, and so do the people who run the job: its assigned staff or, with none assigned, the direct members of its lab group. A job without a metadata table has no columns to edit.</td>
+</tr>
+<tr>
+<td><code>user_details</code></td>
+<td>UserBasic</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_details</code></td>
+<td>Instrument</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>staff_details</code></td>
+<td>array of UserBasic</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1instrument-jobsid">PUT /api/v1/instrument-jobs/{id}/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: InstrumentJobRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>InstrumentJob</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InstrumentJob</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>project_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table_template_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this job.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_metadata</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit metadata for this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_staff_only_columns</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can edit the job's staff-only columns and its details after submission. Site staff can, and so do the people who run the job: its assigned staff or, with none assigned, the direct members of its lab group. A job without a metadata table has no columns to edit.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1instrument-jobsid">PATCH /api/v1/instrument-jobs/{id}/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedInstrumentJobRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>InstrumentJob</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InstrumentJob</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>instrument_usage</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group responsible for processing this job</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Project this instrument job is associated with</td>
+</tr>
+<tr>
+<td><code>project_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_type</code></td>
+<td>JobTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>job_name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>InstrumentJobStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_number</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type</code></td>
+<td>SampleTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>injection_volume</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>injection_unit</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_engine_version</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_details</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>staff_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_template</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Template selected for creating metadata table for this job</td>
+</tr>
+<tr>
+<td><code>metadata_table_template_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table containing job-specific data</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>stored_reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>instrument_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument started for this job</td>
+</tr>
+<tr>
+<td><code>instrument_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When instrument finished for this job</td>
+</tr>
+<tr>
+<td><code>personnel_start_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel started working on this job</td>
+</tr>
+<tr>
+<td><code>personnel_end_time</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td>When personnel finished working on this job</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>completed_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this job.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_metadata</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit metadata for this job.</td>
+</tr>
+<tr>
+<td><code>can_edit_staff_only_columns</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether the requesting user can edit the job's staff-only columns and its details after submission. Site staff can, and so do the people who run the job: its assigned staff or, with none assigned, the direct members of its lab group. A job without a metadata table has no columns to edit.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1instrument-jobsid">DELETE /api/v1/instrument-jobs/{id}/</h2>
+<p>ViewSet for InstrumentJob model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrument-jobsidcancel">POST /api/v1/instrument-jobs/{id}/cancel/</h2>
+<p>Cancel a job.
+Can be done by job owner, assigned staff, or lab_group members.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>JobChanged</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Detail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: JobChanged</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrument-jobsidcomplete">POST /api/v1/instrument-jobs/{id}/complete/</h2>
+<p>Mark a job as completed.
+Can be done by job owner, assigned staff, or lab_group members.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>JobChanged</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Detail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: JobChanged</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrument-jobsidcreate_metadata_from_template">POST /api/v1/instrument-jobs/{id}/create_metadata_from_template/</h2>
+<p>Create a metadata table for this job from an existing template.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: JobMetadataFromTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sample_count</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group_id</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>JobMetadataCreated</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: JobMetadataCreated</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>MetadataTable</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1instrument-jobsidsubmit">POST /api/v1/instrument-jobs/{id}/submit/</h2>
+<p>Submit a job for processing.
+Only job owner can submit draft jobs.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this instrument job.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>JobChanged</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Detail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: JobChanged</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>InstrumentJob</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

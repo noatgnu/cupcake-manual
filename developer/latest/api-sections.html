@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: sections · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: sections</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1sections">GET /api/v1/sections/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolSectionList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolSectionList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolSection</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sections">POST /api/v1/sections/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ProtocolSectionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>ProtocolSection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolSection</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_in_order</code></td>
+<td>array of OrderedStepSummary</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>first_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sectionsid">GET /api/v1/sections/{id}/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolSection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolSection</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_in_order</code></td>
+<td>array of OrderedStepSummary</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>first_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1sectionsid">PUT /api/v1/sections/{id}/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ProtocolSectionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolSection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolSection</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_in_order</code></td>
+<td>array of OrderedStepSummary</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>first_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1sectionsid">PATCH /api/v1/sections/{id}/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedProtocolSectionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ProtocolSection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ProtocolSection</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_description</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section_duration</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Position of section in protocol for efficient ordering</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>steps_in_order</code></td>
+<td>array of OrderedStepSummary</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>first_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_step</code></td>
+<td>StepSummary, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1sectionsid">DELETE /api/v1/sections/{id}/</h2>
+<p>ViewSet for managing protocol sections.</p>
+<p>Preserves original linked-list navigation methods.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sectionsidfirst_step">GET /api/v1/sections/{id}/first_step/</h2>
+<p>Get the first step in this section.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>StepOrNone</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StepOrNone</p>
+<h2 id="get-apiv1sectionsidlast_step">GET /api/v1/sections/{id}/last_step/</h2>
+<p>Get the last step in this section.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>StepOrNone</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StepOrNone</p>
+<h2 id="post-apiv1sectionsidmove_to_order">POST /api/v1/sections/{id}/move_to_order/</h2>
+<p>Move this section to a specific order position efficiently.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: OrderRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SectionMoved</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SectionMoved</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>ProtocolSection</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sectionsidreorder_steps">POST /api/v1/sections/{id}/reorder_steps/</h2>
+<p>Reorder all steps in this section based on their order attributes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sectionsidsteps_by_order">GET /api/v1/sections/{id}/steps_by_order/</h2>
+<p>Get steps efficiently ordered by order attribute (optimized method).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolStepList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolStepList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sectionsidsteps_in_order">GET /api/v1/sections/{id}/steps_in_order/</h2>
+<p>Get steps in order using original linked-list traversal.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this protocol section.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedProtocolStepList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedProtocolStepList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ProtocolStep</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

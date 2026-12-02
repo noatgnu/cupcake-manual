@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: annotation-folders · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: annotation-folders</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1annotation-folders">GET /api/v1/annotation-folders/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationFolderList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationFolderList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1annotation-folders">POST /api/v1/annotation-folders/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationFolderRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>AnnotationFolder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationFolder</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Get the full hierarchical path.</td>
+</tr>
+<tr>
+<td><code>child_folders_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of child folders.</td>
+</tr>
+<tr>
+<td><code>annotations_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of annotations in this folder.</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this folder.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this folder.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this folder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotation-foldersid">GET /api/v1/annotation-folders/{id}/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>AnnotationFolder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationFolder</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Get the full hierarchical path.</td>
+</tr>
+<tr>
+<td><code>child_folders_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of child folders.</td>
+</tr>
+<tr>
+<td><code>annotations_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of annotations in this folder.</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this folder.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this folder.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this folder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1annotation-foldersid">PUT /api/v1/annotation-folders/{id}/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationFolderRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>AnnotationFolder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationFolder</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Get the full hierarchical path.</td>
+</tr>
+<tr>
+<td><code>child_folders_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of child folders.</td>
+</tr>
+<tr>
+<td><code>annotations_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of annotations in this folder.</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this folder.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this folder.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this folder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1annotation-foldersid">PATCH /api/v1/annotation-folders/{id}/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedAnnotationFolderRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>AnnotationFolder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationFolder</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Get the full hierarchical path.</td>
+</tr>
+<tr>
+<td><code>child_folders_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of child folders.</td>
+</tr>
+<tr>
+<td><code>annotations_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of annotations in this folder.</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this folder.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this folder.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this folder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1annotation-foldersid">DELETE /api/v1/annotation-folders/{id}/</h2>
+<p>ViewSet for annotation folder management with hierarchical organization.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,2390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: lab-groups · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: lab-groups</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1lab-group-invitationsmy_pending_invitations">GET /api/v1/lab-group-invitations/my_pending_invitations/</h2>
+<p>Get current user's pending invitations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invited_email</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>accepted</code>, <code>cancelled</code>, <code>expired</code>, <code>pending</code>, <code>rejected</code></td>
+<td></td>
+<td>Current status of the invitation * <code>pending</code> - Pending * <code>accepted</code> - Accepted * <code>rejected</code> - Rejected * <code>expired</code> - Expired * <code>cancelled</code> - Cancelled</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of LabGroupInvitation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of LabGroupInvitation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Lab group the invitation is for</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>inviter</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>User who sent the invitation</td>
+</tr>
+<tr>
+<td><code>inviter_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Return the inviter's display name.</td>
+</tr>
+<tr>
+<td><code>invited_user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who was invited (if registered)</td>
+</tr>
+<tr>
+<td><code>invited_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td>Email address of the invited person</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>LabGroupInvitationStatusEnum</td>
+<td></td>
+<td>Current status of the invitation * <code>pending</code> - Pending * <code>accepted</code> - Accepted * <code>rejected</code> - Rejected * <code>expired</code> - Expired * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Optional message from the inviter</td>
+</tr>
+<tr>
+<td><code>invitation_token</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Unique token for invitation acceptance</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When this invitation expires</td>
+</tr>
+<tr>
+<td><code>responded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When the invitation was responded to</td>
+</tr>
+<tr>
+<td><code>can_accept</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if this invitation can be accepted.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-group-invitationsidaccept_invitation">POST /api/v1/lab-group-invitations/{id}/accept_invitation/</h2>
+<p>Accept a lab group invitation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group invitation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>InvitationAccepted</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: InvitationAccepted</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>LabGroupReference</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-group-invitationsidcancel_invitation">POST /api/v1/lab-group-invitations/{id}/cancel_invitation/</h2>
+<p>Cancel a lab group invitation (for group admins).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group invitation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-group-invitationsidreject_invitation">POST /api/v1/lab-group-invitations/{id}/reject_invitation/</h2>
+<p>Reject a lab group invitation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group invitation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groups">GET /api/v1/lab-groups/</h2>
+<p>ViewSet for lab group management.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parent_group__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedLabGroupList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedLabGroupList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of LabGroup</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-groups">POST /api/v1/lab-groups/</h2>
+<p>ViewSet for lab group management.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: LabGroupRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>LabGroup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroup</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>parent_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>array of LabGroupReference</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who created this lab group</td>
+</tr>
+<tr>
+<td><code>creator_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Return the creator's display name.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+<tr>
+<td><code>member_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of members in this lab group.</td>
+</tr>
+<tr>
+<td><code>sub_groups_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of direct sub groups.</td>
+</tr>
+<tr>
+<td><code>is_creator</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is the creator.</td>
+</tr>
+<tr>
+<td><code>is_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is a member.</td>
+</tr>
+<tr>
+<td><code>can_invite</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can invite others.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can manage this group.</td>
+</tr>
+<tr>
+<td><code>can_process_jobs</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can process instrument jobs.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groupsmy_groups">GET /api/v1/lab-groups/my_groups/</h2>
+<p>Get lab groups the current user is a member of or has created.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parent_group__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedLabGroupList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedLabGroupList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of LabGroup</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groupsid">GET /api/v1/lab-groups/{id}/</h2>
+<p>ViewSet for lab group management.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>LabGroup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroup</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>parent_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>array of LabGroupReference</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who created this lab group</td>
+</tr>
+<tr>
+<td><code>creator_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Return the creator's display name.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+<tr>
+<td><code>member_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of members in this lab group.</td>
+</tr>
+<tr>
+<td><code>sub_groups_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of direct sub groups.</td>
+</tr>
+<tr>
+<td><code>is_creator</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is the creator.</td>
+</tr>
+<tr>
+<td><code>is_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is a member.</td>
+</tr>
+<tr>
+<td><code>can_invite</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can invite others.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can manage this group.</td>
+</tr>
+<tr>
+<td><code>can_process_jobs</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can process instrument jobs.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1lab-groupsid">PUT /api/v1/lab-groups/{id}/</h2>
+<p>ViewSet for lab group management.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: LabGroupRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>LabGroup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroup</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>parent_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>array of LabGroupReference</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who created this lab group</td>
+</tr>
+<tr>
+<td><code>creator_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Return the creator's display name.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+<tr>
+<td><code>member_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of members in this lab group.</td>
+</tr>
+<tr>
+<td><code>sub_groups_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of direct sub groups.</td>
+</tr>
+<tr>
+<td><code>is_creator</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is the creator.</td>
+</tr>
+<tr>
+<td><code>is_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is a member.</td>
+</tr>
+<tr>
+<td><code>can_invite</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can invite others.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can manage this group.</td>
+</tr>
+<tr>
+<td><code>can_process_jobs</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can process instrument jobs.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1lab-groupsid">PATCH /api/v1/lab-groups/{id}/</h2>
+<p>ViewSet for lab group management.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedLabGroupRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>LabGroup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroup</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the lab group</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the lab group</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent lab group in the hierarchy</td>
+</tr>
+<tr>
+<td><code>parent_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>array of LabGroupReference</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who created this lab group</td>
+</tr>
+<tr>
+<td><code>creator_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Return the creator's display name.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this lab group is active</td>
+</tr>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether members can invite other users to this lab group</td>
+</tr>
+<tr>
+<td><code>allow_process_jobs</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether new members automatically get can_process_jobs permission</td>
+</tr>
+<tr>
+<td><code>member_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of members in this lab group.</td>
+</tr>
+<tr>
+<td><code>sub_groups_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Return the number of direct sub groups.</td>
+</tr>
+<tr>
+<td><code>is_creator</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is the creator.</td>
+</tr>
+<tr>
+<td><code>is_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user is a member.</td>
+</tr>
+<tr>
+<td><code>can_invite</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can invite others.</td>
+</tr>
+<tr>
+<td><code>can_manage</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can manage this group.</td>
+</tr>
+<tr>
+<td><code>can_process_jobs</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can process instrument jobs.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1lab-groupsid">DELETE /api/v1/lab-groups/{id}/</h2>
+<p>ViewSet for lab group management.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-groupsidadd_member">POST /api/v1/lab-groups/{id}/add_member/</h2>
+<p>Add a user to this lab group straight away, without an invitation (staff only).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AddMemberRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groupsidcheck_membership">GET /api/v1/lab-groups/{id}/check_membership/</h2>
+<p>Check if a user is a member of this lab group.</p>
+<p>Query Parameters:
+    - user_id: User ID to check (optional, defaults to current user)</p>
+<p>Returns:
+    - is_member: Boolean indicating membership status
+    - is_direct_member: Boolean indicating direct membership (not through subgroup)
+    - user_id: ID of the checked user</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>User to check; the current user when omitted</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>LabGroupMembership</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroupMembership</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_direct_member</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_username</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groupsidinvitations">GET /api/v1/lab-groups/{id}/invitations/</h2>
+<p>Get invitations for this lab group.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parent_group__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of LabGroupInvitation</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of LabGroupInvitation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Lab group the invitation is for</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>inviter</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>User who sent the invitation</td>
+</tr>
+<tr>
+<td><code>inviter_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Return the inviter's display name.</td>
+</tr>
+<tr>
+<td><code>invited_user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who was invited (if registered)</td>
+</tr>
+<tr>
+<td><code>invited_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td>Email address of the invited person</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>LabGroupInvitationStatusEnum</td>
+<td></td>
+<td>Current status of the invitation * <code>pending</code> - Pending * <code>accepted</code> - Accepted * <code>rejected</code> - Rejected * <code>expired</code> - Expired * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Optional message from the inviter</td>
+</tr>
+<tr>
+<td><code>invitation_token</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Unique token for invitation acceptance</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When this invitation expires</td>
+</tr>
+<tr>
+<td><code>responded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When the invitation was responded to</td>
+</tr>
+<tr>
+<td><code>can_accept</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if this invitation can be accepted.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-groupsidinvite_user">POST /api/v1/lab-groups/{id}/invite_user/</h2>
+<p>Invite a user to join this lab group.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: LabGroupInviteRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invited_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>LabGroupInvitation</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: LabGroupInvitation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Lab group the invitation is for</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>inviter</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>User who sent the invitation</td>
+</tr>
+<tr>
+<td><code>inviter_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Return the inviter's display name.</td>
+</tr>
+<tr>
+<td><code>invited_user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who was invited (if registered)</td>
+</tr>
+<tr>
+<td><code>invited_email</code></td>
+<td>string (email)</td>
+<td>yes</td>
+<td>Email address of the invited person</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>LabGroupInvitationStatusEnum</td>
+<td></td>
+<td>Current status of the invitation * <code>pending</code> - Pending * <code>accepted</code> - Accepted * <code>rejected</code> - Rejected * <code>expired</code> - Expired * <code>cancelled</code> - Cancelled</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Optional message from the inviter</td>
+</tr>
+<tr>
+<td><code>invitation_token</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Unique token for invitation acceptance</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>When this invitation expires</td>
+</tr>
+<tr>
+<td><code>responded_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When the invitation was responded to</td>
+</tr>
+<tr>
+<td><code>can_accept</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if this invitation can be accepted.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-groupsidleave">POST /api/v1/lab-groups/{id}/leave/</h2>
+<p>Leave this lab group.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1lab-groupsidmembers">GET /api/v1/lab-groups/{id}/members/</h2>
+<p>Get members of this lab group.</p>
+<p>Query Parameters:
+    - direct_only: 'true' to get only direct members, default is 'false' (includes sub-group members)
+    - limit, offset: Pagination</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allow_member_invites</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>direct_only</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td>Only direct members, without sub-group members</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>parent_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>parent_group__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedUserList</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedUserList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of User</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1lab-groupsidremove_member">POST /api/v1/lab-groups/{id}/remove_member/</h2>
+<p>Remove a member from this lab group (admin/manager only).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this lab group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: RemoveMemberRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

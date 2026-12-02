@@ -1,0 +1,2456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: annotations · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: annotations</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1annotation-foldersroot_folders">GET /api/v1/annotation-folders/root_folders/</h2>
+<p>Get top-level folders (no parent folder).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationFolderList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationFolderList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotation-foldersidchildren">GET /api/v1/annotation-folders/{id}/children/</h2>
+<p>Get child folders and annotations for this folder.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>FolderContents</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: FolderContents</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folders</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>annotations</code></td>
+<td>array of Annotation</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1annotation-foldersidcreate_child_folder">POST /api/v1/annotation-folders/{id}/create_child_folder/</h2>
+<p>Create a child folder within this folder.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation folder.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationFolderRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>AnnotationFolder</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: AnnotationFolder</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>folder_name</code></td>
+<td>string</td>
+<td></td>
+<td>Name of the folder</td>
+</tr>
+<tr>
+<td><code>parent_folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Parent folder for hierarchical organization</td>
+</tr>
+<tr>
+<td><code>is_shared_document_folder</code></td>
+<td>boolean</td>
+<td></td>
+<td>Indicates if this folder is specifically for shared documents</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>full_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Get the full hierarchical path.</td>
+</tr>
+<tr>
+<td><code>child_folders_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of child folders.</td>
+</tr>
+<tr>
+<td><code>annotations_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get count of annotations in this folder.</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this folder.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this folder.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this folder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotations">GET /api/v1/annotations/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation_type</code></td>
+<td>query</td>
+<td>one of <code>alignment</code>, <code>audio</code>, <code>booking</code>, <code>calculator</code>, <code>checklist</code>, <code>counter</code>, <code>file</code>, <code>image</code>, <code>mcalculator</code>, <code>metadata</code>, <code>other</code>, <code>randomization</code>, <code>sketch</code>, <code>table</code>, <code>text</code>, <code>video</code></td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Annotation</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1annotations">POST /api/v1/annotations/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (binary), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>auto_transcribe</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to automatically transcribe audio/video files. Set to false if providing own transcription.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>Annotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Annotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL if file exists. Returns a time-limited signed URL that can be used to download the file. Only generates URLs for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Get file size if file exists. Only returns size for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>folder_path</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get folder path if folder exists.</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this annotation.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this annotation.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this annotation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotationsby_folder">GET /api/v1/annotations/by_folder/</h2>
+<p>Get annotations in a specific folder.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation_type</code></td>
+<td>query</td>
+<td>one of <code>alignment</code>, <code>audio</code>, <code>booking</code>, <code>calculator</code>, <code>checklist</code>, <code>counter</code>, <code>file</code>, <code>image</code>, <code>mcalculator</code>, <code>metadata</code>, <code>other</code>, <code>randomization</code>, <code>sketch</code>, <code>table</code>, <code>text</code>, <code>video</code></td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>folder_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td>Folder to list</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationList</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Annotation</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotationsby_type">GET /api/v1/annotations/by_type/</h2>
+<p>Get annotations by type (image, video, audio, file, etc.).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation_type</code></td>
+<td>query</td>
+<td>one of <code>alignment</code>, <code>audio</code>, <code>booking</code>, <code>calculator</code>, <code>checklist</code>, <code>counter</code>, <code>file</code>, <code>image</code>, <code>mcalculator</code>, <code>metadata</code>, <code>other</code>, <code>randomization</code>, <code>sketch</code>, <code>table</code>, <code>text</code>, <code>video</code></td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Annotation type, for example file or text</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationList</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Annotation</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1annotationscreate_with_file">POST /api/v1/annotations/create_with_file/</h2>
+<p>Create annotation with file upload (for regular form uploads, not chunked).</p>
+<p><strong>Request</strong></p>
+<p><code>multipart/form-data</code>: AnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (binary), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>auto_transcribe</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to automatically transcribe audio/video files. Set to false if providing own transcription.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>Annotation</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Annotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL if file exists. Returns a time-limited signed URL that can be used to download the file. Only generates URLs for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Get file size if file exists. Only returns size for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>folder_path</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get folder path if folder exists.</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this annotation.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this annotation.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this annotation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotationsid">GET /api/v1/annotations/{id}/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Annotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Annotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL if file exists. Returns a time-limited signed URL that can be used to download the file. Only generates URLs for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Get file size if file exists. Only returns size for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>folder_path</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get folder path if folder exists.</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this annotation.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this annotation.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this annotation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1annotationsid">PUT /api/v1/annotations/{id}/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: AnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (binary), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>auto_transcribe</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to automatically transcribe audio/video files. Set to false if providing own transcription.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Annotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Annotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL if file exists. Returns a time-limited signed URL that can be used to download the file. Only generates URLs for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Get file size if file exists. Only returns size for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>folder_path</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get folder path if folder exists.</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this annotation.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this annotation.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this annotation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1annotationsid">PATCH /api/v1/annotations/{id}/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedAnnotationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (binary), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>auto_transcribe</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether to automatically transcribe audio/video files. Set to false if providing own transcription.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Annotation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Annotation</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>string</td>
+<td></td>
+<td>Text content or description of the annotation</td>
+</tr>
+<tr>
+<td><code>annotation_type</code></td>
+<td>AnnotationTypeEnum</td>
+<td></td>
+<td>Type of annotation content * <code>text</code> - Text * <code>file</code> - File * <code>image</code> - Image * <code>video</code> - Video * <code>audio</code> - Audio * <code>sketch</code> - Sketch * <code>other</code> - Other * <code>checklist</code> - Checklist * <code>counter</code> - Counter * <code>table</code> - Table * <code>alignment</code> - Alignment * <code>calculator</code> - Calculator * <code>mcalculator</code> - Molarity Calculator * <code>randomization</code> - Randomization * <code>metadata</code> - Metadata * <code>booking</code> - Booking</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td>Optional file attachment</td>
+</tr>
+<tr>
+<td><code>file_url</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get signed download URL if file exists. Returns a time-limited signed URL that can be used to download the file. Only generates URLs for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>file_size</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Get file size if file exists. Only returns size for annotation types that support file uploads.</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Folder containing this annotation</td>
+</tr>
+<tr>
+<td><code>folder_path</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get folder path if folder exists.</td>
+</tr>
+<tr>
+<td><code>transcribed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether audio/video has been transcribed</td>
+</tr>
+<tr>
+<td><code>transcription</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Text transcription of audio/video content</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Language code of the content</td>
+</tr>
+<tr>
+<td><code>translation</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Translation of the content</td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this annotation is marked as deleted/scratched</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get owner display name.</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>resource_type</code></td>
+<td>ResourceTypeEnum</td>
+<td>yes</td>
+<td>Type of resource * <code>metadata_table</code> - Metadata Table * <code>metadata_table_template</code> - Metadata Table Template * <code>metadata_column_template</code> - Metadata Column Template * <code>file</code> - File * <code>dataset</code> - Dataset * <code>schema</code> - Schema</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this annotation.</td>
+</tr>
+<tr>
+<td><code>can_view</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can view this annotation.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this annotation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1annotationsid">DELETE /api/v1/annotations/{id}/</h2>
+<p>ViewSet for annotation management with file upload support.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1annotationsiddownload">GET /api/v1/annotations/{id}/download/</h2>
+<p>Download annotation file with signed token verification.</p>
+<p>No authentication required - token contains all necessary validation.</p>
+<p>Security: Checks both annotation-level AND parent resource permissions
+(Instrument, StoredReagent, Session, etc.) via Annotation.can_view().</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Signed download token from file_url</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string (binary)</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>string</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>string</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>string</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/octet-stream</code>: string (binary)</p>
+<h2 id="post-apiv1annotationsidtoggle_scratch">POST /api/v1/annotations/{id}/toggle_scratch/</h2>
+<p>Toggle scratch status (soft delete) for annotation.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ScratchToggled</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ScratchToggled</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scratched</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

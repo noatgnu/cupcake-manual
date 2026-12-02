@@ -43,7 +43,364 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>API reference</h1>
-<article class="manual"><p>This build of the manual had no OpenAPI schema. The backend serves it at <code>/api/schema/</code> to signed-in users, and each backend release attaches it as <code>openapi.yaml</code>.</p></article>
+<article class="manual"><p>REST API of the CUPCAKE backend, including the metadata, instrument, protocol, billing and communication modules that are enabled on this installation. Generated from the OpenAPI schema of the release, version 1; the backend serves the same schema at <code>/api/schema/</code> to signed-in users.</p>
+<table>
+<thead>
+<tr>
+<th>Sign-in</th>
+<th>Kind</th>
+<th>Sent as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cookieAuth</code></td>
+<td>apiKey</td>
+<td>sessionid</td>
+</tr>
+<tr>
+<td><code>deviceToken</code></td>
+<td>apiKey</td>
+<td>Authorization</td>
+</tr>
+<tr>
+<td><code>jwtAuth</code></td>
+<td>http bearer</td>
+<td>JWT</td>
+</tr>
+<tr>
+<td><code>pluginToken</code></td>
+<td>apiKey</td>
+<td>Plugin-Token</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./api-annotation-chunked-upload.html">annotation-chunked-upload</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-annotation-folders.html">annotation-folders</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-annotations.html">annotations</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="./api-appliance.html">appliance</a></td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="./api-async-export.html">async-export</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="./api-async-import.html">async-import</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="./api-async-tasks.html">async-tasks</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-async-validation.html">async-validation</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="./api-auth.html">auth</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td><a href="./api-billable-item-types.html">billable-item-types</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-billing-records.html">billing-records</a></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="./api-blocks.html">blocks</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="./api-chunked-upload.html">chunked-upload</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-column-templates.html">column-templates</a></td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="./api-deletions.html">deletions</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="./api-device-tokens.html">device-tokens</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-devices.html">devices</a></td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="./api-excel-launch.html">excel-launch</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="./api-external-contact-details.html">external-contact-details</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-external-contacts.html">external-contacts</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-favourite-options.html">favourite-options</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-annotations.html">instrument-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-job-annotations.html">instrument-job-annotations</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-jobs.html">instrument-jobs</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-permissions.html">instrument-permissions</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-usage.html">instrument-usage</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-usage-job-annotations.html">instrument-usage-job-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-usage-session-annotations.html">instrument-usage-session-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instrument-usage-step-annotations.html">instrument-usage-step-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-instruments.html">instruments</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="./api-lab-group-invitations.html">lab-group-invitations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-lab-group-permissions.html">lab-group-permissions</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-lab-groups.html">lab-groups</a></td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="./api-maintenance-log-annotations.html">maintenance-log-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-maintenance-logs.html">maintenance-logs</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-messages.html">messages</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="./api-metadata-columns.html">metadata-columns</a></td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="./api-metadata-management.html">metadata-management</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td><a href="./api-metadata-table-templates.html">metadata-table-templates</a></td>
+<td>25</td>
+</tr>
+<tr>
+<td><a href="./api-metadata-tables.html">metadata-tables</a></td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="./api-notifications.html">notifications</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="./api-ontology.html">ontology</a></td>
+<td>39</td>
+</tr>
+<tr>
+<td><a href="./api-participants.html">participants</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="./api-plugins.html">plugins</a></td>
+<td>19</td>
+</tr>
+<tr>
+<td><a href="./api-projects.html">projects</a></td>
+<td>9</td>
+</tr>
+<tr>
+<td><a href="./api-protocol-reagents.html">protocol-reagents</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-protocols.html">protocols</a></td>
+<td>17</td>
+</tr>
+<tr>
+<td><a href="./api-protocols-io.html">protocols-io</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="./api-ratings.html">ratings</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="./api-reagent-actions.html">reagent-actions</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-reagent-subscriptions.html">reagent-subscriptions</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-reagents.html">reagents</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-remote-hosts.html">remote-hosts</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-resource-permissions.html">resource-permissions</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-sample-pools.html">sample-pools</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-schemas.html">schemas</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td><a href="./api-sdrf-defaults.html">sdrf-defaults</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="./api-sections.html">sections</a></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="./api-service-prices.html">service-prices</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="./api-service-tiers.html">service-tiers</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="./api-session-annotation-folders.html">session-annotation-folders</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-session-annotations.html">session-annotations</a></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="./api-sessions.html">sessions</a></td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="./api-site-config.html">site-config</a></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="./api-step-annotations.html">step-annotations</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-step-reagents.html">step-reagents</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="./api-step-variations.html">step-variations</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="./api-steps.html">steps</a></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="./api-storage-objects.html">storage-objects</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-stored-reagent-annotations.html">stored-reagent-annotations</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-stored-reagents.html">stored-reagents</a></td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="./api-support-information.html">support-information</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-template-shares.html">template-shares</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="./api-threads.html">threads</a></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="./api-time-keepers.html">time-keepers</a></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="./api-upload.html">upload</a></td>
+<td>42</td>
+</tr>
+<tr>
+<td><a href="./api-users.html">users</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="./api-vocabularies.html">vocabularies</a></td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="./api-webrtc-sessions.html">webrtc-sessions</a></td>
+<td>7</td>
+</tr>
+</tbody>
+</table></article>
 </div>
     </main>
   </div>

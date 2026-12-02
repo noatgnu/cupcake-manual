@@ -1,0 +1,2717 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: stored-reagents · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: stored-reagents</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1stored-reagents">GET /api/v1/stored-reagents/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expiration_date</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedStoredReagentList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedStoredReagentList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of StoredReagent</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1stored-reagents">POST /api/v1/stored-reagents/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: StoredReagentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>StoredReagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StoredReagent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent_unit</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>current_quantity</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td>Calculate current quantity by summing initial quantity + reagent actions. Action types: - 'add': positive quantity change (+) - 'reserve': negative quantity change (-)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1stored-reagentslow_stock">GET /api/v1/stored-reagents/low_stock/</h2>
+<p>Get stored reagents with low stock based on individual threshold.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expiration_date</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of StoredReagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of StoredReagent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent_unit</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>current_quantity</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td>Calculate current quantity by summing initial quantity + reagent actions. Action types: - 'add': positive quantity change (+) - 'reserve': negative quantity change (-)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1stored-reagentsid">GET /api/v1/stored-reagents/{id}/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>StoredReagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StoredReagent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent_unit</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>current_quantity</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td>Calculate current quantity by summing initial quantity + reagent actions. Action types: - 'add': positive quantity change (+) - 'reserve': negative quantity change (-)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1stored-reagentsid">PUT /api/v1/stored-reagents/{id}/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: StoredReagentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>StoredReagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StoredReagent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent_unit</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>current_quantity</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td>Calculate current quantity by summing initial quantity + reagent actions. Action types: - 'add': positive quantity change (+) - 'reserve': negative quantity change (-)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1stored-reagentsid">PATCH /api/v1/stored-reagents/{id}/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedStoredReagentRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>StoredReagent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: StoredReagent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>reagent_unit</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>storage_object</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_object_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>number (double)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>string (decimal), or null</td>
+<td></td>
+<td>Molecular weight in g/mol</td>
+</tr>
+<tr>
+<td><code>current_quantity</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td>Calculate current quantity by summing initial quantity + reagent actions. Action types: - 'add': positive quantity change (+) - 'reserve': negative quantity change (-)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>png_base64</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_users</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_lab_groups</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>access_all</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date</code></td>
+<td>string (date), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_stock_threshold</code></td>
+<td>number (double), or null</td>
+<td></td>
+<td>Threshold quantity for low stock notifications</td>
+</tr>
+<tr>
+<td><code>notify_on_low_stock</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_notification_sent</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata_table</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Metadata table storing reagent specifications and properties</td>
+</tr>
+<tr>
+<td><code>metadata_table_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1stored-reagentsid">DELETE /api/v1/stored-reagents/{id}/</h2>
+<p>ViewSet for StoredReagent model.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1stored-reagentsidadd_metadata_column">POST /api/v1/stored-reagents/{id}/add_metadata_column/</h2>
+<p>Add a column to the stored reagent's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataColumnFieldsRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mandatory</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>MetadataColumnAdded</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnAdded</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column</code></td>
+<td>MetadataColumn</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1stored-reagentsidfolders">GET /api/v1/stored-reagents/{id}/folders/</h2>
+<p>Get annotation folders for this stored reagent.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expiration_date</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__gte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lt</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiration_date__lte</code></td>
+<td>query</td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>molecular_weight</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__gte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__isnull</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lt</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>molecular_weight__lte</code></td>
+<td>query</td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__gte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lt</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity__lte</code></td>
+<td>query</td>
+<td>number (float)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reagent</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationFolderList</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationFolderList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1stored-reagentsidmetadata">GET /api/v1/stored-reagents/{id}/metadata/</h2>
+<p>Get metadata table details for this stored reagent.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataTable</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataTable</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Name of the metadata table</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the metadata table</td>
+</tr>
+<tr>
+<td><code>sample_count</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td>Number of samples in this table</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td></td>
+<td>Version of the metadata table</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>is_locked</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is locked for editing</td>
+</tr>
+<tr>
+<td><code>is_published</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this table is published/finalized</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>array of MetadataColumn</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_pools</code></td>
+<td>array of SamplePool</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>column_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>sample_range</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this table.</td>
+</tr>
+<tr>
+<td><code>source_app</code></td>
+<td>string</td>
+<td></td>
+<td>Django app that created this metadata table</td>
+</tr>
+<tr>
+<td><code>share_token</code></td>
+<td>string (uuid), or null</td>
+<td>yes</td>
+<td>Token for unauthenticated read-only access to this table</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1stored-reagentsidremove_metadata_columncolumn_id">DELETE /api/v1/stored-reagents/{id}/remove_metadata_column/{column_id}/</h2>
+<p>Remove a column from the stored reagent's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1stored-reagentsidsend_test_notification">POST /api/v1/stored-reagents/{id}/send_test_notification/</h2>
+<p>Send a test notification for this stored reagent.
+Only accessible by staff or admin users.</p>
+<p>Request body should contain:
+- notification_type: One of 'low_stock', 'expired', 'expiring_soon'
+- recipient_id: Optional user ID to send to (defaults to current user)</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ReagentTestNotificationRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notification_type</code></td>
+<td>ReagentAlertTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>recipient_id</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>TestNotificationSent</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: TestNotificationSent</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_type</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1stored-reagentsidupdate_metadata_value">PATCH /api/v1/stored-reagents/{id}/update_metadata_value/</h2>
+<p>Update default values in the stored reagent's metadata table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this stored reagent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedMetadataValueUpdateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column_id</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataValueUpdated</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataValueUpdated</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_value</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

@@ -1,0 +1,2336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: sessions · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: sessions</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1sessions">GET /api/v1/sessions/</h2>
+<p>List sessions; asking for a public session by its unique id unlocks it for the user.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>projects</code></td>
+<td>query</td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>query</td>
+<td>string (uuid)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedSessionList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedSessionList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of Session</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sessions">POST /api/v1/sessions/</h2>
+<p>ViewSet for managing experimental sessions.</p>
+<p>Preserves original session management and import tracking functionality.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: SessionCreateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>SessionCreate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionCreate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsimported_sessions">GET /api/v1/sessions/imported_sessions/</h2>
+<p>Get imported sessions using original is_imported property.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of Session</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of Session</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get number of protocols in session.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get session duration in seconds.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if session is currently running.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>ExperimentSessionStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>import_info</code></td>
+<td>SessionImportInfo</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsrunning_sessions">GET /api/v1/sessions/running_sessions/</h2>
+<p>Get currently running sessions.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of Session</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of Session</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get number of protocols in session.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get session duration in seconds.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if session is currently running.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>ExperimentSessionStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>import_info</code></td>
+<td>SessionImportInfo</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsid">GET /api/v1/sessions/{id}/</h2>
+<p>ViewSet for managing experimental sessions.</p>
+<p>Preserves original session management and import tracking functionality.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Session</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Session</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get number of protocols in session.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get session duration in seconds.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if session is currently running.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>ExperimentSessionStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>import_info</code></td>
+<td>SessionImportInfo</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1sessionsid">PUT /api/v1/sessions/{id}/</h2>
+<p>ViewSet for managing experimental sessions.</p>
+<p>Preserves original session management and import tracking functionality.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: SessionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Session</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Session</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get number of protocols in session.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get session duration in seconds.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if session is currently running.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>ExperimentSessionStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>import_info</code></td>
+<td>SessionImportInfo</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1sessionsid">PATCH /api/v1/sessions/{id}/</h2>
+<p>ViewSet for managing experimental sessions.</p>
+<p>Preserves original session management and import tracking functionality.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedSessionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>Session</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: Session</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>owner_display_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Get display name for owner.</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>editors_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>viewers</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewers_usernames</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>protocols</code></td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Get number of protocols in session.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>number (double), or null</td>
+<td>yes</td>
+<td>Get session duration in seconds.</td>
+</tr>
+<tr>
+<td><code>is_running</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if session is currently running.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>ExperimentSessionStatusEnum</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>import_info</code></td>
+<td>SessionImportInfo</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>remote_id</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_host_info</code></td>
+<td>RemoteHost, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1sessionsid">DELETE /api/v1/sessions/{id}/</h2>
+<p>ViewSet for managing experimental sessions.</p>
+<p>Preserves original session management and import tracking functionality.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sessionsidadd_protocol">POST /api/v1/sessions/{id}/add_protocol/</h2>
+<p>Add a protocol to this session.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ProtocolIdRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sessionsidend">POST /api/v1/sessions/{id}/end/</h2>
+<p>End the session (original functionality).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SessionChanged</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionChanged</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>Session</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsidexport_html">GET /api/v1/sessions/{id}/export_html/</h2>
+<p>Export session protocols with annotations as a self-contained HTML document using signed token.</p>
+<p>Query parameters:
+    token: Required signed token for download</p>
+<p>Generates temporary HTML file and serves via X-Accel-Redirect.
+Returns an HTML file that can be archived and shared offline.
+Includes all protocol steps, annotations, and embedded media files.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+<td>Signed token from get_export_url</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>string</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Missing token</td>
+<td>string</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Invalid token or no access</td>
+<td>string</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Session not found</td>
+<td>string</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>text/html</code>: string</p>
+<h2 id="get-apiv1sessionsidfolders">GET /api/v1/sessions/{id}/folders/</h2>
+<p>Get annotation folders linked to this session.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>projects</code></td>
+<td>query</td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>query</td>
+<td>string (uuid)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedAnnotationFolderList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedAnnotationFolderList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of AnnotationFolder</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsidget_export_url">GET /api/v1/sessions/{id}/get_export_url/</h2>
+<p>Generate a signed download URL for session HTML export.</p>
+<p _URL _download_url_: signed token_ with>Returns:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ExportUrl</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ExportUrl</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download_url</code></td>
+<td>string (uri)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sessionsidjoin_default_webrtc">POST /api/v1/sessions/{id}/join_default_webrtc/</h2>
+<p>Get or create the default WebRTC session for this experimental session.</p>
+<p>Session members join the default call; only the owner and editors may start it, and viewers join it
+read-only.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>WebRTCSession</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: WebRTCSession</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string, or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_default</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>session_type</code></td>
+<td>SessionTypeEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>session_status</code></td>
+<td>SessionStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>initiated_by</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>initiated_by_username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>initiated_by_details</code></td>
+<td>MessagingUser</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>participants_list</code></td>
+<td>array of WebRTCPeer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>participants_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>ended_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1sessionsidstart">POST /api/v1/sessions/{id}/start/</h2>
+<p>Start the session (original functionality).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>SessionChanged</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: SessionChanged</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>Session</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1sessionsidwebrtc_sessions">GET /api/v1/sessions/{id}/webrtc_sessions/</h2>
+<p>Get all WebRTC sessions associated with this experimental session.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>processing</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>projects</code></td>
+<td>query</td>
+<td>array of integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>unique_id</code></td>
+<td>query</td>
+<td>string (uuid)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__gte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at__lte</code></td>
+<td>query</td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedWebRTCSessionList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedWebRTCSessionList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of WebRTCSession</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

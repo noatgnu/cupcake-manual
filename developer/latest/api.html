@@ -142,7 +142,7 @@ release attaches the schema as <code>openapi.yaml</code>, exported by the <code>
 <div class="highlight"><pre><span></span><code><span class="nv">ENABLE_CUPCAKE_MINT_CHOCOLATE</span><span class="o">=</span>True<span class="w"> </span>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>spectacular<span class="w"> </span>--file<span class="w"> </span>openapi.yaml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--settings<span class="o">=</span>cupcake_vanilla.settings_test<span class="w"> </span>--validate
 </code></pre></div>
-<p>The manual's workflow downloads it from the newest release and builds the API reference with
+<p>The manual's workflow, run on each push to <code>main</code> and daily at 03:30 UTC, downloads it from the newest release and builds the API reference with
 <code>python -m manual --app developer --openapi openapi.yaml</code>. Without <code>--openapi</code>, the API reference page says the
 build had no schema. <code>ccc.tests.test_openapi_schema</code> checks that every action is
 described, and the client tests' <code>test_api.py</code> checks real answers against the schema.</p></article>

@@ -1,0 +1,2968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: column-templates · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: column-templates</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1column-templates">GET /api/v1/column-templates/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_active</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>query</td>
+<td>one of <code>group</code>, <code>private</code>, <code>public</code></td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedMetadataColumnTemplateList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedMetadataColumnTemplateList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of MetadataColumnTemplate</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1column-templates">POST /api/v1/column-templates/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1column-templatesgrouped_by_column">GET /api/v1/column-templates/grouped_by_column/</h2>
+<p>Get templates grouped by (column_name, column_type) with schema counts.</p>
+<p>Query Parameters:
+- search: Search term to filter by column_name (min 3 chars)
+- is_system_template: Filter by system templates only
+- limit: Max groups to return (default 10, max 100)
+- offset: Pagination offset</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_system_template</code></td>
+<td>query</td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>At most 100; 10 when not given</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Column name fragment of at least 3 characters</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ColumnTemplateGroupPage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ColumnTemplateGroupPage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Query string of the next page</td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>Query string of the previous page</td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ColumnTemplateGroup</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1column-templatesmy_templates">GET /api/v1/column-templates/my_templates/</h2>
+<p>Get templates created by the current user.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Matches name, description or column name</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1column-templatesontology_suggestions">GET /api/v1/column-templates/ontology_suggestions/</h2>
+<p>Get ontology suggestions for this column template.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>At most 100; 20 when not given</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_type</code></td>
+<td>query</td>
+<td>one of <code>exact</code>, <code>icontains</code>, <code>istartswith</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>template_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>TemplateOntologySuggestions</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>500</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: TemplateOntologySuggestions</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>suggestions</code></td>
+<td>array of OntologySuggestion</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_more</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td></td>
+<td>Present when the template has no ontology</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_term</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_type</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_pending</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1column-templatespopular_templates">GET /api/v1/column-templates/popular_templates/</h2>
+<p>Get most popular public templates.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>10 when not given</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1column-templatesid">GET /api/v1/column-templates/{id}/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1column-templatesid">PUT /api/v1/column-templates/{id}/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1column-templatesid">PATCH /api/v1/column-templates/{id}/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedMetadataColumnTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td></td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>MetadataColumnTemplate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: MetadataColumnTemplate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Template name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Description of the template</td>
+</tr>
+<tr>
+<td><code>column_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Default name for the metadata column</td>
+</tr>
+<tr>
+<td><code>column_type</code></td>
+<td>string</td>
+<td></td>
+<td>Data type (e.g., 'factor value', 'characteristics')</td>
+</tr>
+<tr>
+<td><code>default_value</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Default value for the column</td>
+</tr>
+<tr>
+<td><code>default_position</code></td>
+<td>integer (int64), or null</td>
+<td></td>
+<td>Default column position when used in tables</td>
+</tr>
+<tr>
+<td><code>ontology_type</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Key of the vocabulary used for validation and suggestions</td>
+</tr>
+<tr>
+<td><code>custom_ontology_filters</code></td>
+<td>object</td>
+<td></td>
+<td>Custom filters to apply when querying the ontology</td>
+</tr>
+<tr>
+<td><code>enable_typeahead</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable typeahead suggestions in forms</td>
+</tr>
+<tr>
+<td><code>not_available</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not available by default</td>
+</tr>
+<tr>
+<td><code>excel_validation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Add dropdown validation in Excel exports</td>
+</tr>
+<tr>
+<td><code>custom_validation_rules</code></td>
+<td>object</td>
+<td></td>
+<td>Custom validation rules for this template</td>
+</tr>
+<tr>
+<td><code>api_enhancements</code></td>
+<td>object</td>
+<td></td>
+<td>Additional API enhancements and configurations</td>
+</tr>
+<tr>
+<td><code>visibility</code></td>
+<td>VisibilityEnum</td>
+<td></td>
+<td>Who can access this resource * <code>private</code> - Private * <code>group</code> - Lab Group * <code>public</code> - Public</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>User who owns this resource</td>
+</tr>
+<tr>
+<td><code>owner_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>lab_group</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Lab group that has access to this resource</td>
+</tr>
+<tr>
+<td><code>lab_group_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>integer, or null</td>
+<td></td>
+<td>Schema model this template is associated with</td>
+</tr>
+<tr>
+<td><code>schema_name</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>source_schema</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Schema name this template was loaded from</td>
+</tr>
+<tr>
+<td><code>is_system_template</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this is a system-provided template</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this resource is active/available</td>
+</tr>
+<tr>
+<td><code>usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td>Number of times this template has been used</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object</td>
+<td></td>
+<td>Tags for categorizing and searching templates</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string, or null</td>
+<td></td>
+<td>Category for organizing templates</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>last_used_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>When this template was last used</td>
+</tr>
+<tr>
+<td><code>can_edit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can edit this template.</td>
+</tr>
+<tr>
+<td><code>can_delete</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if current user can delete this template.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>object</td>
+<td></td>
+<td>List of validators from sdrf-pipelines schema with their configurations</td>
+</tr>
+<tr>
+<td><code>input_type</code></td>
+<td>string</td>
+<td></td>
+<td>Input type hint for frontend rendering (text, select, number_with_unit, pattern, ontology)</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>object</td>
+<td></td>
+<td>List of valid units for number_with_unit input type</td>
+</tr>
+<tr>
+<td><code>possible_default_values</code></td>
+<td>object</td>
+<td></td>
+<td>List of possible default sdrf values for this column template</td>
+</tr>
+<tr>
+<td><code>ontology_options</code></td>
+<td>object, or null</td>
+<td></td>
+<td>Ontology options</td>
+</tr>
+<tr>
+<td><code>not_applicable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether this column is marked as not applicable by default</td>
+</tr>
+<tr>
+<td><code>base_column</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Whether this is a base column template for core metadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1column-templatesid">DELETE /api/v1/column-templates/{id}/</h2>
+<p>ViewSet for managing MetadataColumnTemplate objects.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1column-templatesidcreate_metadata_column">POST /api/v1/column-templates/{id}/create_metadata_column/</h2>
+<p>Create a MetadataColumn from this template.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ColumnFromTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata_table_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>integer, or null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>ColumnFromTemplateCreated</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ColumnFromTemplateCreated</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>column_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>template_usage_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1column-templatesidshare_template">POST /api/v1/column-templates/{id}/share_template/</h2>
+<p>Share this template with another user.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: ShareColumnTemplateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>permission_level</code></td>
+<td>ShareColumnTemplatePermissionLevelEnum</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ColumnTemplateShared</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ColumnTemplateShared</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>share_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Username of the user the template is shared with</td>
+</tr>
+<tr>
+<td><code>permission_level</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1column-templatesidunshare_template">DELETE /api/v1/column-templates/{id}/unshare_template/</h2>
+<p>Remove template sharing for a user.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this metadata column template.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ActionMessage</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ActionMessage</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

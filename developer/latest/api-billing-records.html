@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API: billing-records · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>API: billing-records</h1>
+<article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="get-apiv1billing-records">GET /api/v1/billing-records/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost_center</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>approved</code>, <code>billed</code>, <code>cancelled</code>, <code>disputed</code>, <code>paid</code>, <code>pending</code></td>
+<td></td>
+<td>* <code>pending</code> - Pending * <code>approved</code> - Approved * <code>billed</code> - Billed * <code>paid</code> - Paid * <code>disputed</code> - Disputed * <code>cancelled</code> - Cancelled</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedBillingRecordList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedBillingRecordList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of BillingRecord</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1billing-records">POST /api/v1/billing-records/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: BillingRecordCreateRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>BillingRecordCreate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingRecordCreate</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>app_label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billable_item_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_unit_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_days</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Calculate billing period duration in days.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_be_modified</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if billing record can be modified.</td>
+</tr>
+<tr>
+<td><code>cost_breakdown</code></td>
+<td>RecordCostBreakdown</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1billing-recordsby_cost_center">GET /api/v1/billing-records/by_cost_center/</h2>
+<p>Get billing records grouped by cost center.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of CostCenterTotal</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of CostCenterTotal</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>record_count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>number (double)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1billing-recordsmy_records">GET /api/v1/billing-records/my_records/</h2>
+<p>Get current user's billing records.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost_center</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>ordering</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>Which field to use when ordering the results.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>query</td>
+<td>one of <code>approved</code>, <code>billed</code>, <code>cancelled</code>, <code>disputed</code>, <code>paid</code>, <code>pending</code></td>
+<td></td>
+<td>* <code>pending</code> - Pending * <code>approved</code> - Approved * <code>billed</code> - Billed * <code>paid</code> - Paid * <code>disputed</code> - Disputed * <code>cancelled</code> - Cancelled</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedBillingRecordList</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedBillingRecordList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of BillingRecord</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1billing-recordspending_approval">GET /api/v1/billing-records/pending_approval/</h2>
+<p>Get billing records pending approval.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>array of BillingRecord</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: array of BillingRecord</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>app_label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billable_item_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_unit_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_days</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Calculate billing period duration in days.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_be_modified</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if billing record can be modified.</td>
+</tr>
+<tr>
+<td><code>cost_breakdown</code></td>
+<td>RecordCostBreakdown</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1billing-recordssummary">GET /api/v1/billing-records/summary/</h2>
+<p>Get billing summary statistics.</p>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>BillingSummaryStats</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingSummaryStats</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total_records</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>by_status</code></td>
+<td>object</td>
+<td>yes</td>
+<td>Keyed by status code</td>
+</tr>
+<tr>
+<td><code>by_period</code></td>
+<td>object</td>
+<td>yes</td>
+<td>Keyed by month, YYYY-MM</td>
+</tr>
+<tr>
+<td><code>average_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1billing-recordsid">GET /api/v1/billing-records/{id}/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this billing record.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>BillingRecord</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingRecord</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>app_label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billable_item_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_unit_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_days</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Calculate billing period duration in days.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_be_modified</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if billing record can be modified.</td>
+</tr>
+<tr>
+<td><code>cost_breakdown</code></td>
+<td>RecordCostBreakdown</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-apiv1billing-recordsid">PUT /api/v1/billing-records/{id}/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this billing record.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: BillingRecordRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>BillingRecord</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingRecord</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>app_label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billable_item_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_unit_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_days</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Calculate billing period duration in days.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_be_modified</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if billing record can be modified.</td>
+</tr>
+<tr>
+<td><code>cost_breakdown</code></td>
+<td>RecordCostBreakdown</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patch-apiv1billing-recordsid">PATCH /api/v1/billing-records/{id}/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this billing record.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: PatchedBillingRecordRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>BillingRecord</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingRecord</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>content_type_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>app_label</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>object_id</code></td>
+<td>integer (int64)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_tier</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service_tier_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>service_price</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billable_item_name</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_unit_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_price</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup_fee</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>subtotal</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tax_amount</code></td>
+<td>string (decimal)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_amount</code></td>
+<td>string (decimal)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>BillingRecordStatusEnum</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>status_display</code></td>
+<td>string</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>billing_period_start</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_end</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_period_days</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>Calculate billing period duration in days.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cost_center</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>funder</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_at</code></td>
+<td>string (date-time), or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by</code></td>
+<td>integer, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>approved_by_username</code></td>
+<td>string, or null</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+<tr>
+<td><code>can_be_modified</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Check if billing record can be modified.</td>
+</tr>
+<tr>
+<td><code>cost_breakdown</code></td>
+<td>RecordCostBreakdown</td>
+<td>yes</td>
+<td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delete-apiv1billing-recordsid">DELETE /api/v1/billing-records/{id}/</h2>
+<p>ViewSet for managing billing records with approval workflow and reporting.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this billing record.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>No response body</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1billing-recordsidapprove">POST /api/v1/billing-records/{id}/approve/</h2>
+<p>Approve a pending billing record.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td>A UUID string identifying this billing record.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: BillingApprovalRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>BillingRecordApproved</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>ErrorOrFieldErrors</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BillingRecordApproved</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing_record</code></td>
+<td>BillingRecord</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
