@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-time updates · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./metadata-model.html" >The metadata model</a></li>
+        <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
+        <li><a href="./realtime.html" aria-current="page">Real-time updates</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Real-time updates</h1>
+<article class="manual"><p>Notifications, messages, task progress, session timers and calls reach the apps over websockets, served by Django
+Channels next to the REST API. <code>cupcake_vanilla/asgi.py</code> sends websocket connections through
+<code>AllowedHostsOriginValidator</code> and <code>JWTAuthMiddleware</code> (<code>ccv/middleware.py</code>) to the routes of every app, and the
+channel layer is Redis (<code>CHANNEL_LAYERS</code> in <code>cupcake_vanilla/settings.py</code>). Nginx passes <code>/ws/</code> to the backend.</p>
+<h2 id="addresses">Addresses</h2>
+<p><code>ccc/websocket_routing.py</code> collects the <code>websocket_urlpatterns</code> of each app's <code>routing.py</code> and puts them under
+<code>ws/&lt;app&gt;/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Consumer</th>
+<th>Carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ws/ccc/notifications/</code></td>
+<td><code>ccc.consumers.NotificationConsumer</code></td>
+<td>Notifications, metadata table changes, background task progress, plugin updates</td>
+</tr>
+<tr>
+<td><code>ws/ccc/admin/</code></td>
+<td><code>ccc.consumers.AdminNotificationConsumer</code></td>
+<td>Messages for staff; other users are closed with code 4003</td>
+</tr>
+<tr>
+<td><code>ws/ccmc/communications/</code></td>
+<td><code>ccmc.consumers.CommunicationConsumer</code></td>
+<td>New messages and notifications of Mint Chocolate</td>
+</tr>
+<tr>
+<td><code>ws/ccmc/webrtc/&lt;session id&gt;/</code></td>
+<td><code>ccmc.consumers.WebRTCSignalConsumer</code></td>
+<td>Offers, answers and ICE candidates of a call on a session</td>
+</tr>
+<tr>
+<td><code>ws/ccrv/timekeepers/</code></td>
+<td><code>ccrv.consumers.TimeKeeperConsumer</code></td>
+<td>Timers started, stopped and changed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="signing-in">Signing in</h2>
+<p>A connection sends its JWT access token as <code>?token=</code> or as a websocket subprotocol; a device token also works.
+The browser's origin must be one of <code>ALLOWED_HOSTS</code>. From <code>test_websocket.py</code> in the client tests:</p>
+<div class="highlight"><pre><span></span><code><span class="n">uri</span> <span class="o">=</span> <span class="n">cupcake_url</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;http&quot;</span><span class="p">,</span> <span class="s2">&quot;ws&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;ws/ccc/notifications/?token=</span><span class="si">{</span><span class="n">tokens</span><span class="p">[</span><span class="s1">&#39;access&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="k">with</span> <span class="n">connect</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">additional_headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Origin&quot;</span><span class="p">:</span> <span class="n">cupcake_url</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)},</span> <span class="n">open_timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span> <span class="k">as</span> <span class="n">websocket</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">websocket</span><span class="o">.</span><span class="n">protocol</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;OPEN&quot;</span>
+</code></pre></div>
+<h2 id="groups">Groups</h2>
+<p>Each connection joins Channels groups, and the backend sends to a group.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Joined by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_&lt;id&gt;</code>, <code>lab_group_&lt;id&gt;</code>, <code>global_notifications</code></td>
+<td>Every connection to <code>ws/ccc/notifications/</code></td>
+</tr>
+<tr>
+<td><code>metadata_table_&lt;id&gt;</code></td>
+<td>A connection that sends <code>{"type": "subscribe", "subscription_type": "metadata_table_updates", "table_id": &lt;id&gt;}</code></td>
+</tr>
+<tr>
+<td><code>async_tasks_user_&lt;id&gt;</code></td>
+<td>A connection that subscribes with <code>"subscription_type": "async_task_updates"</code></td>
+</tr>
+<tr>
+<td><code>admin_notifications</code></td>
+<td>Every connection to <code>ws/ccc/admin/</code></td>
+</tr>
+<tr>
+<td><code>ccmc_user_&lt;id&gt;</code>, <code>ccmc_thread_&lt;id&gt;</code></td>
+<td>Connections to <code>ws/ccmc/communications/</code>, and the threads they open</td>
+</tr>
+<tr>
+<td><code>webrtc_session_&lt;id&gt;</code>, <code>webrtc_&lt;peer id&gt;</code></td>
+<td>Each person in a call, and each peer for signals meant only for it</td>
+</tr>
+<tr>
+<td><code>ccrv_user_&lt;id&gt;</code></td>
+<td>Every connection to <code>ws/ccrv/timekeepers/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sending-from-the-backend">Sending from the backend</h2>
+<p><code>ccc/notification_service.py</code> sends to a group with <code>async_to_sync(channel_layer.group_send)</code>: <code>notify_user</code>,
+<code>notify_users</code>, <code>notify_group</code>, <code>notify_global</code> and <code>notify_admins</code>. A background task's status (<code>AsyncTaskStatus</code>
+in <code>ccc/models.py</code>) sends its state to <code>async_tasks_user_&lt;id&gt;</code> with <code>send_websocket_update</code> each time
+it starts, makes progress, finishes, fails or is cancelled. <code>ccmc/signals.py</code> sends new
+messages and notifications, and <code>ccrv/signals.py</code> with <code>ccrv/websocket_utils.py</code> sends timer changes. Each consumer
+has a handler for each message <code>type</code> it is sent; a new kind of message needs a group, a sender and a handler.</p>
+<h2 id="in-the-libraries">In the libraries</h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Service</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cupcake-core</code></td>
+<td><code>WebSocketService</code></td>
+<td><code>ws/ccc/notifications/</code>, or the endpoint given as <code>WEBSOCKET_ENDPOINT</code></td>
+</tr>
+<tr>
+<td><code>cupcake-macaron</code></td>
+<td><code>CCMNotificationWebSocketService</code></td>
+<td><code>ws/ccc/notifications/</code></td>
+</tr>
+<tr>
+<td><code>cupcake-mint-chocolate</code></td>
+<td><code>CommunicationWebSocketService</code></td>
+<td><code>ws/ccmc/communications/</code></td>
+</tr>
+<tr>
+<td><code>cupcake-mint-chocolate</code></td>
+<td><code>WebRTCSignallingService</code></td>
+<td><code>ws/ccmc/webrtc/&lt;session id&gt;/</code></td>
+</tr>
+<tr>
+<td><code>cupcake-red-velvet</code></td>
+<td><code>CCRVNotificationWebSocketService</code></td>
+<td><code>ws/ccc/notifications/</code></td>
+</tr>
+<tr>
+<td><code>cupcake-red-velvet</code></td>
+<td><code>TimeKeeperWebSocketService</code></td>
+<td><code>ws/ccrv/timekeepers/</code></td>
+</tr>
+</tbody>
+</table>
+<p>The base address comes from the app's <code>environment.websocketUrl</code>.</p>
+<h2 id="tests">Tests</h2>
+<p><code>test_websocket.py</code> checks that a signed-in client can connect. <code>test_webrtc.py</code> runs calls with several people:
+who may join, that signals reach only their peer, that leaving is announced, who may end a call, and the TURN
+server's credentials. <code>test_webrtc_browser.py</code> opens a session's Live Session panel in a browser for
+each of four people, with a fake camera and microphone, and checks that they connect and what each may send.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

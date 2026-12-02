@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The metadata model · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./metadata-model.html" aria-current="page">The metadata model</a></li>
+        <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
+        <li><a href="./realtime.html" >Real-time updates</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The metadata model</h1>
+<article class="manual"><p>The models are in <code>ccv/models.py</code> of the backend. A metadata table is an SDRF file kept as rows in the database:
+one table, its columns, one value per sample per column, and its pools.</p>
+<h2 id="tables-and-the-samples-values">Tables and the samples' values</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MetadataTable</code></td>
+<td>The table's name, <code>sample_count</code>, owner, lab group, visibility and share token</td>
+</tr>
+<tr>
+<td><code>MetadataColumn</code></td>
+<td>One SDRF column: <code>name</code> is the whole header, <code>type</code> the part before the bracket, <code>value</code> the value most samples have, and <code>modifiers</code> the samples with another value</td>
+</tr>
+<tr>
+<td><code>SamplePool</code></td>
+<td>A pool of the table's samples, written as extra rows of the SDRF file</td>
+</tr>
+</tbody>
+</table>
+<p>A column's value for sample <em>n</em> is the value of the modifier whose <code>samples</code> include <em>n</em>, or the column's <code>value</code>.
+<code>samples</code> is a list of 1-based sample numbers and ranges, such as <code>2,4,7-9</code>. Importing the client tests' example SDRF
+(<code>provision/client-tests/examples/PXD019185_PXD018883.sdrf.tsv</code>, 13 samples) with <code>import_sdrf_data_bulk</code> gives:</p>
+<table>
+<thead>
+<tr>
+<th><code>name</code></th>
+<th><code>type</code></th>
+<th><code>value</code></th>
+<th><code>modifiers</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source name</code></td>
+<td><code>source_name</code></td>
+<td><code>D-HEp3 #1</code></td>
+<td><code>[{"samples": "2", "value": "D-HEp3 #2"}, {"samples": "3", "value": "T-HEp3 #1"}, ...]</code></td>
+</tr>
+<tr>
+<td><code>characteristics[biological replicate]</code></td>
+<td><code>characteristics</code></td>
+<td><code>1</code></td>
+<td><code>[{"samples": "2,4,7,11", "value": "2"}, {"samples": "5,8,12", "value": "3"}]</code></td>
+</tr>
+<tr>
+<td><code>characteristics[organism]</code></td>
+<td><code>characteristics</code></td>
+<td><code>homo sapiens</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>characteristics[organism part]</code></td>
+<td><code>characteristics</code></td>
+<td><code>NT=head and neck;AC=MA:0000006</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>MetadataColumn._parse_sample_indices_from_modifier_string</code> and <code>_format_sample_indices_to_string</code> read and write
+<code>samples</code>. Changing the number of samples goes through <code>MetadataTable.apply_sample_count_change</code>; removing samples
+through <code>remove_samples</code>, which numbers the remaining samples in order with <code>_renumber_samples</code> and drops the removed
+samples from every modifier and pool. <code>batch_change_sample_indices</code> moves samples to new numbers.</p>
+<p>A column also carries how it is edited: <code>ontology_type</code> names the vocabulary its values come from, <code>mandatory</code>,
+<code>hidden</code>, <code>readonly</code>, <code>not_applicable</code> and <code>not_available</code>, and <code>staff_only</code> for the columns only a job's staff fill
+in. <code>MetadataColumn</code> and <code>SamplePool</code> keep their history with django-simple-history (<code>history</code>).</p>
+<h2 id="pools">Pools</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pooled_only_samples</code></td>
+<td>Samples that exist only in the pool, and are left out of the SDRF file's own rows</td>
+</tr>
+<tr>
+<td><code>pooled_and_independent_samples</code></td>
+<td>Samples that are in the pool and also have their own row</td>
+</tr>
+<tr>
+<td><code>template_sample</code></td>
+<td>The sample whose values a new pool copies</td>
+</tr>
+<tr>
+<td><code>is_reference</code></td>
+<td>A reference pool for channel normalisation, written with <code>SN=</code> in the SDRF file</td>
+</tr>
+<tr>
+<td><code>metadata_columns</code></td>
+<td>The pool's own columns, with the values of the pool's row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-a-table-belongs">Where a table belongs</h2>
+<p><code>MetadataTable</code> has a generic link, <code>content_type</code> and <code>object_id</code>, and <code>source_app</code> names the app that made it.
+<code>InstrumentJob.metadata_table</code> is the table of a job submission; <code>Instrument.metadata_table</code> and
+<code>StoredReagent.metadata_table</code> (<code>ccm/models.py</code>) hold the metadata of an instrument and of a stored reagent.</p>
+<h2 id="templates-and-schemas">Templates and schemas</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Schema</code></td>
+<td>A YAML file of SDRF columns, such as the built-in templates, loaded with <code>sync_schemas</code>; <code>extends</code>, <code>layer</code>, <code>requires</code> and <code>excludes</code> say how schemas combine</td>
+</tr>
+<tr>
+<td><code>MetadataColumnTemplate</code></td>
+<td>A reusable column: its name and type, default value, vocabulary and filters, Excel validation and who it is shared with</td>
+</tr>
+<tr>
+<td><code>MetadataTableTemplate</code></td>
+<td>A list of columns to start a table from</td>
+</tr>
+</tbody>
+</table>
+<p><code>MetadataTableTemplate.create_table_from_template</code> makes a table from a template, and <code>create_table_from_schemas</code> from
+schemas, taking each column's settings from its column template.</p>
+<h2 id="favourites">Favourites</h2>
+<p><code>FavouriteMetadataOption</code> is a value kept for a column, by its <code>name</code> and <code>type</code> or <code>column_template</code>, with a
+<code>display_value</code> shown in its place. It is personal (<code>user</code>), for a lab group (<code>lab_group</code>) or for everyone
+(<code>is_global</code>). The Excel export offers the favourites of the lab groups chosen in the export as dropdown choices.</p>
+<h2 id="vocabularies">Vocabularies</h2>
+<p><a href="./vocabularies.html">Ontologies and vocabularies</a> has the details.</p>
+<p>A column's <code>ontology_type</code> is the key of a <code>Vocabulary</code>. Its <code>provider</code> is <code>builtin</code>, <code>addon</code>, <code>custom</code> or <code>plugin</code>.
+Built-in vocabularies keep their terms in their own models, such as <code>NCBITaxonomy</code>, <code>Unimod</code> and <code>PSIMSOntology</code>;
+the others keep them in <code>VocabularyTerm</code> (<code>storage</code> is <code>terms</code>). <code>ccv/ontology_registry.py</code> maps each key to its
+model and searches it for suggestions (<code>MetadataColumn.get_ontology_suggestions</code>). <code>ccv/vocabularies/</code> reads custom
+vocabularies from OBO, OWL, CSV and TSV files, and <code>ccv/external_vocabularies/</code> keeps a local cache of vocabularies from
+external platforms, searched like the local ones.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

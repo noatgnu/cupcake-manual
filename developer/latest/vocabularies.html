@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontologies and vocabularies · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./conventions.html" >Conventions</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./metadata-model.html" >The metadata model</a></li>
+        <li><a href="./vocabularies.html" aria-current="page">Ontologies and vocabularies</a></li>
+        <li><a href="./realtime.html" >Real-time updates</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Ontologies and vocabularies</h1>
+<article class="manual"><p>A column's <code>ontology_type</code> is the key of a row in the <code>Vocabulary</code> table (<code>ccv/models.py</code>), and the column's values are
+suggested and checked from that vocabulary's terms. Every vocabulary has a row, built-in ones too; the terms are kept
+either in the built-in ontology's own model or in <code>VocabularyTerm</code>.</p>
+<h2 id="kinds-of-vocabulary">Kinds of vocabulary</h2>
+<table>
+<thead>
+<tr>
+<th><code>provider</code></th>
+<th>Terms kept in</th>
+<th>Key</th>
+<th>Comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>builtin</code></td>
+<td>Its own model, such as <code>NCBITaxonomy</code>, <code>MondoDisease</code>, <code>Unimod</code></td>
+<td><code>ncbi_taxonomy</code>, <code>mondo</code>, <code>unimod</code>, ...</td>
+<td><code>load_ontologies</code> and the other <code>load_*</code> commands</td>
+</tr>
+<tr>
+<td><code>addon</code></td>
+<td><code>VocabularyTerm</code></td>
+<td>Set by the add-on, such as <code>protocols_io_reagent</code></td>
+<td>An installed add-on package, such as <code>packages/cupcake-protocols-io</code></td>
+</tr>
+<tr>
+<td><code>custom</code></td>
+<td><code>VocabularyTerm</code></td>
+<td><code>custom.&lt;slug&gt;</code></td>
+<td>Made by users, and filled by importing a file or adding terms</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td><code>VocabularyTerm</code>, or searched live at the plugin</td>
+<td><code>plugin.&lt;plugin&gt;.&lt;key&gt;</code></td>
+<td>A plugin's manifest</td>
+</tr>
+</tbody>
+</table>
+<p>A vocabulary is shown to users when <code>approved</code> is true and its <code>status</code> is not <code>disabled</code>. <code>status</code> is <code>loading</code>
+while its terms are being loaded and <code>unavailable</code> when its source cannot be reached. <code>source_version</code> links to
+<code>DataSourceVersion</code>, the version of the file a built-in ontology was loaded from.</p>
+<h2 id="the-registry">The registry</h2>
+<p><code>ccv/ontology_registry.py</code> holds an <code>OntologyDescriptor</code> for each of the 14 built-in ontologies: its model, the
+fields it is searched by, and how a term becomes a suggestion (<code>id</code>, <code>value</code>, <code>display_name</code>, <code>description</code>,
+<code>full_data</code>). <code>registry.get(key)</code> gives the built-in descriptor, or builds one from the <code>Vocabulary</code> row for a
+vocabulary kept in <code>VocabularyTerm</code>. <code>registry.get_suggestions(key, search_term, limit, search_type, custom_filters)</code>
+searches it, and <code>registry.choices()</code> lists the vocabularies users can see.</p>
+<p><code>SdrfMapping</code> maps an SDRF schema's ontology short name to a key, for example <code>ncbitaxon</code> to <code>ncbi_taxonomy</code> and
+<code>species</code>, and <code>mondo</code> to <code>mondo</code> and <code>human_disease</code>; <code>get_sdrf_mappings(name)</code> returns them. A column's
+<code>custom_ontology_filters</code> narrows its search, for example to the instrument terms of PSI-MS.</p>
+<h2 id="loading-the-built-in-ontologies">Loading the built-in ontologies</h2>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>load_ontologies<span class="w"> </span>--ontology<span class="w"> </span>all
+poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>load_ontologies<span class="w"> </span>--ontology<span class="w"> </span>chebi<span class="w"> </span>--chebi-filter<span class="w"> </span>proteomics
+</code></pre></div>
+<p><code>--ontology</code> is <code>all</code>, <code>mondo</code>, <code>uberon</code>, <code>ncbi</code>, <code>chebi</code>, <code>psims</code>, <code>cell</code>, <code>bto</code> or <code>doid</code>; <code>--skip-large</code> leaves out
+NCBI Taxonomy and ChEBI, and <code>--limit</code> loads only the first terms. <code>load_species</code>, <code>load_tissue</code>,
+<code>load_human_disease</code>, <code>load_subcellular_location</code>, <code>load_ms_mod</code> and <code>load_ms_term</code> load the smaller ones.
+<code>load_external_vocabulary &lt;source key&gt;</code> loads every term of an add-on vocabulary into <code>VocabularyTerm</code>.</p>
+<h2 id="custom-vocabularies">Custom vocabularies</h2>
+<p><code>ccv/vocabularies/</code> holds them. <code>importers.py</code> reads OBO and OWL with pronto, and CSV and TSV with the csv module;
+<code>store.py</code> writes the terms in batches of 1000. <code>access.py</code> decides who manages them: a lab group's vocabularies
+are managed by the group's managers (<code>LabGroup.can_manage</code>), and vocabularies of no lab group by staff.</p>
+<p>In a job's metadata table, the vocabularies of the lab group the job is assigned to can be used by anyone who can
+open that table, the submitter included; <code>VocabularyService.getOntologyTypeChoices(metadataTable)</code> lists them.</p>
+<h2 id="add-on-and-plugin-vocabularies">Add-on and plugin vocabularies</h2>
+<p>An add-on adds its <code>Vocabulary</code> rows in a migration, with <code>live_search_adapter</code> naming a subclass of
+<code>ExternalVocabularySource</code> (<code>ccv/external_vocabularies/base.py</code>), such as
+<code>cupcake_protocols_io.external_vocabularies.ProtocolsIOReagentSource</code>. The subclass searches the platform
+(<code>search</code>) and can load every term (<code>load_all</code>).</p>
+<p>A plugin lists its vocabularies under <code>vocabularies</code> in its manifest. <code>ccv/vocabularies/plugins.py</code> adds a row for
+each when the plugin is saved, with <code>approved</code> false until staff approve it with
+<code>POST /api/v1/vocabularies/&lt;key&gt;/approve/</code>. The plugin sends its terms with its plugin token to
+<code>/api/v1/plugin-vocabularies/&lt;key&gt;/terms/</code> and then <code>/finish/</code>, or is searched live at its registered address
+(<code>ccv/vocabularies/plugin_search.py</code>). <code>plugins/templates/vocabulary/</code> in the backend is a plugin template that does
+this, tested by <code>ccv/tests/test_vocabulary_plugin_template.py</code> in its own CI job.</p>
+<h2 id="live-search">Live search</h2>
+<p>For a vocabulary with a <code>live_search_adapter</code>, a suggestion request answers from the terms already cached in
+<code>VocabularyTerm</code> and, with <code>request_refresh</code>, queues <code>refresh_external_vocabulary_task</code> on the <code>high</code> queue to search
+the platform. The answer says whether a search is pending. When the task has stored the new terms, it notifies each
+user who was waiting; <code>OntologySearchService.vocabularyUpdates()</code> receives that notification and the editor asks
+again. A term searched within <code>EXTERNAL_VOCABULARY_SEARCH_TTL</code> seconds (default a day) is not searched again, and a
+failed search is retried after <code>EXTERNAL_VOCABULARY_FAILURE_TTL</code> seconds (default 5 minutes).</p>
+<h2 id="api">API</h2>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/v1/ontology/search/suggest/?q=&amp;type=&amp;match=&amp;limit=</code></td>
+<td>Suggestions from one vocabulary, or from all of them; <code>metadata_table</code> adds the vocabularies of that table's job</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/metadata-columns/ontology_suggestions/?column_id=&amp;search=&amp;search_type=&amp;limit=</code></td>
+<td>Suggestions for a column, with its filters</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/column-templates/ontology_suggestions/</code></td>
+<td>Suggestions for a column template</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/ontology/&lt;ontology&gt;/</code></td>
+<td>Browsing a built-in ontology, such as <code>ncbi-taxonomy</code>, <code>mondo-diseases</code>, <code>psims</code></td>
+</tr>
+<tr>
+<td><code>/api/v1/vocabularies/</code></td>
+<td>Listing, making, changing, approving and importing vocabularies (<code>import_preview/</code>, <code>import/</code>)</td>
+</tr>
+<tr>
+<td><code>/api/v1/vocabulary-terms/</code></td>
+<td>The terms of custom vocabularies</td>
+</tr>
+<tr>
+<td><code>/api/v1/plugin-vocabularies/</code></td>
+<td>A plugin's own vocabularies, with its plugin token</td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-the-libraries-and-apps">In the libraries and apps</h2>
+<p><code>cupcake-vanilla</code> has <code>OntologySearchService</code> (suggestions and live search updates) and <code>VocabularyService</code>
+(vocabularies and terms). The value editor (<code>metadata-value-edit-modal</code>) and the column template editor search with
+them, and <code>vocabulary-manager</code> with its modals is the Vocabularies page of both apps.</p>
+<h2 id="tests">Tests</h2>
+<p>In the backend, <code>ccv/tests/test_vocabulary_api.py</code>, <code>test_custom_vocabularies.py</code>, <code>test_external_vocabularies.py</code>
+and <code>test_plugin_vocabularies.py</code> cover the API, imports, access and live search, and
+<code>test_vocabulary_plugin_template.py</code> the plugin template. The client tests' <code>test_vocabularies.py</code> runs as a lab
+group manager, a member and an outsider: the manager makes a lab group vocabulary and imports a generated OBO file,
+the member uses it in a column, the outsider can neither see nor use it, and staff make a global vocabulary.
+<code>CUPCAKE_VOCABULARY_TERMS</code> sets how many terms are imported (default 20000).</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
