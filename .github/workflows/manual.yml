@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     tags: ["cupcake-master-v*", "cupcake-vanilla-[0-9]*", "cupcake-[0-9]*"]
+  schedule:
+    - cron: "30 3 * * *"
   workflow_dispatch:
 
 permissions:

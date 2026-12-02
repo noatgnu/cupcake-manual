@@ -50,7 +50,7 @@ The app is moved to the new version with `npm install` once it is on npm; see [R
 | cupcake-webgui | `unit-tests.yml` | The Cupcake app's unit tests and build |
 | cupcake-webgui | `ci.yml`, `e2e.yml` | The desktop app's tests and builds, and the Cupcake app's end-to-end tests |
 | cupcake-webgui | `build-appliance-images.yml` | The appliance and k3s node images, started by hand |
-| cupcake-manual | `manual.yml` | The manuals' tests, the build of every manual, and their publication |
+| cupcake-manual | `manual.yml` | The manuals' tests, the build of every manual, and their publication; also daily, for the newest backend release's API schema |
 
 The unit tests run on every push and pull request; the same commands run them locally, see
 [Testing]({filename}testing.md).

@@ -91,7 +91,7 @@ ENABLE_CUPCAKE_MINT_CHOCOLATE=True poetry run python manage.py spectacular --fil
   --settings=cupcake_vanilla.settings_test --validate
 ```
 
-The manual's workflow downloads it from the newest release and builds the API reference with
+The manual's workflow, run on each push to `main` and daily at 03:30 UTC, downloads it from the newest release and builds the API reference with
 `python -m manual --app developer --openapi openapi.yaml`. Without `--openapi`, the API reference page says the
 build had no schema. `ccc.tests.test_openapi_schema` checks that every action is
 described, and the client tests' `test_api.py` checks real answers against the schema.
