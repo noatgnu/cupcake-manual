@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instrument jobs · Cupcake for Mac manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Mac manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" aria-current="page">Instrument jobs</a></li>
+        <li><a href="./inventory.html" >Storage and instruments</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Instrument jobs</h1>
+<article class="manual"><p>An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+its samples, following the SDRF format.</p>
+<figure class="shot"><img src="img/gui-macos--jobs-list.webp" alt="Jobs: submitting samples for instrument analysis and tracking metadata." loading="lazy"><figcaption>Jobs: submitting samples for instrument analysis and tracking metadata.</figcaption></figure>
+<h2 id="creating-a-job">Creating a job</h2>
+<p><strong>New Job</strong> names the job and assigns its lab group, funding and staff. Selecting a job shows its status, funding,
+lab group, assigned staff, and its metadata table.</p>
+<figure class="shot"><img src="img/gui-macos--jobs-detail.webp" alt="A job&#x27;s funding, lab group, staff assignment, and metadata table." loading="lazy"><figcaption>A job&#x27;s funding, lab group, staff assignment, and metadata table.</figcaption></figure>
+<h2 id="the-metadata-table">The metadata table</h2>
+<p>Open the full table view to review and edit every column and sample row.</p>
+<figure class="shot"><img src="img/gui-macos--jobs-metadata-table.webp" alt="Reviewing and editing a job&#x27;s sample metadata table." loading="lazy"><figcaption>Reviewing and editing a job&#x27;s sample metadata table.</figcaption></figure>
+<p>The export menu writes the table out as an Excel spreadsheet or an SDRF file.</p>
+<figure class="shot"><img src="img/gui-macos--jobs-metadata-export.webp" alt="Exporting a metadata table as Excel or SDRF." loading="lazy"><figcaption>Exporting a metadata table as Excel or SDRF.</figcaption></figure></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

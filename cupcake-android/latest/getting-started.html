@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started · Cupcake for Android manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Android manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" aria-current="page">Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Getting started</h1>
+<article class="manual"><p>Cupcake for Android keeps the sample metadata of proteomics experiments in tables that follow the SDRF format,
+protocols and sessions for your lab notebook, and inventory for your lab's storage and instruments.</p>
+<h2 id="the-more-tab">The More tab</h2>
+<p>The bottom navigation bar has five tabs: Protocols, Sessions, Jobs, Storage and More. Your profile, lab shortcuts
+and settings all live under <strong>More</strong>.</p>
+<figure class="shot"><img src="img/gui-android--home.webp" alt="The More tab: workspace, lab, and settings shortcuts." loading="lazy"><figcaption>The More tab: workspace, lab, and settings shortcuts.</figcaption></figure>
+<h2 id="settings">Settings</h2>
+<figure class="shot"><img src="img/gui-android--settings-appearance.webp" alt="Appearance settings: light, dark or follow the system." loading="lazy"><figcaption>Appearance settings: light, dark or follow the system.</figcaption></figure>
+<p><strong>Appearance</strong> switches between light, dark or following the system, lets you fix the text size used for session
+steps, and can keep the screen on during an active session.</p>
+<figure class="shot"><img src="img/gui-android--settings-account.webp" alt="Account settings: your profile and password." loading="lazy"><figcaption>Account settings: your profile and password.</figcaption></figure>
+<p><strong>Account</strong> shows your profile and lets you change your password.</p>
+<figure class="shot"><img src="img/gui-android--settings-api-tokens.webp" alt="API Tokens: long-lived tokens for scripts and other devices to call the API directly." loading="lazy"><figcaption>API Tokens: long-lived tokens for scripts and other devices to call the API directly.</figcaption></figure>
+<p><strong>API Tokens</strong> issues long-lived tokens other devices or scripts can use to call the API directly without signing
+in.</p>
+<h2 id="protocolsio">protocols.io</h2>
+<p>Connect a protocols.io account to browse, import and export protocols with it.</p>
+<figure class="shot"><img src="img/gui-android--settings-protocols-io.webp" alt="Connecting a protocols.io account to import and export protocols." loading="lazy"><figcaption>Connecting a protocols.io account to import and export protocols.</figcaption></figure>
+<h2 id="metadata-and-vocabularies">Metadata and vocabularies</h2>
+<p><strong>Metadata</strong> sets the default SDRF schema new tables start from, with an optional override for the current
+instance.</p>
+<figure class="shot"><img src="img/gui-android--settings-metadata.webp" alt="Metadata settings, including the default SDRF schema." loading="lazy"><figcaption>Metadata settings, including the default SDRF schema.</figcaption></figure>
+<p><strong>Ontology Browser</strong> searches ontology terms, offline or online, and can filter by which databases are enabled.</p>
+<figure class="shot"><img src="img/gui-android--settings-ontology-browser.webp" alt="Browsing and searching ontology terms, offline or online." loading="lazy"><figcaption>Browsing and searching ontology terms, offline or online.</figcaption></figure>
+<p><strong>Vocabularies</strong> lists every vocabulary a metadata column can use, including ones an administrator added, with how
+many terms each has.</p>
+<figure class="shot"><img src="img/gui-android--settings-vocabularies.webp" alt="Browsing the vocabularies available to metadata columns." loading="lazy"><figcaption>Browsing the vocabularies available to metadata columns.</figcaption></figure>
+<h2 id="transcription">Transcription</h2>
+<p><strong>Transcription</strong> chooses the engine used to transcribe audio and video annotations: on-device, Whisper, or
+server-only, with the spoken language and downloadable Whisper models managed from the same screen.</p>
+<figure class="shot"><img src="img/gui-android--settings-transcription.webp" alt="Transcription settings for audio and video annotations." loading="lazy"><figcaption>Transcription settings for audio and video annotations.</figcaption></figure></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
