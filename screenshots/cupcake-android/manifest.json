@@ -1,0 +1,106 @@
+{
+  "screenshots": [
+    {
+      "name": "home",
+      "lineup": "gui-android",
+      "file": "gui-android/home.png",
+      "caption": "The More tab: workspace, lab, and settings shortcuts."
+    },
+    {
+      "name": "settings-appearance",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-appearance.png",
+      "caption": "Appearance settings: light, dark or follow the system."
+    },
+    {
+      "name": "settings-account",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-account.png",
+      "caption": "Account settings: your profile and password."
+    },
+    {
+      "name": "settings-api-tokens",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-api-tokens.png",
+      "caption": "API Tokens: long-lived tokens for scripts and other devices to call the API directly."
+    },
+    {
+      "name": "settings-protocols-io",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-protocols-io.png",
+      "caption": "Connecting a protocols.io account to import and export protocols."
+    },
+    {
+      "name": "settings-metadata",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-metadata.png",
+      "caption": "Metadata settings, including the default SDRF schema."
+    },
+    {
+      "name": "settings-ontology-browser",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-ontology-browser.png",
+      "caption": "Browsing and searching ontology terms, offline or online."
+    },
+    {
+      "name": "settings-vocabularies",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-vocabularies.png",
+      "caption": "Browsing the vocabularies available to metadata columns."
+    },
+    {
+      "name": "settings-transcription",
+      "lineup": "gui-android",
+      "file": "gui-android/settings-transcription.png",
+      "caption": "Transcription settings for audio and video annotations."
+    },
+    {
+      "name": "protocols-list",
+      "lineup": "gui-android",
+      "file": "gui-android/protocols-list.png",
+      "caption": "Protocols: your lab's reusable, versioned procedures."
+    },
+    {
+      "name": "sessions-list",
+      "lineup": "gui-android",
+      "file": "gui-android/sessions-list.png",
+      "caption": "Sessions: your lab notebook for running a protocol step by step."
+    },
+    {
+      "name": "jobs-list",
+      "lineup": "gui-android",
+      "file": "gui-android/jobs-list.png",
+      "caption": "Jobs: submitting samples for instrument analysis and tracking metadata."
+    },
+    {
+      "name": "jobs-detail",
+      "lineup": "gui-android",
+      "file": "gui-android/jobs-detail.png",
+      "caption": "A job's funding, lab group, staff assignment, and metadata table."
+    },
+    {
+      "name": "jobs-export-menu",
+      "lineup": "gui-android",
+      "file": "gui-android/jobs-export-menu.png",
+      "caption": "Exporting a metadata table as Excel or SDRF."
+    },
+    {
+      "name": "storage-list",
+      "lineup": "gui-android",
+      "file": "gui-android/storage-list.png",
+      "caption": "Storage: a hierarchy of locations and the reagents stored in them."
+    },
+    {
+      "name": "storage-location",
+      "lineup": "gui-android",
+      "file": "gui-android/storage-location.png",
+      "caption": "Browsing a storage location's contents."
+    },
+    {
+      "name": "instruments-list",
+      "lineup": "gui-android",
+      "file": "gui-android/instruments-list.png",
+      "caption": "Instruments available for booking in the lab."
+    }
+  ]
+}

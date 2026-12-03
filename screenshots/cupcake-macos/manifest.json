@@ -1,0 +1,143 @@
+{
+  "label": "0.0.1-dev",
+  "screenshots": [
+    {
+      "name": "settings-api-tokens",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-api-tokens.png",
+      "caption": "API Tokens: long-lived tokens for scripts and other devices to call the API directly."
+    },
+    {
+      "name": "settings-metadata",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-metadata.png",
+      "caption": "Metadata settings, including the default SDRF schema."
+    },
+    {
+      "name": "settings-appearance",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-appearance.png",
+      "caption": "Appearance settings: light, dark or follow the system, and per-step text size."
+    },
+    {
+      "name": "settings-vocabularies",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-vocabularies.png",
+      "caption": "Browsing the vocabularies available to metadata columns."
+    },
+    {
+      "name": "settings-protocols-io",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-protocols-io.png",
+      "caption": "Connecting a protocols.io account to import and export protocols."
+    },
+    {
+      "name": "settings-offline-ontology-data",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-offline-ontology-data.png",
+      "caption": "Downloading ontology data for offline use."
+    },
+    {
+      "name": "settings-account",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-account.png",
+      "caption": "Account settings: your profile and password."
+    },
+    {
+      "name": "settings-transcription",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-transcription.png",
+      "caption": "Transcription settings for audio and video annotations."
+    },
+    {
+      "name": "settings-connection",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-connection.png",
+      "caption": "Connection settings, including Work Offline."
+    },
+    {
+      "name": "settings-ontology-browser",
+      "lineup": "gui-macos",
+      "file": "gui-macos/settings-ontology-browser.png",
+      "caption": "Browsing and searching ontology terms, offline or online."
+    },
+    {
+      "name": "protocols-list",
+      "lineup": "gui-macos",
+      "file": "gui-macos/protocols-list.png",
+      "caption": "Protocols: your lab's reusable, versioned procedures."
+    },
+    {
+      "name": "protocols-detail",
+      "lineup": "gui-macos",
+      "file": "gui-macos/protocols-detail.png",
+      "caption": "A protocol's sections and steps."
+    },
+    {
+      "name": "protocols-sections",
+      "lineup": "gui-macos",
+      "file": "gui-macos/protocols-sections.png",
+      "caption": "Organizing a protocol into sections and steps."
+    },
+    {
+      "name": "protocols-access",
+      "lineup": "gui-macos",
+      "file": "gui-macos/protocols-access.png",
+      "caption": "Sharing a protocol with specific editors and viewers."
+    },
+    {
+      "name": "sessions-list",
+      "lineup": "gui-macos",
+      "file": "gui-macos/sessions-list.png",
+      "caption": "Sessions: your lab notebook for running a protocol step by step."
+    },
+    {
+      "name": "sessions-detail",
+      "lineup": "gui-macos",
+      "file": "gui-macos/sessions-detail.png",
+      "caption": "Recording notes, photos, and timers while running a session."
+    },
+    {
+      "name": "jobs-list",
+      "lineup": "gui-macos",
+      "file": "gui-macos/jobs-list.png",
+      "caption": "Jobs: submitting samples for instrument analysis and tracking metadata."
+    },
+    {
+      "name": "jobs-detail",
+      "lineup": "gui-macos",
+      "file": "gui-macos/jobs-detail.png",
+      "caption": "A job's funding, lab group, staff assignment, and metadata table."
+    },
+    {
+      "name": "jobs-metadata-table",
+      "lineup": "gui-macos",
+      "file": "gui-macos/jobs-metadata-table.png",
+      "caption": "Reviewing and editing a job's sample metadata table."
+    },
+    {
+      "name": "jobs-metadata-export",
+      "lineup": "gui-macos",
+      "file": "gui-macos/jobs-metadata-export.png",
+      "caption": "Exporting a metadata table as Excel or SDRF."
+    },
+    {
+      "name": "inventory-storage",
+      "lineup": "gui-macos",
+      "file": "gui-macos/inventory-storage.png",
+      "caption": "Storage: a hierarchy of locations and the reagents stored in them."
+    },
+    {
+      "name": "inventory-instruments",
+      "lineup": "gui-macos",
+      "file": "gui-macos/inventory-instruments.png",
+      "caption": "Instruments available for booking in the lab."
+    },
+    {
+      "name": "inventory-instrument-detail",
+      "lineup": "gui-macos",
+      "file": "gui-macos/inventory-instrument-detail.png",
+      "caption": "An instrument's detail and booking."
+    }
+  ]
+}

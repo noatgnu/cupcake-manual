@@ -50,7 +50,7 @@ jobs:
             echo "apps=$app" >> "$GITHUB_OUTPUT"
             echo "release=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           else
-            echo "apps=cupcake-master cupcake cupcake-vanilla developer" >> "$GITHUB_OUTPUT"
+            echo "apps=cupcake-master cupcake cupcake-vanilla developer cupcake-macos cupcake-ios cupcake-android" >> "$GITHUB_OUTPUT"
             echo "release=manual" >> "$GITHUB_OUTPUT"
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -71,7 +71,7 @@ jobs:
           APPS: ${{ steps.which.outputs.apps }}
           VERSION: ${{ steps.which.outputs.version }}
         run: |
-          declare -A titles=([cupcake-master]="cupcake-master manual" [cupcake]="Cupcake manual" [cupcake-vanilla]="Cupcake Vanilla manual" [developer]="Cupcake developer manual")
+          declare -A titles=([cupcake-master]="cupcake-master manual" [cupcake]="Cupcake manual" [cupcake-vanilla]="Cupcake Vanilla manual" [developer]="Cupcake developer manual" [cupcake-macos]="Cupcake for Mac manual" [cupcake-ios]="Cupcake for iPhone and iPad manual" [cupcake-android]="Cupcake for Android manual")
           for app in $APPS; do
             if [ "$app" = developer ]; then
               openapi=()
@@ -109,11 +109,11 @@ jobs:
 
       - name: List the published versions
         run: |
-          declare -A patterns=([cupcake-master]="cupcake-master-v*" [cupcake]="cupcake-[0-9]*" [cupcake-vanilla]="cupcake-vanilla-[0-9]*" [developer]="developer-v*")
-          declare -A prefixes=([cupcake-master]="cupcake-master-" [cupcake]="cupcake-" [cupcake-vanilla]="cupcake-vanilla-" [developer]="developer-")
-          declare -A names=([cupcake-master]="cupcake-master" [cupcake]="Cupcake" [cupcake-vanilla]="Cupcake Vanilla" [developer]="Developer manual")
+          declare -A patterns=([cupcake-master]="cupcake-master-v*" [cupcake]="cupcake-[0-9]*" [cupcake-vanilla]="cupcake-vanilla-[0-9]*" [developer]="developer-v*" [cupcake-macos]="cupcake-macos-v*" [cupcake-ios]="cupcake-ios-v*" [cupcake-android]="cupcake-android-v*")
+          declare -A prefixes=([cupcake-master]="cupcake-master-" [cupcake]="cupcake-" [cupcake-vanilla]="cupcake-vanilla-" [developer]="developer-" [cupcake-macos]="cupcake-macos-" [cupcake-ios]="cupcake-ios-" [cupcake-android]="cupcake-android-")
+          declare -A names=([cupcake-master]="cupcake-master" [cupcake]="Cupcake" [cupcake-vanilla]="Cupcake Vanilla" [developer]="Developer manual" [cupcake-macos]="Cupcake for Mac" [cupcake-ios]="Cupcake for iPhone and iPad" [cupcake-android]="Cupcake for Android")
           items=""
-          for app in cupcake cupcake-vanilla cupcake-master developer; do
+          for app in cupcake cupcake-vanilla cupcake-master developer cupcake-macos cupcake-ios cupcake-android; do
             mkdir -p "root/$app"
             tags=$(git tag -l "${patterns[$app]}" --sort=-v:refname | sed "s/^${prefixes[$app]}//")
             newest=$(printf '%s\n' "$tags" | sed '/^$/d' | head -1)
