@@ -101,6 +101,30 @@
       "lineup": "gui-android",
       "file": "gui-android/instruments-list.png",
       "caption": "Instruments available for booking in the lab."
+    },
+    {
+      "name": "tablet-protocols",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/tablet-protocols.png",
+      "caption": "On a tablet, the navigation moves to a side rail, and Protocols shows the list and an empty detail pane side by side."
+    },
+    {
+      "name": "tablet-protocol-detail",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/tablet-protocol-detail.png",
+      "caption": "Selecting a protocol shows its detail alongside the list, instead of covering it."
+    },
+    {
+      "name": "tablet-jobs",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/tablet-jobs.png",
+      "caption": "Jobs also adapts to a two-pane layout on a tablet."
+    },
+    {
+      "name": "tablet-job-detail",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/tablet-job-detail.png",
+      "caption": "Selecting a job shows its detail alongside the list."
     }
   ]
 }
