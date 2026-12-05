@@ -33,11 +33,52 @@
 its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them, searchable by name, with a status filter.</p>
 <figure class="shot"><img src="img/gui-android--jobs-list.webp" alt="Jobs: submitting samples for instrument analysis and tracking metadata." loading="lazy"><figcaption>Jobs: submitting samples for instrument analysis and tracking metadata.</figcaption></figure>
 <h2 id="creating-a-job">Creating a job</h2>
-<p>The add button names the job and assigns its type. Selecting a job shows its status, funding, lab group, assigned
-staff, and its metadata table inline, where fields can be added, edited or removed, and samples can be pooled.</p>
-<figure class="shot"><img src="img/gui-android--jobs-detail.webp" alt="A job&#x27;s funding, lab group, staff assignment, and metadata table." loading="lazy"><figcaption>A job&#x27;s funding, lab group, staff assignment, and metadata table.</figcaption></figure>
+<ol>
+<li>
+<p>The add button names the job and assigns its type.</p>
+<figure class="shot"><img src="img/steps-android--job-01-create.webp" alt="The add button opens a new job: name it and choose its type." loading="lazy"><figcaption>The add button opens a new job: name it and choose its type.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--job-02-filled.webp" alt="Naming the job after the study it belongs to." loading="lazy"><figcaption>Naming the job after the study it belongs to.</figcaption></figure>
+</li>
+<li>
+<p>The job opens as a draft. Until it's submitted, only you can change it.</p>
+<figure class="shot"><img src="img/steps-android--job-03-draft.webp" alt="A new job opens as a draft, with Funding to fill in first." loading="lazy"><figcaption>A new job opens as a draft, with Funding to fill in first.</figcaption></figure>
+</li>
+<li>
+<p>Enter the funder and cost centre, then <strong>Save Details</strong>.</p>
+<figure class="shot"><img src="img/steps-android--job-04-funding.webp" alt="Entering the funder and cost centre; Save Details saves them." loading="lazy"><figcaption>Entering the funder and cost centre; Save Details saves them.</figcaption></figure>
+</li>
+<li>
+<p><strong>Change</strong> assigns a lab group to the job.</p>
+<figure class="shot"><img src="img/steps-android--job-05-labgroup-picker.webp" alt="Change lists the lab groups available to assign the job to." loading="lazy"><figcaption>Change lists the lab groups available to assign the job to.</figcaption></figure>
+<p>With a lab group assigned, <strong>Staff</strong> and <strong>Metadata Table</strong> appear.</p>
+<figure class="shot"><img src="img/steps-android--job-06-labgroup-set.webp" alt="With a lab group assigned, Staff and Metadata Table appear." loading="lazy"><figcaption>With a lab group assigned, Staff and Metadata Table appear.</figcaption></figure>
+</li>
+<li>
+<p><strong>Assign Staff</strong> chooses who from the lab group will run the job.</p>
+<figure class="shot"><img src="img/steps-android--job-07-staff-picker.webp" alt="Assign Staff lists the lab group&#x27;s members to run the job." loading="lazy"><figcaption>Assign Staff lists the lab group&#x27;s members to run the job.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--job-08-staff-checked.webp" alt="Checking a member before saving the assignment." loading="lazy"><figcaption>Checking a member before saving the assignment.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--job-09-staff-set.webp" alt="Staff assigned; the metadata table is still to create." loading="lazy"><figcaption>Staff assigned; the metadata table is still to create.</figcaption></figure>
+</li>
+<li>
+<p><strong>Create Metadata Table</strong> sets the sample count and either starts blank or fills in from an existing template.</p>
+<figure class="shot"><img src="img/steps-android--job-10-create-table.webp" alt="Creating the metadata table from an existing template, with a sample count." loading="lazy"><figcaption>Creating the metadata table from an existing template, with a sample count.</figcaption></figure>
+</li>
+</ol>
+<p>The table's fields can be added, edited or removed inline, and samples can be pooled.</p>
+<figure class="shot"><img src="img/steps-android--job-11-metadata-populated.webp" alt="The table&#x27;s columns, filled in per sample." loading="lazy"><figcaption>The table&#x27;s columns, filled in per sample.</figcaption></figure>
+<p><strong>Add Metadata Field</strong> and <strong>Sample Pools</strong> sit below the table.</p>
+<figure class="shot"><img src="img/steps-android--job-12-metadata-bottom.webp" alt="Add Metadata Field and Sample Pools sit below the table, Submit at the very bottom." loading="lazy"><figcaption>Add Metadata Field and Sample Pools sit below the table, Submit at the very bottom.</figcaption></figure>
+<h2 id="submitting-a-job">Submitting a job</h2>
+<p><strong>Submit</strong>, at the bottom of the job, sends it for processing. Its status changes from Draft to Submitted, and the
+job is no longer yours alone to change: its assigned staff, or the lab group's members with none assigned, take it
+from here.</p>
+<figure class="shot"><img src="img/steps-android--job-13-submitted.webp" alt="After Submit, the job&#x27;s status changes from Draft to Submitted." loading="lazy"><figcaption>After Submit, the job&#x27;s status changes from Draft to Submitted.</figcaption></figure>
 <p>The export button writes the table out as an Excel spreadsheet or an SDRF file.</p>
-<figure class="shot"><img src="img/gui-android--jobs-export-menu.webp" alt="Exporting a metadata table as Excel or SDRF." loading="lazy"><figcaption>Exporting a metadata table as Excel or SDRF.</figcaption></figure></article>
+<figure class="shot"><img src="img/gui-android--jobs-export-menu.webp" alt="Exporting a metadata table as Excel or SDRF." loading="lazy"><figcaption>Exporting a metadata table as Excel or SDRF.</figcaption></figure>
+<h2 id="cancelling-a-job">Cancelling a job</h2>
+<p><strong>Cancel Job</strong> lives in the overflow menu (⋮), next to Export, rather than alongside Submit — it's not an action you
+want within easy reach of the one you tap most.</p>
+<figure class="shot"><img src="img/steps-android--job-14-cancel-menu.webp" alt="Cancel Job lives in the overflow menu, away from the primary actions." loading="lazy"><figcaption>Cancel Job lives in the overflow menu, away from the primary actions.</figcaption></figure></article>
 </div>
     </main>
   </div>
