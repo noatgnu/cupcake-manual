@@ -73,12 +73,6 @@
       "caption": "Jobs: submitting samples for instrument analysis and tracking metadata."
     },
     {
-      "name": "jobs-detail",
-      "lineup": "gui-android",
-      "file": "gui-android/jobs-detail.png",
-      "caption": "A job's funding, lab group, staff assignment, and metadata table."
-    },
-    {
       "name": "jobs-export-menu",
       "lineup": "gui-android",
       "file": "gui-android/jobs-export-menu.png",
@@ -125,6 +119,90 @@
       "lineup": "gui-android-tablet",
       "file": "gui-android-tablet/tablet-job-detail.png",
       "caption": "Selecting a job shows its detail alongside the list."
+    },
+    {
+      "name": "job-01-create",
+      "lineup": "steps-android",
+      "file": "steps-android/job-01-create.png",
+      "caption": "The add button opens a new job: name it and choose its type."
+    },
+    {
+      "name": "job-02-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/job-02-filled.png",
+      "caption": "Naming the job after the study it belongs to."
+    },
+    {
+      "name": "job-03-draft",
+      "lineup": "steps-android",
+      "file": "steps-android/job-03-draft.png",
+      "caption": "A new job opens as a draft, with Funding to fill in first."
+    },
+    {
+      "name": "job-04-funding",
+      "lineup": "steps-android",
+      "file": "steps-android/job-04-funding.png",
+      "caption": "Entering the funder and cost centre; Save Details saves them."
+    },
+    {
+      "name": "job-05-labgroup-picker",
+      "lineup": "steps-android",
+      "file": "steps-android/job-05-labgroup-picker.png",
+      "caption": "Change lists the lab groups available to assign the job to."
+    },
+    {
+      "name": "job-06-labgroup-set",
+      "lineup": "steps-android",
+      "file": "steps-android/job-06-labgroup-set.png",
+      "caption": "With a lab group assigned, Staff and Metadata Table appear."
+    },
+    {
+      "name": "job-07-staff-picker",
+      "lineup": "steps-android",
+      "file": "steps-android/job-07-staff-picker.png",
+      "caption": "Assign Staff lists the lab group's members to run the job."
+    },
+    {
+      "name": "job-08-staff-checked",
+      "lineup": "steps-android",
+      "file": "steps-android/job-08-staff-checked.png",
+      "caption": "Checking a member before saving the assignment."
+    },
+    {
+      "name": "job-09-staff-set",
+      "lineup": "steps-android",
+      "file": "steps-android/job-09-staff-set.png",
+      "caption": "Staff assigned; the metadata table is still to create."
+    },
+    {
+      "name": "job-10-create-table",
+      "lineup": "steps-android",
+      "file": "steps-android/job-10-create-table.png",
+      "caption": "Creating the metadata table from an existing template, with a sample count."
+    },
+    {
+      "name": "job-11-metadata-populated",
+      "lineup": "steps-android",
+      "file": "steps-android/job-11-metadata-populated.png",
+      "caption": "The table's columns, filled in per sample."
+    },
+    {
+      "name": "job-12-metadata-bottom",
+      "lineup": "steps-android",
+      "file": "steps-android/job-12-metadata-bottom.png",
+      "caption": "Add Metadata Field and Sample Pools sit below the table, Submit at the very bottom."
+    },
+    {
+      "name": "job-13-submitted",
+      "lineup": "steps-android",
+      "file": "steps-android/job-13-submitted.png",
+      "caption": "After Submit, the job's status changes from Draft to Submitted."
+    },
+    {
+      "name": "job-14-cancel-menu",
+      "lineup": "steps-android",
+      "file": "steps-android/job-14-cancel-menu.png",
+      "caption": "Cancel Job lives in the overflow menu, away from the primary actions."
     }
   ]
 }
