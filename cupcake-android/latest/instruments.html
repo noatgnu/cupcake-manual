@@ -23,17 +23,71 @@
         <li><a href="./storage.html" >Storage and reagents</a></li>
         <li><a href="./instruments.html" aria-current="page">Instruments</a></li>
         <li><a href="./tablet.html" >Using a tablet</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
       </ul>
     </nav>
     <main>
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Instruments</h1>
-<article class="manual"><p><strong>Instruments</strong>, under <strong>More</strong>, lists the instruments available for booking, searchable by name.</p>
+<article class="manual"><p><strong>Instruments</strong>, under <strong>More</strong>, lists the instruments available for booking, searchable by name. Each entry shows
+whether the instrument is enabled and accepting bookings.</p>
 <figure class="shot"><img src="img/gui-android--instruments-list.webp" alt="Instruments available for booking in the lab." loading="lazy"><figcaption>Instruments available for booking in the lab.</figcaption></figure>
-<h2 id="booking-and-maintenance">Booking and maintenance</h2>
-<p>Selecting an instrument shows its detail: whether it's enabled and accepts bookings, its existing bookings with a
-button to book it, and its maintenance logs with a button to log new maintenance.</p></article>
+<h2 id="viewing-an-instrument">Viewing an instrument</h2>
+<p>Selecting an instrument opens its detail screen with its description, availability status, existing <strong>Bookings</strong>,
+<strong>Maintenance</strong> logs, and <strong>Metadata</strong> fields. The pencil button in the top bar edits the instrument's details.</p>
+<figure class="shot"><img src="img/steps-android--instrument-01-detail.webp" alt="Instrument detail shows availability status, bookings, maintenance logs, and metadata." loading="lazy"><figcaption>Instrument detail shows availability status, bookings, maintenance logs, and metadata.</figcaption></figure>
+<h2 id="booking-an-instrument">Booking an instrument</h2>
+<ol>
+<li>
+<p>Tap <strong>Book</strong> under <strong>Bookings</strong> to open <strong>Book Instrument</strong>. Set the start time (and optionally an end time),
+   enter a description, and mark whether the booking is for maintenance.</p>
+<figure class="shot"><img src="img/steps-android--instrument-02-book-dialog.webp" alt="Book Instrument sets the start time, optional end time, and booking description." loading="lazy"><figcaption>Book Instrument sets the start time, optional end time, and booking description.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--instrument-03-book-filled.webp" alt="Describing an LC-MS/MS batch run before saving the booking." loading="lazy"><figcaption>Describing an LC-MS/MS batch run before saving the booking.</figcaption></figure>
+</li>
+<li>
+<p><strong>Save</strong> adds the booking under <strong>Bookings</strong> with its time range and approval status.</p>
+<figure class="shot"><img src="img/steps-android--instrument-04-booked.webp" alt="The saved booking appears under Bookings with its time window and status." loading="lazy"><figcaption>The saved booking appears under Bookings with its time window and status.</figcaption></figure>
+</li>
+</ol>
+<h2 id="logging-maintenance">Logging maintenance</h2>
+<ol>
+<li>
+<p>Tap <strong>Log Maintenance</strong> under <strong>Maintenance</strong> to open <strong>Log Maintenance</strong>. Choose the date, maintenance <strong>Type</strong>
+   (such as <strong>Routine</strong>), <strong>Status</strong> (such as <strong>Pending</strong>, <strong>In progress</strong>, or <strong>Completed</strong>), description, and notes.</p>
+<figure class="shot"><img src="img/steps-android--instrument-05-maintenance-dialog.webp" alt="Log Maintenance records the date, maintenance type, status, description, and notes." loading="lazy"><figcaption>Log Maintenance records the date, maintenance type, status, description, and notes.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--instrument-06-maintenance-filled.webp" alt="Logging a completed routine mass calibration with notes." loading="lazy"><figcaption>Logging a completed routine mass calibration with notes.</figcaption></figure>
+</li>
+<li>
+<p><strong>Save</strong> records the entry under <strong>Maintenance</strong> with its timestamp and status.</p>
+<figure class="shot"><img src="img/steps-android--instrument-07-maintenance-logged.webp" alt="The completed calibration entry appears under Maintenance." loading="lazy"><figcaption>The completed calibration entry appears under Maintenance.</figcaption></figure>
+</li>
+</ol>
+<h2 id="adding-sdrf-metadata">Adding SDRF metadata</h2>
+<p>Each instrument has its own metadata table for standard SDRF specifications (such as its PSI-MS instrument ontology
+term), which can be carried into instrument jobs that use the machine.</p>
+<ol>
+<li>
+<p>Tap <strong>Add Metadata Field</strong> under <strong>Metadata</strong>, switch to <strong>From Template</strong>, and search for the SDRF column (for
+   example, <code>instrument</code> to choose <code>comment[instrument]</code> from the <code>ms-proteomics</code> schema).</p>
+<figure class="shot"><img src="img/steps-android--instrument-08-add-metadata.webp" alt="Searching SDRF column templates in Add Metadata Field for comment[instrument]." loading="lazy"><figcaption>Searching SDRF column templates in Add Metadata Field for comment[instrument].</figcaption></figure>
+</li>
+<li>
+<p>Start typing the machine name in <strong>Value</strong> (for example, <code>Velos</code>). Matching PSI-MS ontology terms appear under
+   <strong>Suggestions</strong> with their accession numbers and definitions.</p>
+<figure class="shot"><img src="img/steps-android--instrument-09-metadata-autocomplete.webp" alt="Typing Velos shows matching PSI-MS ontology suggestions with accession numbers and definitions." loading="lazy"><figcaption>Typing Velos shows matching PSI-MS ontology suggestions with accession numbers and definitions.</figcaption></figure>
+</li>
+<li>
+<p>Select the matching term (<strong>LTQ Orbitrap Velos</strong>) to fill in the validated SDRF value
+   (<code>NT=LTQ Orbitrap Velos;AC=MS:1001742</code>).</p>
+<figure class="shot"><img src="img/steps-android--instrument-10-metadata-filled.webp" alt="Selecting LTQ Orbitrap Velos fills in the formatted SDRF value NT=LTQ Orbitrap Velos;AC=MS:1001742." loading="lazy"><figcaption>Selecting LTQ Orbitrap Velos fills in the formatted SDRF value NT=LTQ Orbitrap Velos;AC=MS:1001742.</figcaption></figure>
+</li>
+<li>
+<p><strong>Add</strong> saves the field under <strong>Metadata</strong>, where tapping it edits the value with the same ontology autocomplete
+   and its menu (⋮) provides <strong>Find &amp; Replace</strong> and <strong>Delete</strong>.</p>
+<figure class="shot"><img src="img/steps-android--instrument-11-metadata-added.webp" alt="The saved SDRF instrument term listed under Metadata." loading="lazy"><figcaption>The saved SDRF instrument term listed under Metadata.</figcaption></figure>
+</li>
+</ol></article>
 </div>
     </main>
   </div>

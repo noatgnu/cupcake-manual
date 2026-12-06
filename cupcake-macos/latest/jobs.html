@@ -21,6 +21,7 @@
         <li><a href="./sessions.html" >Sessions</a></li>
         <li><a href="./jobs.html" aria-current="page">Instrument jobs</a></li>
         <li><a href="./inventory.html" >Storage and instruments</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
       </ul>
     </nav>
     <main>
@@ -28,17 +29,45 @@
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Instrument jobs</h1>
 <article class="manual"><p>An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
-its samples, following the SDRF format.</p>
+its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them in the sidebar, searchable by name, with <strong>Mode</strong>
+and <strong>Status</strong> filters.</p>
 <figure class="shot"><img src="img/gui-macos--jobs-list.webp" alt="Jobs: submitting samples for instrument analysis and tracking metadata." loading="lazy"><figcaption>Jobs: submitting samples for instrument analysis and tracking metadata.</figcaption></figure>
 <h2 id="creating-a-job">Creating a job</h2>
-<p><strong>New Job</strong> names the job and assigns its lab group, funding and staff. Selecting a job shows its status, funding,
-lab group, assigned staff, and its metadata table.</p>
-<figure class="shot"><img src="img/gui-macos--jobs-detail.webp" alt="A job&#x27;s funding, lab group, staff assignment, and metadata table." loading="lazy"><figcaption>A job&#x27;s funding, lab group, staff assignment, and metadata table.</figcaption></figure>
+<ol>
+<li>
+<p>Choose <strong>File &gt; New Job...</strong> (or click <code>+</code> in the toolbar) to open <strong>New Job</strong>, name the job, and choose its type.</p>
+<figure class="shot"><img src="img/steps-macos--job-01-create.webp" alt="New Job prompts for a name and job type." loading="lazy"><figcaption>New Job prompts for a name and job type.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--job-02-filled.webp" alt="Naming the HEp-3 dormancy analysis job." loading="lazy"><figcaption>Naming the HEp-3 dormancy analysis job.</figcaption></figure>
+</li>
+<li>
+<p>Selecting the job opens it as a draft. Until it is submitted, only you can change it.</p>
+<figure class="shot"><img src="img/steps-macos--job-03-draft.webp" alt="A newly created job opens in Draft status." loading="lazy"><figcaption>A newly created job opens in Draft status.</figcaption></figure>
+</li>
+<li>
+<p>Enter the <strong>Funder</strong> and <strong>Cost Center</strong>, then click <strong>Save Details</strong>.</p>
+<figure class="shot"><img src="img/steps-macos--job-04-funding.webp" alt="Saving the Funder and Cost Center details on the draft job." loading="lazy"><figcaption>Saving the Funder and Cost Center details on the draft job.</figcaption></figure>
+</li>
+<li>
+<p>Under <strong>Lab Group</strong>, select the lab group that will process the job, then click <strong>Assign Staff</strong> to choose who from
+   the group will run it.</p>
+<figure class="shot"><img src="img/steps-macos--job-05-labgroup-staff.webp" alt="The job after assigning a lab group and staff member." loading="lazy"><figcaption>The job after assigning a lab group and staff member.</figcaption></figure>
+</li>
+<li>
+<p>Under <strong>Metadata Table</strong>, click <strong>Create from Template</strong> (or create a blank table), set <strong>Sample Count</strong>, and choose
+   a template.</p>
+<figure class="shot"><img src="img/steps-macos--job-06-create-table.webp" alt="Creating a metadata table from a template with 13 samples." loading="lazy"><figcaption>Creating a metadata table from a template with 13 samples.</figcaption></figure>
+</li>
+</ol>
 <h2 id="the-metadata-table">The metadata table</h2>
-<p>Open the full table view to review and edit every column and sample row.</p>
-<figure class="shot"><img src="img/gui-macos--jobs-metadata-table.webp" alt="Reviewing and editing a job&#x27;s sample metadata table." loading="lazy"><figcaption>Reviewing and editing a job&#x27;s sample metadata table.</figcaption></figure>
-<p>The export menu writes the table out as an Excel spreadsheet or an SDRF file.</p>
-<figure class="shot"><img src="img/gui-macos--jobs-metadata-export.webp" alt="Exporting a metadata table as Excel or SDRF." loading="lazy"><figcaption>Exporting a metadata table as Excel or SDRF.</figcaption></figure></article>
+<p>Click <strong>Open Full Table View</strong> to open the <strong>Metadata Table</strong> in its own window, where you can switch between <strong>List</strong>
+and <strong>Table</strong> layouts, filter columns, and edit individual cells with ontology autocomplete.</p>
+<figure class="shot"><img src="img/steps-macos--job-07-metadata-populated.webp" alt="The Metadata Table window showing the populated SDRF sample rows." loading="lazy"><figcaption>The Metadata Table window showing the populated SDRF sample rows.</figcaption></figure>
+<p>The export menu in the window toolbar writes the table out as an <strong>SDRF</strong> file or an <strong>Excel</strong> spreadsheet.</p>
+<figure class="shot"><img src="img/steps-macos--job-08-export-menu.webp" alt="Exporting the metadata table as an SDRF file or Excel spreadsheet." loading="lazy"><figcaption>Exporting the metadata table as an SDRF file or Excel spreadsheet.</figcaption></figure>
+<h2 id="submitting-or-cancelling-a-job">Submitting or cancelling a job</h2>
+<p>Click <strong>Submit</strong> to send the job for processing. Its status changes from <strong>Draft</strong> to <strong>Submitted</strong>, and its assigned
+staff (or the lab group's members when none are assigned) take it from there. <strong>Cancel Job</strong> cancels an active job.</p>
+<figure class="shot"><img src="img/steps-macos--job-09-submitted.webp" alt="After clicking Submit, the job moves from Draft to Submitted." loading="lazy"><figcaption>After clicking Submit, the job moves from Draft to Submitted.</figcaption></figure></article>
 </div>
     </main>
   </div>

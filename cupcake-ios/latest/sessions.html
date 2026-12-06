@@ -21,23 +21,53 @@
         <li><a href="./sessions.html" aria-current="page">Sessions</a></li>
         <li><a href="./jobs.html" >Instrument jobs</a></li>
         <li><a href="./inventory.html" >Storage and instruments</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
       </ul>
     </nav>
     <main>
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Sessions</h1>
-<article class="manual"><p>A session is one run of one or more protocols. Everyone in the session sees the same steps, notes and timers.</p>
+<article class="manual"><p>A session is one run of one or more protocols. Everyone in the session sees the same steps, notes and timers. The
+<strong>Sessions</strong> tab lists them, searchable by name.</p>
 <figure class="shot"><img src="img/gui-ios--sessions-list.webp" alt="Sessions: your lab notebook for running a protocol step by step." loading="lazy"><figcaption>Sessions: your lab notebook for running a protocol step by step.</figcaption></figure>
 <h2 id="starting-a-session">Starting a session</h2>
-<p><strong>New Session</strong> names a session and attaches one or more protocols to it; a session can also be started directly from
-a protocol's detail. Selecting a session opens it for recording notes, photos, sketches, timers and other annotations
-against each step.</p>
-<figure class="shot"><img src="img/gui-ios--sessions-detail.webp" alt="Recording notes, photos, and timers while running a session." loading="lazy"><figcaption>Recording notes, photos, and timers while running a session.</figcaption></figure>
+<ol>
+<li>
+<p>Tap the add button (<code>+</code>) in the toolbar to open <strong>New Session</strong>, where you can name the run, choose whether it is
+   public, and attach one or more protocols. A session can also be started directly from a protocol's detail screen.</p>
+<figure class="shot"><img src="img/steps-ios--session-01-create.webp" alt="New Session prompts for a run name, visibility, and attached protocols." loading="lazy"><figcaption>New Session prompts for a run name, visibility, and attached protocols.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--session-02-filled.webp" alt="Naming the session and selecting the HEp-3 protocol." loading="lazy"><figcaption>Naming the session and selecting the HEp-3 protocol.</figcaption></figure>
+</li>
+<li>
+<p><strong>Create</strong> saves the session and opens it directly, showing its attached sections and steps.</p>
+<figure class="shot"><img src="img/steps-ios--session-03-detail.webp" alt="The created session opens with its attached protocol sections and steps." loading="lazy"><figcaption>The created session opens with its attached protocol sections and steps.</figcaption></figure>
+</li>
+</ol>
+<h2 id="running-timers-and-adding-annotations">Running timers and adding annotations</h2>
+<ol>
+<li>
+<p>Any step with a duration displays a countdown timer. Tap <strong>Start</strong> to run the timer, and <strong>Stop</strong> or <strong>Reset</strong> to
+   control it as you work through the step.</p>
+<figure class="shot"><img src="img/steps-ios--session-04-timer-running.webp" alt="The step countdown timer running with Stop and Reset controls." loading="lazy"><figcaption>The step countdown timer running with Stop and Reset controls.</figcaption></figure>
+</li>
+<li>
+<p>Tap <strong>Add Annotation...</strong> under a step to open <strong>Add Annotation</strong>: <strong>Text</strong>, <strong>Photo</strong>, <strong>Video</strong>, <strong>Sketch</strong>,
+   <strong>Calculator</strong>, <strong>Molarity Calculator</strong>, <strong>Audio</strong>, and <strong>Booking</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--session-05-annotation-picker.webp" alt="The Add Annotation sheet offers Text, Photo, Video, Sketch, calculators, Audio, and Booking." loading="lazy"><figcaption>The Add Annotation sheet offers Text, Photo, Video, Sketch, calculators, Audio, and Booking.</figcaption></figure>
+</li>
+<li>
+<p>Choosing <strong>Text</strong> opens <strong>Add Note</strong> to record observations for that step.</p>
+<figure class="shot"><img src="img/steps-ios--session-06-note-filled.webp" alt="Entering a text note observation for the current step." loading="lazy"><figcaption>Entering a text note observation for the current step.</figcaption></figure>
+<p><strong>Save</strong> attaches the note directly beneath the step, where its menu lets you edit, scratch, or move it into a
+folder.</p>
+<figure class="shot"><img src="img/steps-ios--session-07-annotation-added.webp" alt="The saved note attached directly beneath the running step." loading="lazy"><figcaption>The saved note attached directly beneath the running step.</figcaption></figure>
+</li>
+</ol>
 <h2 id="sharing-and-exporting">Sharing and exporting</h2>
-<p><strong>Manage Access</strong> grants specific people editor or viewer access to a session, the same way it does for protocols; see
-<a href="./protocols.html">Protocols</a>. <strong>Export to protocols.io</strong> copies the session's steps and annotations to your
-protocols.io account as a new protocol version.</p></article>
+<p>The toolbar overflow menu (<code>...</code>) provides <strong>Manage Access</strong>, which grants specific people editor or viewer access the
+same way it does for protocols (see <a href="./protocols.html">Protocols</a>), and <strong>Export to protocols.io</strong>, which copies
+the session's steps and annotations to your protocols.io account as a new protocol version.</p></article>
 </div>
     </main>
   </div>

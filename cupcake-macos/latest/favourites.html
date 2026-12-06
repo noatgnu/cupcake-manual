@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favourites · Cupcake for Mac manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Mac manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./inventory.html" >Storage and instruments</a></li>
+        <li><a href="./favourites.html" aria-current="page">Favourites</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Favourites</h1>
+<article class="manual"><p>A favourite is a value kept for a metadata column, offered first when you edit that column's values elsewhere. A
+favourite is <strong>personal</strong>, shared with a <strong>lab group</strong>, or <strong>global</strong>, for everyone.</p>
+<h2 id="adding-a-favourite">Adding a favourite</h2>
+<p>Favourites are added from the <strong>Edit Value</strong> window itself, on a job, instrument or stored reagent.</p>
+<ol>
+<li>
+<p>Open a metadata value, choose <strong>Personal</strong>, <strong>Lab Group</strong> or <strong>Global</strong>, and enter an optional <strong>Display Name</strong>.</p>
+<figure class="shot"><img src="img/steps-macos--favourite-01-dialog.webp" alt="The Favourites section in the metadata value editor, with Personal, Lab Group and Global scopes." loading="lazy"><figcaption>The Favourites section in the metadata value editor, with Personal, Lab Group and Global scopes.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--favourite-02-displayname.webp" alt="An optional display name makes a favourite easier to recognise later." loading="lazy"><figcaption>An optional display name makes a favourite easier to recognise later.</figcaption></figure>
+</li>
+<li>
+<p><strong>Add Current Value to…</strong> saves it. It's offered the next time you edit a column with the same name, listed
+   under whichever scope it was added to.</p>
+<figure class="shot"><img src="img/steps-macos--favourite-03-added.webp" alt="Add Current Value to Personal saves the favourite; it&#x27;s now listed for this column." loading="lazy"><figcaption>Add Current Value to Personal saves the favourite; it&#x27;s now listed for this column.</figcaption></figure>
+</li>
+</ol>
+<p>If you belong to more than one lab group, a picker lets you choose which group a Lab Group favourite is added to or
+viewed from.</p>
+<h2 id="managing-favourites">Managing favourites</h2>
+<p><strong>Manage My Favourites…</strong> opens a separate window listing everything you can see: your personal favourites, your lab
+group's, and global ones.</p>
+<figure class="shot"><img src="img/steps-macos--favourite-04-management.webp" alt="My Favourites lists personal, lab group and global favourites, with a delete action for each." loading="lazy"><figcaption>My Favourites lists personal, lab group and global favourites, with a delete action for each.</figcaption></figure>
+<p>Delete a favourite you're allowed to manage from there: your own personal ones, your lab group's, or any global one if
+you're staff.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
