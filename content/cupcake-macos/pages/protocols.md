@@ -38,6 +38,28 @@ title or description.
 
     ![](shot:steps-macos/protocol-07-step-added)
 
+## Inserting dynamic reagent values in step descriptions
+
+Once a reagent is attached to a step (its **Attach Reagent** action), opening **Edit Step** shows an eyedropper
+button next to the rich-text toolbar.
+
+![](shot:steps-macos/protocol-13-insert-reagent-button)
+
+Clicking it lists each attached reagent with a button per property: **Name**, **Quantity**, **Unit**, and **Scaled
+Quantity** when the reagent is scalable. Picking one inserts the matching token (`%id.quantity%`, for example) at
+the cursor.
+
+![](shot:steps-macos/protocol-14-reagent-token-picker)
+
+A description can mix literal text with as many tokens as needed.
+
+![](shot:steps-macos/protocol-15-tokens-filled)
+
+Saved steps show the resolved values highlighted in place of the raw tokens, so the real quantity and unit are
+what everyone sees when running the protocol.
+
+![](shot:steps-macos/protocol-16-tokens-rendered)
+
 ## Rating, sharing and managing a protocol
 
 The detail toolbar holds **Rate Protocol**, **Manage Access**, **Open in New Window**, **Export as HTML**, **Export to

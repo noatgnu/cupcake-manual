@@ -212,6 +212,30 @@
       "caption": "The saved step with its duration shown underneath."
     },
     {
+      "name": "protocol-13-insert-reagent-button",
+      "lineup": "steps-ios",
+      "file": "steps-ios/protocol-13-insert-reagent-button.png",
+      "caption": "The eyedropper button opens a picker of attached reagents and their properties."
+    },
+    {
+      "name": "protocol-14-reagent-token-picker",
+      "lineup": "steps-ios",
+      "file": "steps-ios/protocol-14-reagent-token-picker.png",
+      "caption": "Picking a property inserts the matching %id.property% token at the cursor."
+    },
+    {
+      "name": "protocol-15-tokens-filled",
+      "lineup": "steps-ios",
+      "file": "steps-ios/protocol-15-tokens-filled.png",
+      "caption": "A description built from literal text and inserted reagent tokens."
+    },
+    {
+      "name": "protocol-16-tokens-rendered",
+      "lineup": "steps-ios",
+      "file": "steps-ios/protocol-16-tokens-rendered.png",
+      "caption": "The saved step shows the resolved reagent values highlighted in place of the raw tokens."
+    },
+    {
       "name": "protocol-08-rate",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-08-rate.png",
@@ -408,6 +432,60 @@
       "lineup": "steps-ios",
       "file": "steps-ios/favourite-04-management.png",
       "caption": "My Favourites lists personal, lab group and global favourites, with a delete action for each."
+    },
+    {
+      "name": "timer-01-step",
+      "lineup": "steps-ios",
+      "file": "steps-ios/timer-01-step.png",
+      "caption": "A timed protocol step displays its duration alongside Start."
+    },
+    {
+      "name": "timer-02-running",
+      "lineup": "steps-ios",
+      "file": "steps-ios/timer-02-running.png",
+      "caption": "Starting the timer counts down live with Stop and Reset controls and pulsing running indicators."
+    },
+    {
+      "name": "timer-03-paused",
+      "lineup": "steps-ios",
+      "file": "steps-ios/timer-03-paused.png",
+      "caption": "Stopping the timer holds the remaining countdown, ready to resume with Start or restore with Reset."
+    },
+    {
+      "name": "timer-04-reset",
+      "lineup": "steps-ios",
+      "file": "steps-ios/timer-04-reset.png",
+      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+    },
+    {
+      "name": "bench-01-open",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-01-open.png",
+      "caption": "Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls."
+    },
+    {
+      "name": "bench-02-command-timer",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-02-command-timer.png",
+      "caption": "Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail."
+    },
+    {
+      "name": "bench-03-confirmation",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-03-confirmation.png",
+      "caption": "State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval."
+    },
+    {
+      "name": "bench-04-controls-menu",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-04-controls-menu.png",
+      "caption": "Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode."
+    },
+    {
+      "name": "bench-05-settings",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-05-settings.png",
+      "caption": "Settings > Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary."
     }
   ]
 }

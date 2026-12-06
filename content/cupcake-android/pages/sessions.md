@@ -24,7 +24,7 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 ## Running timers and adding annotations
 
 1. Any step with a duration shows a countdown timer. Tap **Start Timer** to start it, and **Stop** or **Reset** to
-   control it as you work through the step.
+   control it as you work through the step (see [Timers]({filename}timers.md) for the full timer walkthrough).
 
     ![](shot:steps-android/session-04-timer-running)
 
@@ -48,3 +48,9 @@ The top bar provides shortcuts to annotation **Folders**, **Edit session**, and 
 **Hide scratched**, **Manage access**, **Export to protocols.io**, and **Delete session**.
 
 ![](shot:steps-android/session-08-overflow)
+
+## Hands-free Bench Mode
+
+For gloved or hands-busy bench work, tap the **Bench Mode** microphone button in the session top bar to switch to a
+single-step voice, wake-word, and hotkey workspace. See [Hands-Free Bench Mode]({filename}bench-mode.md) for the full
+command reference, hardware triggers, and wake-word customization.

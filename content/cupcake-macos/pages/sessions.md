@@ -24,7 +24,7 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 ## Running timers and adding annotations
 
 1. Any step with a duration displays a countdown timer. Click **Start** to run the timer, and **Stop** or **Reset** to
-   control it as you work through the step.
+   control it as you work through the step (see [Timers]({filename}timers.md) for the full timer walkthrough).
 
     ![](shot:steps-macos/session-04-timer-running)
 
@@ -47,3 +47,9 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 The detail toolbar provides **Manage Access**, which grants specific people editor or viewer access the same way it
 does for protocols (see [Protocols]({filename}protocols.md)), and **Export to protocols.io**, which copies the
 session's steps and annotations to your protocols.io account as a new protocol version.
+
+## Hands-free Bench Mode
+
+For gloved or hands-busy bench work, click **Bench Mode** in the session toolbar to open a resizable, floating two-pane
+window with voice commands, offline wake word, and keyboard or keypad hotkeys. See
+[Hands-Free Bench Mode]({filename}bench-mode.md) for the full command reference and customization options.

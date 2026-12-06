@@ -38,6 +38,30 @@ or description.
 
     ![](shot:steps-android/protocol-08-step-added)
 
+## Inserting dynamic reagent values in step descriptions
+
+A step's description can contain tokens that resolve to an attached reagent's real values instead of
+always repeating a fixed quantity, so the same protocol stays accurate when it's reused with different
+reagent amounts. Once a reagent is attached to a step (its overflow menu's **Attach reagent**), opening
+**Edit step** shows an **Insert Reagent** button next to the description field.
+
+![](shot:steps-android/protocol-13-insert-reagent-button)
+
+Tapping it lists each attached reagent with a button per property: **Name**, **Quantity**, **Unit**, and
+**Scaled Quantity** when the reagent is scalable. Picking one inserts the matching token
+(`%id.quantity%`, for example) at the cursor.
+
+![](shot:steps-android/protocol-14-reagent-token-picker)
+
+A description can mix literal text with as many tokens as needed.
+
+![](shot:steps-android/protocol-15-tokens-filled)
+
+Saved steps show the resolved values highlighted in place of the raw tokens, so the real quantity and
+unit are what everyone sees when running the protocol.
+
+![](shot:steps-android/protocol-16-tokens-rendered)
+
 ## Importing a protocol
 
 The cloud download button in the **Protocols** toolbar imports an existing protocol either **From a Link** or by
