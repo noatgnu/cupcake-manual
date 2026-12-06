@@ -68,58 +68,16 @@
       "caption": "Protocols: your lab's reusable, versioned procedures."
     },
     {
-      "name": "protocols-detail",
-      "lineup": "gui-macos",
-      "file": "gui-macos/protocols-detail.png",
-      "caption": "A protocol's sections and steps."
-    },
-    {
-      "name": "protocols-sections",
-      "lineup": "gui-macos",
-      "file": "gui-macos/protocols-sections.png",
-      "caption": "Organizing a protocol into sections and steps."
-    },
-    {
-      "name": "protocols-access",
-      "lineup": "gui-macos",
-      "file": "gui-macos/protocols-access.png",
-      "caption": "Sharing a protocol with specific editors and viewers."
-    },
-    {
       "name": "sessions-list",
       "lineup": "gui-macos",
       "file": "gui-macos/sessions-list.png",
       "caption": "Sessions: your lab notebook for running a protocol step by step."
     },
     {
-      "name": "sessions-detail",
-      "lineup": "gui-macos",
-      "file": "gui-macos/sessions-detail.png",
-      "caption": "Recording notes, photos, and timers while running a session."
-    },
-    {
       "name": "jobs-list",
       "lineup": "gui-macos",
       "file": "gui-macos/jobs-list.png",
       "caption": "Jobs: submitting samples for instrument analysis and tracking metadata."
-    },
-    {
-      "name": "jobs-detail",
-      "lineup": "gui-macos",
-      "file": "gui-macos/jobs-detail.png",
-      "caption": "A job's funding, lab group, staff assignment, and metadata table."
-    },
-    {
-      "name": "jobs-metadata-table",
-      "lineup": "gui-macos",
-      "file": "gui-macos/jobs-metadata-table.png",
-      "caption": "Reviewing and editing a job's sample metadata table."
-    },
-    {
-      "name": "jobs-metadata-export",
-      "lineup": "gui-macos",
-      "file": "gui-macos/jobs-metadata-export.png",
-      "caption": "Exporting a metadata table as Excel or SDRF."
     },
     {
       "name": "inventory-storage",
@@ -134,10 +92,244 @@
       "caption": "Instruments available for booking in the lab."
     },
     {
-      "name": "inventory-instrument-detail",
-      "lineup": "gui-macos",
-      "file": "gui-macos/inventory-instrument-detail.png",
-      "caption": "An instrument's detail and booking."
+      "name": "protocol-01-create",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-01-create.png",
+      "caption": "New Protocol prompts for a title, optional description, and visibility."
+    },
+    {
+      "name": "protocol-02-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-02-filled.png",
+      "caption": "Filling in the title and description for the protocol."
+    },
+    {
+      "name": "protocol-03-detail",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-03-detail.png",
+      "caption": "The new protocol opens in the detail panes, ready for sections."
+    },
+    {
+      "name": "protocol-04-add-section",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-04-add-section.png",
+      "caption": "Renaming the newly added section in Edit Section."
+    },
+    {
+      "name": "protocol-05-section-added",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-05-section-added.png",
+      "caption": "The section view before steps are added."
+    },
+    {
+      "name": "protocol-06-add-step",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-06-add-step.png",
+      "caption": "Adding a protocol step with its text and 20-minute duration."
+    },
+    {
+      "name": "protocol-07-step-added",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-07-step-added.png",
+      "caption": "The saved step with its duration shown underneath."
+    },
+    {
+      "name": "protocol-08-rate",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-08-rate.png",
+      "caption": "Rating a protocol on complexity and duration accuracy from 0 to 10."
+    },
+    {
+      "name": "protocol-09-access",
+      "lineup": "steps-macos",
+      "file": "steps-macos/protocol-09-access.png",
+      "caption": "Manage Access lists the owner, editors, and viewers, and searches for users to add."
+    },
+    {
+      "name": "session-01-create",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-01-create.png",
+      "caption": "New Session prompts for a run name, visibility, and attached protocols."
+    },
+    {
+      "name": "session-02-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-02-filled.png",
+      "caption": "Naming the session and selecting the HEp-3 protocol."
+    },
+    {
+      "name": "session-03-detail",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-03-detail.png",
+      "caption": "Selecting the session opens its attached protocol sections and steps."
+    },
+    {
+      "name": "session-04-timer-running",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-04-timer-running.png",
+      "caption": "The step countdown timer running with Stop and Reset controls."
+    },
+    {
+      "name": "session-05-annotation-picker",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-05-annotation-picker.png",
+      "caption": "Add Annotation offers Text, Photo, Video, Sketch, calculators, Audio, and Booking."
+    },
+    {
+      "name": "session-06-note-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-06-note-filled.png",
+      "caption": "Entering a text note observation for the current step."
+    },
+    {
+      "name": "session-07-annotation-added",
+      "lineup": "steps-macos",
+      "file": "steps-macos/session-07-annotation-added.png",
+      "caption": "The saved note attached directly beneath the running step."
+    },
+    {
+      "name": "job-01-create",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-01-create.png",
+      "caption": "New Job prompts for a name and job type."
+    },
+    {
+      "name": "job-02-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-02-filled.png",
+      "caption": "Naming the HEp-3 dormancy analysis job."
+    },
+    {
+      "name": "job-03-draft",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-03-draft.png",
+      "caption": "A newly created job opens in Draft status."
+    },
+    {
+      "name": "job-04-funding",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-04-funding.png",
+      "caption": "Saving the Funder and Cost Center details on the draft job."
+    },
+    {
+      "name": "job-05-labgroup-staff",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-05-labgroup-staff.png",
+      "caption": "The job after assigning a lab group and staff member."
+    },
+    {
+      "name": "job-06-create-table",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-06-create-table.png",
+      "caption": "Creating a metadata table from a template with 13 samples."
+    },
+    {
+      "name": "job-07-metadata-populated",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-07-metadata-populated.png",
+      "caption": "The Metadata Table window showing the populated SDRF sample rows."
+    },
+    {
+      "name": "job-08-export-menu",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-08-export-menu.png",
+      "caption": "Exporting the metadata table as an SDRF file or Excel spreadsheet."
+    },
+    {
+      "name": "job-09-submitted",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-09-submitted.png",
+      "caption": "After clicking Submit, the job moves from Draft to Submitted."
+    },
+    {
+      "name": "storage-01-create-location",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-01-create-location.png",
+      "caption": "Creating a freezer storage location with its room description."
+    },
+    {
+      "name": "storage-02-add-reagent",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-02-add-reagent.png",
+      "caption": "Adding Trypsin Gold with its unit, quantity, and low stock threshold."
+    },
+    {
+      "name": "storage-03-location-detail",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-03-location-detail.png",
+      "caption": "Inside a storage location, showing its sub-location and stored reagent."
+    },
+    {
+      "name": "storage-04-reagent-detail",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-04-reagent-detail.png",
+      "caption": "Recording a reagent reservation updates Current Quantity and logs History."
+    },
+    {
+      "name": "instrument-01-detail",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-01-detail.png",
+      "caption": "Instrument detail shows info, bookings, metadata, and maintenance logs."
+    },
+    {
+      "name": "instrument-02-book",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-02-book.png",
+      "caption": "Booking an instrument with its start time and run description."
+    },
+    {
+      "name": "instrument-03-maintenance",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-03-maintenance.png",
+      "caption": "Logging a routine maintenance calibration entry."
+    },
+    {
+      "name": "instrument-04-add-metadata",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-04-add-metadata.png",
+      "caption": "Searching SDRF column templates for comment[instrument]."
+    },
+    {
+      "name": "instrument-05-metadata-autocomplete",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-05-metadata-autocomplete.png",
+      "caption": "Typing Velos shows live PSI-MS ontology suggestions with accession numbers and definitions."
+    },
+    {
+      "name": "instrument-06-metadata-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-06-metadata-filled.png",
+      "caption": "Selecting LTQ Orbitrap Velos fills in the validated SDRF value NT=LTQ Orbitrap Velos;AC=MS:1001742."
+    },
+    {
+      "name": "instrument-07-metadata-saved",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-07-metadata-saved.png",
+      "caption": "The saved SDRF instrument term appears under Metadata alongside maintenance logs."
+    },
+    {
+      "name": "favourite-01-dialog",
+      "lineup": "steps-macos",
+      "file": "steps-macos/favourite-01-dialog.png",
+      "caption": "The Favourites section in the metadata value editor, with Personal, Lab Group and Global scopes."
+    },
+    {
+      "name": "favourite-02-displayname",
+      "lineup": "steps-macos",
+      "file": "steps-macos/favourite-02-displayname.png",
+      "caption": "An optional display name makes a favourite easier to recognise later."
+    },
+    {
+      "name": "favourite-03-added",
+      "lineup": "steps-macos",
+      "file": "steps-macos/favourite-03-added.png",
+      "caption": "Add Current Value to Personal saves the favourite; it's now listed for this column."
+    },
+    {
+      "name": "favourite-04-management",
+      "lineup": "steps-macos",
+      "file": "steps-macos/favourite-04-management.png",
+      "caption": "My Favourites lists personal, lab group and global favourites, with a delete action for each."
     }
   ]
 }

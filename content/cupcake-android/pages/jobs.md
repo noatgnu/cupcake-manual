@@ -65,7 +65,7 @@ The export button writes the table out as an Excel spreadsheet or an SDRF file.
 
 ## Cancelling a job
 
-**Cancel Job** lives in the overflow menu (⋮), next to Export, rather than alongside Submit — it's not an action you
+**Cancel Job** lives in the overflow menu (⋮), next to Export, rather than alongside Submit: it's not an action you
 want within easy reach of the one you tap most.
 
 ![](shot:steps-android/job-14-cancel-menu)

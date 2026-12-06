@@ -85,12 +85,6 @@
       "caption": "Storage: a hierarchy of locations and the reagents stored in them."
     },
     {
-      "name": "storage-location",
-      "lineup": "gui-android",
-      "file": "gui-android/storage-location.png",
-      "caption": "Browsing a storage location's contents."
-    },
-    {
       "name": "instruments-list",
       "lineup": "gui-android",
       "file": "gui-android/instruments-list.png",
@@ -203,6 +197,270 @@
       "lineup": "steps-android",
       "file": "steps-android/job-14-cancel-menu.png",
       "caption": "Cancel Job lives in the overflow menu, away from the primary actions."
+    },
+    {
+      "name": "protocol-01-create",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-01-create.png",
+      "caption": "New Protocol prompts for a title, optional description, and visibility."
+    },
+    {
+      "name": "protocol-02-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-02-filled.png",
+      "caption": "Filling in the title and description for the protocol."
+    },
+    {
+      "name": "protocol-03-detail",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-03-detail.png",
+      "caption": "The new protocol opens on its detail screen, ready for sections."
+    },
+    {
+      "name": "protocol-04-add-section",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-04-add-section.png",
+      "caption": "Adding a section to group related steps."
+    },
+    {
+      "name": "protocol-05-section-added",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-05-section-added.png",
+      "caption": "The saved section appears under the protocol description."
+    },
+    {
+      "name": "protocol-06-add-step",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-06-add-step.png",
+      "caption": "Opening a section and tapping Add Step to define a procedure step."
+    },
+    {
+      "name": "protocol-07-step-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-07-step-filled.png",
+      "caption": "Entering the step instructions and an optional duration in minutes."
+    },
+    {
+      "name": "protocol-08-step-added",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-08-step-added.png",
+      "caption": "The saved step listed in the section with its 20 minute duration."
+    },
+    {
+      "name": "protocol-09-overflow",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-09-overflow.png",
+      "caption": "The protocol overflow menu holds rating, access, export, and delete."
+    },
+    {
+      "name": "protocol-10-rate",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-10-rate.png",
+      "caption": "Rating a protocol's complexity and duration accuracy on a 0 to 10 scale."
+    },
+    {
+      "name": "protocol-11-access",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-11-access.png",
+      "caption": "Managing protocol editors and viewers."
+    },
+    {
+      "name": "protocol-12-import",
+      "lineup": "steps-android",
+      "file": "steps-android/protocol-12-import.png",
+      "caption": "Importing a protocol from a link or from a connected protocols.io account."
+    },
+    {
+      "name": "session-01-create",
+      "lineup": "steps-android",
+      "file": "steps-android/session-01-create.png",
+      "caption": "New Session lets you name the run, set visibility, and attach protocols."
+    },
+    {
+      "name": "session-02-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/session-02-filled.png",
+      "caption": "Naming the session and checking the protocol to attach."
+    },
+    {
+      "name": "session-03-detail",
+      "lineup": "steps-android",
+      "file": "steps-android/session-03-detail.png",
+      "caption": "A session opens with its attached protocol sections, steps, and timers."
+    },
+    {
+      "name": "session-04-timer-running",
+      "lineup": "steps-android",
+      "file": "steps-android/session-04-timer-running.png",
+      "caption": "Starting a step timer counts down live with Stop and Reset controls."
+    },
+    {
+      "name": "session-05-annotation-picker",
+      "lineup": "steps-android",
+      "file": "steps-android/session-05-annotation-picker.png",
+      "caption": "Add annotation lists the note, media, sketch, and calculator types."
+    },
+    {
+      "name": "session-06-note-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/session-06-note-filled.png",
+      "caption": "Recording a bench observation in the Add Note dialog."
+    },
+    {
+      "name": "session-07-annotation-added",
+      "lineup": "steps-android",
+      "file": "steps-android/session-07-annotation-added.png",
+      "caption": "Saved annotations appear directly under the step they belong to."
+    },
+    {
+      "name": "session-08-overflow",
+      "lineup": "steps-android",
+      "file": "steps-android/session-08-overflow.png",
+      "caption": "The session overflow menu holds Hide scratched, Manage access, export, and delete."
+    },
+    {
+      "name": "storage-01-create-location",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-01-create-location.png",
+      "caption": "New Location prompts for a name, storage type, and optional description."
+    },
+    {
+      "name": "storage-02-location-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-02-location-filled.png",
+      "caption": "Filling in a freezer location and its room description."
+    },
+    {
+      "name": "storage-03-location-detail",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-03-location-detail.png",
+      "caption": "Opening a location shows its nested sub-locations and top-bar actions."
+    },
+    {
+      "name": "storage-04-add-reagent",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-04-add-reagent.png",
+      "caption": "Add Reagent captures name, unit, quantity, barcode, expiration, and stock alerts."
+    },
+    {
+      "name": "storage-05-reagent-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-05-reagent-filled.png",
+      "caption": "Entering Trypsin Gold with its unit, quantity, and low stock threshold."
+    },
+    {
+      "name": "storage-06-location-populated",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-06-location-populated.png",
+      "caption": "The location now lists both its shelf sub-location and the stored reagent."
+    },
+    {
+      "name": "storage-07-reagent-detail",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-07-reagent-detail.png",
+      "caption": "A stored reagent's detail shows its quantity, history, Record Action button, and metadata."
+    },
+    {
+      "name": "storage-08-record-action",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-08-record-action.png",
+      "caption": "Reserving 20 ug for an experiment run in the Record Action dialog."
+    },
+    {
+      "name": "storage-09-reagent-updated",
+      "lineup": "steps-android",
+      "file": "steps-android/storage-09-reagent-updated.png",
+      "caption": "After saving, History logs the reservation and Current Quantity updates to 80.0 ug."
+    },
+    {
+      "name": "instrument-01-detail",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-01-detail.png",
+      "caption": "Instrument detail shows availability status, bookings, maintenance logs, and metadata."
+    },
+    {
+      "name": "instrument-02-book-dialog",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-02-book-dialog.png",
+      "caption": "Book Instrument sets the start time, optional end time, and booking description."
+    },
+    {
+      "name": "instrument-03-book-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-03-book-filled.png",
+      "caption": "Describing an LC-MS/MS batch run before saving the booking."
+    },
+    {
+      "name": "instrument-04-booked",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-04-booked.png",
+      "caption": "The saved booking appears under Bookings with its time window and status."
+    },
+    {
+      "name": "instrument-05-maintenance-dialog",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-05-maintenance-dialog.png",
+      "caption": "Log Maintenance records the date, maintenance type, status, description, and notes."
+    },
+    {
+      "name": "instrument-06-maintenance-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-06-maintenance-filled.png",
+      "caption": "Logging a completed routine mass calibration with notes."
+    },
+    {
+      "name": "instrument-07-maintenance-logged",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-07-maintenance-logged.png",
+      "caption": "The completed calibration entry appears under Maintenance."
+    },
+    {
+      "name": "instrument-08-add-metadata",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-08-add-metadata.png",
+      "caption": "Searching SDRF column templates in Add Metadata Field for comment[instrument]."
+    },
+    {
+      "name": "instrument-09-metadata-autocomplete",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-09-metadata-autocomplete.png",
+      "caption": "Typing Velos shows matching PSI-MS ontology suggestions with accession numbers and definitions."
+    },
+    {
+      "name": "instrument-10-metadata-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-10-metadata-filled.png",
+      "caption": "Selecting LTQ Orbitrap Velos fills in the formatted SDRF value NT=LTQ Orbitrap Velos;AC=MS:1001742."
+    },
+    {
+      "name": "instrument-11-metadata-added",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-11-metadata-added.png",
+      "caption": "The saved SDRF instrument term listed under Metadata."
+    },
+    {
+      "name": "favourite-01-dialog",
+      "lineup": "steps-android",
+      "file": "steps-android/favourite-01-dialog.png",
+      "caption": "The Favourites section in the metadata value editor, with Personal, Lab Group and Global scopes."
+    },
+    {
+      "name": "favourite-02-displayname",
+      "lineup": "steps-android",
+      "file": "steps-android/favourite-02-displayname.png",
+      "caption": "An optional display name makes a favourite easier to recognise later."
+    },
+    {
+      "name": "favourite-03-added",
+      "lineup": "steps-android",
+      "file": "steps-android/favourite-03-added.png",
+      "caption": "Add Current Value saves the favourite; it's now listed for this column."
+    },
+    {
+      "name": "favourite-04-management",
+      "lineup": "steps-android",
+      "file": "steps-android/favourite-04-management.png",
+      "caption": "My Favourites lists personal, lab group and global favourites, with a delete button for each."
     }
   ]
 }

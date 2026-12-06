@@ -2,20 +2,48 @@ Title: Sessions
 Order: 03
 Summary: Carrying out protocols step by step, with notes, photos and timers.
 
-A session is one run of one or more protocols. Everyone in the session sees the same steps, notes and timers.
+A session is one run of one or more protocols. Everyone in the session sees the same steps, notes and timers. The
+**Sessions** tab lists them in the sidebar, searchable by name.
 
 ![](shot:gui-macos/sessions-list)
 
 ## Starting a session
 
-**New Session** names a session and attaches one or more protocols to it; a session can also be started directly from
-a protocol's detail. Selecting a session opens it for recording notes, photos, sketches, timers and other annotations
-against each step.
+1. Click `+` in the toolbar (or choose **File > New Session...**) to open **New Session**, where you can name the run,
+   choose whether it is public, and attach one or more protocols. A session can also be started directly from a
+   protocol's detail toolbar.
 
-![](shot:gui-macos/sessions-detail)
+    ![](shot:steps-macos/session-01-create)
+
+    ![](shot:steps-macos/session-02-filled)
+
+2. **Create** saves the session in the sidebar. Selecting it opens its attached sections and steps in the detail pane.
+
+    ![](shot:steps-macos/session-03-detail)
+
+## Running timers and adding annotations
+
+1. Any step with a duration displays a countdown timer. Click **Start** to run the timer, and **Stop** or **Reset** to
+   control it as you work through the step.
+
+    ![](shot:steps-macos/session-04-timer-running)
+
+2. Click **Add Annotation...** under a step to open **Add Annotation**: **Text**, **Photo**, **Video**, **Sketch**,
+   **Calculator**, **Molarity Calculator**, **Audio**, and **Booking**.
+
+    ![](shot:steps-macos/session-05-annotation-picker)
+
+3. Choosing **Text** opens **Add Note** to record observations for that step.
+
+    ![](shot:steps-macos/session-06-note-filled)
+
+    **Save** attaches the note directly beneath the step, where its menu lets you edit, scratch, or move it into a
+    folder.
+
+    ![](shot:steps-macos/session-07-annotation-added)
 
 ## Sharing and exporting
 
-**Manage Access** grants specific people editor or viewer access to a session, the same way it does for protocols; see
-[Protocols]({filename}protocols.md). **Export to protocols.io** copies the session's steps and annotations to your
-protocols.io account as a new protocol version.
+The detail toolbar provides **Manage Access**, which grants specific people editor or viewer access the same way it
+does for protocols (see [Protocols]({filename}protocols.md)), and **Export to protocols.io**, which copies the
+session's steps and annotations to your protocols.io account as a new protocol version.

@@ -9,6 +9,42 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 ## Starting a session
 
-The add button names a session and attaches one or more protocols to it; a session can also be started directly from
-a protocol's detail. Selecting a session opens it for recording notes, photos and other annotations against each
-step, managing access, and exporting it to protocols.io.
+1. The add button (`+`) opens **New Session**, where you can name the run, choose whether it is public, and attach one
+   or more protocols.
+
+    ![](shot:steps-android/session-01-create)
+
+    ![](shot:steps-android/session-02-filled)
+
+2. **Create** saves the session as a draft. Opening it from the **Sessions** tab displays its attached protocols,
+   sections, and steps.
+
+    ![](shot:steps-android/session-03-detail)
+
+## Running timers and adding annotations
+
+1. Any step with a duration shows a countdown timer. Tap **Start Timer** to start it, and **Stop** or **Reset** to
+   control it as you work through the step.
+
+    ![](shot:steps-android/session-04-timer-running)
+
+2. Tap **Add annotation** under a step to open the annotation picker: **Text note**, **Photo**, **Video**, **Record
+   video**, **Audio note**, **Sketch**, **Calculator**, and more.
+
+    ![](shot:steps-android/session-05-annotation-picker)
+
+3. Choosing **Text note** opens **Add Note** to record observations for that step.
+
+    ![](shot:steps-android/session-06-note-filled)
+
+    **Save** attaches the note directly beneath the step, where its menu (⋮) lets you edit, scratch, or move it into a
+    folder.
+
+    ![](shot:steps-android/session-07-annotation-added)
+
+## Managing a session
+
+The top bar provides shortcuts to annotation **Folders**, **Edit session**, and the overflow menu (⋮), which holds
+**Hide scratched**, **Manage access**, **Export to protocols.io**, and **Delete session**.
+
+![](shot:steps-android/session-08-overflow)
