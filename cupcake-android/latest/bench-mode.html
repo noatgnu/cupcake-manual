@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands-Free Bench Mode · Cupcake for Android manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Android manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+        <li><a href="./tablet.html" >Using a tablet</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" aria-current="page">Hands-Free Bench Mode</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Hands-Free Bench Mode</h1>
+<article class="manual"><p><strong>Bench Mode</strong> turns an active protocol session into a high-contrast, single-step workspace built for gloved or
+hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
+step notes, variations, reagent deductions, and SDRF metadata edits write locally to Room and sync automatically through
+the outbox when you reconnect.</p>
+<h2 id="opening-bench-mode">Opening Bench Mode</h2>
+<ol>
+<li>
+<p>Open an active session (see <a href="./sessions.html">Sessions</a>) and tap the <strong>Bench Mode</strong> microphone button in the
+   top app bar. Your device screen stays awake automatically while Bench Mode is open.</p>
+<figure class="shot"><img src="img/steps-android--bench-01-open.webp" alt="Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls." loading="lazy"><figcaption>Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls.</figcaption></figure>
+</li>
+<li>
+<p>Tap <strong>Tap to Speak Command</strong> at the bottom, type a command directly, tap the camera button to capture a step photo,
+   or move between steps with the arrow buttons at the top.</p>
+</li>
+</ol>
+<h2 id="voice-and-deterministic-commands">Voice and deterministic commands</h2>
+<p>Cupcake LIMS parses spoken and typed commands locally using a deterministic grammar and fuzzy matching against your
+active protocol's reagents, cached Favourites, and offline ontologies.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Example Commands</th>
+<th>Offline Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td><em>"Next step"</em>, <em>"Previous step"</em>, <em>"Go to step 4"</em>, <em>"Read step"</em>, <em>"Read reagents"</em></td>
+<td>Moves the active step or reads it aloud</td>
+</tr>
+<tr>
+<td>Timers</td>
+<td><em>"Start timer"</em>, <em>"Pause timer"</em>, <em>"Reset timer"</em>, <em>"Start 5 minute timer"</em></td>
+<td>Updates the step timer and schedules local alerts</td>
+</tr>
+<tr>
+<td>Notes &amp; Photos</td>
+<td><em>"Note: pellets lysed cleanly on ice"</em>, <em>"Take photo"</em></td>
+<td>Appends a local step note or launches camera capture</td>
+</tr>
+<tr>
+<td>Variations</td>
+<td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
+<td>Proposes a step variation for confirmation</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td><em>"Used 20 micrograms of Trypsin Gold"</em></td>
+<td>Matches a stored reagent and proposes a stock deduction</td>
+</tr>
+<tr>
+<td>SDRF Metadata</td>
+<td><em>"Set instrument to Orbitrap Velos"</em></td>
+<td>Resolves via cached Favourites or offline ontology terms</td>
+</tr>
+<tr>
+<td>Calculators</td>
+<td><em>"Molarity 50 millimolar Tris in 100 milliliters"</em></td>
+<td>Computes mass and reads the result back</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><em>"Confirm"</em>, <em>"Cancel"</em>, <em>"Undo last"</em></td>
+<td>Approves, cancels, or undoes the latest bench action</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>
+<p>Running a note or timer command updates the active step immediately and records every utterance and outcome under
+   <strong>Voice &amp; Command Log</strong>.</p>
+<figure class="shot"><img src="img/steps-android--bench-02-command-timer.webp" alt="Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail." loading="lazy"><figcaption>Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail.</figcaption></figure>
+</li>
+<li>
+<p>State-changing commands such as variations, reagent deductions, and metadata edits pause with a <strong>Confirm / Cancel</strong>
+   card so nothing alters your notebook unexpectedly. Say <em>"Confirm"</em>, press the confirm hotkey, or tap <strong>Confirm</strong> to
+   commit.</p>
+<figure class="shot"><img src="img/steps-android--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy"><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
+</li>
+</ol>
+<h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
+<p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity while
+staying on your current step:</p>
+<ul>
+<li><strong>Audio Feedback</strong>: Choose <strong>Full Readback</strong> (spoken confirmations plus chimes), <strong>Earcons Only</strong> (short tones without
+  speech, useful in shared labs), or <strong>Quiet</strong> (visual feedback only).</li>
+<li><strong>Wake Word</strong>: Toggle hands-free wake-word listening on or off once the offline model is downloaded.</li>
+<li><strong>Wake Sensitivity</strong>: Switch between <strong>Quiet Room</strong>, <strong>Normal Lab</strong>, and <strong>Noisy Fume Hood</strong> to adapt to background
+  equipment noise.</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode." loading="lazy"><figcaption>Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode.</figcaption></figure>
+<h2 id="hardware-triggers-and-hid-hotkeys">Hardware triggers and HID hotkeys</h2>
+<p>In noisy fume hoods or shared spaces, you can control Bench Mode with external hardware triggers:</p>
+<ul>
+<li><strong>Bluetooth headset or earbud button</strong>: Pressing play/pause on a connected headset starts or stops command listening
+  through <code>MediaSession</code> so you can talk through a lapel or bone-conduction mic.</li>
+<li><strong>USB or Bluetooth HID hotkeys</strong>: Pair any keyboard, compact portable keypad, programmable macro pad, or foot pedal
+  emitting standard Android keycodes:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Hotkey</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DPAD Left</code> / <code>DPAD Right</code></td>
+<td>Previous / Next step</td>
+</tr>
+<tr>
+<td><code>Space</code> or <code>Enter</code></td>
+<td>Start / Stop voice command listening</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Start / Pause current step timer</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Confirm pending mutation</td>
+</tr>
+<tr>
+<td><code>Escape</code></td>
+<td>Cancel pending mutation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setting-up-offline-wake-word-and-custom-vocabulary">Setting up offline wake word and custom vocabulary</h2>
+<p>Open <strong>More &gt; Transcription</strong> and scroll to <strong>Bench Mode Wake Word</strong>:</p>
+<ol>
+<li>Tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device <code>sherpa-onnx</code> GigaSpeech keyword-spotting
+   model (~5 MB extracted on device, zero external requests once downloaded).</li>
+<li>Turn on <strong>Enable Wake Word in Bench Mode</strong>. Listening runs only while Bench Mode is open, releases the microphone
+   cleanly while speech recognition or TTS is active, and resumes after a short cooldown.</li>
+<li>Edit <strong>Wake phrase</strong> and tap <strong>Save</strong> to change <strong>Hey Cupcake</strong> to any English phrase (or comma-separated phrases)
+   without retraining the model, and choose your default <strong>Sensitivity</strong> preset (<strong>Quiet Room</strong>, <strong>Normal Lab</strong>, or
+   <strong>Noisy Fume Hood</strong>).</li>
+<li>Add domain jargon under <strong>Custom Vocabulary</strong>. Cupcake LIMS combines those terms with the active protocol's step
+   text, reagents, and cached Favourite display names to improve on-device recognition.</li>
+</ol>
+<figure class="shot"><img src="img/steps-android--bench-05-settings.webp" alt="Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary." loading="lazy"><figcaption>Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary.</figcaption></figure></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>

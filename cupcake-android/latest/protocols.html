@@ -24,6 +24,8 @@
         <li><a href="./instruments.html" >Instruments</a></li>
         <li><a href="./tablet.html" >Using a tablet</a></li>
         <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
       </ul>
     </nav>
     <main>
@@ -59,6 +61,21 @@ or description.</p>
 <figure class="shot"><img src="img/steps-android--protocol-08-step-added.webp" alt="The saved step listed in the section with its 20 minute duration." loading="lazy"><figcaption>The saved step listed in the section with its 20 minute duration.</figcaption></figure>
 </li>
 </ol>
+<h2 id="inserting-dynamic-reagent-values-in-step-descriptions">Inserting dynamic reagent values in step descriptions</h2>
+<p>A step's description can contain tokens that resolve to an attached reagent's real values instead of
+always repeating a fixed quantity, so the same protocol stays accurate when it's reused with different
+reagent amounts. Once a reagent is attached to a step (its overflow menu's <strong>Attach reagent</strong>), opening
+<strong>Edit step</strong> shows an <strong>Insert Reagent</strong> button next to the description field.</p>
+<figure class="shot"><img src="img/steps-android--protocol-13-insert-reagent-button.webp" alt="The Insert Reagent button appears next to a step&#x27;s description field once a reagent is attached." loading="lazy"><figcaption>The Insert Reagent button appears next to a step&#x27;s description field once a reagent is attached.</figcaption></figure>
+<p>Tapping it lists each attached reagent with a button per property: <strong>Name</strong>, <strong>Quantity</strong>, <strong>Unit</strong>, and
+<strong>Scaled Quantity</strong> when the reagent is scalable. Picking one inserts the matching token
+(<code>%id.quantity%</code>, for example) at the cursor.</p>
+<figure class="shot"><img src="img/steps-android--protocol-14-reagent-token-picker.webp" alt="Picking a property inserts the matching %id.property% token at the cursor." loading="lazy"><figcaption>Picking a property inserts the matching %id.property% token at the cursor.</figcaption></figure>
+<p>A description can mix literal text with as many tokens as needed.</p>
+<figure class="shot"><img src="img/steps-android--protocol-15-tokens-filled.webp" alt="A description built from literal text and inserted reagent tokens." loading="lazy"><figcaption>A description built from literal text and inserted reagent tokens.</figcaption></figure>
+<p>Saved steps show the resolved values highlighted in place of the raw tokens, so the real quantity and
+unit are what everyone sees when running the protocol.</p>
+<figure class="shot"><img src="img/steps-android--protocol-16-tokens-rendered.webp" alt="Saved steps show the resolved reagent values highlighted instead of the raw tokens." loading="lazy"><figcaption>Saved steps show the resolved reagent values highlighted instead of the raw tokens.</figcaption></figure>
 <h2 id="importing-a-protocol">Importing a protocol</h2>
 <p>The cloud download button in the <strong>Protocols</strong> toolbar imports an existing protocol either <strong>From a Link</strong> or by
 browsing your connected <strong>protocols.io</strong> account.</p>

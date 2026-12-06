@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands-Free Bench Mode · Cupcake for iPhone and iPad manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for iPhone and iPad manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./inventory.html" >Storage and instruments</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" aria-current="page">Hands-Free Bench Mode</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Hands-Free Bench Mode</h1>
+<article class="manual"><p><strong>Bench Mode</strong> turns an active protocol session into a high-contrast, single-step workspace designed for gloved or
+hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
+step notes, variations, reagent deductions, and SDRF metadata edits write locally and sync automatically when you
+reconnect.</p>
+<h2 id="opening-bench-mode">Opening Bench Mode</h2>
+<ol>
+<li>
+<p>Open an active session (see <a href="./sessions.html">Sessions</a>) and tap the <strong>Bench Mode</strong> microphone button in the
+   top toolbar. Your iPhone or iPad screen stays awake automatically while Bench Mode is open.</p>
+<figure class="shot"><img src="img/steps-ios--bench-01-open.webp" alt="Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls." loading="lazy"><figcaption>Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls.</figcaption></figure>
+</li>
+<li>
+<p>Use <strong>Tap to Speak Command</strong> at the bottom, type a command directly, tap the camera button to attach a step photo, or
+   step forward and back with the top navigation buttons.</p>
+</li>
+</ol>
+<h2 id="voice-and-deterministic-commands">Voice and deterministic commands</h2>
+<p>Cupcake parses spoken and typed commands locally using a deterministic grammar and fuzzy matching against your active
+protocol's reagents, cached Favourites, and offline ontologies.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Example Commands</th>
+<th>Offline Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td><em>"Next step"</em>, <em>"Previous step"</em>, <em>"Go to step 4"</em>, <em>"Read step"</em>, <em>"Read reagents"</em></td>
+<td>Moves the active step or reads it aloud</td>
+</tr>
+<tr>
+<td>Timers</td>
+<td><em>"Start timer"</em>, <em>"Pause timer"</em>, <em>"Reset timer"</em>, <em>"Start 5 minute timer"</em></td>
+<td>Updates the step timer and schedules local alerts</td>
+</tr>
+<tr>
+<td>Notes &amp; Media</td>
+<td><em>"Note: pellets lysed cleanly on ice"</em>, <em>"Take photo"</em>, <em>"Record audio"</em></td>
+<td>Appends a local step annotation or opens capture</td>
+</tr>
+<tr>
+<td>Variations</td>
+<td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
+<td>Proposes a step variation for confirmation</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td><em>"Used 20 micrograms of Trypsin Gold"</em></td>
+<td>Matches a stored reagent and proposes a stock deduction</td>
+</tr>
+<tr>
+<td>SDRF Metadata</td>
+<td><em>"Set instrument to Orbitrap Velos"</em></td>
+<td>Resolves via cached Favourites or offline ontology terms</td>
+</tr>
+<tr>
+<td>Calculators</td>
+<td><em>"Molarity 50 millimolar Tris in 100 milliliters"</em></td>
+<td>Computes mass and reads the result back</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><em>"Confirm"</em>, <em>"Cancel"</em>, <em>"Undo last"</em></td>
+<td>Approves, cancels, or undoes the latest bench action</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>
+<p>Running a note or timer command updates the active step immediately and records every utterance and action under
+   <strong>Voice &amp; Command Log</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--bench-02-command-timer.webp" alt="Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail." loading="lazy"><figcaption>Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail.</figcaption></figure>
+</li>
+<li>
+<p>State-changing commands such as variations, reagent deductions, and metadata edits pause with a <strong>Confirm / Cancel</strong>
+   banner so nothing alters your lab record unintentionally. Speak <em>"Confirm"</em>, press the confirm hotkey, or tap
+   <strong>Confirm</strong> to commit.</p>
+<figure class="shot"><img src="img/steps-ios--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy"><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
+</li>
+</ol>
+<h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
+<p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity without
+leaving your step:</p>
+<ul>
+<li><strong>Audio Feedback</strong>: Choose <strong>Full Readback</strong> (spoken confirmations plus chimes), <strong>Earcons Only</strong> (short audio chimes
+  without speech, ideal in shared labs), or <strong>Quiet</strong> (visual status only).</li>
+<li><strong>Wake Word</strong>: Toggle hands-free wake-word listening on or off once the offline model is downloaded.</li>
+<li><strong>Wake Sensitivity</strong>: Switch between <strong>Quiet Room</strong>, <strong>Normal Lab</strong>, and <strong>Noisy Fume Hood</strong> to balance responsiveness
+  against fume hood or centrifuge background noise.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode." loading="lazy"><figcaption>Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode.</figcaption></figure>
+<h2 id="hardware-triggers-hotkeys-and-shortcuts">Hardware triggers, hotkeys, and shortcuts</h2>
+<p>In loud rooms where continuous voice listening is impractical, you can drive Bench Mode with physical triggers:</p>
+<ul>
+<li><strong>Bluetooth headset or earbud button</strong>: Pressing play/pause on a connected headset starts or stops command listening
+  hands-free through a lapel or bone-conduction microphone.</li>
+<li><strong>USB or Bluetooth HID hotkeys</strong>: Connect any keyboard, compact portable keypad, programmable macro pad, or foot pedal
+  configured to send standard keystrokes:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Hotkey</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Left Arrow</code> / <code>Right Arrow</code></td>
+<td>Previous / Next step</td>
+</tr>
+<tr>
+<td><code>Space</code> or <code>Return</code></td>
+<td>Start / Stop voice command listening</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Start / Pause current step timer</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Confirm pending mutation</td>
+</tr>
+<tr>
+<td><code>Escape</code></td>
+<td>Cancel pending mutation</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>iPhone Action Button and Shortcuts</strong>: Cupcake exposes offline App Shortcuts (<em>Start Cupcake Timer</em>, <em>Log Cupcake
+  Note</em>, and <em>Deduct Cupcake Reagent</em>) that you can bind to the Action Button or invoke via Siri while offline.</li>
+</ul>
+<h2 id="setting-up-offline-wake-word-and-custom-vocabulary">Setting up offline wake word and custom vocabulary</h2>
+<p>Open <strong>Settings &gt; Transcription</strong> and scroll to <strong>Bench Mode Wake Word</strong>:</p>
+<ol>
+<li>Tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device <code>sherpa-onnx</code> GigaSpeech keyword-spotting
+   model (~5 MB extracted on device, no cloud calls).</li>
+<li>Turn on <strong>Enable Wake Word in Bench Mode</strong>. Wake-word listening stays scoped to Bench Mode, automatically pauses
+   while you dictate or while TTS is speaking, and resumes after a short cooldown.</li>
+<li>Edit <strong>Wake Phrase</strong> to change the trigger from <strong>Hey Cupcake</strong> to any English phrase (or comma-separated phrases)
+   without retraining the model, and pick your default <strong>Sensitivity</strong> preset.</li>
+<li>Add lab jargon, protein names, or reagent abbreviations under <strong>Custom Vocabulary</strong>. Cupcake combines those terms
+   with the active protocol's step text, reagents, and cached Favourite display names to prime on-device recognition.</li>
+</ol>
+<figure class="shot"><img src="img/steps-ios--bench-05-settings.webp" alt="Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary." loading="lazy"><figcaption>Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary.</figcaption></figure></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+</body>
+</html>
