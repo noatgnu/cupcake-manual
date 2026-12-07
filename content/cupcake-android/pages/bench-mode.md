@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 10
-Summary: Running protocols hands-free on Android with on-device voice commands, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free on Android with on-device voice commands, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace built for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
@@ -27,6 +27,7 @@ active protocol's reagents, cached Favourites, and offline ontologies.
 | Navigation | *"Next step"*, *"Previous step"*, *"Go to step 4"*, *"Read step"*, *"Read reagents"* | Moves the active step or reads it aloud |
 | Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"*, *"Start 5 minute timer"* | Updates the step timer and schedules local alerts |
 | Notes & Photos | *"Note: pellets lysed cleanly on ice"*, *"Take photo"* | Appends a local step note or launches camera capture |
+| Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
 | Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
@@ -43,6 +44,46 @@ active protocol's reagents, cached Favourites, and offline ontologies.
    commit.
 
     ![](shot:steps-android/bench-03-confirmation)
+
+## Instrument Display OCR and Continuous WebVTT Streams
+
+Tap the viewfinder icon (**Instrument OCR**) in Bench Mode, or say a command such as *"Read balance"*, *"Read pH"*, or
+*"Record pH"*, to read digital instrument displays completely offline using bundled on-device ML Kit text recognition
+and a deterministic 7-segment decoder.
+
+### Static Display Capture
+
+1. Choose **Static Display** and select an instrument preset (**Single Display**, **Balance**, **pH + Temp**,
+   **Incubator**, or **OD / NanoDrop**). Drag or resize up to three color-coded Region of Interest (ROI) boxes over the
+   display readouts.
+2. Aim the built-in camera or a connected external camera at the instrument, or switch to **Import Photo / Video** to
+   load an image from storage.
+3. Tap **Read Display**. Cupcake LIMS preprocesses backlit LCDs, dark LEDs, and 7-segment readouts on-device, flags
+   blurry frames, repairs common OCR confusions, parses numeric values and SI units, and speaks the reading aloud.
+4. Review or edit the formatted text and tap **Save Note + Proof Image** to save both a structured step note and the
+   cropped proof image locally to Room (syncing automatically through the outbox).
+
+![](shot:steps-android/bench-06-ocr-static)
+
+### Continuous Stream to WebVTT
+
+For titrations, temperature ramps, or equilibration runs, switch to **Stream -> WebVTT** to record a video annotation
+whose built-in WebVTT subtitle track logs time-aligned instrument values:
+
+- **Recording Mode & Interval**: Choose **Standard Video** (1s to 10s sampling) for full-motion video or **Time-Lapse**
+  (10s to 60s sampling) for extended multi-hour runs with minimal storage overhead.
+- **Cue Emission & Flicker Filtering**: Choose **On Change Only** (merging steady intervals into single cues) or **Every
+  Interval**. A temporal consensus filter discards single-frame LCD/LED flicker before writing cues.
+- **Camera & Feed Quality**: Select the active camera lens (including external Camera2/UVC cameras where supported) and
+  manually pick the CameraX feed resolution (**Standard (720p)**, **High (1080p)**, or **Maximum**). Both controls lock
+  while recording is active.
+- **Offline Video Analysis**: Switch to **Import Photo / Video** and tap **Analyze Video -> WebVTT** to extract
+  time-aligned OCR captions from an existing `.mp4` clip.
+- **Caption Editing & CSV Export**: Saved streams store the video and WebVTT transcription as a standard `video` step
+  annotation. Open it from the session detail timeline to review the OCR badge, edit captions, or tap **Export OCR CSV**
+  to share a `start_s,end_s,<ROI labels...>` file, with one column per Region of Interest (for example `pH`, `Temp`).
+
+![](shot:steps-android/bench-07-ocr-stream)
 
 ## Customizing feedback and noise handling in Bench Mode
 

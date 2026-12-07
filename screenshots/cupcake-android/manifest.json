@@ -539,6 +539,18 @@
       "lineup": "steps-android",
       "file": "steps-android/bench-05-settings.png",
       "caption": "Settings > Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary."
+    },
+    {
+      "name": "bench-06-ocr-static",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-06-ocr-static.png",
+      "caption": "Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image."
+    },
+    {
+      "name": "bench-07-ocr-stream",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-07-ocr-stream.png",
+      "caption": "Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export."
     }
   ]
 }
