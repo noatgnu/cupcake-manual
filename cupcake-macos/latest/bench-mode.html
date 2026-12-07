@@ -73,6 +73,11 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <td>Appends a local step annotation or opens audio capture</td>
 </tr>
 <tr>
+<td>Instrument OCR</td>
+<td><em>"Read balance"</em>, <em>"Read pH"</em>, <em>"Read temperature"</em>, <em>"Read display"</em>, <em>"Start OCR stream"</em>, <em>"Record pH"</em></td>
+<td>Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset</td>
+</tr>
+<tr>
 <td>Variations</td>
 <td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
 <td>Proposes a step variation for confirmation</td>
@@ -111,6 +116,42 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-macos--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval.</figcaption></figure>
 </li>
 </ol>
+<h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
+<p>Click the viewfinder button (<strong>Instrument OCR</strong>) in the Bench Mode toolbar, or issue a command such as <em>"Read balance"</em>,
+<em>"Read pH"</em>, or <em>"Record pH"</em>, to read digital lab displays offline with on-device Apple Vision in a two-column desktop
+sheet.</p>
+<h3 id="static-display-capture">Static Display Capture</h3>
+<ol>
+<li>Select <strong>Static Display</strong> and choose an instrument preset (<strong>Single Display</strong>, <strong>Balance</strong>, <strong>pH + Temp</strong>,
+   <strong>Incubator</strong>, or <strong>OD / NanoDrop</strong>). Drag or resize up to three color-coded Region of Interest (ROI) boxes on the
+   left canvas to frame each numeric readout.</li>
+<li>Use a connected USB UVC webcam, Continuity Camera (iPhone mounted near the instrument), or built-in FaceTime camera,
+   or switch to <strong>Photo / Video</strong> to import an existing image file.</li>
+<li>Click <strong>Read Display</strong>. Cupcake runs on-device preprocessing for backlit LCDs, dark LED panels, and 7-segment
+   displays, flags blurry frames, repairs common OCR confusions, parses numeric values and SI units, and speaks the
+   reading aloud.</li>
+<li>Review the parsed values in the right-hand inspector and click <strong>Save Note + Proof Image</strong> to save both a structured
+   step note and the cropped proof image to the current step.</li>
+</ol>
+<figure class="shot"><img src="img/steps-macos--bench-06-ocr-static.webp" alt="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image." loading="lazy" tabindex="0" role="button" aria-label="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image. Click to zoom."><figcaption>Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image.</figcaption></figure>
+<h3 id="continuous-stream-to-webvtt">Continuous Stream to WebVTT</h3>
+<p>For titrations, temperature ramps, or overnight equilibration runs, switch to <strong>Stream -&gt; WebVTT</strong> to attach a video
+annotation whose WebVTT subtitle track records timestamped instrument readings:</p>
+<ul>
+<li><strong>Recording Mode &amp; Interval</strong>: Pick <strong>Standard Video</strong> (1s to 10s sampling) for real-time playback or <strong>Time-Lapse</strong>
+  (10s to 60s sampling) for long runs with compact file sizes.</li>
+<li><strong>Cue Emission &amp; Flicker Filtering</strong>: Choose <strong>On Change Only</strong> (extending each cue while the value stays steady) or
+  <strong>Every Interval</strong>. A temporal consensus filter suppresses single-frame LCD/LED flicker before emitting cues.</li>
+<li><strong>External Cameras &amp; Feed Quality</strong>: Pick any connected USB UVC camera, Continuity Camera, or built-in camera, and
+  manually select <strong>Standard (720p)</strong>, <strong>High (1080p)</strong>, or <strong>Maximum</strong> feed quality. Both menus lock while streaming.</li>
+<li><strong>Imported Video Analysis</strong>: Switch to <strong>Photo / Video</strong> and click <strong>Analyze Video -&gt; WebVTT</strong> to generate synchronized
+  OCR cues from an existing <code>.mp4</code> or <code>.mov</code> clip.</li>
+<li><strong>Caption Editing &amp; CSV Export</strong>: Saved streams become standard <code>video</code> step annotations with WebVTT captions that sync
+  automatically. Open the annotation in the session timeline to edit cues in the Caption Editor or click <strong>Export OCR
+  CSV</strong> to export a <code>start_s,end_s,&lt;ROI labels...&gt;</code> table, with one column per Region of Interest (for example <code>pH</code>,
+  <code>Temp</code>).</li>
+</ul>
+<figure class="shot"><img src="img/steps-macos--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
 <h2 id="customizing-feedback-and-wake-word-from-the-window-toolbar">Customizing feedback and wake word from the window toolbar</h2>
 <p>Click the speaker menu in the top-right corner of the Bench Mode window to tune audio feedback and wake-word behavior on
 the fly:</p>

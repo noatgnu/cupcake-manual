@@ -76,6 +76,11 @@ active protocol's reagents, cached Favourites, and offline ontologies.</p>
 <td>Appends a local step note or launches camera capture</td>
 </tr>
 <tr>
+<td>Instrument OCR</td>
+<td><em>"Read balance"</em>, <em>"Read pH"</em>, <em>"Read temperature"</em>, <em>"Read display"</em>, <em>"Start OCR stream"</em>, <em>"Record pH"</em></td>
+<td>Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset</td>
+</tr>
+<tr>
 <td>Variations</td>
 <td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
 <td>Proposes a step variation for confirmation</td>
@@ -115,6 +120,41 @@ active protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-android--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
 </li>
 </ol>
+<h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
+<p>Tap the viewfinder icon (<strong>Instrument OCR</strong>) in Bench Mode, or say a command such as <em>"Read balance"</em>, <em>"Read pH"</em>, or
+<em>"Record pH"</em>, to read digital instrument displays completely offline using bundled on-device ML Kit text recognition
+and a deterministic 7-segment decoder.</p>
+<h3 id="static-display-capture">Static Display Capture</h3>
+<ol>
+<li>Choose <strong>Static Display</strong> and select an instrument preset (<strong>Single Display</strong>, <strong>Balance</strong>, <strong>pH + Temp</strong>,
+   <strong>Incubator</strong>, or <strong>OD / NanoDrop</strong>). Drag or resize up to three color-coded Region of Interest (ROI) boxes over the
+   display readouts.</li>
+<li>Aim the built-in camera or a connected external camera at the instrument, or switch to <strong>Import Photo / Video</strong> to
+   load an image from storage.</li>
+<li>Tap <strong>Read Display</strong>. Cupcake LIMS preprocesses backlit LCDs, dark LEDs, and 7-segment readouts on-device, flags
+   blurry frames, repairs common OCR confusions, parses numeric values and SI units, and speaks the reading aloud.</li>
+<li>Review or edit the formatted text and tap <strong>Save Note + Proof Image</strong> to save both a structured step note and the
+   cropped proof image locally to Room (syncing automatically through the outbox).</li>
+</ol>
+<figure class="shot"><img src="img/steps-android--bench-06-ocr-static.webp" alt="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image." loading="lazy" tabindex="0" role="button" aria-label="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image. Click to zoom."><figcaption>Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image.</figcaption></figure>
+<h3 id="continuous-stream-to-webvtt">Continuous Stream to WebVTT</h3>
+<p>For titrations, temperature ramps, or equilibration runs, switch to <strong>Stream -&gt; WebVTT</strong> to record a video annotation
+whose built-in WebVTT subtitle track logs time-aligned instrument values:</p>
+<ul>
+<li><strong>Recording Mode &amp; Interval</strong>: Choose <strong>Standard Video</strong> (1s to 10s sampling) for full-motion video or <strong>Time-Lapse</strong>
+  (10s to 60s sampling) for extended multi-hour runs with minimal storage overhead.</li>
+<li><strong>Cue Emission &amp; Flicker Filtering</strong>: Choose <strong>On Change Only</strong> (merging steady intervals into single cues) or <strong>Every
+  Interval</strong>. A temporal consensus filter discards single-frame LCD/LED flicker before writing cues.</li>
+<li><strong>Camera &amp; Feed Quality</strong>: Select the active camera lens (including external Camera2/UVC cameras where supported) and
+  manually pick the CameraX feed resolution (<strong>Standard (720p)</strong>, <strong>High (1080p)</strong>, or <strong>Maximum</strong>). Both controls lock
+  while recording is active.</li>
+<li><strong>Offline Video Analysis</strong>: Switch to <strong>Import Photo / Video</strong> and tap <strong>Analyze Video -&gt; WebVTT</strong> to extract
+  time-aligned OCR captions from an existing <code>.mp4</code> clip.</li>
+<li><strong>Caption Editing &amp; CSV Export</strong>: Saved streams store the video and WebVTT transcription as a standard <code>video</code> step
+  annotation. Open it from the session detail timeline to review the OCR badge, edit captions, or tap <strong>Export OCR CSV</strong>
+  to share a <code>start_s,end_s,&lt;ROI labels...&gt;</code> file, with one column per Region of Interest (for example <code>pH</code>, <code>Temp</code>).</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
 <h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
 <p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity while
 staying on your current step:</p>

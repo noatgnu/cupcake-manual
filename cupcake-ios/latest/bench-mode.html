@@ -74,6 +74,11 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <td>Appends a local step annotation or opens capture</td>
 </tr>
 <tr>
+<td>Instrument OCR</td>
+<td><em>"Read balance"</em>, <em>"Read pH"</em>, <em>"Read temperature"</em>, <em>"Read display"</em>, <em>"Start OCR stream"</em>, <em>"Record pH"</em></td>
+<td>Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset</td>
+</tr>
+<tr>
 <td>Variations</td>
 <td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
 <td>Proposes a step variation for confirmation</td>
@@ -113,6 +118,42 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-ios--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
 </li>
 </ol>
+<h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
+<p>Tap the viewfinder icon (<strong>Instrument OCR</strong>) in Bench Mode, or say a command such as <em>"Read balance"</em>, <em>"Read pH"</em>, or
+<em>"Record pH"</em>, to read digital lab displays completely offline with on-device Apple Vision.</p>
+<h3 id="static-display-capture">Static Display Capture</h3>
+<ol>
+<li>Choose <strong>Static Display</strong> and pick an instrument preset (<strong>Single Display</strong>, <strong>Balance</strong>, <strong>pH + Temp</strong>,
+   <strong>Incubator</strong>, or <strong>OD / NanoDrop</strong>). Drag or resize up to three color-coded Region of Interest (ROI) boxes over the
+   numeric readouts you want to capture.</li>
+<li>Point a live camera (built-in or connected external USB UVC / Continuity camera) at the screen, or switch <strong>Source</strong>
+   to <strong>Photo / Video</strong> to import an existing image.</li>
+<li>Tap <strong>Read Display</strong>. Cupcake runs on-device preprocessing for backlit LCDs, dark LED panels, and 7-segment displays,
+   warns you if the frame appears blurry, repairs common OCR confusions, parses numeric values and SI units, and speaks
+   the detected reading aloud.</li>
+<li>Edit the formatted reading if needed and tap <strong>Save Note + Proof Image</strong> to attach both a structured step note and
+   the cropped proof image to the current step.</li>
+</ol>
+<figure class="shot"><img src="img/steps-ios--bench-06-ocr-static.webp" alt="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image." loading="lazy" tabindex="0" role="button" aria-label="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image. Click to zoom."><figcaption>Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image.</figcaption></figure>
+<h3 id="continuous-stream-to-webvtt">Continuous Stream to WebVTT</h3>
+<p>For titrations, temperature ramps, or equilibration runs, switch to <strong>Stream -&gt; WebVTT</strong> to record a video annotation
+whose built-in WebVTT subtitle track logs time-aligned instrument readings:</p>
+<ul>
+<li><strong>Recording Mode &amp; Interval</strong>: Choose <strong>Standard Video</strong> (1s to 10s sampling) for short runs or <strong>Time-Lapse</strong> (10s to
+  60s sampling) for multi-hour monitoring without filling device storage.</li>
+<li><strong>Cue Emission &amp; Flicker Filtering</strong>: Choose <strong>On Change Only</strong> (extending each cue until the reading changes) or
+  <strong>Every Interval</strong>. A temporal consensus filter rejects transient single-frame LCD/LED flicker before emitting cues.</li>
+<li><strong>Camera &amp; Feed Quality</strong>: Select any built-in or external USB/Continuity camera and manually pick the live feed
+  quality (<strong>Standard (720p)</strong>, <strong>High (1080p)</strong>, or <strong>Maximum</strong>). Both selectors lock while a stream is actively
+  recording.</li>
+<li><strong>Offline Video Import</strong>: Switch <strong>Source</strong> to <strong>Photo / Video</strong> and tap <strong>Analyze Video -&gt; WebVTT</strong> to extract
+  synchronized OCR captions from an existing <code>.mp4</code> or <code>.mov</code> recording.</li>
+<li><strong>Caption Editing &amp; CSV Export</strong>: Saved streams store the video and WebVTT track as a standard <code>video</code> step annotation
+  that syncs offline through the queue. Open the annotation in the session timeline to edit cues in the built-in Caption
+  Editor or tap <strong>Export OCR CSV</strong> to share a spreadsheet-ready <code>start_s,end_s,&lt;ROI labels...&gt;</code> table, with one column
+  per Region of Interest (for example <code>pH</code>, <code>Temp</code>).</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
 <h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
 <p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity without
 leaving your step:</p>
