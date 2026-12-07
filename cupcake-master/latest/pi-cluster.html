@@ -88,7 +88,7 @@ remove <code>cupcake-storage.txt</code> to use the SD card, and restart the Pi.<
 <h2 id="following-the-setup">Following the setup</h2>
 <p>While a Pi sets up, it shows each step at <code>http://&lt;host name&gt;.local:8080</code>, for example <code>http://cupcake-k3s.local:8080</code>,
 and over Tailscale once it has joined. The page stays for an hour after setup finishes.</p>
-<figure class="shot"><img src="img/k3s-setup--1-progress.webp" alt="Each k3s node shows its setup steps at http://&lt;host name&gt;.local:8080 while it sets up." loading="lazy"><figcaption>Each k3s node shows its setup steps at http://&lt;host name&gt;.local:8080 while it sets up.</figcaption></figure>
+<figure class="shot"><img src="img/k3s-setup--1-progress.webp" alt="Each k3s node shows its setup steps at http://&lt;host name&gt;.local:8080 while it sets up." loading="lazy" tabindex="0" role="button" aria-label="Each k3s node shows its setup steps at http://&lt;host name&gt;.local:8080 while it sets up. Click to zoom."><figcaption>Each k3s node shows its setup steps at http://&lt;host name&gt;.local:8080 while it sets up.</figcaption></figure>
 <h2 id="checking-a-pi">Checking a Pi</h2>
 <p>Copy <code>cupcake-selftest.txt</code> onto its boot partition and restart it. After up to 15 minutes, <code>cupcake-selftest-report.txt</code>
 next to it says whether setup, k3s, the images, the USB drive, cupcake-master and remote access work. The activity light
@@ -102,5 +102,6 @@ copy of every night's backups leaves the cluster.</p></article>
   <script src="./search-index.js"></script>
   <script src="./theme/search.js"></script>
   <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
 </body>
 </html>

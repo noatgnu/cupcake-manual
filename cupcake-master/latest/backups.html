@@ -36,10 +36,10 @@
       <div id="manual-content"><h1>Backups and restore</h1>
 <article class="manual"><p>Every active instance is backed up each night at 02:00: its database and its uploaded files. cupcake-master backs up its
 own database at 04:30. A backup can also be made at any time with <strong>Back up now</strong> on an instance's page.</p>
-<figure class="shot"><img src="img/steps-backup--1-instance.webp" alt="Back up now is among the actions at the top of an instance&#x27;s page." loading="lazy"><figcaption>Back up now is among the actions at the top of an instance&#x27;s page.</figcaption></figure>
-<figure class="shot"><img src="img/steps-backup--2-queued.webp" alt="The backup is queued and shown in the task history." loading="lazy"><figcaption>The backup is queued and shown in the task history.</figcaption></figure>
+<figure class="shot"><img src="img/steps-backup--1-instance.webp" alt="Back up now is among the actions at the top of an instance&#x27;s page." loading="lazy" tabindex="0" role="button" aria-label="Back up now is among the actions at the top of an instance&#x27;s page. Click to zoom."><figcaption>Back up now is among the actions at the top of an instance&#x27;s page.</figcaption></figure>
+<figure class="shot"><img src="img/steps-backup--2-queued.webp" alt="The backup is queued and shown in the task history." loading="lazy" tabindex="0" role="button" aria-label="The backup is queued and shown in the task history. Click to zoom."><figcaption>The backup is queued and shown in the task history.</figcaption></figure>
 <p>When it finishes, the backup is listed under Backups on the instance's page.</p>
-<figure class="shot"><img src="img/steps-backup--3-listed.webp" alt="When it finishes, the backup is listed under Backups, where it can be restored or deleted." loading="lazy"><figcaption>When it finishes, the backup is listed under Backups, where it can be restored or deleted.</figcaption></figure>
+<figure class="shot"><img src="img/steps-backup--3-listed.webp" alt="When it finishes, the backup is listed under Backups, where it can be restored or deleted." loading="lazy" tabindex="0" role="button" aria-label="When it finishes, the backup is listed under Backups, where it can be restored or deleted. Click to zoom."><figcaption>When it finishes, the backup is listed under Backups, where it can be restored or deleted.</figcaption></figure>
 <h2 id="how-long-backups-are-kept">How long backups are kept</h2>
 <p>Everything from the last 24 hours is kept, so a backup made before an upgrade stays. Older ones are thinned to the
 newest backup of each of the 7 most recent days and of the 4 most recent weeks. The same applies to the copies on the
@@ -89,5 +89,6 @@ cupcake-master's database, then restore each instance from its newest backup.</p
   <script src="./search-index.js"></script>
   <script src="./theme/search.js"></script>
   <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
 </body>
 </html>

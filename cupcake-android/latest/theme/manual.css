@@ -23,8 +23,14 @@ table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin-bott
 th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 code { font-size: 0.85em; background: var(--panel); padding: 0.05rem 0.25rem; border-radius: 3px; }
 figure.shot { margin: 0.75rem 0 1.25rem; }
-figure.shot img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figure.shot img { max-width: 100%; max-height: 70vh; width: auto; height: auto; border: 1px solid var(--line); border-radius: 6px; cursor: zoom-in; }
+figure.shot img:hover, figure.shot img:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 figure.shot figcaption { font-size: 0.8125rem; color: var(--muted); margin-top: 0.35rem; }
+.shot-lightbox { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.85); z-index: 1000; padding: 2rem; cursor: zoom-out; }
+.shot-lightbox.open { display: flex; }
+.shot-lightbox img { max-width: 95vw; max-height: 95vh; width: auto; height: auto; border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+.shot-lightbox-close { position: fixed; top: 1rem; right: 1.25rem; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.shot-lightbox-close:hover { background: rgba(255, 255, 255, 0.25); }
 .manual-appliance { display: inline-block; margin: -0.5rem 0 1rem; padding: 0.15rem 0.5rem; font-size: 0.8125rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; }
 .card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem; background: var(--panel); border-radius: 6px; text-decoration: none; color: var(--fg); }
