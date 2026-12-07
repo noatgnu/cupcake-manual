@@ -32,6 +32,53 @@ Storage locations are organised as a hierarchy, such as buildings, rooms, freeze
 
     ![](shot:steps-macos/storage-04-reagent-detail)
 
+### Finding reagents by barcode
+
+On Macs with a camera, the barcode button in a location's toolbar opens a scanner reading 1D barcodes, QR codes, and
+DataMatrix labels, which opens a matching reagent or storage location, or filters by a barcode with no match.
+
+### Managing access
+
+In a location's **Location Options** menu, **Manage Access** chooses the lab groups whose members can use it and
+everything inside it.
+
+![](shot:steps-macos/storage-05-location-access)
+
+A stored reagent has its own **Manage Access**, reached from its **More** menu, with **Shareable** and **Allow
+everyone to access** toggles plus a choice of lab groups and specific users.
+
+![](shot:steps-macos/storage-06-reagent-access)
+
+**Copy Share Link**, in the same menu, copies a link to the location or reagent that opens it directly for anyone it
+is shared with.
+
+### Editing or deleting a reagent
+
+**Edit Reagent**, in the **More** menu, changes its storage location, molecular weight, barcode, expiration, low
+stock threshold, notes, and sharing, or deletes it.
+
+![](shot:steps-macos/storage-07-reagent-edit)
+
+### Reagent metadata
+
+A stored reagent has its own metadata table for SDRF fields, added and searched from column templates the same way
+as instruments.
+
+1. Click **Add Metadata Field** under **Metadata**, then search for the SDRF column template (for example,
+   `reduction reagent` to pick `comment[reduction reagent]` and choose the `ms-proteomics` schema).
+
+    ![](shot:steps-macos/storage-08-reagent-metadata-search)
+
+2. Click the newly added row to open the **Edit Value** window, and start typing (for example, `DTT`). Matching
+   ontology terms appear under **Suggestions** with their accession numbers.
+
+    ![](shot:steps-macos/storage-09-reagent-metadata-autocomplete)
+
+3. Click the matching term (**Dithiothreitol (DTT)**) to fill in the validated SDRF value
+   (`NT=Dithiothreitol (DTT);AC=PRIDE:0000608`), then **Save**.
+
+    ![](shot:steps-macos/storage-10-reagent-metadata-filled)
+
 ## Instruments
 
 Switching to **Instruments** lists the instruments available for booking in the sidebar, searchable by name. Each entry

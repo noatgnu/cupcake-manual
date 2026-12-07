@@ -420,6 +420,42 @@
       "lineup": "steps-macos",
       "file": "steps-macos/bench-07-ocr-stream.png",
       "caption": "Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export."
+    },
+    {
+      "name": "storage-05-location-access",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-05-location-access.png",
+      "caption": "Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it."
+    },
+    {
+      "name": "storage-06-reagent-access",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-06-reagent-access.png",
+      "caption": "Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner."
+    },
+    {
+      "name": "storage-07-reagent-edit",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-07-reagent-edit.png",
+      "caption": "Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it."
+    },
+    {
+      "name": "storage-08-reagent-metadata-search",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-08-reagent-metadata-search.png",
+      "caption": "Searching SDRF column templates for comment[reduction reagent], the same way as on instruments."
+    },
+    {
+      "name": "storage-09-reagent-metadata-autocomplete",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-09-reagent-metadata-autocomplete.png",
+      "caption": "Typing DTT shows live MS ontology suggestions for reduction reagents."
+    },
+    {
+      "name": "storage-10-reagent-metadata-filled",
+      "lineup": "steps-macos",
+      "file": "steps-macos/storage-10-reagent-metadata-filled.png",
+      "caption": "Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608."
     }
   ]
 }

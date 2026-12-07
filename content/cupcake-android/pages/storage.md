@@ -1,6 +1,6 @@
 Title: Storage and reagents
 Order: 05
-Summary: Browsing storage locations and the reagents kept in them.
+Summary: Storage locations, the reagents in them, their stock, barcode scanning, and who can use them.
 
 The **Storage** tab shows your lab's storage locations as a hierarchy, such as buildings, rooms, freezers, shelves and
 boxes, searchable by name.
@@ -50,3 +50,54 @@ boxes, searchable by name.
 3. **Save** appends the entry to **History** and updates **Current Quantity**.
 
     ![](shot:steps-android/storage-09-reagent-updated)
+
+## Finding reagents by barcode
+
+Tap the scan button in the top bar to open **Scan Barcode or QR Label**, which reads 1D barcodes, QR codes, and
+DataMatrix labels with the camera. A recognized code opens the matching reagent or storage location directly; a
+barcode with no match filters the current list by that value, offering to register a new reagent with it.
+
+![](shot:steps-android/storage-10-scan-barcode)
+
+## Managing access
+
+Inside a storage location, tap the lock button to open **Storage Access**, choosing the lab groups whose members can
+use it and everything inside it.
+
+![](shot:steps-android/storage-11-location-access)
+
+A stored reagent has its own **Manage Access**, reached from the lock button on its detail screen, with **Shareable**
+and **Allow Everyone** toggles plus a choice of lab groups and specific users.
+
+![](shot:steps-android/storage-12-reagent-access)
+
+The link button next to it copies a share link for the location or reagent, which opens it directly for anyone it is
+shared with.
+
+## Editing or deleting a reagent
+
+The pencil button on a stored reagent's detail screen opens **Edit**, changing its storage location, molecular
+weight, barcode (including scanning a new one), expiration date, low stock threshold, notes, and sharing.
+**Delete Stored Reagent** removes it along with its action history, after confirming.
+
+![](shot:steps-android/storage-13-reagent-edit)
+
+## Reagent metadata
+
+A stored reagent has its own metadata table for SDRF fields, added and searched from column templates the same way
+as instruments.
+
+1. Tap **Add Metadata Field**, switch to **From Template**, and search for the SDRF column (for example, `reduction
+   reagent` to pick `comment[reduction reagent]` and choose the `ms-proteomics` schema).
+
+    ![](shot:steps-android/storage-14-reagent-metadata-search)
+
+2. Tap the newly added row and start typing (for example, `DTT`). Matching ontology terms appear under
+   **Suggestions** with their accession numbers.
+
+    ![](shot:steps-android/storage-15-reagent-metadata-autocomplete)
+
+3. Tap the matching term (**Dithiothreitol (DTT)**) to fill in the validated SDRF value
+   (`NT=Dithiothreitol (DTT);AC=PRIDE:0000608`), then **Save**.
+
+    ![](shot:steps-android/storage-16-reagent-metadata-filled)
