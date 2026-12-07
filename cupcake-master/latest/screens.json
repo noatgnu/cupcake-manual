@@ -1,7 +1,7 @@
 {
  "app": "cupcake-master",
  "version": "latest",
- "built": "2026-12-07T13:37:49+00:00",
+ "built": "2026-12-07T17:58:42+00:00",
  "screenshots_label": "v0.0.6",
  "screens": {
   "account_login": "getting-started.html",

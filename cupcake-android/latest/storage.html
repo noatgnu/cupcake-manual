@@ -80,6 +80,45 @@ boxes, searchable by name.</p>
 <p><strong>Save</strong> appends the entry to <strong>History</strong> and updates <strong>Current Quantity</strong>.</p>
 <figure class="shot"><img src="img/steps-android--storage-09-reagent-updated.webp" alt="After saving, History logs the reservation and Current Quantity updates to 80.0 ug." loading="lazy" tabindex="0" role="button" aria-label="After saving, History logs the reservation and Current Quantity updates to 80.0 ug. Click to zoom."><figcaption>After saving, History logs the reservation and Current Quantity updates to 80.0 ug.</figcaption></figure>
 </li>
+</ol>
+<h2 id="finding-reagents-by-barcode">Finding reagents by barcode</h2>
+<p>Tap the scan button in the top bar to open <strong>Scan Barcode or QR Label</strong>, which reads 1D barcodes, QR codes, and
+DataMatrix labels with the camera. A recognized code opens the matching reagent or storage location directly; a
+barcode with no match filters the current list by that value, offering to register a new reagent with it.</p>
+<figure class="shot"><img src="img/steps-android--storage-10-scan-barcode.webp" alt="Scan Barcode reads 1D barcodes, QR codes, and DataMatrix labels to open a matching reagent or storage location, or filter by a barcode with no match." loading="lazy" tabindex="0" role="button" aria-label="Scan Barcode reads 1D barcodes, QR codes, and DataMatrix labels to open a matching reagent or storage location, or filter by a barcode with no match. Click to zoom."><figcaption>Scan Barcode reads 1D barcodes, QR codes, and DataMatrix labels to open a matching reagent or storage location, or filter by a barcode with no match.</figcaption></figure>
+<h2 id="managing-access">Managing access</h2>
+<p>Inside a storage location, tap the lock button to open <strong>Storage Access</strong>, choosing the lab groups whose members can
+use it and everything inside it.</p>
+<figure class="shot"><img src="img/steps-android--storage-11-location-access.webp" alt="Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it." loading="lazy" tabindex="0" role="button" aria-label="Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it. Click to zoom."><figcaption>Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it.</figcaption></figure>
+<p>A stored reagent has its own <strong>Manage Access</strong>, reached from the lock button on its detail screen, with <strong>Shareable</strong>
+and <strong>Allow Everyone</strong> toggles plus a choice of lab groups and specific users.</p>
+<figure class="shot"><img src="img/steps-android--storage-12-reagent-access.webp" alt="Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner." loading="lazy" tabindex="0" role="button" aria-label="Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner. Click to zoom."><figcaption>Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner.</figcaption></figure>
+<p>The link button next to it copies a share link for the location or reagent, which opens it directly for anyone it is
+shared with.</p>
+<h2 id="editing-or-deleting-a-reagent">Editing or deleting a reagent</h2>
+<p>The pencil button on a stored reagent's detail screen opens <strong>Edit</strong>, changing its storage location, molecular
+weight, barcode (including scanning a new one), expiration date, low stock threshold, notes, and sharing.
+<strong>Delete Stored Reagent</strong> removes it along with its action history, after confirming.</p>
+<figure class="shot"><img src="img/steps-android--storage-13-reagent-edit.webp" alt="Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it." loading="lazy" tabindex="0" role="button" aria-label="Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it. Click to zoom."><figcaption>Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it.</figcaption></figure>
+<h2 id="reagent-metadata">Reagent metadata</h2>
+<p>A stored reagent has its own metadata table for SDRF fields, added and searched from column templates the same way
+as instruments.</p>
+<ol>
+<li>
+<p>Tap <strong>Add Metadata Field</strong>, switch to <strong>From Template</strong>, and search for the SDRF column (for example, <code>reduction
+   reagent</code> to pick <code>comment[reduction reagent]</code> and choose the <code>ms-proteomics</code> schema).</p>
+<figure class="shot"><img src="img/steps-android--storage-14-reagent-metadata-search.webp" alt="Searching SDRF column templates for comment[reduction reagent], the same way as on instruments." loading="lazy" tabindex="0" role="button" aria-label="Searching SDRF column templates for comment[reduction reagent], the same way as on instruments. Click to zoom."><figcaption>Searching SDRF column templates for comment[reduction reagent], the same way as on instruments.</figcaption></figure>
+</li>
+<li>
+<p>Tap the newly added row and start typing (for example, <code>DTT</code>). Matching ontology terms appear under
+   <strong>Suggestions</strong> with their accession numbers.</p>
+<figure class="shot"><img src="img/steps-android--storage-15-reagent-metadata-autocomplete.webp" alt="Typing DTT shows live MS ontology suggestions for reduction reagents." loading="lazy" tabindex="0" role="button" aria-label="Typing DTT shows live MS ontology suggestions for reduction reagents. Click to zoom."><figcaption>Typing DTT shows live MS ontology suggestions for reduction reagents.</figcaption></figure>
+</li>
+<li>
+<p>Tap the matching term (<strong>Dithiothreitol (DTT)</strong>) to fill in the validated SDRF value
+   (<code>NT=Dithiothreitol (DTT);AC=PRIDE:0000608</code>), then <strong>Save</strong>.</p>
+<figure class="shot"><img src="img/steps-android--storage-16-reagent-metadata-filled.webp" alt="Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608." loading="lazy" tabindex="0" role="button" aria-label="Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608. Click to zoom."><figcaption>Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608.</figcaption></figure>
+</li>
 </ol></article>
 </div>
     </main>

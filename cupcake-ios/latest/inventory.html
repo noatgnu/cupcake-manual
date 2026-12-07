@@ -58,6 +58,43 @@ booking. Use the segmented control at the top to switch between <strong>Storage<
 <figure class="shot"><img src="img/steps-ios--storage-04-reagent-detail.webp" alt="Recording a reagent reservation updates Current Quantity and logs History." loading="lazy" tabindex="0" role="button" aria-label="Recording a reagent reservation updates Current Quantity and logs History. Click to zoom."><figcaption>Recording a reagent reservation updates Current Quantity and logs History.</figcaption></figure>
 </li>
 </ol>
+<h3 id="finding-reagents-by-barcode">Finding reagents by barcode</h3>
+<p>On devices with camera support, the barcode button in a location's toolbar opens a scanner reading 1D barcodes, QR
+codes, and DataMatrix labels, which opens a matching reagent or storage location, or filters by a barcode with no
+match.</p>
+<h3 id="managing-access">Managing access</h3>
+<p>In a location's overflow menu (<code>...</code>), <strong>Manage Access</strong> chooses the lab groups whose members can use it and
+everything inside it.</p>
+<figure class="shot"><img src="img/steps-ios--storage-05-location-access.webp" alt="Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it." loading="lazy" tabindex="0" role="button" aria-label="Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it. Click to zoom."><figcaption>Manage Access on a storage location chooses the lab groups whose members can use it and everything inside it.</figcaption></figure>
+<p>A stored reagent has its own <strong>Manage Access</strong>, reached from its <code>...</code> menu, with <strong>Shareable</strong> and <strong>Allow everyone
+to access</strong> toggles plus a choice of lab groups and specific users.</p>
+<figure class="shot"><img src="img/steps-ios--storage-06-reagent-access.webp" alt="Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner." loading="lazy" tabindex="0" role="button" aria-label="Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner. Click to zoom."><figcaption>Manage Access on a stored reagent shares it with chosen lab groups, specific users, or everyone, beyond its owner.</figcaption></figure>
+<p><strong>Copy Share Link</strong>, next to it, copies a link to the location or reagent that opens it directly for anyone it is
+shared with.</p>
+<h3 id="editing-or-deleting-a-reagent">Editing or deleting a reagent</h3>
+<p><strong>Edit Reagent</strong>, in the same <code>...</code> menu, changes its storage location, molecular weight, barcode, expiration,
+low stock threshold, notes, and sharing, or deletes it.</p>
+<figure class="shot"><img src="img/steps-ios--storage-07-reagent-edit.webp" alt="Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it." loading="lazy" tabindex="0" role="button" aria-label="Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it. Click to zoom."><figcaption>Editing a stored reagent updates its storage location, molecular weight, barcode, expiration, low stock threshold, notes, and sharing, or deletes it.</figcaption></figure>
+<h3 id="reagent-metadata">Reagent metadata</h3>
+<p>A stored reagent has its own metadata table for SDRF fields, added and searched from column templates the same way
+as instruments.</p>
+<ol>
+<li>
+<p>Tap <strong>Add Metadata Field</strong> under <strong>Metadata</strong>, then search for the SDRF column template (for example, <code>reduction
+   reagent</code> to pick <code>comment[reduction reagent]</code> and choose the <code>ms-proteomics</code> schema).</p>
+<figure class="shot"><img src="img/steps-ios--storage-08-reagent-metadata-search.webp" alt="Searching SDRF column templates for comment[reduction reagent], the same way as on instruments." loading="lazy" tabindex="0" role="button" aria-label="Searching SDRF column templates for comment[reduction reagent], the same way as on instruments. Click to zoom."><figcaption>Searching SDRF column templates for comment[reduction reagent], the same way as on instruments.</figcaption></figure>
+</li>
+<li>
+<p>Tap the newly added row to open <strong>Edit Value</strong>, and start typing (for example, <code>DTT</code>). Matching ontology terms
+   appear under <strong>Suggestions</strong> with their accession numbers.</p>
+<figure class="shot"><img src="img/steps-ios--storage-09-reagent-metadata-autocomplete.webp" alt="Typing DTT shows live MS ontology suggestions for reduction reagents." loading="lazy" tabindex="0" role="button" aria-label="Typing DTT shows live MS ontology suggestions for reduction reagents. Click to zoom."><figcaption>Typing DTT shows live MS ontology suggestions for reduction reagents.</figcaption></figure>
+</li>
+<li>
+<p>Tap the matching term (<strong>Dithiothreitol (DTT)</strong>) to fill in the validated SDRF value
+   (<code>NT=Dithiothreitol (DTT);AC=PRIDE:0000608</code>), then <strong>Save</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--storage-10-reagent-metadata-filled.webp" alt="Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608." loading="lazy" tabindex="0" role="button" aria-label="Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608. Click to zoom."><figcaption>Selecting Dithiothreitol (DTT) fills in the formatted SDRF value NT=Dithiothreitol (DTT);AC=PRIDE:0000608.</figcaption></figure>
+</li>
+</ol>
 <h2 id="instruments">Instruments</h2>
 <p>Switching to <strong>Instruments</strong> lists the instruments available for booking, searchable by name. Each entry shows whether
 the instrument is enabled and accepting bookings.</p>
