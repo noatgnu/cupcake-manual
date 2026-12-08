@@ -85,6 +85,31 @@ annotation whose WebVTT subtitle track records timestamped instrument readings:
 
 ![](shot:steps-macos/bench-07-ocr-stream)
 
+## Continuous 2D Scan Stand and Bench Action QR Cards
+
+Click **Scan Stand** in the Bench Mode command bar (or choose **Continuous Scan Stand** from the top-right window menu)
+to scan continuously from any built-in FaceTime, external USB UVC, or Continuity camera with a 2.5-second per-payload
+cooldown:
+
+- **Reagent bottles and cryovials**: Scanning a cached stored reagent's 1D/2D barcode, web Share URL, or
+  `cupcake://reagent/<id>` label announces the reagent aloud, suggests the remaining quantity if it matches the active
+  step's reagents, and shows an inline **Confirm / Cancel** banner to log a session- and step-linked `ReagentAction`
+  offline.
+- **Unmatched barcodes**: Offers one-click **Register New** (pre-filling the barcode) or **Bind to Existing** to attach
+  the barcode to an existing stored reagent.
+- **Bench Action QR cards**: Hold printed QR command cards in front of the camera for zero-battery, noise-immune
+  control: `cupcake://action/next-step`, `prev-step`, `timer-toggle`, `take-photo`, `start-note`, `read-display`,
+  `confirm`, and `cancel`.
+
+![](shot:steps-macos/bench-08-scan-stand)
+
+### Printing the Bench Action QR Deck
+
+Choose **Print / Export Bench QR Deck** from the Bench Mode toolbar menu (or **Settings > Transcription**) to generate
+a formatted US Letter PDF sheet containing all 8 labeled Bench Action QR cards, ready to share or print.
+
+![](shot:steps-macos/bench-09-qr-deck)
+
 ## Customizing feedback and wake word from the window toolbar
 
 Click the speaker menu in the top-right corner of the Bench Mode window to tune audio feedback and wake-word behavior on

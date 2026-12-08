@@ -32,10 +32,25 @@ Storage locations are organised as a hierarchy, such as buildings, rooms, freeze
 
     ![](shot:steps-macos/storage-04-reagent-detail)
 
-### Finding reagents by barcode
+### Finding reagents by barcode and Scan Stand
 
-On Macs with a camera, the barcode button in a location's toolbar opens a scanner reading 1D barcodes, QR codes, and
-DataMatrix labels, which opens a matching reagent or storage location, or filters by a barcode with no match.
+Click the barcode menu in a location's toolbar to choose **Scan Single Barcode** or **Continuous Scan Stand** using any
+built-in FaceTime, external USB UVC, or Continuity camera. The scanner reads 1D barcodes, QR codes, and DataMatrix
+labels: a recognized reagent, storage location, or instrument opens directly, while an unmatched barcode lets you
+register a new stored reagent (pre-filling the barcode) or choose **Bind to Existing Reagent** to attach it to an
+existing cached item offline.
+
+### Printing and exporting QR labels
+
+From **More** on a stored reagent or instrument, or **Location Options** on a storage location, click **Print / Export
+QR Label** to generate a printable US Letter PDF sheet on-device:
+
+- **QR Payload Format**: Choose **Web Share URL** (opens in web browsers and native Cupcake apps) or **Compact Offline
+  URI** (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for compact cryovial labels).
+- **Labels on Sheet**: Generate 1, 2, 4, or 8 labels per sheet with cut-line borders, then click **Share / Save PDF** or
+  **Print**.
+
+![](shot:steps-macos/storage-11-qr-label)
 
 ### Managing access
 

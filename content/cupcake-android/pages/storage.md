@@ -51,13 +51,26 @@ boxes, searchable by name.
 
     ![](shot:steps-android/storage-09-reagent-updated)
 
-## Finding reagents by barcode
+## Finding reagents by barcode and Scan Stand
 
-Tap the scan button in the top bar to open **Scan Barcode or QR Label**, which reads 1D barcodes, QR codes, and
-DataMatrix labels with the camera. A recognized code opens the matching reagent or storage location directly; a
-barcode with no match filters the current list by that value, offering to register a new reagent with it.
+Tap the scan button in the top bar to choose **Scan Single Barcode** or **Continuous Scan Stand**, reading 1D barcodes,
+QR codes, and DataMatrix labels with the camera (using bundled on-device ML Kit). A recognized code opens the matching
+reagent, storage location, or instrument directly; an unmatched barcode filters the list and offers **Add Reagent**
+(pre-filling the barcode) or **Bind Existing** to attach the barcode to an existing stored reagent offline.
 
 ![](shot:steps-android/storage-10-scan-barcode)
+
+## Printing and exporting QR labels
+
+From the overflow menu (`...`) on a stored reagent or storage location, or the QR button on an instrument, choose
+**Print / Export QR Label** to generate a printable US Letter PDF sheet on-device:
+
+- **QR Payload Format**: Choose **Web Share URL** (opens in web browsers and native Cupcake apps) or **Compact Offline
+  URI** (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for small cryovial labels and
+  offline-only scanning).
+- **Labels on Sheet**: Print 1, 2, 4, or 8 copies per page with dashed cut lines, then tap **Share PDF** or **Print**.
+
+![](shot:steps-android/storage-17-qr-label)
 
 ## Managing access
 

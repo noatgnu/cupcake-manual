@@ -14,8 +14,8 @@ reconnect.
 
     ![](shot:steps-ios/bench-01-open)
 
-2. Use **Tap to Speak Command** at the bottom, type a command directly, tap the camera button to attach a step photo, or
-   step forward and back with the top navigation buttons.
+2. Tap the microphone button at the bottom to speak a command, type a command directly, open Instrument OCR or **Bench
+   Scan Stand**, tap the camera button to attach a step photo, or step forward and back with the top navigation buttons.
 
 ## Voice and deterministic commands
 
@@ -85,6 +85,30 @@ whose built-in WebVTT subtitle track logs time-aligned instrument readings:
   per Region of Interest (for example `pH`, `Temp`).
 
 ![](shot:steps-ios/bench-07-ocr-stream)
+
+## Continuous 2D Scan Stand and Bench Action QR Cards
+
+Tap the QR scanner icon in Bench Mode (or choose **Continuous Scan Stand** from the top-right controls menu) to keep
+the camera continuously scanning barcodes and 2D QR / DataMatrix labels with a 2.5-second per-payload cooldown:
+
+- **Reagent bottles and cryovials**: Scanning a cached stored reagent's 1D/2D barcode, web Share URL, or
+  `cupcake://reagent/<id>` label announces the reagent aloud, calculates the remaining quantity needed if it matches the
+  active step's required reagents, and presents an inline **Confirm / Cancel** banner to record a session- and
+  step-linked `ReagentAction` offline.
+- **Unmatched barcodes**: If a scanned barcode is not in local inventory, the stand offers one-tap **Register New**
+  (pre-filling the barcode) or **Bind to Existing** to attach it to an existing stored reagent.
+- **Bench Action QR cards**: Hold any printed Bench Action QR card in view for zero-battery, noise-immune control in
+  loud rooms: `cupcake://action/next-step`, `prev-step`, `timer-toggle`, `take-photo`, `start-note`, `read-display`,
+  `confirm`, and `cancel`.
+
+![](shot:steps-ios/bench-08-scan-stand)
+
+### Printing the Bench Action QR Deck
+
+Open **Print / Export Bench QR Deck** from the Bench Mode controls menu (or from **Settings > Transcription**) to
+generate a single US Letter PDF sheet containing all 8 labeled Bench Action QR cards, ready to print or share.
+
+![](shot:steps-ios/bench-09-qr-deck)
 
 ## Customizing feedback and noise handling in Bench Mode
 

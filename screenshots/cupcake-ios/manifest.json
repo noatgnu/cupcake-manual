@@ -534,6 +534,24 @@
       "lineup": "steps-ios",
       "file": "steps-ios/storage-09-reagent-metadata-autocomplete.png",
       "caption": "Typing DTT shows live MS ontology suggestions for reduction reagents."
+    },
+    {
+      "name": "storage-11-qr-label",
+      "lineup": "steps-ios",
+      "file": "steps-ios/storage-11-qr-label.png",
+      "caption": "Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet."
+    },
+    {
+      "name": "bench-08-scan-stand",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-08-scan-stand.png",
+      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline."
+    },
+    {
+      "name": "bench-09-qr-deck",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-09-qr-deck.png",
+      "caption": "Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand."
     }
   ]
 }
