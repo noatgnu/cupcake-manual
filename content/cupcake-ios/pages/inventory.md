@@ -52,6 +52,20 @@ to generate a printable US Letter PDF sheet on-device:
 
 ![](shot:steps-ios/storage-11-qr-label)
 
+### Passive NFC tags
+
+On NFC-capable iPhones, you can bind passive NDEF URI tags (such as NTAG213, NTAG215, or NTAG216 stickers on bottles,
+freezers, or instrument benches) without batteries or pairing:
+
+- **Writing a tag**: Open the overflow menu (`...`) on a stored reagent, storage location, or instrument and tap
+  **Write NFC Tag**. Choose **Web Share URL** (opens in web browsers and Cupcake) or **Compact Offline URI**
+  (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for smaller tags like 144-byte
+  NTAG213), check the estimated NDEF byte size, tap **Write to NFC Tag**, and hold the top of your iPhone against the
+  tag.
+- **Tapping to open**: Tap **Scan NFC Tag** from the storage scan menu, or tap a Web Share URL tag while on the home
+  screen (background NFC reading), to jump straight to the matching reagent, storage location, or instrument. NFC
+  options are hidden automatically on devices without NFC hardware.
+
 ### Managing access
 
 In a location's overflow menu (`...`), **Manage Access** chooses the lab groups whose members can use it and

@@ -110,6 +110,23 @@ generate a single US Letter PDF sheet containing all 8 labeled Bench Action QR c
 
 ![](shot:steps-ios/bench-09-qr-deck)
 
+### Passive NFC tap-to-act
+
+On NFC-capable iPhones, choose **Scan NFC Tag** from the top-right controls menu (or tap a background-readable tag
+while Bench Mode is open) to trigger context-aware actions without leaving your active step:
+
+- **Reagent tag**: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
+  matched, and opens a **Confirm / Cancel** banner for a session- and step-linked deduction.
+- **Instrument tag**: Looks up the cached instrument and proposes setting an editable `comment[instrument]` SDRF
+  metadata column (using the instrument's specification or offline PSI-MS ontology term) with **Confirm / Cancel**.
+- **Storage tag**: Announces the storage location and logs the scan in **Voice & Command Log**.
+- **Bench Action tag**: Any tag encoded with `cupcake://action/<name>` runs that bench command immediately.
+
+If an external `cupcake://` link arrives while Bench Mode is open (for example from a message or the system camera),
+Cupcake prompts whether to **Open** that reagent, storage location, or instrument (leaving Bench Mode, which you can
+re-open from the session) or **Treat as Bench Mode Scan**. Direct NFC tag scans inside Bench Mode skip this prompt and
+act immediately.
+
 ## Customizing feedback and noise handling in Bench Mode
 
 Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity without

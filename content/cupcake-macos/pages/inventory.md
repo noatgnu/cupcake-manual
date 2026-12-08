@@ -52,6 +52,11 @@ QR Label** to generate a printable US Letter PDF sheet on-device:
 
 ![](shot:steps-macos/storage-11-qr-label)
 
+> **Note on passive NFC tags**: Writing and scanning passive NDEF NFC tags requires NFC hardware and is available in
+> Cupcake for iOS (NFC-capable iPhones) and Cupcake LIMS for Android. QR labels printed from macOS use the exact same
+> canonical Web Share URLs and `cupcake://` URIs, so QR labels and NFC tags stay fully interoperable across macOS, iOS,
+> Android, and the web interface.
+
 ### Managing access
 
 In a location's **Location Options** menu, **Manage Access** chooses the lab groups whose members can use it and

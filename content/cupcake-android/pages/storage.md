@@ -72,6 +72,20 @@ From the overflow menu (`...`) on a stored reagent or storage location, or the Q
 
 ![](shot:steps-android/storage-17-qr-label)
 
+## Passive NFC tags
+
+On Android devices with NFC enabled, you can read and write passive NDEF URI tags (including pre-formatted `Ndef` and
+blank `NdefFormatable` NTAG213/215/216 stickers) without batteries:
+
+- **Writing a tag**: Open the overflow menu (`...`) on a stored reagent or storage location, or tap the NFC icon on an
+  instrument, and choose **Write NFC Tag**. Pick **Web Share URL** (works in browsers and native apps) or **Compact
+  Offline URI** (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for smaller 144-byte
+  NTAG213 tags), tap **Ready to Write NFC Tag**, and hold the tag against the back of your device. Backgrounding the app
+  automatically cancels any pending write so an unrelated tag cannot be overwritten unintentionally.
+- **Tapping to open**: Hold any bound Cupcake tag against your device while browsing the app (foreground dispatch) or
+  from the home screen (`NDEF_DISCOVERED`) to open the matching stored reagent, storage location, or instrument
+  directly. NFC actions are hidden automatically on devices without NFC hardware.
+
 ## Managing access
 
 Inside a storage location, tap the lock button to open **Storage Access**, choosing the lab groups whose members can

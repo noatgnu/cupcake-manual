@@ -111,6 +111,23 @@ Android Print.
 
 ![](shot:steps-android/bench-09-qr-deck)
 
+### Passive NFC tap-to-act
+
+While Bench Mode is open on an Android device with NFC enabled, foreground dispatch routes tapped passive NDEF tags
+straight into your active step without navigating away:
+
+- **Reagent tag**: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
+  matched, and displays a **Confirm / Cancel** card for a session- and step-linked stock deduction.
+- **Instrument tag**: Looks up the cached instrument and proposes setting an editable `comment[instrument]` SDRF
+  metadata column (using the instrument's stored specification or offline PSI-MS ontology term) with **Confirm / Cancel**.
+- **Storage tag**: Announces the storage location and records the scan in **Voice & Command Log**.
+- **Bench Action tag**: Any tag encoded with `cupcake://action/<name>` executes that bench command immediately.
+
+If an external `cupcake://` link arrives while Bench Mode is open (for example from a chat app or the system camera),
+Cupcake LIMS prompts whether to **Open** that reagent, storage location, or instrument (pushing it onto the back stack
+so **Back** returns to your live Bench Mode session) or **Treat as Bench Mode Scan**. Physical NFC tag taps while Bench
+Mode is active skip this prompt and act immediately.
+
 ## Customizing feedback and noise handling in Bench Mode
 
 Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity while
