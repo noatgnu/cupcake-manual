@@ -74,6 +74,19 @@ to generate a printable US Letter PDF sheet on-device:</p>
   <strong>Print</strong>.</li>
 </ul>
 <figure class="shot"><img src="img/steps-ios--storage-11-qr-label.webp" alt="Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet." loading="lazy" tabindex="0" role="button" aria-label="Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet. Click to zoom."><figcaption>Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet.</figcaption></figure>
+<h3 id="passive-nfc-tags">Passive NFC tags</h3>
+<p>On NFC-capable iPhones, you can bind passive NDEF URI tags (such as NTAG213, NTAG215, or NTAG216 stickers on bottles,
+freezers, or instrument benches) without batteries or pairing:</p>
+<ul>
+<li><strong>Writing a tag</strong>: Open the overflow menu (<code>...</code>) on a stored reagent, storage location, or instrument and tap
+  <strong>Write NFC Tag</strong>. Choose <strong>Web Share URL</strong> (opens in web browsers and Cupcake) or <strong>Compact Offline URI</strong>
+  (<code>cupcake://reagent/...</code>, <code>cupcake://storage/...</code>, or <code>cupcake://instrument/...</code> for smaller tags like 144-byte
+  NTAG213), check the estimated NDEF byte size, tap <strong>Write to NFC Tag</strong>, and hold the top of your iPhone against the
+  tag.</li>
+<li><strong>Tapping to open</strong>: Tap <strong>Scan NFC Tag</strong> from the storage scan menu, or tap a Web Share URL tag while on the home
+  screen (background NFC reading), to jump straight to the matching reagent, storage location, or instrument. NFC
+  options are hidden automatically on devices without NFC hardware.</li>
+</ul>
 <h3 id="managing-access">Managing access</h3>
 <p>In a location's overflow menu (<code>...</code>), <strong>Manage Access</strong> chooses the lab groups whose members can use it and
 everything inside it.</p>

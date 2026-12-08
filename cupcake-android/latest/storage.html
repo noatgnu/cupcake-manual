@@ -97,6 +97,19 @@ reagent, storage location, or instrument directly; an unmatched barcode filters 
 <li><strong>Labels on Sheet</strong>: Print 1, 2, 4, or 8 copies per page with dashed cut lines, then tap <strong>Share PDF</strong> or <strong>Print</strong>.</li>
 </ul>
 <figure class="shot"><img src="img/steps-android--storage-17-qr-label.webp" alt="Print or share QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet." loading="lazy" tabindex="0" role="button" aria-label="Print or share QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet. Click to zoom."><figcaption>Print or share QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet.</figcaption></figure>
+<h2 id="passive-nfc-tags">Passive NFC tags</h2>
+<p>On Android devices with NFC enabled, you can read and write passive NDEF URI tags (including pre-formatted <code>Ndef</code> and
+blank <code>NdefFormatable</code> NTAG213/215/216 stickers) without batteries:</p>
+<ul>
+<li><strong>Writing a tag</strong>: Open the overflow menu (<code>...</code>) on a stored reagent or storage location, or tap the NFC icon on an
+  instrument, and choose <strong>Write NFC Tag</strong>. Pick <strong>Web Share URL</strong> (works in browsers and native apps) or <strong>Compact
+  Offline URI</strong> (<code>cupcake://reagent/...</code>, <code>cupcake://storage/...</code>, or <code>cupcake://instrument/...</code> for smaller 144-byte
+  NTAG213 tags), tap <strong>Ready to Write NFC Tag</strong>, and hold the tag against the back of your device. Backgrounding the app
+  automatically cancels any pending write so an unrelated tag cannot be overwritten unintentionally.</li>
+<li><strong>Tapping to open</strong>: Hold any bound Cupcake tag against your device while browsing the app (foreground dispatch) or
+  from the home screen (<code>NDEF_DISCOVERED</code>) to open the matching stored reagent, storage location, or instrument
+  directly. NFC actions are hidden automatically on devices without NFC hardware.</li>
+</ul>
 <h2 id="managing-access">Managing access</h2>
 <p>Inside a storage location, tap the lock button to open <strong>Storage Access</strong>, choosing the lab groups whose members can
 use it and everything inside it.</p>

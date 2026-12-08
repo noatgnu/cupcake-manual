@@ -173,6 +173,21 @@ the camera continuously scanning barcodes and 2D QR / DataMatrix labels with a 2
 <p>Open <strong>Print / Export Bench QR Deck</strong> from the Bench Mode controls menu (or from <strong>Settings &gt; Transcription</strong>) to
 generate a single US Letter PDF sheet containing all 8 labeled Bench Action QR cards, ready to print or share.</p>
 <figure class="shot"><img src="img/steps-ios--bench-09-qr-deck.webp" alt="Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand." loading="lazy" tabindex="0" role="button" aria-label="Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand. Click to zoom."><figcaption>Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand.</figcaption></figure>
+<h3 id="passive-nfc-tap-to-act">Passive NFC tap-to-act</h3>
+<p>On NFC-capable iPhones, choose <strong>Scan NFC Tag</strong> from the top-right controls menu (or tap a background-readable tag
+while Bench Mode is open) to trigger context-aware actions without leaving your active step:</p>
+<ul>
+<li><strong>Reagent tag</strong>: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
+  matched, and opens a <strong>Confirm / Cancel</strong> banner for a session- and step-linked deduction.</li>
+<li><strong>Instrument tag</strong>: Looks up the cached instrument and proposes setting an editable <code>comment[instrument]</code> SDRF
+  metadata column (using the instrument's specification or offline PSI-MS ontology term) with <strong>Confirm / Cancel</strong>.</li>
+<li><strong>Storage tag</strong>: Announces the storage location and logs the scan in <strong>Voice &amp; Command Log</strong>.</li>
+<li><strong>Bench Action tag</strong>: Any tag encoded with <code>cupcake://action/&lt;name&gt;</code> runs that bench command immediately.</li>
+</ul>
+<p>If an external <code>cupcake://</code> link arrives while Bench Mode is open (for example from a message or the system camera),
+Cupcake prompts whether to <strong>Open</strong> that reagent, storage location, or instrument (leaving Bench Mode, which you can
+re-open from the session) or <strong>Treat as Bench Mode Scan</strong>. Direct NFC tag scans inside Bench Mode skip this prompt and
+act immediately.</p>
 <h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
 <p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity without
 leaving your step:</p>
