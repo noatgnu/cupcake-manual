@@ -90,7 +90,7 @@ sheet.
 ### Static Display Capture
 
 1. Select **Static Display** and choose an instrument preset (**Single Display**, **Balance**, **pH + Temp**,
-   **Incubator**, or **OD / NanoDrop**). Drag or resize up to three color-coded Region of Interest (ROI) boxes on the
+   **Incubator**, or **Spectrophotometer / OD**). Drag or resize up to three color-coded Region of Interest (ROI) boxes on the
    left canvas to frame each numeric readout.
 2. Use a connected USB UVC webcam, Continuity Camera (iPhone mounted near the instrument), or built-in FaceTime camera,
    or switch to **Photo / Video** to import an existing image file.
@@ -128,16 +128,19 @@ Connect Bluetooth Low Energy lab instruments directly from the Bench Mode window
 without manual transcription. Choose **BLE Lab Sensors** from the top-right Bench Mode toolbar menu, or issue a voice
 or typed command such as *"Connect sensor"*, *"Connect balance"*, or *"Pair pH meter"*.
 
-### Supported GATT profiles and serial instruments
+### Supported GATT profiles and serial UART instruments
 
-- **Bluetooth SIG profiles**: Weight Scale (`0x181D` / `0x2A9D`, SI and Imperial), Health Thermometer (`0x1809` /
-  `0x2A1C`, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (`0x181A` / `0x2A6E` temperature, `0x2A6F`
-  humidity, `0x2A6D` pressure).
-- **Serial / UART BLE instruments**: Nordic UART Service (NUS, `6E400001-...`), HM-10 (`0xFFE0` / `0xFFE1`), and
-  Microchip Transparent UART (`49535343-...`), covering analytical balances (Mettler Toledo MT-SICS `S S` / `S D`,
-  Sartorius, Ohaus/A&D), BLE pH and temperature probes, and smart pipettes. Fragmented 20-byte BLE packets are
-  reassembled automatically, and when the instrument exposes a serial RX write characteristic you can click **Request
-  Reading (MT-SICS / Serial)** to actively poll a measurement (`S\r\n`).
+- **Bluetooth SIG standard profiles**: Weight Scale (`0x181D` / `0x2A9D`, SI 5 g resolution and Imperial), Health
+  Thermometer (`0x1809` / `0x2A1C`, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (`0x181A` / `0x2A6E`
+  temperature, `0x2A6F` humidity, `0x2A6D` pressure).
+- **Generic ASCII serial / UART BLE instruments**: Nordic UART Service (NUS, `6E400001-...`), HM-10 (`0xFFE0` /
+  `0xFFE1`), and Microchip Transparent UART (`49535343-...`), covering RS-232-to-BLE serial bridges attached to lab
+  balances or benchtop meters as well as open-hardware microcontroller sensors transmitting plain ASCII value/unit
+  lines. Fragmented 20-byte BLE packets are reassembled automatically, and when the adapter exposes a serial RX write
+  characteristic you can click **Request Reading (Serial Poll)** to send an active poll command (`S\r\n`).
+- **Proprietary BLE instruments**: Commercial BLE lab devices that use undocumented vendor-specific GATT UUIDs or
+  require a manufacturer SDK are not supported directly over BLE. For those instruments, either connect them via an
+  ASCII RS-232/UART BLE bridge or use **Instrument Display OCR** to read their screen directly.
 
 ### Connecting and logging readings
 
@@ -192,7 +195,7 @@ the fly:
 - **Wake Word**: Toggle hands-free wake-word listening once the offline model is downloaded.
 - **Wake Sensitivity**: Select **Quiet Room**, **Normal Lab**, or **Noisy Fume Hood** to match your room acoustics.
 - **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
-- **BLE Lab Sensors**: Scan, connect, and stream readings from Bluetooth Low Energy balances, pH probes, thermometers, and UART adapters.
+- **BLE Lab Sensors**: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.
 
 ![](shot:steps-macos/bench-04-controls-menu)
 
