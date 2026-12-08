@@ -44,8 +44,8 @@ the outbox when you reconnect.</p>
 <figure class="shot"><img src="img/steps-android--bench-01-open.webp" alt="Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls." loading="lazy" tabindex="0" role="button" aria-label="Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls. Click to zoom."><figcaption>Bench Mode displays the active protocol step, its reagents, an embedded timer, status bar, and push-to-talk controls.</figcaption></figure>
 </li>
 <li>
-<p>Tap <strong>Tap to Speak Command</strong> at the bottom, type a command directly, tap the camera button to capture a step photo,
-   or move between steps with the arrow buttons at the top.</p>
+<p>Tap the microphone button at the bottom to speak a command, type a command directly, open Instrument OCR or <strong>Bench
+   Scan Stand</strong>, tap the camera button to capture a step photo, or move between steps with the arrow buttons at the top.</p>
 </li>
 </ol>
 <h2 id="voice-and-deterministic-commands">Voice and deterministic commands</h2>
@@ -155,6 +155,27 @@ whose built-in WebVTT subtitle track logs time-aligned instrument values:</p>
   to share a <code>start_s,end_s,&lt;ROI labels...&gt;</code> file, with one column per Region of Interest (for example <code>pH</code>, <code>Temp</code>).</li>
 </ul>
 <figure class="shot"><img src="img/steps-android--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
+<h2 id="continuous-2d-scan-stand-and-bench-action-qr-cards">Continuous 2D Scan Stand and Bench Action QR Cards</h2>
+<p>Tap the QR scanner icon in Bench Mode (or choose <strong>Continuous Scan Stand</strong> from the top-right controls menu) to keep
+the camera continuously scanning 1D barcodes, QR codes, and DataMatrix labels offline with bundled ML Kit and a
+2.5-second per-payload cooldown:</p>
+<ul>
+<li><strong>Reagent bottles and cryovials</strong>: Scanning a cached stored reagent's barcode, web Share URL, or
+  <code>cupcake://reagent/&lt;id&gt;</code> label announces the reagent aloud, calculates the remaining quantity needed if it matches the
+  active step's reagents, and shows an inline <strong>Confirm / Cancel</strong> card to log a session- and step-linked
+  <code>ReagentAction</code> offline.</li>
+<li><strong>Unmatched barcodes</strong>: Offers one-tap <strong>Register New</strong> (pre-filling the barcode) or <strong>Bind Existing</strong> to attach the
+  barcode to an existing cached stored reagent.</li>
+<li><strong>Bench Action QR cards</strong>: Hold any printed Bench Action QR card in view for zero-battery, noise-immune control in
+  loud rooms: <code>cupcake://action/next-step</code>, <code>prev-step</code>, <code>timer-toggle</code>, <code>take-photo</code>, <code>start-note</code>, <code>read-display</code>,
+  <code>confirm</code>, and <code>cancel</code>.</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--bench-08-scan-stand.webp" alt="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline." loading="lazy" tabindex="0" role="button" aria-label="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline. Click to zoom."><figcaption>Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline.</figcaption></figure>
+<h3 id="printing-the-bench-action-qr-deck">Printing the Bench Action QR Deck</h3>
+<p>Choose <strong>Print / Export Bench QR Deck (PDF)</strong> from the Bench Mode controls menu (or from <strong>More &gt; Transcription</strong>) to
+generate a formatted US Letter PDF sheet containing all 8 labeled Bench Action QR cards, ready to share or print via
+Android Print.</p>
+<figure class="shot"><img src="img/steps-android--bench-09-qr-deck.webp" alt="Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand." loading="lazy" tabindex="0" role="button" aria-label="Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand. Click to zoom."><figcaption>Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand.</figcaption></figure>
 <h2 id="customizing-feedback-and-noise-handling-in-bench-mode">Customizing feedback and noise handling in Bench Mode</h2>
 <p>Tap the speaker icon in the top-right corner of Bench Mode to adjust audio feedback and wake-word sensitivity while
 staying on your current step:</p>

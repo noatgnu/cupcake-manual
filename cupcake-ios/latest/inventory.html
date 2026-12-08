@@ -58,10 +58,22 @@ booking. Use the segmented control at the top to switch between <strong>Storage<
 <figure class="shot"><img src="img/steps-ios--storage-04-reagent-detail.webp" alt="Recording a reagent reservation updates Current Quantity and logs History." loading="lazy" tabindex="0" role="button" aria-label="Recording a reagent reservation updates Current Quantity and logs History. Click to zoom."><figcaption>Recording a reagent reservation updates Current Quantity and logs History.</figcaption></figure>
 </li>
 </ol>
-<h3 id="finding-reagents-by-barcode">Finding reagents by barcode</h3>
-<p>On devices with camera support, the barcode button in a location's toolbar opens a scanner reading 1D barcodes, QR
-codes, and DataMatrix labels, which opens a matching reagent or storage location, or filters by a barcode with no
-match.</p>
+<h3 id="finding-reagents-by-barcode-and-scan-stand">Finding reagents by barcode and Scan Stand</h3>
+<p>Tap the barcode button in a location's toolbar to choose <strong>Scan Single Barcode</strong> or <strong>Continuous Scan Stand</strong>. The
+scanner reads 1D barcodes, QR codes, and DataMatrix labels: a recognized reagent, storage location, or instrument link
+opens it directly, while an unmatched barcode offers one-tap registration of a new stored reagent (with the barcode
+pre-filled) or <strong>Bind to Existing Reagent</strong> to attach the barcode to an existing item offline.</p>
+<h3 id="printing-and-exporting-qr-labels">Printing and exporting QR labels</h3>
+<p>From the overflow menu (<code>...</code>) on a stored reagent, storage location, or instrument, choose <strong>Print / Export QR Label</strong>
+to generate a printable US Letter PDF sheet on-device:</p>
+<ul>
+<li><strong>QR Payload Format</strong>: Choose <strong>Web Share URL</strong> (opens in both web browsers and native Cupcake apps) or <strong>Compact
+  Offline URI</strong> (<code>cupcake://reagent/...</code>, <code>cupcake://storage/...</code>, or <code>cupcake://instrument/...</code> for small cryovial
+  labels and offline-only scanning).</li>
+<li><strong>Labels on Sheet</strong>: Print 1, 2, 4, or 8 copies per page with dashed cut lines, then tap <strong>Share / Save PDF</strong> or
+  <strong>Print</strong>.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--storage-11-qr-label.webp" alt="Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet." loading="lazy" tabindex="0" role="button" aria-label="Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet. Click to zoom."><figcaption>Print or export QR labels for a stored reagent in Web Share URL or compact offline cupcake:// URI format, with selectable copies per US Letter sheet.</figcaption></figure>
 <h3 id="managing-access">Managing access</h3>
 <p>In a location's overflow menu (<code>...</code>), <strong>Manage Access</strong> chooses the lab groups whose members can use it and
 everything inside it.</p>
