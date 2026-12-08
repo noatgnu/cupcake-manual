@@ -62,8 +62,8 @@ reagent, storage location, or instrument directly; an unmatched barcode filters 
 
 ## Printing and exporting QR labels
 
-From the overflow menu (`...`) on a stored reagent or storage location, or the QR button on an instrument, choose
-**Print / Export QR Label** to generate a printable US Letter PDF sheet on-device:
+Open a stored reagent or storage location and tap the top-right overflow menu (`⋮`), or tap the QR button in an
+instrument's top bar, then choose **Print / Export QR Label** to generate a printable US Letter PDF sheet on-device:
 
 - **QR Payload Format**: Choose **Web Share URL** (opens in web browsers and native Cupcake apps) or **Compact Offline
   URI** (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for small cryovial labels and
@@ -77,8 +77,8 @@ From the overflow menu (`...`) on a stored reagent or storage location, or the Q
 On Android devices with NFC enabled, you can read and write passive NDEF URI tags (including pre-formatted `Ndef` and
 blank `NdefFormatable` NTAG213/215/216 stickers) without batteries:
 
-- **Writing a tag**: Open the overflow menu (`...`) on a stored reagent or storage location, or tap the NFC icon on an
-  instrument, and choose **Write NFC Tag**. Pick **Web Share URL** (works in browsers and native apps) or **Compact
+- **Writing a tag**: Open a stored reagent or storage location and tap the top-right overflow menu (`⋮`), or tap the NFC
+  icon on an instrument, and choose **Write NFC Tag**. Pick **Web Share URL** (works in browsers and native apps) or **Compact
   Offline URI** (`cupcake://reagent/...`, `cupcake://storage/...`, or `cupcake://instrument/...` for smaller 144-byte
   NTAG213 tags), tap **Ready to Write NFC Tag**, and hold the tag against the back of your device. Backgrounding the app
   automatically cancels any pending write so an unrelated tag cannot be overwritten unintentionally.
@@ -88,18 +88,19 @@ blank `NdefFormatable` NTAG213/215/216 stickers) without batteries:
 
 ## Managing access
 
-Inside a storage location, tap the lock button to open **Storage Access**, choosing the lab groups whose members can
-use it and everything inside it.
+Inside a storage location, open the top-right overflow menu (`⋮`) and choose **Manage Access** to pick the lab groups
+whose members can use it and everything inside it (you can also choose **Edit Location** or **Copy Share Link** from the
+same menu).
 
 ![](shot:steps-android/storage-11-location-access)
 
-A stored reagent has its own **Manage Access**, reached from the lock button on its detail screen, with **Shareable**
+A stored reagent has its own **Manage Access**, reached from the lock button in its detail top bar, with **Shareable**
 and **Allow Everyone** toggles plus a choice of lab groups and specific users.
 
 ![](shot:steps-android/storage-12-reagent-access)
 
-The link button next to it copies a share link for the location or reagent, which opens it directly for anyone it is
-shared with.
+**Copy Share Link**, in the top-right overflow menu (`⋮`) on a location or stored reagent, copies a link that opens it
+directly for anyone it is shared with.
 
 ## Editing or deleting a reagent
 

@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 10
-Summary: Running protocols hands-free on Android with on-device voice commands, optional downloadable MediaPipe SLM multi-entity narration, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free on Android with on-device voice commands, optional downloadable MediaPipe SLM multi-entity narration, Bluetooth Low Energy (BLE) lab instruments, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace built for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
@@ -28,6 +28,7 @@ active protocol's reagents, cached Favourites, and offline ontologies.
 | Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"* | Controls the active step's preset timer and schedules local alerts |
 | Notes & Photos | *"Note: pellets lysed cleanly on ice"*, *"Take photo"* | Appends a local step note or launches camera capture |
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
+| BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
 | Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
@@ -123,6 +124,41 @@ whose built-in WebVTT subtitle track logs time-aligned instrument values:
 
 ![](shot:steps-android/bench-07-ocr-stream)
 
+## Bluetooth Low Energy (BLE) Lab Instruments
+
+Connect Bluetooth Low Energy lab instruments directly from Bench Mode to stream and log measurements offline into Room
+(syncing automatically through the outbox). Choose **BLE Lab Sensors** from the top-right Bench Mode controls menu, or
+say *"Connect sensor"*, *"Connect balance"*, or *"Pair pH meter"*.
+
+### Supported GATT profiles and serial instruments
+
+- **Bluetooth SIG profiles**: Weight Scale (`0x181D` / `0x2A9D`, SI and Imperial), Health Thermometer (`0x1809` /
+  `0x2A1C`, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (`0x181A` / `0x2A6E` temperature, `0x2A6F`
+  humidity, `0x2A6D` pressure).
+- **Serial / UART BLE instruments**: Nordic UART Service (NUS, `6E400001-...`), HM-10 (`0xFFE0` / `0xFFE1`), and
+  Microchip Transparent UART (`49535343-...`), covering analytical balances (Mettler Toledo MT-SICS `S S` / `S D`,
+  Sartorius, Ohaus/A&D), BLE pH and temperature probes, and smart pipettes. Fragmented 20-byte BLE packets are
+  reassembled automatically, and when the instrument exposes a serial RX write characteristic you can tap **Request
+  Reading (MT-SICS / Serial)** to actively poll a measurement (`S\r\n`).
+
+### Connecting and logging readings
+
+1. Tap **Scan** (granting Bluetooth permissions when prompted on Android 12+ with `neverForLocation`) to discover nearby
+   lab instruments advertising supported GATT services, or toggle **Show all nearby BLE devices** to connect to adapters
+   advertising custom or unnamed services.
+2. Select an instrument to view live readouts with a **Stable / Unstable** badge. Tap **Log Reading to Step** to append
+   a snapshot note (`[BLE · <device>] <reading>`) offline to the active step.
+3. For time-series monitoring, tap **Start Log** under **Continuous Stream**, then **Stop & Save** when done to append a
+   min/max/count summary note (`[BLE Stream · <device>] ...`) and share a timestamped CSV via **Export BLE Readings
+   CSV**.
+
+![](shot:steps-android/bench-11-ble-sensors)
+
+4. While connected, the instrument's latest reading stays visible inside Bench Mode's live status card with a quick
+   **Log** button, and you can say *"Log sensor reading"* at any time to capture the current reading hands-free.
+
+![](shot:steps-android/bench-12-ble-live-logged)
+
 ## Continuous 2D Scan Stand and Bench Action QR Cards
 
 Tap the QR scanner icon in Bench Mode (or choose **Continuous Scan Stand** from the top-right controls menu) to keep
@@ -177,6 +213,7 @@ staying on your current step:
 - **Wake Sensitivity**: Switch between **Quiet Room**, **Normal Lab**, and **Noisy Fume Hood** to adapt to background
   equipment noise.
 - **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
+- **BLE Lab Sensors**: Scan, connect, and stream readings from Bluetooth Low Energy balances, pH probes, thermometers, and UART adapters.
 
 ![](shot:steps-android/bench-04-controls-menu)
 

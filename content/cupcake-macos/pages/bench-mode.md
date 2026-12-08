@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 08
-Summary: Running protocols hands-free on macOS in a resizable floating Bench Mode window with voice commands, optional on-device SLM multi-entity narration, instrument display OCR and WebVTT streams, offline wake word, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free on macOS in a resizable floating Bench Mode window with voice commands, optional on-device SLM multi-entity narration, Bluetooth Low Energy (BLE) lab instruments, instrument display OCR and WebVTT streams, offline wake word, HID keypads, and customizable audio feedback.
 
 **Bench Mode** on macOS opens your active protocol session in its own resizable two-pane window that can float above
 instrument acquisition software, spreadsheets, or browsers. Everything runs on-device without a network connection: step
@@ -28,6 +28,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 | Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"* | Controls the active step's preset timer and schedules local alerts |
 | Notes & Audio | *"Note: pellets lysed cleanly on ice"*, *"Record audio"* | Appends a local step annotation or opens audio capture |
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
+| BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
 | Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
@@ -121,6 +122,41 @@ annotation whose WebVTT subtitle track records timestamped instrument readings:
 
 ![](shot:steps-macos/bench-07-ocr-stream)
 
+## Bluetooth Low Energy (BLE) Lab Instruments
+
+Connect Bluetooth Low Energy lab instruments directly from the Bench Mode window to stream and log measurements offline
+without manual transcription. Choose **BLE Lab Sensors** from the top-right Bench Mode toolbar menu, or issue a voice
+or typed command such as *"Connect sensor"*, *"Connect balance"*, or *"Pair pH meter"*.
+
+### Supported GATT profiles and serial instruments
+
+- **Bluetooth SIG profiles**: Weight Scale (`0x181D` / `0x2A9D`, SI and Imperial), Health Thermometer (`0x1809` /
+  `0x2A1C`, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (`0x181A` / `0x2A6E` temperature, `0x2A6F`
+  humidity, `0x2A6D` pressure).
+- **Serial / UART BLE instruments**: Nordic UART Service (NUS, `6E400001-...`), HM-10 (`0xFFE0` / `0xFFE1`), and
+  Microchip Transparent UART (`49535343-...`), covering analytical balances (Mettler Toledo MT-SICS `S S` / `S D`,
+  Sartorius, Ohaus/A&D), BLE pH and temperature probes, and smart pipettes. Fragmented 20-byte BLE packets are
+  reassembled automatically, and when the instrument exposes a serial RX write characteristic you can click **Request
+  Reading (MT-SICS / Serial)** to actively poll a measurement (`S\r\n`).
+
+### Connecting and logging readings
+
+1. Click **Scan** to discover nearby lab instruments advertising supported GATT services, or toggle **Show all nearby
+   BLE devices** to connect to adapters advertising custom or unnamed services.
+2. Select an instrument to view live readouts with a **Stable / Unstable** badge. Click **Log Reading to Step** to
+   append a snapshot note (`[BLE · <device>] <reading>`) offline to the active step (syncing automatically through the
+   outbox).
+3. For time-series monitoring, click **Start Log** under **Continuous Stream Logging**, then **Stop & Save** when done
+   to append a min/max/count summary note (`[BLE Stream · <device>] ...`) and share a timestamped CSV via **Export BLE
+   Readings CSV**.
+
+![](shot:steps-macos/bench-11-ble-sensors)
+
+4. While connected, the instrument's latest reading remains visible in the right-hand status card with a one-click
+   **Log** button, and you can say *"Log sensor reading"* at any time to capture the current reading hands-free.
+
+![](shot:steps-macos/bench-12-ble-live-logged)
+
 ## Continuous 2D Scan Stand and Bench Action QR Cards
 
 Click **Scan Stand** in the Bench Mode command bar (or choose **Continuous Scan Stand** from the top-right window menu)
@@ -156,6 +192,7 @@ the fly:
 - **Wake Word**: Toggle hands-free wake-word listening once the offline model is downloaded.
 - **Wake Sensitivity**: Select **Quiet Room**, **Normal Lab**, or **Noisy Fume Hood** to match your room acoustics.
 - **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
+- **BLE Lab Sensors**: Scan, connect, and stream readings from Bluetooth Low Energy balances, pH probes, thermometers, and UART adapters.
 
 ![](shot:steps-macos/bench-04-controls-menu)
 

@@ -617,6 +617,18 @@
       "lineup": "steps-android",
       "file": "steps-android/bench-10-slm-proposal.png",
       "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
+    },
+    {
+      "name": "bench-11-ble-sensors",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-11-ble-sensors.png",
+      "caption": "BLE Lab Sensors connects directly to standard Bluetooth SIG and serial UART lab instruments, displaying live stability-badged readings, snapshot logging, continuous stream recording, and CSV export."
+    },
+    {
+      "name": "bench-12-ble-live-logged",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-12-ble-live-logged.png",
+      "caption": "Connected BLE instruments appear in Bench Mode's live status card with a one-tap Log button, writing timestamped readings offline to the active step's notes and command audit trail."
     }
   ]
 }
