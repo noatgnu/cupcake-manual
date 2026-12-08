@@ -65,8 +65,8 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 </tr>
 <tr>
 <td>Timers</td>
-<td><em>"Start timer"</em>, <em>"Pause timer"</em>, <em>"Reset timer"</em>, <em>"Start 5 minute timer"</em></td>
-<td>Updates the step timer and schedules local alerts</td>
+<td><em>"Start timer"</em>, <em>"Pause timer"</em>, <em>"Reset timer"</em></td>
+<td>Controls the active step's preset timer and schedules local alerts</td>
 </tr>
 <tr>
 <td>Notes &amp; Media</td>
@@ -121,23 +121,24 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <h2 id="free-form-multi-entity-narration-on-device-slm-experimental">Free-Form Multi-Entity Narration (On-Device SLM, Experimental)</h2>
 <blockquote>
 <p><strong>Experimental:</strong> On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
-step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
-spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed item
-before tapping <strong>Confirm</strong>.</p>
+step only (no cross-step references, navigation, camera, or OCR chaining), timer actions strictly control the active
+step's preset timer (no custom timer durations; untimed steps display a warning and preserve the clause as a note),
+and spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed
+item before tapping <strong>Confirm</strong>.</p>
 </blockquote>
 <p>For complex observations that span multiple actions in a single sentence, turn on <strong>Free-Form SLM Narration
 (Experimental)</strong> from the top-right Bench Mode controls menu or <strong>Settings &gt; Transcription &gt; Bench Mode On-Device SLM
 (Experimental)</strong>.</p>
 <p>For example, dictating:</p>
 <blockquote>
-<p><em>"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."</em></p>
+<p><em>"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting incubation on ice."</em></p>
 </blockquote>
 <p>produces a single validated proposal containing:</p>
 <ul>
 <li>A step-linked <strong>inventory deduction</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
 <li>A <strong>protocol variation</strong> recording the deviation (<code>450 µL instead of 500</code>),</li>
 <li>A <strong>step observation note</strong> (<code>pH was 7.42</code>), and</li>
-<li>A <strong>15-minute step timer</strong> (<code>incubation on ice</code>).</li>
+<li>Starting the active step's <strong>preset step timer</strong> (<code>incubation on ice</code>).</li>
 </ul>
 <p>Key safety and privacy guarantees:</p>
 <ul>
