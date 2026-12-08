@@ -162,7 +162,7 @@ sheet.</p>
 <h3 id="static-display-capture">Static Display Capture</h3>
 <ol>
 <li>Select <strong>Static Display</strong> and choose an instrument preset (<strong>Single Display</strong>, <strong>Balance</strong>, <strong>pH + Temp</strong>,
-   <strong>Incubator</strong>, or <strong>OD / NanoDrop</strong>). Drag or resize up to three color-coded Region of Interest (ROI) boxes on the
+   <strong>Incubator</strong>, or <strong>Spectrophotometer / OD</strong>). Drag or resize up to three color-coded Region of Interest (ROI) boxes on the
    left canvas to frame each numeric readout.</li>
 <li>Use a connected USB UVC webcam, Continuity Camera (iPhone mounted near the instrument), or built-in FaceTime camera,
    or switch to <strong>Photo / Video</strong> to import an existing image file.</li>
@@ -195,16 +195,19 @@ annotation whose WebVTT subtitle track records timestamped instrument readings:<
 <p>Connect Bluetooth Low Energy lab instruments directly from the Bench Mode window to stream and log measurements offline
 without manual transcription. Choose <strong>BLE Lab Sensors</strong> from the top-right Bench Mode toolbar menu, or issue a voice
 or typed command such as <em>"Connect sensor"</em>, <em>"Connect balance"</em>, or <em>"Pair pH meter"</em>.</p>
-<h3 id="supported-gatt-profiles-and-serial-instruments">Supported GATT profiles and serial instruments</h3>
+<h3 id="supported-gatt-profiles-and-serial-uart-instruments">Supported GATT profiles and serial UART instruments</h3>
 <ul>
-<li><strong>Bluetooth SIG profiles</strong>: Weight Scale (<code>0x181D</code> / <code>0x2A9D</code>, SI and Imperial), Health Thermometer (<code>0x1809</code> /
-  <code>0x2A1C</code>, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (<code>0x181A</code> / <code>0x2A6E</code> temperature, <code>0x2A6F</code>
-  humidity, <code>0x2A6D</code> pressure).</li>
-<li><strong>Serial / UART BLE instruments</strong>: Nordic UART Service (NUS, <code>6E400001-...</code>), HM-10 (<code>0xFFE0</code> / <code>0xFFE1</code>), and
-  Microchip Transparent UART (<code>49535343-...</code>), covering analytical balances (Mettler Toledo MT-SICS <code>S S</code> / <code>S D</code>,
-  Sartorius, Ohaus/A&amp;D), BLE pH and temperature probes, and smart pipettes. Fragmented 20-byte BLE packets are
-  reassembled automatically, and when the instrument exposes a serial RX write characteristic you can click <strong>Request
-  Reading (MT-SICS / Serial)</strong> to actively poll a measurement (<code>S\r\n</code>).</li>
+<li><strong>Bluetooth SIG standard profiles</strong>: Weight Scale (<code>0x181D</code> / <code>0x2A9D</code>, SI 5 g resolution and Imperial), Health
+  Thermometer (<code>0x1809</code> / <code>0x2A1C</code>, IEEE-11073 FLOAT in °C or °F), and Environmental Sensing (<code>0x181A</code> / <code>0x2A6E</code>
+  temperature, <code>0x2A6F</code> humidity, <code>0x2A6D</code> pressure).</li>
+<li><strong>Generic ASCII serial / UART BLE instruments</strong>: Nordic UART Service (NUS, <code>6E400001-...</code>), HM-10 (<code>0xFFE0</code> /
+  <code>0xFFE1</code>), and Microchip Transparent UART (<code>49535343-...</code>), covering RS-232-to-BLE serial bridges attached to lab
+  balances or benchtop meters as well as open-hardware microcontroller sensors transmitting plain ASCII value/unit
+  lines. Fragmented 20-byte BLE packets are reassembled automatically, and when the adapter exposes a serial RX write
+  characteristic you can click <strong>Request Reading (Serial Poll)</strong> to send an active poll command (<code>S\r\n</code>).</li>
+<li><strong>Proprietary BLE instruments</strong>: Commercial BLE lab devices that use undocumented vendor-specific GATT UUIDs or
+  require a manufacturer SDK are not supported directly over BLE. For those instruments, either connect them via an
+  ASCII RS-232/UART BLE bridge or use <strong>Instrument Display OCR</strong> to read their screen directly.</li>
 </ul>
 <h3 id="connecting-and-logging-readings">Connecting and logging readings</h3>
 <ol>
@@ -252,7 +255,7 @@ the fly:</p>
 <li><strong>Wake Word</strong>: Toggle hands-free wake-word listening once the offline model is downloaded.</li>
 <li><strong>Wake Sensitivity</strong>: Select <strong>Quiet Room</strong>, <strong>Normal Lab</strong>, or <strong>Noisy Fume Hood</strong> to match your room acoustics.</li>
 <li><strong>Free-Form SLM Narration (Experimental)</strong>: Toggle opt-in multi-entity narration parsing on or off during a session.</li>
-<li><strong>BLE Lab Sensors</strong>: Scan, connect, and stream readings from Bluetooth Low Energy balances, pH probes, thermometers, and UART adapters.</li>
+<li><strong>BLE Lab Sensors</strong>: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.</li>
 </ul>
 <figure class="shot"><img src="img/steps-macos--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar.</figcaption></figure>
 <h2 id="hardware-triggers-and-hid-hotkey-customization">Hardware triggers and HID hotkey customization</h2>
