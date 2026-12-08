@@ -118,6 +118,40 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-ios--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
 </li>
 </ol>
+<h2 id="free-form-multi-entity-narration-on-device-slm-experimental">Free-Form Multi-Entity Narration (On-Device SLM, Experimental)</h2>
+<blockquote>
+<p><strong>Experimental:</strong> On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
+step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
+spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed item
+before tapping <strong>Confirm</strong>.</p>
+</blockquote>
+<p>For complex observations that span multiple actions in a single sentence, turn on <strong>Free-Form SLM Narration
+(Experimental)</strong> from the top-right Bench Mode controls menu or <strong>Settings &gt; Transcription &gt; Bench Mode On-Device SLM
+(Experimental)</strong>.</p>
+<p>For example, dictating:</p>
+<blockquote>
+<p><em>"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."</em></p>
+</blockquote>
+<p>produces a single validated proposal containing:</p>
+<ul>
+<li>A step-linked <strong>inventory deduction</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
+<li>A <strong>protocol variation</strong> recording the deviation (<code>450 µL instead of 500</code>),</li>
+<li>A <strong>step observation note</strong> (<code>pH was 7.42</code>), and</li>
+<li>A <strong>15-minute step timer</strong> (<code>incubation on ice</code>).</li>
+</ul>
+<p>Key safety and privacy guarantees:</p>
+<ul>
+<li><strong>100% on-device</strong>: On iOS 26+ devices with Apple Intelligence enabled, Cupcake uses native <strong>Apple Foundation Models</strong>
+  guided generation locally. On older OS versions or devices where Apple Foundation Models is unavailable, Cupcake falls
+  back automatically to its built-in <strong>Structured Multi-Clause Parser</strong>.</li>
+<li><strong>Instant deterministic path</strong>: Single-intent commands and safety commands (<em>"Confirm"</em>, <em>"Cancel"</em>, <em>"Undo"</em>) always
+  bypass the SLM and execute immediately.</li>
+<li><strong>Explicit multi-item confirmation</strong>: Every SLM proposal opens a checklist <strong>Confirm / Cancel</strong> card displaying the
+  active engine badge, your verbatim transcript, any unmatched reagent or metadata warnings, and individual checkboxes so
+  you can exclude specific items before committing offline. Your verbatim transcript is preserved in action notes,
+  variation annotations, and <strong>Voice &amp; Command Log</strong>.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
 <h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
 <p>Tap the viewfinder icon (<strong>Instrument OCR</strong>) in Bench Mode, or say a command such as <em>"Read balance"</em>, <em>"Read pH"</em>, or
 <em>"Record pH"</em>, to read digital lab displays completely offline with on-device Apple Vision.</p>
@@ -197,8 +231,9 @@ leaving your step:</p>
 <li><strong>Wake Word</strong>: Toggle hands-free wake-word listening on or off once the offline model is downloaded.</li>
 <li><strong>Wake Sensitivity</strong>: Switch between <strong>Quiet Room</strong>, <strong>Normal Lab</strong>, and <strong>Noisy Fume Hood</strong> to balance responsiveness
   against fume hood or centrifuge background noise.</li>
+<li><strong>Free-Form SLM Narration (Experimental)</strong>: Toggle opt-in multi-entity narration parsing on or off during a session.</li>
 </ul>
-<figure class="shot"><img src="img/steps-ios--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly inside Bench Mode.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode.</figcaption></figure>
 <h2 id="hardware-triggers-hotkeys-and-shortcuts">Hardware triggers, hotkeys, and shortcuts</h2>
 <p>In loud rooms where continuous voice listening is impractical, you can drive Bench Mode with physical triggers:</p>
 <ul>
@@ -241,19 +276,21 @@ leaving your step:</p>
 <li><strong>iPhone Action Button and Shortcuts</strong>: Cupcake exposes offline App Shortcuts (<em>Start Cupcake Timer</em>, <em>Log Cupcake
   Note</em>, and <em>Deduct Cupcake Reagent</em>) that you can bind to the Action Button or invoke via Siri while offline.</li>
 </ul>
-<h2 id="setting-up-offline-wake-word-and-custom-vocabulary">Setting up offline wake word and custom vocabulary</h2>
-<p>Open <strong>Settings &gt; Transcription</strong> and scroll to <strong>Bench Mode Wake Word</strong>:</p>
+<h2 id="setting-up-offline-wake-word-on-device-slm-and-custom-vocabulary">Setting up offline wake word, on-device SLM, and custom vocabulary</h2>
+<p>Open <strong>Settings &gt; Transcription</strong>:</p>
 <ol>
-<li>Tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device <code>sherpa-onnx</code> GigaSpeech keyword-spotting
-   model (~5 MB extracted on device, no cloud calls).</li>
+<li>Under <strong>Bench Mode Wake Word</strong>, tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device
+   <code>sherpa-onnx</code> GigaSpeech keyword-spotting model (~5 MB extracted on device, no cloud calls).</li>
 <li>Turn on <strong>Enable Wake Word in Bench Mode</strong>. Wake-word listening stays scoped to Bench Mode, automatically pauses
    while you dictate or while TTS is speaking, and resumes after a short cooldown.</li>
 <li>Edit <strong>Wake Phrase</strong> to change the trigger from <strong>Hey Cupcake</strong> to any English phrase (or comma-separated phrases)
    without retraining the model, and pick your default <strong>Sensitivity</strong> preset.</li>
+<li>Under <strong>Bench Mode On-Device SLM (Experimental)</strong>, check the active engine status (<strong>Apple Foundation Models</strong> on
+   supported devices or <strong>Multi-Clause Parser</strong> fallback) and toggle <strong>Enable Free-Form Multi-Entity Narration</strong>.</li>
 <li>Add lab jargon, protein names, or reagent abbreviations under <strong>Custom Vocabulary</strong>. Cupcake combines those terms
    with the active protocol's step text, reagents, and cached Favourite display names to prime on-device recognition.</li>
 </ol>
-<figure class="shot"><img src="img/steps-ios--bench-05-settings.webp" alt="Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary." loading="lazy" tabindex="0" role="button" aria-label="Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary. Click to zoom."><figcaption>Settings &gt; Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary.</figcaption></figure></article>
+<figure class="shot"><img src="img/steps-ios--bench-05-settings.webp" alt="Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary." loading="lazy" tabindex="0" role="button" aria-label="Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary. Click to zoom."><figcaption>Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary.</figcaption></figure></article>
 </div>
     </main>
   </div>
