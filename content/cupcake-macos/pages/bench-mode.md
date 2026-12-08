@@ -25,7 +25,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 | Category | Example Commands | Offline Action |
 |---|---|---|
 | Navigation | *"Next step"*, *"Previous step"*, *"Go to step 4"*, *"Read step"*, *"Read reagents"* | Moves the active step or reads it aloud |
-| Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"*, *"Start 5 minute timer"* | Updates the step timer and schedules local alerts |
+| Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"* | Controls the active step's preset timer and schedules local alerts |
 | Notes & Audio | *"Note: pellets lysed cleanly on ice"*, *"Record audio"* | Appends a local step annotation or opens audio capture |
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
@@ -47,23 +47,24 @@ protocol's reagents, cached Favourites, and offline ontologies.
 ## Free-Form Multi-Entity Narration (On-Device SLM, Experimental)
 
 > **Experimental:** On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
-> step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
-> spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed item
-> before clicking **Confirm**.
+> step only (no cross-step references, navigation, camera, or OCR chaining), timer actions strictly control the active
+> step's preset timer (no custom timer durations; untimed steps display a warning and preserve the clause as a note),
+> and spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed
+> item before clicking **Confirm**.
 
 For complex multi-clause bench dictation, enable **Free-Form SLM Narration (Experimental)** from the Bench Mode window
 toolbar menu or **Settings > Transcription > Bench Mode On-Device SLM (Experimental)**.
 
 For example, speaking or typing:
 
-> *"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."*
+> *"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting incubation on ice."*
 
 extracts a single structured proposal containing:
 
 - A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
 - A **protocol variation** capturing the deviation (`450 µL instead of 500`),
 - A **step observation note** (`pH was 7.42`), and
-- A **15-minute step timer** (`incubation on ice`).
+- Starting the active step's **preset step timer** (`incubation on ice`).
 
 Key safety and privacy guarantees:
 
