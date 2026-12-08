@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 08
-Summary: Running protocols hands-free on macOS in a resizable floating Bench Mode window with voice commands, instrument display OCR and WebVTT streams, offline wake word, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free on macOS in a resizable floating Bench Mode window with voice commands, optional on-device SLM multi-entity narration, instrument display OCR and WebVTT streams, offline wake word, HID keypads, and customizable audio feedback.
 
 **Bench Mode** on macOS opens your active protocol session in its own resizable two-pane window that can float above
 instrument acquisition software, spreadsheets, or browsers. Everything runs on-device without a network connection: step
@@ -43,6 +43,41 @@ protocol's reagents, cached Favourites, and offline ontologies.
    before saving. Press `C`, say *"Confirm"*, or click **Confirm** to commit, or press `Escape` to cancel.
 
     ![](shot:steps-macos/bench-03-confirmation)
+
+## Free-Form Multi-Entity Narration (On-Device SLM, Experimental)
+
+> **Experimental:** On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
+> step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
+> spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed item
+> before clicking **Confirm**.
+
+For complex multi-clause bench dictation, enable **Free-Form SLM Narration (Experimental)** from the Bench Mode window
+toolbar menu or **Settings > Transcription > Bench Mode On-Device SLM (Experimental)**.
+
+For example, speaking or typing:
+
+> *"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."*
+
+extracts a single structured proposal containing:
+
+- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
+- A **protocol variation** capturing the deviation (`450 µL instead of 500`),
+- A **step observation note** (`pH was 7.42`), and
+- A **15-minute step timer** (`incubation on ice`).
+
+Key safety and privacy guarantees:
+
+- **100% on-device**: On macOS 26+ Macs with Apple Intelligence enabled, Cupcake runs native **Apple Foundation Models**
+  guided generation locally. On older macOS versions or ineligible Macs, Cupcake falls back seamlessly to its built-in
+  **Structured Multi-Clause Parser**.
+- **Instant deterministic path**: Single-intent commands and safety commands (*"Confirm"*, *"Cancel"*, *"Undo"*) always
+  run immediately without invoking the SLM.
+- **Explicit multi-item confirmation**: Proposals open a checklist **Confirm / Cancel** banner showing the engine badge,
+  your verbatim transcript, any unmatched reagent or column warnings, and checkboxes to include or exclude individual
+  actions before saving offline. Your verbatim transcript is preserved in action notes, variations, and **Voice &
+  Command Log**.
+
+![](shot:steps-macos/bench-10-slm-proposal)
 
 ## Instrument Display OCR and Continuous WebVTT Streams
 
@@ -119,6 +154,7 @@ the fly:
   chimes without speech), and **Quiet** (visual status only).
 - **Wake Word**: Toggle hands-free wake-word listening once the offline model is downloaded.
 - **Wake Sensitivity**: Select **Quiet Room**, **Normal Lab**, or **Noisy Fume Hood** to match your room acoustics.
+- **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
 
 ![](shot:steps-macos/bench-04-controls-menu)
 
@@ -138,17 +174,19 @@ or Bluetooth keypad, a programmable macro pad, or a USB foot pedal:
 You can also use a Bluetooth headset play/pause button to trigger voice command listening hands-free while moving around
 the bench.
 
-## Setting up offline wake word and custom vocabulary
+## Setting up offline wake word, on-device SLM, and custom vocabulary
 
-Open **Settings > Transcription** (`Cmd+,`) and scroll to **Bench Mode Wake Word**:
+Open **Settings > Transcription** (`Cmd+,`):
 
-1. Click **Download** beside **Offline Wake-Word Model** to fetch the on-device `sherpa-onnx` GigaSpeech keyword-spotting
-   model (~5 MB extracted on disk, completely offline).
+1. Under **Bench Mode Wake Word**, click **Download** beside **Offline Wake-Word Model** to fetch the on-device
+   `sherpa-onnx` GigaSpeech keyword-spotting model (~5 MB extracted on disk, completely offline).
 2. Turn on **Enable Wake Word in Bench Mode**. Listening runs only while a Bench Mode window is open, automatically
    pauses during dictation or spoken readback, and resumes after a short cooldown.
 3. Edit **Wake Phrase** to customize the trigger from **Hey Cupcake** to any English phrase (or comma-separated phrases)
    with no model retraining, and choose a default **Sensitivity** preset.
-4. Add protocol jargon, buffer names, or instrument models under **Custom Vocabulary** to boost on-device recognition
+4. Under **Bench Mode On-Device SLM (Experimental)**, inspect the active runtime status (**Apple Foundation Models** on
+   supported Macs or **Multi-Clause Parser** fallback) and toggle **Enable Free-Form Multi-Entity Narration**.
+5. Add protocol jargon, buffer names, or instrument models under **Custom Vocabulary** to boost on-device recognition
    alongside your active protocol's reagents and cached Favourite display names.
 
 ![](shot:steps-macos/bench-05-settings)

@@ -401,13 +401,13 @@
       "name": "bench-04-controls-menu",
       "lineup": "steps-macos",
       "file": "steps-macos/bench-04-controls-menu.png",
-      "caption": "Switch audio feedback verbosity, toggle on-device wake word, and adjust lab noise sensitivity directly from the Bench Mode window toolbar."
+      "caption": "Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar."
     },
     {
       "name": "bench-05-settings",
       "lineup": "steps-macos",
       "file": "steps-macos/bench-05-settings.png",
-      "caption": "Settings > Transcription lets you download the offline sherpa-onnx wake-word model, customize the wake phrase, choose lab noise sensitivity, and add domain vocabulary."
+      "caption": "Settings > Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary."
     },
     {
       "name": "bench-06-ocr-static",
@@ -474,6 +474,12 @@
       "lineup": "steps-macos",
       "file": "steps-macos/bench-09-qr-deck.png",
       "caption": "Print or share the 8-card Bench Action QR Deck PDF for zero-battery, noise-immune control in Bench Scan Stand."
+    },
+    {
+      "name": "bench-10-slm-proposal",
+      "lineup": "steps-macos",
+      "file": "steps-macos/bench-10-slm-proposal.png",
+      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
     }
   ]
 }

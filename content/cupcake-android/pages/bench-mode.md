@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 10
-Summary: Running protocols hands-free on Android with on-device voice commands, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free on Android with on-device voice commands, optional downloadable MediaPipe SLM multi-entity narration, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace built for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
@@ -44,6 +44,43 @@ active protocol's reagents, cached Favourites, and offline ontologies.
    commit.
 
     ![](shot:steps-android/bench-03-confirmation)
+
+## Free-Form Multi-Entity Narration (On-Device SLM, Experimental)
+
+> **Experimental:** On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
+> step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
+> spoken quantities are not automatically unit-converted against stored stock units. Loading a ~1.6 GB `.task` model
+> also requires sufficient device RAM; lower-memory devices automatically fall back to the built-in multi-clause parser.
+> Always review every proposed item before tapping **Confirm**.
+
+For complex multi-clause bench dictation, turn on **Free-Form SLM Narration (Experimental)** from the top-right Bench
+Mode controls menu or **More > Transcription > Bench Mode On-Device SLM (Experimental)**.
+
+For example, speaking or typing:
+
+> *"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."*
+
+produces a single validated proposal containing:
+
+- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched locally against cached stored reagents),
+- A **protocol variation** recording the deviation (`450 µL instead of 500`),
+- A **step observation note** (`pH was 7.42`), and
+- A **15-minute step timer** (`incubation on ice`).
+
+Key safety and privacy guarantees:
+
+- **100% on-device with MediaPipe LLM Inference**: Download the optional Apache-2.0 **Qwen 2.5 1.5B Instruct (Q8, ~1.6 GB)**
+  `.task` model directly from **More > Transcription**, or import a local MediaPipe `.task` / `.bin` model file from
+  device storage. When no model file is installed (or if a model emits invalid JSON), Cupcake LIMS falls back
+  automatically to its built-in **Structured Multi-Clause Parser**.
+- **Instant deterministic path**: Single-intent commands and safety commands (*"Confirm"*, *"Cancel"*, *"Undo"*) always
+  bypass the SLM and execute immediately.
+- **Explicit multi-item confirmation**: Every proposal renders a checklist **Confirm / Cancel** card with an engine
+  badge, your verbatim transcript, any unmatched reagent or metadata column warnings, and checkboxes to include or
+  exclude individual items before committing locally to Room and the outbox. Your verbatim transcript is preserved in
+  action notes, variation annotations, and **Voice & Command Log**.
+
+![](shot:steps-android/bench-10-slm-proposal)
 
 ## Instrument Display OCR and Continuous WebVTT Streams
 
@@ -138,6 +175,7 @@ staying on your current step:
 - **Wake Word**: Toggle hands-free wake-word listening on or off once the offline model is downloaded.
 - **Wake Sensitivity**: Switch between **Quiet Room**, **Normal Lab**, and **Noisy Fume Hood** to adapt to background
   equipment noise.
+- **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
 
 ![](shot:steps-android/bench-04-controls-menu)
 
@@ -158,18 +196,22 @@ In noisy fume hoods or shared spaces, you can control Bench Mode with external h
 | `C` | Confirm pending mutation |
 | `Escape` | Cancel pending mutation |
 
-## Setting up offline wake word and custom vocabulary
+## Setting up offline wake word, on-device SLM, and custom vocabulary
 
-Open **More > Transcription** and scroll to **Bench Mode Wake Word**:
+Open **More > Transcription**:
 
-1. Tap **Download** beside **Offline Wake-Word Model** to fetch the on-device `sherpa-onnx` GigaSpeech keyword-spotting
-   model (~5 MB extracted on device, zero external requests once downloaded).
+1. Under **Bench Mode Wake Word**, tap **Download** beside **Offline Wake-Word Model** to fetch the on-device
+   `sherpa-onnx` GigaSpeech keyword-spotting model (~5 MB extracted on device, zero external requests once downloaded).
 2. Turn on **Enable Wake Word in Bench Mode**. Listening runs only while Bench Mode is open, releases the microphone
    cleanly while speech recognition or TTS is active, and resumes after a short cooldown.
 3. Edit **Wake phrase** and tap **Save** to change **Hey Cupcake** to any English phrase (or comma-separated phrases)
    without retraining the model, and choose your default **Sensitivity** preset (**Quiet Room**, **Normal Lab**, or
    **Noisy Fume Hood**).
-4. Add domain jargon under **Custom Vocabulary**. Cupcake LIMS combines those terms with the active protocol's step
+4. Under **Bench Mode On-Device SLM (Experimental)**, optionally tap **Download** to install the on-device **Qwen 2.5
+   1.5B Instruct (Q8, ~1.6 GB)** MediaPipe model (or tap **Import Local MediaPipe Model (.task / .bin)** to sideload a
+   model file), then turn on **Enable Free-Form Multi-Entity Narration**. You can delete the downloaded model at any
+   time to free storage while keeping the built-in multi-clause parser active.
+5. Add domain jargon under **Custom Vocabulary**. Cupcake LIMS combines those terms with the active protocol's step
    text, reagents, and cached Favourite display names to improve on-device recognition.
 
 ![](shot:steps-android/bench-05-settings)

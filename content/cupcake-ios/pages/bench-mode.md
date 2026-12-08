@@ -1,6 +1,6 @@
 Title: Hands-Free Bench Mode
 Order: 08
-Summary: Running protocols hands-free with on-device voice commands, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Running protocols hands-free with on-device voice commands, optional on-device SLM multi-entity narration, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace designed for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
@@ -44,6 +44,42 @@ protocol's reagents, cached Favourites, and offline ontologies.
    **Confirm** to commit.
 
     ![](shot:steps-ios/bench-03-confirmation)
+
+## Free-Form Multi-Entity Narration (On-Device SLM, Experimental)
+
+> **Experimental:** On-device SLM narration is opt-in and under active refinement. Extracted actions apply to the active
+> step only (no cross-step references, navigation, camera, or OCR chaining), only one timer can be active per step, and
+> spoken quantities are not automatically unit-converted against stored stock units. Always review every proposed item
+> before tapping **Confirm**.
+
+For complex observations that span multiple actions in a single sentence, turn on **Free-Form SLM Narration
+(Experimental)** from the top-right Bench Mode controls menu or **Settings > Transcription > Bench Mode On-Device SLM
+(Experimental)**.
+
+For example, dictating:
+
+> *"Used 450 microliters of lysis buffer instead of 500, pH was 7.42, starting 15 minute incubation on ice."*
+
+produces a single validated proposal containing:
+
+- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
+- A **protocol variation** recording the deviation (`450 µL instead of 500`),
+- A **step observation note** (`pH was 7.42`), and
+- A **15-minute step timer** (`incubation on ice`).
+
+Key safety and privacy guarantees:
+
+- **100% on-device**: On iOS 26+ devices with Apple Intelligence enabled, Cupcake uses native **Apple Foundation Models**
+  guided generation locally. On older OS versions or devices where Apple Foundation Models is unavailable, Cupcake falls
+  back automatically to its built-in **Structured Multi-Clause Parser**.
+- **Instant deterministic path**: Single-intent commands and safety commands (*"Confirm"*, *"Cancel"*, *"Undo"*) always
+  bypass the SLM and execute immediately.
+- **Explicit multi-item confirmation**: Every SLM proposal opens a checklist **Confirm / Cancel** card displaying the
+  active engine badge, your verbatim transcript, any unmatched reagent or metadata warnings, and individual checkboxes so
+  you can exclude specific items before committing offline. Your verbatim transcript is preserved in action notes,
+  variation annotations, and **Voice & Command Log**.
+
+![](shot:steps-ios/bench-10-slm-proposal)
 
 ## Instrument Display OCR and Continuous WebVTT Streams
 
@@ -137,6 +173,7 @@ leaving your step:
 - **Wake Word**: Toggle hands-free wake-word listening on or off once the offline model is downloaded.
 - **Wake Sensitivity**: Switch between **Quiet Room**, **Normal Lab**, and **Noisy Fume Hood** to balance responsiveness
   against fume hood or centrifuge background noise.
+- **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
 
 ![](shot:steps-ios/bench-04-controls-menu)
 
@@ -160,17 +197,19 @@ In loud rooms where continuous voice listening is impractical, you can drive Ben
 - **iPhone Action Button and Shortcuts**: Cupcake exposes offline App Shortcuts (*Start Cupcake Timer*, *Log Cupcake
   Note*, and *Deduct Cupcake Reagent*) that you can bind to the Action Button or invoke via Siri while offline.
 
-## Setting up offline wake word and custom vocabulary
+## Setting up offline wake word, on-device SLM, and custom vocabulary
 
-Open **Settings > Transcription** and scroll to **Bench Mode Wake Word**:
+Open **Settings > Transcription**:
 
-1. Tap **Download** beside **Offline Wake-Word Model** to fetch the on-device `sherpa-onnx` GigaSpeech keyword-spotting
-   model (~5 MB extracted on device, no cloud calls).
+1. Under **Bench Mode Wake Word**, tap **Download** beside **Offline Wake-Word Model** to fetch the on-device
+   `sherpa-onnx` GigaSpeech keyword-spotting model (~5 MB extracted on device, no cloud calls).
 2. Turn on **Enable Wake Word in Bench Mode**. Wake-word listening stays scoped to Bench Mode, automatically pauses
    while you dictate or while TTS is speaking, and resumes after a short cooldown.
 3. Edit **Wake Phrase** to change the trigger from **Hey Cupcake** to any English phrase (or comma-separated phrases)
    without retraining the model, and pick your default **Sensitivity** preset.
-4. Add lab jargon, protein names, or reagent abbreviations under **Custom Vocabulary**. Cupcake combines those terms
+4. Under **Bench Mode On-Device SLM (Experimental)**, check the active engine status (**Apple Foundation Models** on
+   supported devices or **Multi-Clause Parser** fallback) and toggle **Enable Free-Form Multi-Entity Narration**.
+5. Add lab jargon, protein names, or reagent abbreviations under **Custom Vocabulary**. Cupcake combines those terms
    with the active protocol's step text, reagents, and cached Favourite display names to prime on-device recognition.
 
 ![](shot:steps-ios/bench-05-settings)
