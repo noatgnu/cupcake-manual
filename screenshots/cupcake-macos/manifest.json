@@ -179,7 +179,7 @@
       "name": "session-02-filled",
       "lineup": "steps-macos",
       "file": "steps-macos/session-02-filled.png",
-      "caption": "Naming the session and selecting the HEp-3 protocol."
+      "caption": "Naming the session and selecting the Rab10 protocol."
     },
     {
       "name": "session-03-detail",
@@ -203,7 +203,7 @@
       "name": "session-06-note-filled",
       "lineup": "steps-macos",
       "file": "steps-macos/session-06-note-filled.png",
-      "caption": "Entering a text note observation for the current step."
+      "caption": "Entering a text annotation for the current step."
     },
     {
       "name": "session-07-annotation-added",
@@ -510,6 +510,30 @@
       "lineup": "steps-macos",
       "file": "steps-macos/job-project-suggestion-saved.png",
       "caption": "The job metadata shows the organism value after saving."
+    },
+    {
+      "name": "rab10-notebook",
+      "lineup": "steps-macos",
+      "file": "steps-macos/rab10-notebook.png",
+      "caption": "Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations."
+    },
+    {
+      "name": "rab10-notebook-add",
+      "lineup": "steps-macos",
+      "file": "steps-macos/rab10-notebook-add.png",
+      "caption": "Add to Step identifies the Rab10 step before presenting the annotation tools."
+    },
+    {
+      "name": "rab10-protocol-section",
+      "lineup": "steps-macos",
+      "file": "steps-macos/rab10-protocol-section.png",
+      "caption": "The Overnight culture section in the seeded Rab10 protocol."
+    },
+    {
+      "name": "rab10-protocol-step",
+      "lineup": "steps-macos",
+      "file": "steps-macos/rab10-protocol-step.png",
+      "caption": "The step details show the resolved reagent templates and the linked LB broth medium."
     }
   ]
 }

@@ -8,6 +8,10 @@ number of steps, ratings of complexity and duration, and where it came from.
 
 ![](shot:steps-cupcake/protocol-01-list)
 
+## Example protocol
+
+**Expression and purification of Rab10 (1-181)** is the example used here. In the **Overnight culture** section, the first step links **LB broth medium** as a reagent. Its templates show the quantity, unit, and name in the step.
+
 ## Creating a protocol
 
 1. Choose **Create Protocol**, then **Create New** and enter the title and an optional description. **Enable for

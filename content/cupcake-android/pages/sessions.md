@@ -7,6 +7,12 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 ![](shot:gui-android/sessions-list)
 
+## Example session
+
+The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
+
+![](shot:steps-android/rab10-session)
+
 ## Starting a session
 
 1. The add button (`+`) opens **New Session**, where you can name the run, choose whether it is public, and attach one

@@ -17,11 +17,11 @@ storage. The same reagent added to two steps has a different id on each.
 | `%ID.scaled_quantity%` | the quantity multiplied by the scaling factor, for a scalable reagent; otherwise the quantity |
 | `%ID.unit%` | the reagent's unit |
 
-For example, with trypsin added to a step as reagent 12, 5 µL, the text
+For example, with LB broth medium added to a step as reagent 12, 300 mL, the text
 
-    Add %12.quantity% %12.unit% of %12.name% to the lysate.
+    Transfer the selected colony into %12.quantity% %12.unit% %12.name%.
 
-shows as "Add 5 µL of Trypsin to the lysate."
+shows as "Transfer the selected colony into 300 mL LB broth medium."
 
 ## Using templates
 

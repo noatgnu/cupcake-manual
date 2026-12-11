@@ -7,6 +7,16 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 ![](shot:gui-macos/sessions-list)
 
+## Example session
+
+The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
+
+In **Notebook View**, section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
+
+![](shot:steps-macos/rab10-notebook)
+
+![](shot:steps-macos/rab10-notebook-add)
+
 ## Starting a session
 
 1. Click `+` in the toolbar (or choose **File > New Session...**) to open **New Session**, where you can name the run,

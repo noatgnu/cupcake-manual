@@ -5,6 +5,10 @@ Screens: protocols/sessions, protocols/sessions/:id
 
 A session is one run of one or more protocols. Everyone in the session sees the same steps, notes and timers.
 
+## Example session
+
+The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
+
 ## Starting a session
 
 1. On a protocol, choose **Start Session**, name the session and choose **Create & Start Session**. A public session

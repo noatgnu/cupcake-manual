@@ -7,6 +7,22 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 ![](shot:gui-ios/sessions-list)
 
+## Example session
+
+The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
+
+In **Notebook View**, section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
+
+![](shot:steps-ios/rab10-notebook)
+
+![](shot:steps-ios/rab10-notebook-add)
+
+On iPad, the session list and Notebook View can be visible at the same time.
+
+![](shot:gui-ipados/rab10-notebook)
+
+![](shot:gui-ipados/rab10-notebook-add)
+
 ## Starting a session
 
 1. Tap the add button (`+`) in the toolbar to open **New Session**, where you can name the run, choose whether it is

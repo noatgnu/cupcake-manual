@@ -7,6 +7,14 @@ title or description.
 
 ![](shot:gui-macos/protocols-list)
 
+## Example protocol
+
+**Expression and purification of Rab10 (1-181)** is the example used here. In the **Overnight culture** section, the first step links **LB broth medium** as a reagent. Its templates show the quantity, unit, and name in the step.
+
+![](shot:steps-macos/rab10-protocol-section)
+
+![](shot:steps-macos/rab10-protocol-step)
+
 ## Creating a protocol
 
 1. Click `+` in the toolbar (or choose **File > New Protocol...**) to open **New Protocol** with a title, an optional

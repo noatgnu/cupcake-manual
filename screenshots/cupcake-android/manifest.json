@@ -677,6 +677,18 @@
       "lineup": "steps-android",
       "file": "steps-android/job-project-suggestion-saved.png",
       "caption": "The job metadata shows the organism value after saving."
+    },
+    {
+      "name": "rab10-protocol-section",
+      "lineup": "steps-android",
+      "file": "steps-android/rab10-protocol-section.png",
+      "caption": "The Overnight culture section shows the resolved step reagent templates."
+    },
+    {
+      "name": "rab10-session",
+      "lineup": "steps-android",
+      "file": "steps-android/rab10-session.png",
+      "caption": "The Rab10 session shows the resolved step reagent and its saved annotation."
     }
   ]
 }
