@@ -51,6 +51,22 @@ The table's fields can be added, edited or removed inline, and samples can be po
 
 ![](shot:steps-android/job-12-metadata-bottom)
 
+## Using metadata from a project session
+
+Choose a **Project** when creating the job, or change it from the job details. In **Edit Session**, select the same
+project under **Projects**. A session can belong to several projects.
+
+![](shot:steps-android/job-project-assignment)
+
+Assign a **Lab Group** if the job details do not show the metadata table. Open a column in the table. Under
+**Project Session Annotations**, choose the value from an
+annotation in the same project. For example, **Homo sapiens** fills the organism field. Check the value and select
+**Save** to apply it to the job.
+
+![](shot:steps-android/job-project-suggestions)
+
+![](shot:steps-android/job-project-suggestion-saved)
+
 ## Submitting a job
 
 **Submit**, at the bottom of the job, sends it for processing. Its status changes from Draft to Submitted, and the

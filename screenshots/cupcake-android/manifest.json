@@ -508,7 +508,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-android",
       "file": "steps-android/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step’s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -526,7 +526,7 @@
       "name": "bench-03-confirmation",
       "lineup": "steps-android",
       "file": "steps-android/bench-03-confirmation.png",
-      "caption": "State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval."
+      "caption": "State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval."
     },
     {
       "name": "bench-04-controls-menu",
@@ -604,7 +604,7 @@
       "name": "bench-08-scan-stand",
       "lineup": "steps-android",
       "file": "steps-android/bench-08-scan-stand.png",
-      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline."
+      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline."
     },
     {
       "name": "bench-09-qr-deck",
@@ -616,7 +616,7 @@
       "name": "bench-10-slm-proposal",
       "lineup": "steps-android",
       "file": "steps-android/bench-10-slm-proposal.png",
-      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
+      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved."
     },
     {
       "name": "bench-11-ble-sensors",
@@ -629,6 +629,54 @@
       "lineup": "steps-android",
       "file": "steps-android/bench-12-ble-live-logged.png",
       "caption": "Connected BLE instruments appear in Bench Mode's live status card with a one-tap Log button, writing timestamped readings offline to the active step's notes and command audit trail."
+    },
+    {
+      "name": "bench-13-wear-pin-android",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-13-wear-pin-android.png",
+      "caption": "Open the session overflow menu on your Android phone and choose Pin to Wear OS Watch to cache up to 3 pinned sessions alongside your most recently opened Bench Mode session."
+    },
+    {
+      "name": "bench-14-wear-sessions",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-14-wear-sessions.png",
+      "caption": "The standalone Wear OS companion runs offline without your phone nearby, showing connection status, queued offline actions, and up to 4 cached sessions."
+    },
+    {
+      "name": "bench-15-wear-step-timer",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-15-wear-step-timer.png",
+      "caption": "Step view on Wear OS puts the active preset step timer at the top with Start/Pause and Reset, with rotary crown/bezel scrolling for plain-text step instructions and quick actions."
+    },
+    {
+      "name": "bench-16-wear-reagents",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-16-wear-reagents.png",
+      "caption": "Review step-linked reagents, current stock, and storage location breadcrumbs on Wear OS, then confirm one-tap stock reservations that queue offline until your phone reconnects."
+    },
+    {
+      "name": "bench-17-wear-voice-memo",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-17-wear-voice-memo.png",
+      "caption": "Record offline audio voice memos directly on Wear OS; recordings transfer automatically when your phone is back in range and are transcribed on-device into step notes."
+    },
+    {
+      "name": "job-project-assignment",
+      "lineup": "steps-android",
+      "file": "steps-android/job-project-assignment.png",
+      "caption": "The job belongs to the same project as the session."
+    },
+    {
+      "name": "job-project-suggestions",
+      "lineup": "steps-android",
+      "file": "steps-android/job-project-suggestions.png",
+      "caption": "Project Session Annotations offers the organism value from the session."
+    },
+    {
+      "name": "job-project-suggestion-saved",
+      "lineup": "steps-android",
+      "file": "steps-android/job-project-suggestion-saved.png",
+      "caption": "The job metadata shows the organism value after saving."
     }
   ]
 }

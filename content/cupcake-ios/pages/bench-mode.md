@@ -4,7 +4,7 @@ Summary: Running protocols hands-free with on-device voice commands, optional on
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace designed for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
-step notes, variations, reagent deductions, and SDRF metadata edits write locally and sync automatically when you
+step notes, variations, reagent reservations, and SDRF metadata edits write locally and sync automatically when you
 reconnect.
 
 ## Opening Bench Mode
@@ -30,7 +30,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
-| Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
+| Inventory | *"Used 20 micrograms of Trypsin (MS Grade)"* | Matches a stored reagent and proposes reserving stock |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
 | Calculators | *"Molarity 50 millimolar Tris in 100 milliliters"* | Computes mass and reads the result back |
 | Control | *"Confirm"*, *"Cancel"*, *"Undo last"* | Approves, cancels, or undoes the latest bench action |
@@ -40,7 +40,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 
     ![](shot:steps-ios/bench-02-command-timer)
 
-2. State-changing commands such as variations, reagent deductions, and metadata edits pause with a **Confirm / Cancel**
+2. State-changing commands such as variations, reagent reservations, and metadata edits pause with a **Confirm / Cancel**
    banner so nothing alters your lab record unintentionally. Speak *"Confirm"*, press the confirm hotkey, or tap
    **Confirm** to commit.
 
@@ -64,7 +64,7 @@ For example, dictating:
 
 produces a single validated proposal containing:
 
-- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
+- A step-linked **reagent reservation** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
 - A **protocol variation** recording the deviation (`450 µL instead of 500`),
 - A **step observation note** (`pH was 7.42`), and
 - Starting the active step's **preset step timer** (`incubation on ice`).
@@ -191,7 +191,7 @@ On NFC-capable iPhones, choose **Scan NFC Tag** from the top-right controls menu
 while Bench Mode is open) to trigger context-aware actions without leaving your active step:
 
 - **Reagent tag**: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
-  matched, and opens a **Confirm / Cancel** banner for a session- and step-linked deduction.
+  matched, and opens a **Confirm / Cancel** banner for a session- and step-linked reagent reservation.
 - **Instrument tag**: Looks up the cached instrument and proposes setting an editable `comment[instrument]` SDRF
   metadata column (using the instrument's specification or offline PSI-MS ontology term) with **Confirm / Cancel**.
 - **Storage tag**: Announces the storage location and logs the scan in **Voice & Command Log**.
@@ -214,8 +214,66 @@ leaving your step:
   against fume hood or centrifuge background noise.
 - **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
 - **BLE Lab Sensors**: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.
+- **Sync to Apple Watch**: Manually push the latest Bench Mode session snapshot (active session plus pinned sessions) to your paired Apple Watch.
 
 ![](shot:steps-ios/bench-04-controls-menu)
+
+## Apple Watch Companion (Standalone Offline Bench Control)
+
+When you step into a cleanroom, biosafety cabinet, cold room, or fume hood where you cannot carry your iPhone or iPad,
+the **Cupcake Apple Watch** companion app lets you continue running your active protocol independently from your wrist
+and sync everything back automatically once your iPhone is in range again.
+
+### Caching sessions on Apple Watch
+
+To keep watch storage lean and sync instant, Cupcake enforces a **4-session cache limit** on Apple Watch:
+
+- **Automatic active session**: Opening any session in Bench Mode on iPhone automatically pushes that session's latest
+  snapshot to Apple Watch.
+- **Up to 3 pinned sessions**: Open any session on iPhone, tap the **`...`** toolbar menu, and choose **Pin to Apple
+  Watch** (toggling to **Pinned to Apple Watch**). You can also tap **Sync to Apple Watch** from Bench Mode's controls
+  menu at any time to push an immediate update.
+
+![](shot:steps-ios/bench-13-watch-pin-ios)
+
+On Apple Watch, the home screen displays your live status (**iPhone Connected** or **Offline Standalone**), a badge
+showing any **queued offline actions** waiting to sync back, the last cached timestamp, and your pinned and active
+sessions.
+
+![](shot:steps-ios/bench-14-watch-sessions)
+
+### Preset step timers, instructions, and offline actions
+
+Open any cached session on Apple Watch to work through your protocol hands-free:
+
+- **Preset step timers with wrist haptics**: Steps with a protocol-defined duration display a countdown timer card at
+  the top of the screen with **Start / Pause** (supporting watchOS 11 **Double Tap** via primary action) and **Reset**.
+  Timers strictly use each step's preset duration (no custom timer durations), fire silent wrist haptics and local
+  watchOS completion alerts even while disconnected from iPhone, and reconcile wall-clock timestamps when reconnected.
+- **Digital Crown instructions and step navigation**: Scroll with the Digital Crown to read plain-text step instructions
+  with resolved reagent quantities, and tap the previous/next buttons to advance steps.
+
+![](shot:steps-ios/bench-15-watch-step-timer)
+
+- **Step reagents (reserve stock)**: Tap **Reagents** to inspect each attached reagent's required quantity, cached
+  current stock, and full storage location breadcrumb, then tap **Reserve** and confirm to queue a step-linked
+  `ReagentAction` offline.
+
+![](shot:steps-ios/bench-16-watch-reagents)
+
+- **Offline voice memos with automatic iPhone transcription**: Tap **Voice Memo** to record `.m4a` audio directly on
+  Apple Watch while disconnected. Once your iPhone is back in range, the audio file transfers in the background and is
+  automatically transcribed on-device into the active step's annotations and outbox.
+
+![](shot:steps-ios/bench-17-watch-voice-memo)
+
+- **Quick notes, variations, and read-only info**: Tap **Quick Note** to log preset bench phrases or dictate/scribble a
+  note (with a confirmation dialog when **Mark as Variation** is enabled), or tap **Notes & Info** to review recent step
+  notes and cached session metadata. All offline mutations are stored in an append-only watch outbox and replayed
+  idempotently to iPhone and onward to your Cupcake server on reconnect.
+- **Smart Stack & Watch Face Complications**: Add the **Bench Step & Timer** widget to your Apple Watch Smart Stack or
+  watch face (rectangular, circular gauge, corner, and inline complications) to see your active protocol step and live
+  preset countdown timer at a glance. Tapping the complication jumps directly into that cached session.
 
 ## Hardware triggers, hotkeys, and shortcuts
 
@@ -235,7 +293,7 @@ In loud rooms where continuous voice listening is impractical, you can drive Ben
 | `Escape` | Cancel pending mutation |
 
 - **iPhone Action Button and Shortcuts**: Cupcake exposes offline App Shortcuts (*Start Cupcake Timer*, *Log Cupcake
-  Note*, and *Deduct Cupcake Reagent*) that you can bind to the Action Button or invoke via Siri while offline.
+  Note*, and *Reserve Cupcake Reagent*) that you can bind to the Action Button or invoke via Siri while offline.
 
 ## Setting up offline wake word, on-device SLM, and custom vocabulary
 

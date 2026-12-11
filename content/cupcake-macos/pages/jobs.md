@@ -45,6 +45,21 @@ The export menu in the window toolbar writes the table out as an **SDRF** file o
 
 ![](shot:steps-macos/job-08-export-menu)
 
+## Using metadata from a project session
+
+Choose a **Project** when creating the job, or change it from the job details. In **Edit Session**, select the same
+project under **Projects**. A session can belong to several projects.
+
+![](shot:steps-macos/job-project-assignment)
+
+Open a column in the job's metadata table. Under **Project Session Annotations**, choose the value from an
+annotation in the same project. For example, **Homo sapiens** fills the organism field. Check the value and select
+**Save** to apply it to the job.
+
+![](shot:steps-macos/job-project-suggestions)
+
+![](shot:steps-macos/job-project-suggestion-saved)
+
 ## Submitting or cancelling a job
 
 Click **Submit** to send the job for processing. Its status changes from **Draft** to **Submitted**, and its assigned

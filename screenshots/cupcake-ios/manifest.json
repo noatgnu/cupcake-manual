@@ -455,7 +455,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step’s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -473,7 +473,7 @@
       "name": "bench-03-confirmation",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-03-confirmation.png",
-      "caption": "State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval."
+      "caption": "State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval."
     },
     {
       "name": "bench-04-controls-menu",
@@ -545,7 +545,7 @@
       "name": "bench-08-scan-stand",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-08-scan-stand.png",
-      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline."
+      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline."
     },
     {
       "name": "bench-09-qr-deck",
@@ -557,7 +557,7 @@
       "name": "bench-10-slm-proposal",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-10-slm-proposal.png",
-      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
+      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved."
     },
     {
       "name": "bench-11-ble-sensors",
@@ -570,6 +570,54 @@
       "lineup": "steps-ios",
       "file": "steps-ios/bench-12-ble-live-logged.png",
       "caption": "Connected BLE instruments appear in Bench Mode's live status card with a one-tap Log button, writing timestamped readings offline to the active step's notes and command audit trail."
+    },
+    {
+      "name": "bench-13-watch-pin-ios",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-13-watch-pin-ios.png",
+      "caption": "Open the session toolbar menu on iPhone and choose Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session."
+    },
+    {
+      "name": "bench-14-watch-sessions",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-14-watch-sessions.png",
+      "caption": "The standalone Apple Watch companion runs offline without your iPhone nearby, showing connection status, queued offline actions, and up to 4 cached sessions."
+    },
+    {
+      "name": "bench-15-watch-step-timer",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-15-watch-step-timer.png",
+      "caption": "Step view on Apple Watch puts the active preset step timer at the top with Start/Pause (supporting watchOS Double Tap) and Reset, with Digital Crown scrolling for plain-text step instructions and quick actions."
+    },
+    {
+      "name": "bench-16-watch-reagents",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-16-watch-reagents.png",
+      "caption": "Review step-linked reagents, current stock, and storage location breadcrumbs on Apple Watch, then confirm one-tap stock reservations that queue offline until iPhone reconnects."
+    },
+    {
+      "name": "bench-17-watch-voice-memo",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-17-watch-voice-memo.png",
+      "caption": "Record offline audio voice memos directly on Apple Watch; recordings transfer automatically when your iPhone is back in range and are transcribed on-device into step notes."
+    },
+    {
+      "name": "job-project-assignment",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-project-assignment.png",
+      "caption": "The job belongs to the same project as the session."
+    },
+    {
+      "name": "job-project-suggestions",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-project-suggestions.png",
+      "caption": "Project Session Annotations offers the organism value from the session."
+    },
+    {
+      "name": "job-project-suggestion-saved",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-project-suggestion-saved.png",
+      "caption": "The job metadata shows the organism value after saving."
     }
   ]
 }

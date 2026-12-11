@@ -88,6 +88,25 @@ To change the job's details:
 
 **Instrument Jobs** lists jobs by status (draft, submitted, pending, in progress, completed, cancelled) and type.
 
+## Using metadata from a project session
+
+Assign the job to a project when creating it or under **Edit Job Details**. In the session's **Edit Session** dialog,
+select that same project under **Projects**. A session can belong to several projects.
+
+1. Open the job and check its **Project**.
+
+    ![](shot:steps-cupcake/job-project-assignment)
+
+2. In the metadata table, click **Edit default value** on a column or open a sample cell. Under
+   **Project Session Annotations**, choose a value recorded for that column in a session annotation in the same
+   project. For example, choose **Homo sapiens** for the organism column.
+
+    ![](shot:steps-cupcake/job-project-suggestions)
+
+3. Check the filled value and click **Save Value**.
+
+    ![](shot:steps-cupcake/job-project-suggestion-saved)
+
 ## Adding a note to a job
 
 A job's page shows its information, assigned staff, metadata table, timeline and annotations.

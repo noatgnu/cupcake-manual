@@ -18,6 +18,10 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 ![](shot:gui-cupcake/cupcake-sessions)
 
+Choose **Projects** when starting a session, or change its memberships later in **Edit Session**. Structured
+metadata saved on a session annotation can then appear as a suggestion when someone with access edits a job
+metadata column in the same project. See [Using metadata from a project session]({filename}jobs.md#using-metadata-from-a-project-session).
+
 ## Working through the steps
 
 The session shows the protocol's sections and the current step, with its instructions and the reagents it needs.

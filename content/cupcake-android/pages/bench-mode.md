@@ -4,7 +4,7 @@ Summary: Running protocols hands-free on Android with on-device voice commands, 
 
 **Bench Mode** turns an active protocol session into a high-contrast, single-step workspace built for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
-step notes, variations, reagent deductions, and SDRF metadata edits write locally to Room and sync automatically through
+step notes, variations, reagent reservations, and SDRF metadata edits write locally to Room and sync automatically through
 the outbox when you reconnect.
 
 ## Opening Bench Mode
@@ -30,7 +30,7 @@ active protocol's reagents, cached Favourites, and offline ontologies.
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
-| Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
+| Inventory | *"Used 20 micrograms of Trypsin (MS Grade)"* | Matches a stored reagent and proposes reserving stock |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
 | Calculators | *"Molarity 50 millimolar Tris in 100 milliliters"* | Computes mass and reads the result back |
 | Control | *"Confirm"*, *"Cancel"*, *"Undo last"* | Approves, cancels, or undoes the latest bench action |
@@ -40,7 +40,7 @@ active protocol's reagents, cached Favourites, and offline ontologies.
 
     ![](shot:steps-android/bench-02-command-timer)
 
-2. State-changing commands such as variations, reagent deductions, and metadata edits pause with a **Confirm / Cancel**
+2. State-changing commands such as variations, reagent reservations, and metadata edits pause with a **Confirm / Cancel**
    card so nothing alters your notebook unexpectedly. Say *"Confirm"*, press the confirm hotkey, or tap **Confirm** to
    commit.
 
@@ -64,7 +64,7 @@ For example, speaking or typing:
 
 produces a single validated proposal containing:
 
-- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched locally against cached stored reagents),
+- A step-linked **reagent reservation** (`450 µL` of *Lysis Buffer*, matched locally against cached stored reagents),
 - A **protocol variation** recording the deviation (`450 µL instead of 500`),
 - A **step observation note** (`pH was 7.42`), and
 - Starting the active step's **preset step timer** (`incubation on ice`).
@@ -194,7 +194,7 @@ While Bench Mode is open on an Android device with NFC enabled, foreground dispa
 straight into your active step without navigating away:
 
 - **Reagent tag**: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
-  matched, and displays a **Confirm / Cancel** card for a session- and step-linked stock deduction.
+  matched, and displays a **Confirm / Cancel** card for a session- and step-linked reagent reservation.
 - **Instrument tag**: Looks up the cached instrument and proposes setting an editable `comment[instrument]` SDRF
   metadata column (using the instrument's stored specification or offline PSI-MS ontology term) with **Confirm / Cancel**.
 - **Storage tag**: Announces the storage location and records the scan in **Voice & Command Log**.
@@ -217,8 +217,67 @@ staying on your current step:
   equipment noise.
 - **Free-Form SLM Narration (Experimental)**: Toggle opt-in multi-entity narration parsing on or off during a session.
 - **BLE Lab Sensors**: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.
+- **Sync to Wear OS Watch**: Manually push the latest Bench Mode session snapshot (active session plus pinned sessions) to your paired Wear OS watch.
 
 ![](shot:steps-android/bench-04-controls-menu)
+
+## Wear OS Companion (Standalone Offline Bench Control)
+
+When you step into a cleanroom, biosafety cabinet, cold room, or fume hood where you cannot carry your Android phone
+or tablet, the **Cupcake Wear OS** companion app lets you continue running your active protocol independently from your
+wrist and sync everything back automatically once your phone is back in range.
+
+### Caching sessions on Wear OS
+
+To keep watch storage lean and sync instant, Cupcake LIMS enforces a **4-session cache limit** on Wear OS:
+
+- **Automatic active session**: Opening any session in Bench Mode on your Android phone automatically pushes that
+  session's latest snapshot to your paired Wear OS watch over the Wearable Data Layer.
+- **Up to 3 pinned sessions**: Open any session on your phone, tap the **`⋮`** overflow menu, and choose **Pin to Wear
+  OS Watch** (toggling to **Pinned to Wear OS Watch**). You can also tap **Sync to Wear OS Watch** from Bench Mode's
+  controls menu at any time to push an immediate update.
+
+![](shot:steps-android/bench-13-wear-pin-android)
+
+On your Wear OS watch, the home screen displays your live status (**Phone Connected** or **Offline Standalone**), a badge
+showing any **queued offline actions** waiting to sync back, the last cached timestamp, and your pinned and active
+sessions.
+
+![](shot:steps-android/bench-14-wear-sessions)
+
+### Preset step timers, instructions, and offline actions
+
+Open any cached session on your Wear OS watch to work through your protocol hands-free:
+
+- **Preset step timers with wrist haptics**: Steps with a protocol-defined duration display a countdown timer card at
+  the top of the screen with **Start / Pause** and **Reset**. Timers strictly use each step's preset duration (no custom
+  timer durations), fire silent wrist vibrations and local Wear OS completion alerts even while disconnected from your
+  phone, and reconcile wall-clock timestamps on reconnect.
+- **Rotary scrolling instructions and step navigation**: Scroll with the watch crown/bezel or touch to read plain-text
+  step instructions with resolved reagent quantities, and tap the previous/next buttons to advance steps.
+
+![](shot:steps-android/bench-15-wear-step-timer)
+
+- **Step reagents (reserve stock)**: Tap **Reagents** to inspect each attached reagent's required quantity, cached
+  current stock, and full storage location breadcrumb, then tap **Reserve** and confirm to queue a step-linked
+  `ReagentAction` offline.
+
+![](shot:steps-android/bench-16-wear-reagents)
+
+- **Offline voice memos with automatic phone transcription**: Tap **Voice Memo** to record `.m4a` audio directly on your
+  Wear OS watch while disconnected. Once your phone is back in range, the audio file transfers over the Wearable Channel
+  API and is automatically transcribed on-device into the active step's annotations and outbox.
+
+![](shot:steps-android/bench-17-wear-voice-memo)
+
+- **Quick notes, variations, and read-only info**: Tap **Quick Note** to log preset bench phrases or dictate/type a note
+  (with a confirmation prompt when **Mark as Variation** is checked), or tap **Notes & Info** to review recent step
+  notes and cached session metadata. All offline mutations are stored in an append-only watch outbox and replayed
+  idempotently to your phone and onward to your Cupcake server on reconnect.
+- **Wear OS Tile & Watch Face Complication**: Add the **Bench Step & Timer** Tile to your Wear OS carousel to view the
+  active step, start or pause its preset timer directly from the Tile, or tap to jump straight into the step. Add the
+  **Cupcake Bench Timer** complication (short text, long text, or ranged progress gauge) to any compatible watch face
+  for a live preset countdown without opening the app.
 
 ## Hardware triggers and HID hotkeys
 

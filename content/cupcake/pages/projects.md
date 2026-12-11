@@ -20,4 +20,6 @@ selecting one shows its information, jobs and sessions.
 
     ![](shot:steps-cupcake/project-03-edit)
 
-A job's project can also be created while submitting the job.
+Choose or create a project when submitting a job, or change the assignment later in **Edit Job Details**.
+Use **Projects** when creating or editing a session to link it to one or more projects.
+[Use session annotation metadata in a job]({filename}jobs.md#using-metadata-from-a-project-session).

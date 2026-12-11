@@ -21,6 +21,10 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
     ![](shot:steps-macos/session-03-detail)
 
+Choose **Projects** when creating a session, or update its memberships in **Edit Session**. Metadata saved on a
+session annotation can appear as a suggestion in the metadata editor of a job in the same project. See
+[Using metadata from a project session]({filename}jobs.md#using-metadata-from-a-project-session).
+
 ## Running timers and adding annotations
 
 1. Any step with a duration displays a countdown timer. Click **Start** to run the timer, and **Stop** or **Reset** to

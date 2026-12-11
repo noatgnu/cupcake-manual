@@ -1106,6 +1106,24 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/plugin-07-uninstalled.png",
       "caption": "The plugin is gone from the list"
+    },
+    {
+      "name": "job-project-assignment",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-assignment.png",
+      "caption": "The job belongs to the project that contains the session."
+    },
+    {
+      "name": "job-project-suggestion-saved",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-suggestion-saved.png",
+      "caption": "The job metadata table shows the organism value after saving."
+    },
+    {
+      "name": "job-project-suggestions",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-suggestions.png",
+      "caption": "The metadata editor offers the organism value from a session annotation in the same project."
     }
   ]
 }

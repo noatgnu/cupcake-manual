@@ -4,7 +4,7 @@ Summary: Running protocols hands-free on macOS in a resizable floating Bench Mod
 
 **Bench Mode** on macOS opens your active protocol session in its own resizable two-pane window that can float above
 instrument acquisition software, spreadsheets, or browsers. Everything runs on-device without a network connection: step
-navigation, countdown timers, notes, variations, reagent deductions, and SDRF metadata edits write locally and sync
+navigation, countdown timers, notes, variations, reagent reservations, and SDRF metadata edits write locally and sync
 automatically when you reconnect.
 
 ## Opening the Bench Mode window
@@ -30,7 +30,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
 | Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
-| Inventory | *"Used 20 micrograms of Trypsin Gold"* | Matches a stored reagent and proposes a stock deduction |
+| Inventory | *"Used 20 micrograms of Trypsin (MS Grade)"* | Matches a stored reagent and proposes reserving stock |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
 | Calculators | *"Molarity 50 millimolar Tris in 100 milliliters"* | Computes mass and reads the result back |
 | Control | *"Confirm"*, *"Cancel"*, *"Undo last"* | Approves, cancels, or undoes the latest bench action |
@@ -40,7 +40,7 @@ protocol's reagents, cached Favourites, and offline ontologies.
 
     ![](shot:steps-macos/bench-02-command-timer)
 
-2. State-changing commands such as variations, reagent deductions, and metadata edits show a **Confirm / Cancel** banner
+2. State-changing commands such as variations, reagent reservations, and metadata edits show a **Confirm / Cancel** banner
    before saving. Press `C`, say *"Confirm"*, or click **Confirm** to commit, or press `Escape` to cancel.
 
     ![](shot:steps-macos/bench-03-confirmation)
@@ -62,7 +62,7 @@ For example, speaking or typing:
 
 extracts a single structured proposal containing:
 
-- A step-linked **inventory deduction** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
+- A step-linked **reagent reservation** (`450 µL` of *Lysis Buffer*, matched against cached stored reagents),
 - A **protocol variation** capturing the deviation (`450 µL instead of 500`),
 - A **step observation note** (`pH was 7.42`), and
 - Starting the active step's **preset step timer** (`incubation on ice`).

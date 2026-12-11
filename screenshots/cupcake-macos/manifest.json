@@ -377,7 +377,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-macos",
       "file": "steps-macos/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step’s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -395,7 +395,7 @@
       "name": "bench-03-confirmation",
       "lineup": "steps-macos",
       "file": "steps-macos/bench-03-confirmation.png",
-      "caption": "State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval."
+      "caption": "State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval."
     },
     {
       "name": "bench-04-controls-menu",
@@ -479,7 +479,7 @@
       "name": "bench-10-slm-proposal",
       "lineup": "steps-macos",
       "file": "steps-macos/bench-10-slm-proposal.png",
-      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
+      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved."
     },
     {
       "name": "bench-11-ble-sensors",
@@ -492,6 +492,24 @@
       "lineup": "steps-macos",
       "file": "steps-macos/bench-12-ble-live-logged.png",
       "caption": "Connected BLE instruments appear in Bench Mode's live status card with a one-click Log button, writing timestamped readings offline to the active step's notes and command audit trail."
+    },
+    {
+      "name": "job-project-assignment",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-project-assignment.png",
+      "caption": "The job belongs to the same project as the session."
+    },
+    {
+      "name": "job-project-suggestions",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-project-suggestions.png",
+      "caption": "Project Session Annotations offers the organism value from the session."
+    },
+    {
+      "name": "job-project-suggestion-saved",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-project-suggestion-saved.png",
+      "caption": "The job metadata shows the organism value after saving."
     }
   ]
 }
