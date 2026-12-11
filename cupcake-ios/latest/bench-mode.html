@@ -32,7 +32,7 @@
       <div id="manual-content"><h1>Hands-Free Bench Mode</h1>
 <article class="manual"><p><strong>Bench Mode</strong> turns an active protocol session into a high-contrast, single-step workspace designed for gloved or
 hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
-step notes, variations, reagent deductions, and SDRF metadata edits write locally and sync automatically when you
+step notes, variations, reagent reservations, and SDRF metadata edits write locally and sync automatically when you
 reconnect.</p>
 <h2 id="opening-bench-mode">Opening Bench Mode</h2>
 <ol>
@@ -90,8 +90,8 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 </tr>
 <tr>
 <td>Inventory</td>
-<td><em>"Used 20 micrograms of Trypsin Gold"</em></td>
-<td>Matches a stored reagent and proposes a stock deduction</td>
+<td><em>"Used 20 micrograms of Trypsin (MS Grade)"</em></td>
+<td>Matches a stored reagent and proposes reserving stock</td>
 </tr>
 <tr>
 <td>SDRF Metadata</td>
@@ -117,10 +117,10 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-ios--bench-02-command-timer.webp" alt="Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail." loading="lazy" tabindex="0" role="button" aria-label="Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail. Click to zoom."><figcaption>Voice or typed commands update timers and append timestamped step notes offline, logged in the command audit trail.</figcaption></figure>
 </li>
 <li>
-<p>State-changing commands such as variations, reagent deductions, and metadata edits pause with a <strong>Confirm / Cancel</strong>
+<p>State-changing commands such as variations, reagent reservations, and metadata edits pause with a <strong>Confirm / Cancel</strong>
    banner so nothing alters your lab record unintentionally. Speak <em>"Confirm"</em>, press the confirm hotkey, or tap
    <strong>Confirm</strong> to commit.</p>
-<figure class="shot"><img src="img/steps-ios--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval.</figcaption></figure>
 </li>
 </ol>
 <h2 id="free-form-multi-entity-narration-on-device-slm-experimental">Free-Form Multi-Entity Narration (On-Device SLM, Experimental)</h2>
@@ -140,7 +140,7 @@ item before tapping <strong>Confirm</strong>.</p>
 </blockquote>
 <p>produces a single validated proposal containing:</p>
 <ul>
-<li>A step-linked <strong>inventory deduction</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
+<li>A step-linked <strong>reagent reservation</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
 <li>A <strong>protocol variation</strong> recording the deviation (<code>450 µL instead of 500</code>),</li>
 <li>A <strong>step observation note</strong> (<code>pH was 7.42</code>), and</li>
 <li>Starting the active step's <strong>preset step timer</strong> (<code>incubation on ice</code>).</li>
@@ -157,7 +157,7 @@ item before tapping <strong>Confirm</strong>.</p>
   you can exclude specific items before committing offline. Your verbatim transcript is preserved in action notes,
   variation annotations, and <strong>Voice &amp; Command Log</strong>.</li>
 </ul>
-<figure class="shot"><img src="img/steps-ios--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
 <h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
 <p>Tap the viewfinder icon (<strong>Instrument OCR</strong>) in Bench Mode, or say a command such as <em>"Read balance"</em>, <em>"Read pH"</em>, or
 <em>"Record pH"</em>, to read digital lab displays completely offline with on-device Apple Vision.</p>
@@ -242,7 +242,7 @@ the camera continuously scanning barcodes and 2D QR / DataMatrix labels with a 2
   loud rooms: <code>cupcake://action/next-step</code>, <code>prev-step</code>, <code>timer-toggle</code>, <code>take-photo</code>, <code>start-note</code>, <code>read-display</code>,
   <code>confirm</code>, and <code>cancel</code>.</li>
 </ul>
-<figure class="shot"><img src="img/steps-ios--bench-08-scan-stand.webp" alt="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline." loading="lazy" tabindex="0" role="button" aria-label="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline. Click to zoom."><figcaption>Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--bench-08-scan-stand.webp" alt="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline." loading="lazy" tabindex="0" role="button" aria-label="Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline. Click to zoom."><figcaption>Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline.</figcaption></figure>
 <h3 id="printing-the-bench-action-qr-deck">Printing the Bench Action QR Deck</h3>
 <p>Open <strong>Print / Export Bench QR Deck</strong> from the Bench Mode controls menu (or from <strong>Settings &gt; Transcription</strong>) to
 generate a single US Letter PDF sheet containing all 8 labeled Bench Action QR cards, ready to print or share.</p>
@@ -252,7 +252,7 @@ generate a single US Letter PDF sheet containing all 8 labeled Bench Action QR c
 while Bench Mode is open) to trigger context-aware actions without leaving your active step:</p>
 <ul>
 <li><strong>Reagent tag</strong>: Announces the stored reagent aloud, calculates the remaining quantity needed for the active step if
-  matched, and opens a <strong>Confirm / Cancel</strong> banner for a session- and step-linked deduction.</li>
+  matched, and opens a <strong>Confirm / Cancel</strong> banner for a session- and step-linked reagent reservation.</li>
 <li><strong>Instrument tag</strong>: Looks up the cached instrument and proposes setting an editable <code>comment[instrument]</code> SDRF
   metadata column (using the instrument's specification or offline PSI-MS ontology term) with <strong>Confirm / Cancel</strong>.</li>
 <li><strong>Storage tag</strong>: Announces the storage location and logs the scan in <strong>Voice &amp; Command Log</strong>.</li>
@@ -273,8 +273,59 @@ leaving your step:</p>
   against fume hood or centrifuge background noise.</li>
 <li><strong>Free-Form SLM Narration (Experimental)</strong>: Toggle opt-in multi-entity narration parsing on or off during a session.</li>
 <li><strong>BLE Lab Sensors</strong>: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.</li>
+<li><strong>Sync to Apple Watch</strong>: Manually push the latest Bench Mode session snapshot (active session plus pinned sessions) to your paired Apple Watch.</li>
 </ul>
 <figure class="shot"><img src="img/steps-ios--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand and NFC directly inside Bench Mode.</figcaption></figure>
+<h2 id="apple-watch-companion-standalone-offline-bench-control">Apple Watch Companion (Standalone Offline Bench Control)</h2>
+<p>When you step into a cleanroom, biosafety cabinet, cold room, or fume hood where you cannot carry your iPhone or iPad,
+the <strong>Cupcake Apple Watch</strong> companion app lets you continue running your active protocol independently from your wrist
+and sync everything back automatically once your iPhone is in range again.</p>
+<h3 id="caching-sessions-on-apple-watch">Caching sessions on Apple Watch</h3>
+<p>To keep watch storage lean and sync instant, Cupcake enforces a <strong>4-session cache limit</strong> on Apple Watch:</p>
+<ul>
+<li><strong>Automatic active session</strong>: Opening any session in Bench Mode on iPhone automatically pushes that session's latest
+  snapshot to Apple Watch.</li>
+<li><strong>Up to 3 pinned sessions</strong>: Open any session on iPhone, tap the <strong><code>...</code></strong> toolbar menu, and choose <strong>Pin to Apple
+  Watch</strong> (toggling to <strong>Pinned to Apple Watch</strong>). You can also tap <strong>Sync to Apple Watch</strong> from Bench Mode's controls
+  menu at any time to push an immediate update.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-13-watch-pin-ios.webp" alt="Open the session toolbar menu on iPhone and choose Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session." loading="lazy" tabindex="0" role="button" aria-label="Open the session toolbar menu on iPhone and choose Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session. Click to zoom."><figcaption>Open the session toolbar menu on iPhone and choose Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session.</figcaption></figure>
+<p>On Apple Watch, the home screen displays your live status (<strong>iPhone Connected</strong> or <strong>Offline Standalone</strong>), a badge
+showing any <strong>queued offline actions</strong> waiting to sync back, the last cached timestamp, and your pinned and active
+sessions.</p>
+<figure class="shot"><img src="img/steps-ios--bench-14-watch-sessions.webp" alt="The standalone Apple Watch companion runs offline without your iPhone nearby, showing connection status, queued offline actions, and up to 4 cached sessions." loading="lazy" tabindex="0" role="button" aria-label="The standalone Apple Watch companion runs offline without your iPhone nearby, showing connection status, queued offline actions, and up to 4 cached sessions. Click to zoom."><figcaption>The standalone Apple Watch companion runs offline without your iPhone nearby, showing connection status, queued offline actions, and up to 4 cached sessions.</figcaption></figure>
+<h3 id="preset-step-timers-instructions-and-offline-actions">Preset step timers, instructions, and offline actions</h3>
+<p>Open any cached session on Apple Watch to work through your protocol hands-free:</p>
+<ul>
+<li><strong>Preset step timers with wrist haptics</strong>: Steps with a protocol-defined duration display a countdown timer card at
+  the top of the screen with <strong>Start / Pause</strong> (supporting watchOS 11 <strong>Double Tap</strong> via primary action) and <strong>Reset</strong>.
+  Timers strictly use each step's preset duration (no custom timer durations), fire silent wrist haptics and local
+  watchOS completion alerts even while disconnected from iPhone, and reconcile wall-clock timestamps when reconnected.</li>
+<li><strong>Digital Crown instructions and step navigation</strong>: Scroll with the Digital Crown to read plain-text step instructions
+  with resolved reagent quantities, and tap the previous/next buttons to advance steps.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-15-watch-step-timer.webp" alt="Step view on Apple Watch puts the active preset step timer at the top with Start/Pause (supporting watchOS Double Tap) and Reset, with Digital Crown scrolling for plain-text step instructions and quick actions." loading="lazy" tabindex="0" role="button" aria-label="Step view on Apple Watch puts the active preset step timer at the top with Start/Pause (supporting watchOS Double Tap) and Reset, with Digital Crown scrolling for plain-text step instructions and quick actions. Click to zoom."><figcaption>Step view on Apple Watch puts the active preset step timer at the top with Start/Pause (supporting watchOS Double Tap) and Reset, with Digital Crown scrolling for plain-text step instructions and quick actions.</figcaption></figure>
+<ul>
+<li><strong>Step reagents (reserve stock)</strong>: Tap <strong>Reagents</strong> to inspect each attached reagent's required quantity, cached
+  current stock, and full storage location breadcrumb, then tap <strong>Reserve</strong> and confirm to queue a step-linked
+  <code>ReagentAction</code> offline.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-16-watch-reagents.webp" alt="Review step-linked reagents, current stock, and storage location breadcrumbs on Apple Watch, then confirm one-tap stock reservations that queue offline until iPhone reconnects." loading="lazy" tabindex="0" role="button" aria-label="Review step-linked reagents, current stock, and storage location breadcrumbs on Apple Watch, then confirm one-tap stock reservations that queue offline until iPhone reconnects. Click to zoom."><figcaption>Review step-linked reagents, current stock, and storage location breadcrumbs on Apple Watch, then confirm one-tap stock reservations that queue offline until iPhone reconnects.</figcaption></figure>
+<ul>
+<li><strong>Offline voice memos with automatic iPhone transcription</strong>: Tap <strong>Voice Memo</strong> to record <code>.m4a</code> audio directly on
+  Apple Watch while disconnected. Once your iPhone is back in range, the audio file transfers in the background and is
+  automatically transcribed on-device into the active step's annotations and outbox.</li>
+</ul>
+<figure class="shot"><img src="img/steps-ios--bench-17-watch-voice-memo.webp" alt="Record offline audio voice memos directly on Apple Watch; recordings transfer automatically when your iPhone is back in range and are transcribed on-device into step notes." loading="lazy" tabindex="0" role="button" aria-label="Record offline audio voice memos directly on Apple Watch; recordings transfer automatically when your iPhone is back in range and are transcribed on-device into step notes. Click to zoom."><figcaption>Record offline audio voice memos directly on Apple Watch; recordings transfer automatically when your iPhone is back in range and are transcribed on-device into step notes.</figcaption></figure>
+<ul>
+<li><strong>Quick notes, variations, and read-only info</strong>: Tap <strong>Quick Note</strong> to log preset bench phrases or dictate/scribble a
+  note (with a confirmation dialog when <strong>Mark as Variation</strong> is enabled), or tap <strong>Notes &amp; Info</strong> to review recent step
+  notes and cached session metadata. All offline mutations are stored in an append-only watch outbox and replayed
+  idempotently to iPhone and onward to your Cupcake server on reconnect.</li>
+<li><strong>Smart Stack &amp; Watch Face Complications</strong>: Add the <strong>Bench Step &amp; Timer</strong> widget to your Apple Watch Smart Stack or
+  watch face (rectangular, circular gauge, corner, and inline complications) to see your active protocol step and live
+  preset countdown timer at a glance. Tapping the complication jumps directly into that cached session.</li>
+</ul>
 <h2 id="hardware-triggers-hotkeys-and-shortcuts">Hardware triggers, hotkeys, and shortcuts</h2>
 <p>In loud rooms where continuous voice listening is impractical, you can drive Bench Mode with physical triggers:</p>
 <ul>
@@ -315,7 +366,7 @@ leaving your step:</p>
 </table>
 <ul>
 <li><strong>iPhone Action Button and Shortcuts</strong>: Cupcake exposes offline App Shortcuts (<em>Start Cupcake Timer</em>, <em>Log Cupcake
-  Note</em>, and <em>Deduct Cupcake Reagent</em>) that you can bind to the Action Button or invoke via Siri while offline.</li>
+  Note</em>, and <em>Reserve Cupcake Reagent</em>) that you can bind to the Action Button or invoke via Siri while offline.</li>
 </ul>
 <h2 id="setting-up-offline-wake-word-on-device-slm-and-custom-vocabulary">Setting up offline wake word, on-device SLM, and custom vocabulary</h2>
 <p>Open <strong>Settings &gt; Transcription</strong>:</p>

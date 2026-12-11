@@ -32,7 +32,7 @@
       <div id="manual-content"><h1>Hands-Free Bench Mode</h1>
 <article class="manual"><p><strong>Bench Mode</strong> on macOS opens your active protocol session in its own resizable two-pane window that can float above
 instrument acquisition software, spreadsheets, or browsers. Everything runs on-device without a network connection: step
-navigation, countdown timers, notes, variations, reagent deductions, and SDRF metadata edits write locally and sync
+navigation, countdown timers, notes, variations, reagent reservations, and SDRF metadata edits write locally and sync
 automatically when you reconnect.</p>
 <h2 id="opening-the-bench-mode-window">Opening the Bench Mode window</h2>
 <ol>
@@ -89,8 +89,8 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 </tr>
 <tr>
 <td>Inventory</td>
-<td><em>"Used 20 micrograms of Trypsin Gold"</em></td>
-<td>Matches a stored reagent and proposes a stock deduction</td>
+<td><em>"Used 20 micrograms of Trypsin (MS Grade)"</em></td>
+<td>Matches a stored reagent and proposes reserving stock</td>
 </tr>
 <tr>
 <td>SDRF Metadata</td>
@@ -116,9 +116,9 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <figure class="shot"><img src="img/steps-macos--bench-02-command-timer.webp" alt="Voice, hotkey, or typed commands update timers and append step notes offline while keeping the audit log visible in the side inspector." loading="lazy" tabindex="0" role="button" aria-label="Voice, hotkey, or typed commands update timers and append step notes offline while keeping the audit log visible in the side inspector. Click to zoom."><figcaption>Voice, hotkey, or typed commands update timers and append step notes offline while keeping the audit log visible in the side inspector.</figcaption></figure>
 </li>
 <li>
-<p>State-changing commands such as variations, reagent deductions, and metadata edits show a <strong>Confirm / Cancel</strong> banner
+<p>State-changing commands such as variations, reagent reservations, and metadata edits show a <strong>Confirm / Cancel</strong> banner
    before saving. Press <code>C</code>, say <em>"Confirm"</em>, or click <strong>Confirm</strong> to commit, or press <code>Escape</code> to cancel.</p>
-<figure class="shot"><img src="img/steps-macos--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval.</figcaption></figure>
 </li>
 </ol>
 <h2 id="free-form-multi-entity-narration-on-device-slm-experimental">Free-Form Multi-Entity Narration (On-Device SLM, Experimental)</h2>
@@ -137,7 +137,7 @@ toolbar menu or <strong>Settings &gt; Transcription &gt; Bench Mode On-Device SL
 </blockquote>
 <p>extracts a single structured proposal containing:</p>
 <ul>
-<li>A step-linked <strong>inventory deduction</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
+<li>A step-linked <strong>reagent reservation</strong> (<code>450 µL</code> of <em>Lysis Buffer</em>, matched against cached stored reagents),</li>
 <li>A <strong>protocol variation</strong> capturing the deviation (<code>450 µL instead of 500</code>),</li>
 <li>A <strong>step observation note</strong> (<code>pH was 7.42</code>), and</li>
 <li>Starting the active step's <strong>preset step timer</strong> (<code>incubation on ice</code>).</li>
@@ -154,7 +154,7 @@ toolbar menu or <strong>Settings &gt; Transcription &gt; Bench Mode On-Device SL
   actions before saving offline. Your verbatim transcript is preserved in action notes, variations, and <strong>Voice &amp;
   Command Log</strong>.</li>
 </ul>
-<figure class="shot"><img src="img/steps-macos--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
 <h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
 <p>Click the viewfinder button (<strong>Instrument OCR</strong>) in the Bench Mode toolbar, or issue a command such as <em>"Read balance"</em>,
 <em>"Read pH"</em>, or <em>"Record pH"</em>, to read digital lab displays offline with on-device Apple Vision in a two-column desktop
