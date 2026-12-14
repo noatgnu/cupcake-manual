@@ -661,6 +661,12 @@
       "caption": "Record offline audio voice memos directly on Wear OS; recordings transfer automatically when your phone is back in range and are transcribed on-device into step notes."
     },
     {
+      "name": "bench-18-wear-ble-sensor",
+      "lineup": "steps-android",
+      "file": "steps-android/bench-18-wear-ble-sensor.png",
+      "caption": "Connect Wear OS directly to standard Bluetooth SIG or serial UART lab sensors to view live readings, log snapshots, or record streams offline into the watch outbox."
+    },
+    {
       "name": "job-project-assignment",
       "lineup": "steps-android",
       "file": "steps-android/job-project-assignment.png",
@@ -689,6 +695,48 @@
       "lineup": "steps-android",
       "file": "steps-android/rab10-session.png",
       "caption": "The Rab10 session shows the resolved step reagent and its saved annotation."
+    },
+    {
+      "name": "backup-01-restored-banner",
+      "lineup": "steps-android",
+      "file": "steps-android/backup-01-restored-banner.png",
+      "caption": "A restored offline notebook opens isolated with a banner confirming nothing is sent to a server."
+    },
+    {
+      "name": "backup-02-settings",
+      "lineup": "steps-android",
+      "file": "steps-android/backup-02-settings.png",
+      "caption": "More > Settings > Backup & Restore shows active restored metadata, excluded attachments, paused changes, export, and recovery controls."
+    },
+    {
+      "name": "backup-05-reconcile-sheet",
+      "lineup": "steps-android",
+      "file": "steps-android/backup-05-reconcile-sheet.png",
+      "caption": "Reconnect & Reconcile verifies server identity and lets you review, select, or discard each paused operation."
+    },
+    {
+      "name": "backup-03-export-sheet",
+      "lineup": "steps-android",
+      "file": "steps-android/backup-03-export-sheet.png",
+      "caption": "Export Encrypted Backup asks for a passphrase and verifies decryption and SHA-256 hashes before saving off-device."
+    },
+    {
+      "name": "backup-04-restore-sheet",
+      "lineup": "steps-android",
+      "file": "steps-android/backup-04-restore-sheet.png",
+      "caption": "Restore Encrypted Backup opens a .cupcakebackup file as a separate offline notebook without touching existing data."
+    },
+    {
+      "name": "tutorial-list",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-list.png",
+      "caption": "The **Tutorials** list opened from Android Help."
+    },
+    {
+      "name": "tutorial-start-session",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-start-session.png",
+      "caption": "The tutorial callout shows the current step while you work in the sample protocol."
     }
   ]
 }

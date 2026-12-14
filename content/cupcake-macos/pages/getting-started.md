@@ -56,3 +56,13 @@ many terms each has.
 **Transcription** sets how audio and video annotations are transcribed.
 
 ![](shot:gui-macos/settings-transcription)
+
+## Backup & Restore
+
+**Backup & Restore** exports encrypted `.cupcakebackup` archives off your Mac, restores backups offline, reconciles
+restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See
+[Backup, restore and recovery]({filename}backup-and-recovery.md) for full walkthroughs.
+
+## Guided tutorials
+
+Use the [guided tutorials]({filename}tutorials.md) to practise in an offline notebook with sample data.

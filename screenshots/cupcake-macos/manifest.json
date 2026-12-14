@@ -534,6 +534,42 @@
       "lineup": "steps-macos",
       "file": "steps-macos/rab10-protocol-step.png",
       "caption": "The step details show the resolved reagent templates and the linked LB broth medium."
+    },
+    {
+      "name": "backup-01-restored-banner",
+      "lineup": "steps-macos",
+      "file": "steps-macos/backup-01-restored-banner.png",
+      "caption": "A restored offline notebook opens isolated with a banner confirming nothing is sent to a server."
+    },
+    {
+      "name": "backup-02-settings",
+      "lineup": "steps-macos",
+      "file": "steps-macos/backup-02-settings.png",
+      "caption": "Settings > Backup & Restore shows active restored metadata, excluded attachments, paused changes, export, and recovery controls."
+    },
+    {
+      "name": "backup-03-export-sheet",
+      "lineup": "steps-macos",
+      "file": "steps-macos/backup-03-export-sheet.png",
+      "caption": "Export Encrypted Backup asks for a passphrase and verifies decryption and SHA-256 hashes before saving off-device."
+    },
+    {
+      "name": "backup-04-restore-sheet",
+      "lineup": "steps-macos",
+      "file": "steps-macos/backup-04-restore-sheet.png",
+      "caption": "Restore Encrypted Backup opens a .cupcakebackup file as a separate offline notebook without touching existing data."
+    },
+    {
+      "name": "backup-05-reconcile-sheet",
+      "lineup": "steps-macos",
+      "file": "steps-macos/backup-05-reconcile-sheet.png",
+      "caption": "Reconnect & Reconcile checks server identity and lets you review, opt in, or discard each paused operation."
+    },
+    {
+      "name": "tutorial-start-session",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-start-session.png",
+      "caption": "The tutorial callout shows the current step while you work in the sample protocol."
     }
   ]
 }

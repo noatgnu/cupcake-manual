@@ -566,6 +566,18 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vocabulary-07-delete.png",
       "caption": "Deleting a vocabulary that no column uses"
+    },
+    {
+      "name": "desktop-backup-01-management",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/desktop-backup-01-management.png",
+      "caption": "Cupcake Vanilla Desktop System Management lists Database Backup, Media Backup, Restore Database, Restore Media, and Import Pre-built Database with current backup counts."
+    },
+    {
+      "name": "desktop-backup-02-output",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/desktop-backup-02-output.png",
+      "caption": "Cupcake Vanilla Desktop streams live Django dbbackup output in the System Management console when creating or restoring backups."
     }
   ]
 }

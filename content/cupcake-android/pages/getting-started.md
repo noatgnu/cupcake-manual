@@ -56,3 +56,13 @@ many terms each has.
 server-only, with the spoken language and downloadable Whisper models managed from the same screen.
 
 ![](shot:gui-android/settings-transcription)
+
+## Backup & Restore
+
+**Backup & Restore** under **Settings** exports encrypted `.cupcakebackup` archives off your device, restores backups
+offline, reconciles restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See
+[Backup, restore and recovery]({filename}backup-and-recovery.md) for full walkthroughs.
+
+## Guided tutorials
+
+Use the [guided tutorials]({filename}tutorials.md) to practise in an offline notebook with sample data.

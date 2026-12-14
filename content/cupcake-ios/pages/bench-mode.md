@@ -267,6 +267,15 @@ Open any cached session on Apple Watch to work through your protocol hands-free:
 
 ![](shot:steps-ios/bench-17-watch-voice-memo)
 
+- **Watch-direct BLE GATT lab sensors**: Tap **BLE Sensor** inside any step on Apple Watch to scan and connect directly
+  over CoreBluetooth to standard Bluetooth SIG instruments (Weight Scale, Health Thermometer, Environmental Sensing) or
+  generic serial UART BLE adapters (Nordic UART, HM-10, Transparent UART) while your iPhone is outside the lab. View live
+  readings in a compact banner at the top of the step, tap **Log Reading** for a timestamped snapshot, or record a
+  continuous sensor stream; every logged reading queues offline in the watch outbox and syncs to your iPhone on
+  reconnect.
+
+![](shot:steps-ios/bench-18-watch-ble-sensor)
+
 - **Quick notes, variations, and read-only info**: Tap **Quick Note** to log preset bench phrases or dictate/scribble a
   note (with a confirmation dialog when **Mark as Variation** is enabled), or tap **Notes & Info** to review recent step
   notes and cached session metadata. All offline mutations are stored in an append-only watch outbox and replayed
