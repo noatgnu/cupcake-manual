@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup, restore and recovery · Cupcake for Android manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Android manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+        <li><a href="./tablet.html" >Using a tablet</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./backup-and-recovery.html" aria-current="page">Backup, restore and recovery</a></li>
+        <li><a href="./tutorials.html" >Tutorials</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Backup, restore and recovery</h1>
+<article class="manual"><p>Cupcake for Android stores your local notebook on your phone or tablet, including offline protocols, sessions,
+annotations, metadata tables, and cached lab data. Because app storage is deleted if you uninstall the app or lose the
+device, exporting encrypted <code>.cupcakebackup</code> files off your device protects your work and lets you move notebooks
+between Android and Apple devices.</p>
+<h2 id="exporting-an-encrypted-backup">Exporting an encrypted backup</h2>
+<ol>
+<li>
+<p>Open the <strong>More</strong> tab and tap <strong>Backup &amp; Restore</strong> under <strong>Settings</strong>.</p>
+<figure class="shot"><img src="img/steps-android--backup-02-settings.webp" alt="More &gt; Settings &gt; Backup &amp; Restore shows active restored metadata, excluded attachments, paused changes, export, and recovery controls." loading="lazy" tabindex="0" role="button" aria-label="More &gt; Settings &gt; Backup &amp; Restore shows active restored metadata, excluded attachments, paused changes, export, and recovery controls. Click to zoom."><figcaption>More &gt; Settings &gt; Backup &amp; Restore shows active restored metadata, excluded attachments, paused changes, export, and recovery controls.</figcaption></figure>
+</li>
+<li>
+<p>Check <strong>Active notebook</strong> and <strong>Last verified backup</strong> in the <strong>Encrypted Backup Export</strong> card to confirm which
+   notebook you are exporting.</p>
+</li>
+<li>
+<p>Tap <strong>Export Encrypted Backup</strong>.</p>
+<figure class="shot"><img src="img/steps-android--backup-03-export-sheet.webp" alt="Export Encrypted Backup asks for a passphrase and verifies decryption and SHA-256 hashes before saving off-device." loading="lazy" tabindex="0" role="button" aria-label="Export Encrypted Backup asks for a passphrase and verifies decryption and SHA-256 hashes before saving off-device. Click to zoom."><figcaption>Export Encrypted Backup asks for a passphrase and verifies decryption and SHA-256 hashes before saving off-device.</figcaption></figure>
+</li>
+<li>
+<p>Enter a passphrase of at least 8 characters and confirm it in <strong>Confirm passphrase</strong>. Cupcake never stores this
+   passphrase. If you forget it, the backup cannot be opened or recovered.</p>
+</li>
+<li>If you are signed in and online and the notebook references synced media stored only on the server, keep <strong>Download
+   synced server attachment(s) before encrypting</strong> checked to fetch those files before encryption so they are available
+   offline if restored. Uncheck it if you only want local data and metadata backed up; any server-only files not
+   downloaded are listed as excluded attachments.</li>
+<li>Tap <strong>Create &amp; Verify</strong>. Cupcake stages a consistent copy of the notebook, encrypts it into a <code>.cupcakebackup</code>
+   archive, and decrypts and verifies its SHA-256 hashes before opening the system document picker.</li>
+<li>Choose an off-device destination such as cloud storage or an external drive. After saving, Cupcake reads the saved
+   file back to verify its checksum and updates <strong>Last verified backup</strong>.</li>
+</ol>
+<h2 id="restoring-an-encrypted-backup-offline">Restoring an encrypted backup offline</h2>
+<p>You can restore a <code>.cupcakebackup</code> created on Android, iOS, iPadOS, or macOS without signing in or connecting to a
+network:</p>
+<ul>
+<li>From the welcome or <strong>Cupcake Notebooks</strong> screen, tap <strong>Restore from Backup</strong> (or <strong>Restore Backup</strong> on wide tablet
+  screens).</li>
+<li>From an open notebook, open <strong>More</strong> -&gt; <strong>Backup &amp; Restore</strong> and tap <strong>Restore from .cupcakebackup File</strong>.</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--backup-04-restore-sheet.webp" alt="Restore Encrypted Backup opens a .cupcakebackup file as a separate offline notebook without touching existing data." loading="lazy" tabindex="0" role="button" aria-label="Restore Encrypted Backup opens a .cupcakebackup file as a separate offline notebook without touching existing data. Click to zoom."><figcaption>Restore Encrypted Backup opens a .cupcakebackup file as a separate offline notebook without touching existing data.</figcaption></figure>
+<p>In <strong>Restore Encrypted Backup</strong>:</p>
+<ol>
+<li>Tap <strong>Choose .cupcakebackup File</strong> and select your backup file.</li>
+<li>Enter the <strong>Backup passphrase</strong>.</li>
+<li>Optionally enter a custom name in <strong>Notebook name (optional)</strong>, or leave it blank to use the source notebook name.</li>
+<li>Tap <strong>Restore</strong>.</li>
+</ol>
+<p>Cupcake decrypts the archive, verifies every checksum and cross-record link, and imports the notebook into an isolated
+local database with its own attachments directory. Existing notebooks on your device are not modified.</p>
+<p>Tap <strong>Open Restored Notebook</strong> to browse and work in the restored copy. While a restored notebook is active:</p>
+<figure class="shot"><img src="img/steps-android--backup-01-restored-banner.webp" alt="A restored offline notebook opens isolated with a banner confirming nothing is sent to a server." loading="lazy" tabindex="0" role="button" aria-label="A restored offline notebook opens isolated with a banner confirming nothing is sent to a server. Click to zoom."><figcaption>A restored offline notebook opens isolated with a banner confirming nothing is sent to a server.</figcaption></figure>
+<ul>
+<li>A banner at the top of the screen confirms that you are viewing a restored offline copy and that no data is being sent
+  to a server.</li>
+<li>Under <strong>More</strong> -&gt; <strong>Backup &amp; Restore</strong>, the <strong>Active Restored Offline Notebook</strong> card shows the source platform,
+  source app and schema versions, source server and account (if any), <strong>Excluded server attachments</strong>, and <strong>Paused
+  unsynced changes</strong>.</li>
+<li>Any unsynced edits or uploads that were queued on the source device are kept paused and are never sent automatically,
+  even when your device is online or signed in to a server.</li>
+<li>You can switch between restored notebooks and server instances via <strong>More</strong> -&gt; <strong>Switch Notebook</strong> or <strong>Saved Restored
+  Notebooks</strong> in <strong>Backup &amp; Restore</strong>. Deleting a restored copy removes only the local restored database and its
+  attachments; your original <code>.cupcakebackup</code> file is untouched.</li>
+</ul>
+<h2 id="reconnecting-and-reconciling-with-a-server">Reconnecting and reconciling with a server</h2>
+<p>When you want to bring local records or paused changes from a restored offline notebook back to a Cupcake server:</p>
+<ol>
+<li>Make sure you have signed in to the target server instance at least once on this device.</li>
+<li>
+<p>Open the restored notebook, go to <strong>More</strong> -&gt; <strong>Backup &amp; Restore</strong>, and tap <strong>Reconnect &amp; Reconcile with Server</strong>.</p>
+<figure class="shot"><img src="img/steps-android--backup-05-reconcile-sheet.webp" alt="Reconnect &amp; Reconcile verifies server identity and lets you review, select, or discard each paused operation." loading="lazy" tabindex="0" role="button" aria-label="Reconnect &amp; Reconcile verifies server identity and lets you review, select, or discard each paused operation. Click to zoom."><figcaption>Reconnect &amp; Reconcile verifies server identity and lets you review, select, or discard each paused operation.</figcaption></figure>
+</li>
+<li>
+<p>Select the <strong>Target Server</strong> (if you have more than one known instance) and review the server identity check:</p>
+</li>
+<li><strong>Verified: matches source server and account</strong>: eligible paused changes are pre-checked for review.</li>
+<li><strong>Same server, different account</strong>: review each change carefully; nothing is pre-checked.</li>
+<li><strong>Offline standalone notebook</strong>: local records can be imported into the target server.</li>
+<li><strong>Different server</strong>: server-bound edits and deletes are blocked so changes are not replayed against the wrong
+     server.</li>
+<li>Under <strong>Paused Operations</strong>, check only the eligible operations you want queued into the target server's outbox, or
+   tap <strong>Discard Paused Change</strong> to drop an obsolete change from the restored copy. Unchecked operations stay paused in
+   the restored copy. Note that paused operations imported from an Apple backup stay blocked from automatic replay and
+   should be reviewed manually or discarded.</li>
+<li>Tap <strong>Apply Selected</strong> to copy new local records, attachments, and approved operations into the target instance
+   database.</li>
+<li>Tap <strong>Switch &amp; Sync</strong> to switch to the target server and start syncing.</li>
+</ol>
+<h2 id="safe-upgrades-and-recovering-from-a-recovery-copy-zip">Safe upgrades and recovering from a Recovery Copy ZIP</h2>
+<p>When you update Cupcake, database upgrades are staged in a separate copy before becoming active. Cupcake keeps the
+previous generation on the device until the upgraded database has successfully opened across two launches.</p>
+<p>If a local notebook cannot be opened after an update or storage fault, Cupcake shows the <strong>Notebook unavailable</strong> screen
+instead of wiping your data:</p>
+<ol>
+<li>Tap <strong>Try again</strong> first if the issue may be temporary (for example, low free storage).</li>
+<li>Tap <strong>Save recovery copy</strong> to export the recovery ZIP through the system file picker to a private location. Note that
+   a recovery ZIP contains unencrypted notebook data, so store it somewhere private.</li>
+<li>Tap <strong>Choose another notebook</strong> if you want to switch to another saved notebook on the device.</li>
+</ol>
+<p>To recover a saved recovery ZIP once Cupcake is open:</p>
+<ol>
+<li>Open <strong>More</strong> -&gt; <strong>Backup &amp; Restore</strong>.</li>
+<li>Tap <strong>Recover from Recovery ZIP</strong> and select the saved <code>.zip</code> file.</li>
+<li>Cupcake validates the archive, runs any needed database upgrade on a staged copy, imports the notebook into an
+   isolated restored offline copy, and opens it so you can inspect your work and export a portable encrypted
+   <code>.cupcakebackup</code> file.</li>
+</ol></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>

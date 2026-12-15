@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop app backup and restore · Cupcake Vanilla manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake Vanilla manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./metadata-tables.html" >Metadata tables</a></li>
+        <li><a href="./table-editor.html" >Editing a table</a></li>
+        <li><a href="./import-export.html" >Importing, exporting and validating</a></li>
+        <li><a href="./sharing.html" >Sharing a table</a></li>
+        <li><a href="./templates.html" >Templates</a></li>
+        <li><a href="./vocabularies.html" >Vocabularies</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./lab-groups.html" >Lab groups</a></li>
+        <li><a href="./profile-and-devices.html" >Your profile and device tokens</a></li>
+        <li><a href="./administration.html" >Administration</a></li>
+        <li><a href="./appliance.html" >Running the appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./desktop-backup.html" aria-current="page">Desktop app backup and restore</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Desktop app backup and restore</h1>
+<article class="manual"><p>The <strong>Cupcake Vanilla Desktop</strong> app (<code>cupcake-vanilla-wails</code>) runs a bundled local Django backend, SQLite database, and
+media folder on macOS, Windows, and Linux. Its backup manager creates local database and media backups using Django's
+<code>dbbackup</code> and <code>mediabackup</code> management commands and restores them from the <strong>System Management</strong> window.</p>
+<blockquote>
+<p><strong>Looking for appliance or server backups?</strong> See <a href="./appliance.html">Running the appliance</a> for appliance storage
+and backups. For exporting individual SDRF metadata tables as <code>.tsv</code> or <code>.xlsx</code> files, see
+<a href="./import-export.html">Importing, exporting and validating</a>.</p>
+</blockquote>
+<h2 id="opening-system-management">Opening System Management</h2>
+<p>In the Cupcake Vanilla Desktop application menu bar, choose <strong>Management -&gt; Database Setup</strong>.</p>
+<figure class="shot"><img src="img/steps-vanilla--desktop-backup-01-management.webp" alt="Cupcake Vanilla Desktop System Management lists Database Backup, Media Backup, Restore Database, Restore Media, and Import Pre-built Database with current backup counts." loading="lazy" tabindex="0" role="button" aria-label="Cupcake Vanilla Desktop System Management lists Database Backup, Media Backup, Restore Database, Restore Media, and Import Pre-built Database with current backup counts. Click to zoom."><figcaption>Cupcake Vanilla Desktop System Management lists Database Backup, Media Backup, Restore Database, Restore Media, and Import Pre-built Database with current backup counts.</figcaption></figure>
+<p>The right-hand command list shows current backup counts next to each backup and restore command:</p>
+<ul>
+<li><strong>Database Backup</strong>: dumps the local SQLite database into the configured backup directory.</li>
+<li><strong>Media Backup</strong>: archives uploaded media files into the backup directory.</li>
+<li><strong>Restore Database</strong>: restores the SQLite database from the newest database backup in the backup directory.</li>
+<li><strong>Restore Media</strong>: restores uploaded media files from the newest media backup in the backup directory.</li>
+<li><strong>Import Pre-built Database</strong>: replaces the local SQLite database with a pre-populated SQLite file you select.</li>
+</ul>
+<h2 id="creating-a-backup">Creating a backup</h2>
+<ol>
+<li>Open <strong>Management -&gt; Database Setup</strong>.</li>
+<li>Click <strong>Run</strong> next to <strong>Database Backup</strong> to back up the SQLite database.</li>
+<li>Click <strong>Run</strong> next to <strong>Media Backup</strong> to archive uploaded media files.</li>
+<li>Watch the <strong>Output</strong> console at the bottom of the window for live progress and confirmation.</li>
+</ol>
+<figure class="shot"><img src="img/steps-vanilla--desktop-backup-02-output.webp" alt="Cupcake Vanilla Desktop streams live Django dbbackup output in the System Management console when creating or restoring backups." loading="lazy" tabindex="0" role="button" aria-label="Cupcake Vanilla Desktop streams live Django dbbackup output in the System Management console when creating or restoring backups. Click to zoom."><figcaption>Cupcake Vanilla Desktop streams live Django dbbackup output in the System Management console when creating or restoring backups.</figcaption></figure>
+<h2 id="where-backups-are-stored-and-copying-them-off-computer">Where backups are stored and copying them off-computer</h2>
+<p>By default, Cupcake Vanilla Desktop writes backups under <code>&lt;User Data Folder&gt;/backend/backups</code> (unless you have
+configured a custom backup directory).</p>
+<ol>
+<li>Choose <strong>Management -&gt; Open User Data Folder</strong> in the menu bar to open your local data folder in Finder, File
+   Explorer, or your Linux file manager.</li>
+<li>Open the <code>backend/backups</code> folder and copy the generated database and media backup archives to external storage or
+   institutional backup storage so your metadata tables survive hardware failure.</li>
+</ol>
+<h2 id="restoring-from-a-backup">Restoring from a backup</h2>
+<ol>
+<li>Ensure the backup archives you want to restore are present in the configured backup directory (by default
+   <code>&lt;User Data Folder&gt;/backend/backups</code>).</li>
+<li>Open <strong>Management -&gt; Database Setup</strong>.</li>
+<li>Click <strong>Run</strong> next to <strong>Restore Database</strong> to restore the latest database backup, and click <strong>Run</strong> next to
+   <strong>Restore Media</strong> to restore the latest media archive.</li>
+<li>Wait for the <strong>Output</strong> console to report completion, then refresh or restart the desktop app if prompted.</li>
+</ol>
+<h2 id="automatic-backups-during-backend-updates">Automatic backups during backend updates</h2>
+<p>When you update the bundled backend in <strong>Management -&gt; Backend Setup</strong>, Cupcake Vanilla Desktop can automatically create
+a database and media backup before applying the update so you can roll back if an upgrade fails.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>

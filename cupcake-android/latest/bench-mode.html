@@ -26,6 +26,8 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" aria-current="page">Hands-Free Bench Mode</a></li>
+        <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
+        <li><a href="./tutorials.html" >Tutorials</a></li>
       </ul>
     </nav>
     <main>
@@ -323,12 +325,23 @@ sessions.</p>
 </ul>
 <figure class="shot"><img src="img/steps-android--bench-17-wear-voice-memo.webp" alt="Record offline audio voice memos directly on Wear OS; recordings transfer automatically when your phone is back in range and are transcribed on-device into step notes." loading="lazy" tabindex="0" role="button" aria-label="Record offline audio voice memos directly on Wear OS; recordings transfer automatically when your phone is back in range and are transcribed on-device into step notes. Click to zoom."><figcaption>Record offline audio voice memos directly on Wear OS; recordings transfer automatically when your phone is back in range and are transcribed on-device into step notes.</figcaption></figure>
 <ul>
+<li><strong>Watch-direct BLE GATT lab sensors</strong>: Tap <strong>BLE Sensor</strong> inside any step on Wear OS to scan and connect directly over
+  Bluetooth LE to standard Bluetooth SIG instruments (Weight Scale, Health Thermometer, Environmental Sensing) or generic
+  serial UART BLE adapters (Nordic UART, HM-10, Transparent UART) while your phone is outside the lab. View live readings
+  in a compact banner at the top of the step, tap <strong>Log Reading</strong> for a timestamped snapshot, or record a continuous
+  sensor stream; every logged reading queues offline in the watch outbox and syncs to your Android phone on reconnect.</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--bench-18-wear-ble-sensor.webp" alt="Connect Wear OS directly to standard Bluetooth SIG or serial UART lab sensors to view live readings, log snapshots, or record streams offline into the watch outbox." loading="lazy" tabindex="0" role="button" aria-label="Connect Wear OS directly to standard Bluetooth SIG or serial UART lab sensors to view live readings, log snapshots, or record streams offline into the watch outbox. Click to zoom."><figcaption>Connect Wear OS directly to standard Bluetooth SIG or serial UART lab sensors to view live readings, log snapshots, or record streams offline into the watch outbox.</figcaption></figure>
+<ul>
 <li><strong>Quick notes, variations, and read-only info</strong>: Tap <strong>Quick Note</strong> to log preset bench phrases or dictate/type a note
   (with a confirmation prompt when <strong>Mark as Variation</strong> is checked), or tap <strong>Notes &amp; Info</strong> to review recent step
   notes and cached session metadata. All offline mutations are stored in an append-only watch outbox and replayed
   idempotently to your phone and onward to your Cupcake server on reconnect.</li>
-<li><strong>Wear OS Tile &amp; Watch Face Complication</strong>: Add the <strong>Bench Step &amp; Timer</strong> Tile to your Wear OS carousel to view the
-  active step, start or pause its preset timer directly from the Tile, or tap to jump straight into the step. Add the
+<li><strong>Wear OS Ongoing Activity, Tile &amp; Watch Face Complication</strong>: While a preset step timer is running, Cupcake publishes
+  a live <strong>Ongoing Activity</strong> status indicator on your Wear OS watch face and app launcher showing the active step number
+  and countdown (tapping it jumps straight back to that session's step, and pausing, resetting, or completing the timer
+  clears it automatically). You can also add the <strong>Bench Step &amp; Timer</strong> Tile to your Wear OS carousel to view the active
+  step, start or pause its preset timer directly from the Tile, or tap to jump straight into the step, and add the
   <strong>Cupcake Bench Timer</strong> complication (short text, long text, or ranged progress gauge) to any compatible watch face
   for a live preset countdown without opening the app.</li>
 </ul>
