@@ -1,6 +1,6 @@
 Title: Tutorials
 Order: 12
-Summary: Practise sessions, reagent reservations, and instrument jobs in an offline tutorial notebook.
+Summary: Practise sessions, reagent reservations, instrument jobs, and template reagents in an offline tutorial notebook.
 
 ## Open a tutorial
 
@@ -27,6 +27,12 @@ Open **-20°C Freezer** from the storage list, find **Kanamycin Monosulphate**, 
 ## Create a project and an instrument job
 
 From **More**, open **Projects** and inspect **Rab10 Structural Studies**. Create a draft instrument job linked to that project. Submitting a job, attaching a metadata table, and booking an instrument require a server connection.
+
+## Work with template reagents
+
+Open **Expression and purification of Rab10 (1-181)** and select **Phosphorylation** to see scalable reagent amounts rendered as colored badges. Tap **His-MST3 protein** below step 1, set **Scale factor** to `2`, and tap **Save** to watch the pink scaled-quantity badge update from 4 to 8 mg. Then open **Quality control**, open step 1's actions menu, and choose **Attach reagent** to add a reagent. Open the menu again, choose **Edit step**, and tap **Insert Reagent** to add a token (**Name**, **Quantity**, **Scaled Quantity**, or **Unit**), and save to see the live badge rendered across Protocols, Sessions, and Bench Mode.
+
+![](shot:steps-tutorials/tutorial-template-reagents)
 
 ## Finish, exit, or reset
 
