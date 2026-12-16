@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
         <li><a href="./setup.html" >Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" >The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" >Changes across repositories</a></li>
@@ -134,6 +134,31 @@ update. The instance must be active. From the 0.0.47 deploy to docs-cupcake:</p>
    <strong>Maintenance</strong>.</p>
 </li>
 </ol>
+<h2 id="backup-format">Backup format</h2>
+<ol>
+<li>In <code>cupcake-portable-format</code>, raise <code>VERSION</code> and <code>package.json</code>, and note what the version adds in
+   <code>spec/compatibility-policy.md</code>.</li>
+<li>
+<p>Write its example backups and freeze them:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>tools/generate-fixtures.mjs
+node<span class="w"> </span>tools/freeze-fixtures.mjs<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.2.0
+node<span class="w"> </span>tools/conformance.mjs
+</code></pre></div>
+</li>
+<li>
+<p>Tag the release, <code>v1.2.0</code>, and publish it on GitHub.</p>
+</li>
+<li>
+<p>Move each app's submodule to the tag and run its fixture test; see <a href="./testing.html">Testing</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>cupcake-portable-format<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>v1.2.0
+</code></pre></div>
+</li>
+</ol>
+<p>The submodule's new commit is committed with the app.</p>
+<h2 id="tutorial-notebook">Tutorial notebook</h2>
+<p><code>node TutorialSeed/build-seed.mjs</code> in <code>CupcakeiOS</code> writes the tutorial backup and tutorials into both apps. A change to
+its records raises <code>seedVersion</code> in <code>TutorialSeed/source/seed-version.json</code>; apps with an older tutorial notebook
+upgrade it. Both apps are committed with the same build's output.</p>
 <h2 id="appliance-images">Appliance images</h2>
 <p><code>build-appliance-images.yml</code> in cupcake-webgui is started by hand, with the branches or tags of the backend, Cupcake
 and Cupcake Vanilla to build. It loads the ontologies into a database on the runner, dumps it as the seed database,

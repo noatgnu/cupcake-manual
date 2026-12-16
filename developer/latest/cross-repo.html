@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
         <li><a href="./setup.html" >Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" >The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" aria-current="page">Changes across repositories</a></li>
@@ -83,6 +83,38 @@
 <tr>
 <td>cupcake-manual</td>
 <td>"Changing the number of samples in a draft" on the jobs page</td>
+</tr>
+</tbody>
+</table>
+<p>A change to the native apps goes through the backend, the backup format when it adds to a backup, and both apps.
+From Bench Mode writing values into a session note's metadata table:</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cupcake_vanilla</td>
+<td>None: the apps use <code>add_metadata_column</code>, <code>update_column_value</code> and <code>metadata_table</code> on <code>/api/v1/session-annotations/{id}/</code></td>
+</tr>
+<tr>
+<td>cupcake-portable-format</td>
+<td><code>sessionAnnotationId</code> on a metadata table, contract 1.2.0, with a positive and a negative example backup</td>
+</tr>
+<tr>
+<td>CupcakeiOS</td>
+<td>The <code>setSessionAnnotationMetadataValue</code> operation, the link between a note and its table, Bench Mode's <strong>Values go to</strong> picker, and their tests</td>
+</tr>
+<tr>
+<td>CupcakeLIMSAndroid</td>
+<td>The same operation, the session note API, the picker, and their tests</td>
+</tr>
+<tr>
+<td>CupcakeiOS, CupcakeLIMSAndroid</td>
+<td>The submodule moved to <code>v1.2.0</code></td>
 </tr>
 </tbody>
 </table>
@@ -146,6 +178,11 @@ cp<span class="w"> </span>-r<span class="w"> </span>/tmp/published-cupcake-vanil
 <td>cupcake-webgui</td>
 <td><code>build-appliance-images.yml</code></td>
 <td>The appliance and k3s node images, started by hand</td>
+</tr>
+<tr>
+<td>cupcake-portable-format</td>
+<td><code>conformance.yml</code></td>
+<td>Every example backup against the format's reader</td>
 </tr>
 <tr>
 <td>cupcake-manual</td>

@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" aria-current="page">Architecture</a></li>
         <li><a href="./setup.html" >Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" >The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" >Changes across repositories</a></li>
@@ -78,6 +78,18 @@
 <tr>
 <td><code>noatgnu/cupcake-plugin-temperature</code></td>
 <td>The reference plugin, used to test the plugin system</td>
+</tr>
+<tr>
+<td><code>noatgnu/CupcakeiOS</code></td>
+<td>Cupcake for iOS, iPadOS and macOS, its watch app, and the tutorial notebook's source</td>
+</tr>
+<tr>
+<td><code>noatgnu/CupcakeLIMSAndroid</code></td>
+<td>Cupcake for Android and its Wear OS app</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-portable-format</code></td>
+<td>The notebook backup format both native apps write and read, with its example backups</td>
 </tr>
 </tbody>
 </table>
@@ -149,6 +161,8 @@ choice into the module settings. From <code>provisioner/jobs.py</code>:</p>
 </code></pre></div>
 <p><code>modules_enabled</code> is true for the full frontend. The Helm chart passes them to the backend as
 <code>ENABLE_CUPCAKE_MACARON</code> and the others, in <code>helm/cupcake/templates/configmap.yaml</code>.</p>
+<p>The native apps call the same API as the web apps and keep a notebook on the device; see
+<a href="./native.html">The Apple and Android apps</a>.</p>
 <p>An appliance runs everything on one Raspberry Pi, from an image built by <code>build-appliance-images.yml</code> in
 cupcake-webgui: the backend and its workers as systemd services, both apps behind nginx, PostgreSQL and Redis.</p></article>
 </div>

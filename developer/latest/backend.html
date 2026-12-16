@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
         <li><a href="./setup.html" >Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" aria-current="page">The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" >Changes across repositories</a></li>
@@ -120,6 +120,46 @@ reports its progress and result there, and the frontend follows it at <code>/api
 </code></pre></div>
 <p>The job itself is a function with <code>@job("default", timeout=3600)</code> in <code>ccv/tasks/export_tasks.py</code>. Workers run with
 <code>python manage.py rqworker default high low</code>.</p>
+<h2 id="repeated-requests">Repeated requests</h2>
+<p>A POST with an <code>Idempotency-Key</code> header is answered once. <code>IdempotencyKeyMiddleware</code> in <code>ccc/idempotency/middleware.py</code>
+stores the first answer for the user and key; the same request again gets that answer back with the
+<code>Idempotent-Replayed</code> header, and a request that comes while the first is still running gets a 409. The native apps
+send their outbox entry's ID as the key; see <a href="./native.html">The Apple and Android apps</a>.</p>
+<p>Stored answers are kept for <code>IDEMPOTENCY_RETENTION_DAYS</code> days, 365 by default, and an unfinished one for a day. The
+middleware queues one prune a day on the <code>default</code> queue; <code>prune_idempotent_requests</code> runs it by hand, with <code>--days</code>
+and <code>--dry-run</code>. The tests are <code>ccc/tests/test_idempotency.py</code> and <code>ccc/tests/test_idempotency_pruning.py</code>.</p>
+<h2 id="backup-replay-requests">Backup replay requests</h2>
+<p>A notebook backup restored into an account other than the one that made it replays its changes only after a staff
+member approves. <code>SiteConfig.backup_cross_account_replay</code> is <code>blocked</code>, the default, or <code>admin_approval</code>. With
+approval on, the app creates a <code>BackupReplayRequest</code> at <code>/api/v1/backup-replay-requests/</code> listing the operations; a
+staff member approves or denies it, an approval lasts seven days, and the app marks it used once replayed:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Path</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask</td>
+<td><code>POST /api/v1/backup-replay-requests/</code></td>
+<td>The account the backup is restored into</td>
+</tr>
+<tr>
+<td>Approve, deny</td>
+<td><code>POST /api/v1/backup-replay-requests/{id}/approve/</code>, <code>.../deny/</code></td>
+<td>Staff</td>
+</tr>
+<tr>
+<td>Mark used</td>
+<td><code>POST /api/v1/backup-replay-requests/{id}/mark-used/</code></td>
+<td>The account that asked</td>
+</tr>
+</tbody>
+</table>
+<p>The requests are in <code>ccc/backup_replay/</code>; the tests are <code>ccc/tests/test_backup_replay_requests.py</code>.</p>
 <h2 id="schema-and-data-commands">Schema and data commands</h2>
 <table>
 <thead>

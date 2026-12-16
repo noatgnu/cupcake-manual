@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Apple and Android apps · Cupcake developer manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake developer manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >About this manual</a></li>
+        <li><a href="./architecture.html" >Architecture</a></li>
+        <li><a href="./setup.html" >Setting up</a></li>
+        <li><a href="./backend.html" >The backend</a></li>
+        <li><a href="./metadata-model.html" >The metadata model</a></li>
+        <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
+        <li><a href="./realtime.html" >Real-time updates</a></li>
+        <li><a href="./frontend.html" >The frontend</a></li>
+        <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" aria-current="page">The Apple and Android apps</a></li>
+        <li><a href="./excel-addin.html" >The Excel add-in</a></li>
+        <li><a href="./cupcake-master.html" >cupcake-master</a></li>
+        <li><a href="./cross-repo.html" >Changes across repositories</a></li>
+        <li><a href="./releasing.html" >Releasing</a></li>
+        <li><a href="./testing.html" >Testing</a></li>
+        <li><a href="./testing-instance.html" >Testing on an instance</a></li>
+        <li><a href="./testing-appliance.html" >Testing on an appliance</a></li>
+        <li><a href="./testing-local.html" >Testing on a local stack</a></li>
+        <li><a href="./testing-office.html" >Testing with a spreadsheet editor</a></li>
+        <li><a href="./screenshots.html" >Screenshots for the manuals</a></li>
+        <li><a href="./appliance.html" >The appliance</a></li>
+        <li><a href="./plugins.html" >Plugins</a></li>
+        <li><a href="./api.html" >Using the API</a></li>
+        <li><a href="./api-reference.html" >API reference</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>The Apple and Android apps</h1>
+<article class="manual"><h2 id="layout">Layout</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noatgnu/CupcakeiOS</code></td>
+<td>Cupcake for iOS, iPadOS and macOS (<code>Cupcake/</code>), the watch app (<code>CupcakeWatch</code>), the shared Swift package <code>Packages/CupcakeKit</code>, and the tutorial notebook's source (<code>TutorialSeed/</code>)</td>
+</tr>
+<tr>
+<td><code>noatgnu/CupcakeLIMSAndroid</code></td>
+<td>Cupcake for Android (<code>app/</code>), the Wear OS app (<code>wear/</code>) and the code both share (<code>wear-shared/</code>)</td>
+</tr>
+<tr>
+<td><code>noatgnu/cupcake-portable-format</code></td>
+<td>The backup format: its specification, JSON Schemas, example backups and conformance runner</td>
+</tr>
+</tbody>
+</table>
+<p>Both apps hold the format repository as a git submodule at <code>cupcake-portable-format/</code>, pinned to a release tag.</p>
+<p><code>Packages/CupcakeKit</code> is split into modules:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CupcakeModels</code></td>
+<td>The SwiftData models of the notebook, outbox entries included</td>
+</tr>
+<tr>
+<td><code>CupcakeNetworking</code></td>
+<td>The API client, its request and answer types, and the <code>Idempotency-Key</code> header</td>
+</tr>
+<tr>
+<td><code>CupcakeSync</code></td>
+<td>Fetching from the server into the notebook, and replaying the outbox</td>
+</tr>
+<tr>
+<td><code>CupcakeAuth</code></td>
+<td>Sign-in and device tokens</td>
+</tr>
+<tr>
+<td><code>CupcakeOntology</code></td>
+<td>The offline ontology search</td>
+</tr>
+<tr>
+<td><code>CupcakeTranscription</code></td>
+<td>Speech to text and Bench Mode's narration parsing</td>
+</tr>
+<tr>
+<td><code>CupcakeWatchShared</code></td>
+<td>What the phone and the watch exchange</td>
+</tr>
+</tbody>
+</table>
+<p>The Android app is one Gradle module, by feature under <code>info.proteo.cupcakelims</code>: <code>protocol</code>, <code>session</code>, <code>storage</code>,
+<code>metadata</code>, <code>bench</code>, <code>tutorial</code> and so on. <code>data/sync</code> holds the outbox; <code>data/backup</code> the backups.</p>
+<h2 id="the-notebook">The notebook</h2>
+<p>Each app keeps a local notebook per server account: SwiftData on Apple, a Room database on Android. Screens read the
+notebook, never the server. A record made on the device has a client ID, a UUID, from the start, and a server ID once
+the server has it. A metadata table or column made offline has a negative ID until the server gives it a real one.</p>
+<h2 id="the-outbox">The outbox</h2>
+<p>A change made offline, or one whose direct request fails on the network, is saved to the notebook and queued in the
+outbox. Sync replays the outbox in order. Each operation sends its outbox entry's ID as its <code>Idempotency-Key</code>, so the
+server answers a repeated request with its first answer. From <code>data/sync/OutboxRepository.kt</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">entry</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">fetchPending</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">IdempotencyKey</span><span class="p">.</span><span class="na">withKey</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">replay</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">delete</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SyncDependencyException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hasRejectedParent</span><span class="p">(</span><span class="n">instanceId</span><span class="p">,</span><span class="w"> </span><span class="n">entry</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">dao</span><span class="p">.</span><span class="na">markRejected</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">PARENT_REJECTED_REASON</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">dao</span><span class="p">.</span><span class="na">recordRetry</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">recordRetry</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ApiError</span><span class="p">.</span><span class="na">Http</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div>
+<p>An entry is <code>pending</code>, <code>failed</code> or <code>rejected</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network error, or the server still processing the same key</td>
+<td>Kept <code>pending</code>, retried on the next sync</td>
+</tr>
+<tr>
+<td>Its parent not on the server yet</td>
+<td>Kept <code>pending</code>; <code>rejected</code> once the parent's own entry is rejected</td>
+</tr>
+<tr>
+<td>403, 404 or 410</td>
+<td><code>rejected</code>: what it belongs to is no longer available</td>
+</tr>
+<tr>
+<td>400 or 422</td>
+<td><code>rejected</code>, with the server's message</td>
+</tr>
+<tr>
+<td>Any other error</td>
+<td><code>failed</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>OutboxService.replayPending</code> in <code>CupcakeSync</code> does the same on Apple. Rejected and failed entries are listed under
+<strong>Sync Issues</strong> in both apps.</p>
+<p>Operations are stored by name. The names both apps use for the same change are the same; a backup carries them as
+they are:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Apple</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocols, sections, steps and step reagents</td>
+<td><code>createProtocol</code>, <code>createSection</code>, <code>createStep</code>, <code>createStepReagent</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Sessions and their timers</td>
+<td><code>createSession</code>, <code>syncTimeKeeperAction</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A text note on a step</td>
+<td><code>createTextAnnotation</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A text note on a session, and a value in its metadata table</td>
+<td><code>createSessionTextAnnotation</code>, <code>setSessionAnnotationMetadataValue</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Metadata values and columns</td>
+<td><code>updateMetadataColumnValue</code>, <code>addMetadataColumn</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Stock and its actions</td>
+<td><code>createStoredReagent</code>, <code>updateStoredReagent</code>, <code>deleteStoredReagent</code>, <code>createReagentAction</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Favourite metadata values</td>
+<td><code>createFavouriteMetadataOption</code>, <code>deleteFavouriteMetadataOption</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td><code>createProject</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A photo, audio, video or sketch</td>
+<td><code>createStepImageAnnotation</code>, <code>createSessionAudioAnnotation</code> and the others by kind</td>
+<td><code>createFileAnnotation</code></td>
+</tr>
+<tr>
+<td>An instrument job, a booking</td>
+<td><code>createInstrumentJob</code>, <code>createInstrumentUsage</code></td>
+<td><code>createJob</code>, <code>createBooking</code></td>
+</tr>
+<tr>
+<td>Storage access</td>
+<td><code>updateStorageObjectAccess</code></td>
+<td><code>updateStorageLocationAccess</code></td>
+</tr>
+</tbody>
+</table>
+<p>A new operation is added on both platforms with:</p>
+<ol>
+<li>Its case: <code>OutboxOperationType</code> in <code>CupcakeModels/OutboxEntry.swift</code>, <code>OutboxOperationType</code> in
+   <code>data/sync/OutboxOperationType.kt</code>, with the same name.</li>
+<li>Its replay: a case in <code>OutboxService</code> and in <code>SyncCoordinator.syncAll</code>.</li>
+<li>Its parent: the record whose rejection rejects it, in <code>OutboxService</code> and <code>OutboxRepository.parentClientIds</code>.</li>
+<li>Its label in <strong>Sync Issues</strong>: <code>SyncIssuesView.swift</code>, <code>SyncIssueLabels.kt</code>, and the push label in <code>SyncProgress.swift</code>.</li>
+<li>Its place in restoring into another account: <code>NotebookReconciliation</code> on both platforms.</li>
+<li>Tests on both platforms of the offline change and its replay.</li>
+</ol>
+<p>A value Bench Mode writes into a session note's metadata table is queued by column name, not column ID:
+<code>setSessionAnnotationMetadataValue</code> carries <code>{"columnName": ..., "value": ...}</code>. Its replay finds the column in the
+note's table on the server, or adds it.</p>
+<h2 id="backups">Backups</h2>
+<p>A backup is a <code>.cupcakebackup</code> file: an encrypted envelope around a payload of NDJSON record files and attachments,
+described in <code>spec/</code> of the format repository. Its pending operations are restored paused; a restored notebook never
+sends them by itself.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Apple</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing</td>
+<td><code>Cupcake/App/NotebookBackupSnapshot.swift</code></td>
+<td><code>data/backup/NotebookBackupSnapshot.kt</code></td>
+</tr>
+<tr>
+<td>Reading</td>
+<td><code>Cupcake/App/NotebookBackupRestore.swift</code></td>
+<td><code>data/backup/NotebookBackupRestore.kt</code></td>
+</tr>
+<tr>
+<td>Records</td>
+<td><code>Cupcake/App/Portable*V1.swift</code></td>
+<td><code>data/backup/Portable*V1.kt</code></td>
+</tr>
+<tr>
+<td>Restoring into another account</td>
+<td><code>Cupcake/App/NotebookReconciliation.swift</code></td>
+<td><code>data/backup/NotebookReconciliation.kt</code></td>
+</tr>
+</tbody>
+</table>
+<p>The format repository's <code>VERSION</code> is its contract version; <code>spec/compatibility-policy.md</code> says what each version
+added. A change to a record goes there first:</p>
+<ol>
+<li>The schema in <code>schemas/v1/</code> and the rules in <code>spec/records-v1.md</code>.</li>
+<li>Example backups made by <code>tools/generate-fixtures.mjs</code>: a positive one that a reader must restore and a negative one
+   it must refuse.</li>
+<li><code>node tools/freeze-fixtures.mjs --version &lt;version&gt;</code>, which records their hashes in <code>fixtures/frozen.json</code>. Frozen
+   backups never change; every app release keeps reading the backups of every earlier version.</li>
+<li>The readers and writers of both apps.</li>
+</ol>
+<p>Each app's fixture test reads <code>fixtures/v1/manifest.json</code> from its submodule and restores every positive backup and
+refuses every negative one: <code>PortableFormatFixtureTests</code> on Apple, <code>PortableFormatFixtureTest</code> on Android. See
+<a href="./testing.html">Testing</a> and <a href="./releasing.html">Releasing</a>.</p>
+<p>A backup restored into an account other than the one that made it asks the server before replaying its changes. See
+the backup replay requests in <a href="./backend.html">The backend</a>.</p>
+<h2 id="the-tutorial-notebook">The tutorial notebook</h2>
+<p>The tutorial is a bundled backup restored into a notebook of its own, with tutorials whose steps complete when a
+record or screen in it matches. Its source is <code>TutorialSeed/</code> in the Apple repository; <code>TutorialSeed/README.md</code> covers
+its records, how to add a tutorial, and its build:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>TutorialSeed/build-seed.mjs
+node<span class="w"> </span>TutorialSeed/validate-content.mjs
+</code></pre></div>
+<p>The build writes the backup and the tutorials into both apps. Screens, controls and completion fields a tutorial uses
+are listed in <code>TutorialSeed/contract/</code>, which both apps' tests check their own screens and fields against.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>

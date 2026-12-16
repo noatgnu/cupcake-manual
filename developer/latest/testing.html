@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
         <li><a href="./setup.html" >Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" >The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" >Changes across repositories</a></li>
@@ -88,6 +88,54 @@ npx<span class="w"> </span>ng<span class="w"> </span><span class="nb">test</span
 <p>In <code>cupcake-wails</code> and <code>cupcake-vanilla-wails</code>:</p>
 <div class="highlight"><pre><span></span><code>go<span class="w"> </span><span class="nb">test</span><span class="w"> </span>./backend/services/<span class="w"> </span>-count<span class="o">=</span><span class="m">1</span>
 go<span class="w"> </span>vet<span class="w"> </span>./backend/services/
+</code></pre></div>
+<h2 id="apple-apps">Apple apps</h2>
+<p>From <code>CupcakeiOS</code>, the shared package, then the app's tests on macOS:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>Packages/CupcakeKit<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>swift<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--filter<span class="w"> </span>CupcakeSyncTests
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>✔ Test run with 239 tests in 7 suites passed after 0.618 seconds.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>xcodebuild<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-project<span class="w"> </span>Cupcake.xcodeproj<span class="w"> </span>-scheme<span class="w"> </span>Cupcake<span class="w"> </span>-destination<span class="w"> </span><span class="s1">&#39;platform=macOS&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-only-testing:CupcakeTests/PortableFormatFixtureTests
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>✔ Test readsPositiveFixture(_:) with 8 test cases passed after 1.335 seconds.
+✔ Test rejectsNegativeFixture(_:) with 20 test cases passed after 1.801 seconds.
+✔ Test run with 3 tests in 1 suite passed after 1.801 seconds.
+</code></pre></div>
+<p>Without <code>-only-testing</code>, every test in <code>CupcakeTests</code> runs; the on-device transcription test needs Siri and Dictation
+turned on in System Settings. An iOS build is checked with <code>-destination 'generic/platform=iOS Simulator'</code>. The UI
+tests in <code>CupcakeUITests</code> take over the machine; one run at a time.</p>
+<h2 id="android-apps">Android apps</h2>
+<p>From <code>CupcakeLIMSAndroid</code>, with <code>JAVA_HOME</code> set to Android Studio's JDK:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span><span class="s2">&quot;&lt;Android Studio&gt;/Contents/jbr/Contents/Home&quot;</span>
+./gradlew<span class="w"> </span>testDebugUnitTest<span class="w"> </span>:app:compileDebugAndroidTestKotlin<span class="w"> </span>-q
+</code></pre></div>
+<p>The results are in <code>app/build/test-results/testDebugUnitTest/TEST-*.xml</code>: 353 tests, no failures. The device tests
+run on the <code>cupcake_test</code> emulator:</p>
+<div class="highlight"><pre><span></span><code>~/Library/Android/sdk/emulator/emulator<span class="w"> </span>-avd<span class="w"> </span>cupcake_test<span class="w"> </span>-no-window<span class="w"> </span>-no-audio<span class="w"> </span>-no-boot-anim<span class="w"> </span>-no-snapshot-save<span class="w"> </span><span class="p">&amp;</span>
+adb<span class="w"> </span>-s<span class="w"> </span>emulator-5554<span class="w"> </span>shell<span class="w"> </span>getprop<span class="w"> </span>sys.boot_completed
+./gradlew<span class="w"> </span>:app:connectedDebugAndroidTest<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-Pandroid.testInstrumentationRunnerArguments.class<span class="o">=</span>info.proteo.cupcakelims.data.backup.PortableFormatFixtureTest
+adb<span class="w"> </span>-s<span class="w"> </span>emulator-5554<span class="w"> </span>emu<span class="w"> </span><span class="nb">kill</span>
+</code></pre></div>
+<p>The results are in <code>app/build/outputs/androidTest-results/connected/debug/</code>.</p>
+<h2 id="backup-format-and-tutorial-notebook">Backup format and tutorial notebook</h2>
+<p>From <code>cupcake-portable-format</code>, every example backup against the format's own reader:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>tools/conformance.mjs
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>PASS [negative] notebook-dangling-session-annotation-table -&gt; danglingReference
+
+Conformance suite passed: 28/28 checks.
+</code></pre></div>
+<p>Both apps run the same example backups from their submodule in their fixture tests above. To try an unreleased
+format change in an app, copy the format repository over the submodule for the run, then put the submodule back with
+<code>git checkout -- . &amp;&amp; git clean -fd</code> inside it.</p>
+<p>From <code>CupcakeiOS</code>, the tutorials against the tutorial contract:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>TutorialSeed/validate-content.mjs
+node<span class="w"> </span>--test<span class="w"> </span>TutorialSeed/validate-content.test.mjs
+</code></pre></div>
+<div class="highlight"><pre><span></span><code># tests 13
+# pass 13
 </code></pre></div>
 <h2 id="cupcake-master-and-the-manuals">cupcake-master and the manuals</h2>
 <div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider<span class="w"> </span>--ignore<span class="o">=</span>client-tests

@@ -19,13 +19,13 @@
         <li><a href="./getting-started.html" >About this manual</a></li>
         <li><a href="./architecture.html" >Architecture</a></li>
         <li><a href="./setup.html" aria-current="page">Setting up</a></li>
-        <li><a href="./conventions.html" >Conventions</a></li>
         <li><a href="./backend.html" >The backend</a></li>
         <li><a href="./metadata-model.html" >The metadata model</a></li>
         <li><a href="./vocabularies.html" >Ontologies and vocabularies</a></li>
         <li><a href="./realtime.html" >Real-time updates</a></li>
         <li><a href="./frontend.html" >The frontend</a></li>
         <li><a href="./desktop.html" >The desktop apps</a></li>
+        <li><a href="./native.html" >The Apple and Android apps</a></li>
         <li><a href="./excel-addin.html" >The Excel add-in</a></li>
         <li><a href="./cupcake-master.html" >cupcake-master</a></li>
         <li><a href="./cross-repo.html" >Changes across repositories</a></li>
@@ -81,6 +81,16 @@
 <td></td>
 <td>The browser tests of the libraries, the apps and the client tests</td>
 </tr>
+<tr>
+<td>Xcode</td>
+<td>27.3</td>
+<td>The Apple apps</td>
+</tr>
+<tr>
+<td>Android Studio</td>
+<td>With its bundled JDK, and an Android 15 emulator named <code>cupcake_test</code></td>
+<td>The Android apps</td>
+</tr>
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code>nvm<span class="w"> </span>install<span class="w"> </span><span class="m">22</span>.23.2<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>nvm<span class="w"> </span>use<span class="w"> </span><span class="m">22</span>.23.2
@@ -94,7 +104,12 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatg
 git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-webgui.git
 git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-manual.git
 git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-plugin-temperature.git
+git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/noatgnu/CupcakeiOS.git
+git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/noatgnu/CupcakeLIMSAndroid.git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatgnu/cupcake-portable-format.git
 </code></pre></div>
+<p>The native apps hold <code>cupcake-portable-format</code> as a submodule; a clone made without <code>--recurse-submodules</code> gets it
+with <code>git submodule update --init</code>.</p>
 <p>cupcake-master is in a private repository; the maintainer gives access to it.</p>
 <h2 id="first-builds">First builds</h2>
 <table>
@@ -130,6 +145,21 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/noatg
 <td>cupcake-manual</td>
 <td><code>poetry install</code></td>
 <td><code>poetry run pytest -q tests</code></td>
+</tr>
+<tr>
+<td>CupcakeiOS</td>
+<td>Open <code>Cupcake.xcodeproj</code></td>
+<td><code>xcodebuild build -project Cupcake.xcodeproj -scheme Cupcake -destination 'platform=macOS'</code></td>
+</tr>
+<tr>
+<td>CupcakeLIMSAndroid</td>
+<td><code>JAVA_HOME</code> set to Android Studio's JDK</td>
+<td><code>./gradlew :app:compileDebugKotlin</code></td>
+</tr>
+<tr>
+<td>cupcake-portable-format</td>
+<td>Node 20 or later, no packages</td>
+<td><code>node tools/conformance.mjs</code></td>
 </tr>
 </tbody>
 </table>
