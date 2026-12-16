@@ -22,6 +22,17 @@ From the change that lets a draft job's table lose chosen samples:
 | client tests | `test_drafting_a_job_and_changing_its_samples` |
 | cupcake-manual | "Changing the number of samples in a draft" on the jobs page |
 
+A change to the native apps goes through the backend, the backup format when it adds to a backup, and both apps.
+From Bench Mode writing values into a session note's metadata table:
+
+| Repository | Change |
+|---|---|
+| cupcake_vanilla | None: the apps use `add_metadata_column`, `update_column_value` and `metadata_table` on `/api/v1/session-annotations/{id}/` |
+| cupcake-portable-format | `sessionAnnotationId` on a metadata table, contract 1.2.0, with a positive and a negative example backup |
+| CupcakeiOS | The `setSessionAnnotationMetadataValue` operation, the link between a note and its table, Bench Mode's **Values go to** picker, and their tests |
+| CupcakeLIMSAndroid | The same operation, the session note API, the picker, and their tests |
+| CupcakeiOS, CupcakeLIMSAndroid | The submodule moved to `v1.2.0` |
+
 ## An app against an unpublished library
 
 The Vanilla app builds against `dist` in its own repository. For Cupcake, the built library is copied over the
@@ -50,6 +61,7 @@ The app is moved to the new version with `npm install` once it is on npm; see [R
 | cupcake-webgui | `unit-tests.yml` | The Cupcake app's unit tests and build |
 | cupcake-webgui | `ci.yml`, `e2e.yml` | The desktop app's tests and builds, and the Cupcake app's end-to-end tests |
 | cupcake-webgui | `build-appliance-images.yml` | The appliance and k3s node images, started by hand |
+| cupcake-portable-format | `conformance.yml` | Every example backup against the format's reader |
 | cupcake-manual | `manual.yml` | The manuals' tests, the build of every manual, and their publication; also daily, for the newest backend release's API schema |
 
 The unit tests run on every push and pull request; the same commands run them locally, see

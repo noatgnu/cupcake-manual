@@ -1,39 +1,39 @@
 Title: Tutorials
 Order: 10
-Summary: Practise sessions, reagent reservations, instrument jobs, and template reagents in an offline tutorial notebook.
+Summary: How to open, navigate, exit, and reset Cupcake's built-in interactive tutorials in an offline practice notebook.
 
-## Open a tutorial
+## Where to open tutorials
 
-On Mac, choose **Cupcake > Settings…** (⌘,), then **Help > Tutorial**.
+- **From inside Cupcake**: choose **Cupcake > Settings…** (⌘,), then **Help > Tutorial**.
+- **Before signing in**: choose **Tutorial** directly from the sign-in screen.
 
-You can also choose **Tutorial** from the sign-in screen.
+The **Tutorials** list shows each guided walkthrough with its estimated time and completion status. Choose **Start** beside a tutorial to begin, or **Resume** to pick up where you left off.
 
-Choose **Start** beside a tutorial, or **Resume** to return to an unfinished one. Tutorials use a separate offline practice notebook with sample data. Your changes there stay separate from your own notebooks and server.
+## How the interactive guide works
 
-The callout shows the current step and highlights a control when it can. Cupcake advances when you complete the action. For explanation steps, choose **Next** or **Finish**. Use **Back**, **Skip step**, or **Exit** from the callout when you need them.
+Tutorials open in a separate offline practice notebook preloaded with sample lab data (protocols, sessions, storage locations, reagents, instruments, projects, and jobs). Nothing you change there affects your own notebooks or syncs to any server. Network sync, backup export, and live hardware actions (such as Bluetooth sensors) are paused or simulated while you practise.
 
-## Run a protocol session
-
-Open **Expression and purification of Rab10 (1-181)** and start a new session. Add a text note and attach a photo, then start and pause a step timer. Finish by opening the sample session **Rab10 Prep, Batch 12**.
+The floating callout shows the current step and highlights the target control when it is on screen. Cupcake advances automatically as soon as you complete each action. For overview steps, choose **Next** or **Finish**. Use **Back**, **Skip step**, or **Exit** on the callout at any time.
 
 ![](shot:steps-tutorials/tutorial-start-session)
 
-## Find and use a reagent
+## Topics covered
 
-Open **-20°C Freezer** from the storage list, find **Kanamycin Monosulphate**, and record a **Reserve** action. Then open step 1 of **Overnight culture** in the sample protocol to see the reagent listed there.
+Built-in tutorials guide you through core workflows directly in the app:
 
-## Create a project and an instrument job
-
-From **Jobs**, open **Projects** and inspect **Rab10 Structural Studies**. Create a draft instrument job linked to that project. Submitting a job, attaching a metadata table, and booking an instrument require a server connection.
-
-## Work with template reagents
-
-Open **Expression and purification of Rab10 (1-181)** and select **Phosphorylation** to see scalable reagent amounts rendered as colored badges. Open step 1, select **His-MST3 protein**, set **Scale Factor** to `2`, and choose **Save** to watch the pink scaled-quantity badge update from 4 to 8 mg. Then open **Quality control** step 1, choose **Attach Reagent** to add a reagent, choose **Edit Step**, use **Insert Reagent** to add a token (**Name**, **Quantity**, **Scaled Quantity**, or **Unit**), and save to see the live badge rendered across Protocols, Sessions, and Bench Mode.
-
-![](shot:steps-tutorials/tutorial-template-reagents)
+- **Run a protocol session**: start a session, add notes and photos, and run step timers.
+- **Find and use a reagent**: locate stock, record a **Reserve** action, and trace protocol usage.
+- **Create a project and an instrument job**: browse projects and draft a linked instrument job.
+- **Work with template reagents**: scale dynamic reagent badges and insert reagent tokens into steps.
+- **Author a protocol from scratch**: build a new protocol with sections, timed steps, and attached reagents.
+- **Use hands-free Bench Mode**: log notes by command, advance steps, start timers, and review sensors, OCR, and wearables.
+- **Calculations and audit trail**: save Calculator and Molarity Calculator notes and scratch entries to preserve history.
+- **Manage lab stock and restocking**: add stored reagents, restock with an **Add** action, and review labels and alerts.
 
 ## Finish, exit, or reset
 
-When the tutorial is complete, choose **Start next tutorial** if available, **Keep exploring** to stay in the practice notebook, or **Back to my notebook**. Use **Exit** on the tutorial banner to leave after exploring.
+When a tutorial finishes, choose **Start next tutorial** if another unfinished tutorial is available, **Keep exploring** to stay in the practice notebook, or **Back to my notebook** to return to your own data.
 
-**Reset Tutorial**, on the tutorial banner or at the bottom of the **Tutorials** list, restores the original sample data and clears all tutorial progress. If an app update installs newer sample data, unfinished tutorials start again. Completion badges stay for tutorials whose definitions are unchanged.
+To leave at any time, choose **Exit** on the tutorial banner or on the callout. Your progress is saved so you can resume later, and closing and reopening the app always returns you to your own notebook.
+
+**Reset Tutorial**, on the tutorial banner or at the bottom of the **Tutorials** list, restores the original sample data and clears all tutorial progress. If an app update installs newer sample data, unfinished tutorials restart cleanly while completion badges stay for tutorials whose definitions are unchanged.

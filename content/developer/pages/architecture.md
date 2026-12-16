@@ -12,6 +12,9 @@ Summary: The repositories, what each holds, and how they fit together.
 | cupcake-master (private) | The manager of instances on a k3s cluster, with its Helm chart and Ansible playbooks |
 | `noatgnu/cupcake-manual` | The manuals, built with Pelican from Markdown and the client tests' screenshots |
 | `noatgnu/cupcake-plugin-temperature` | The reference plugin, used to test the plugin system |
+| `noatgnu/CupcakeiOS` | Cupcake for iOS, iPadOS and macOS, its watch app, and the tutorial notebook's source |
+| `noatgnu/CupcakeLIMSAndroid` | Cupcake for Android and its Wear OS app |
+| `noatgnu/cupcake-portable-format` | The notebook backup format both native apps write and read, with its example backups |
 
 ## Backend apps
 
@@ -62,6 +65,9 @@ choice into the module settings. From `provisioner/jobs.py`:
 
 `modules_enabled` is true for the full frontend. The Helm chart passes them to the backend as
 `ENABLE_CUPCAKE_MACARON` and the others, in `helm/cupcake/templates/configmap.yaml`.
+
+The native apps call the same API as the web apps and keep a notebook on the device; see
+[The Apple and Android apps]({filename}native.md).
 
 An appliance runs everything on one Raspberry Pi, from an image built by `build-appliance-images.yml` in
 cupcake-webgui: the backend and its workers as systemd services, both apps behind nginx, PostgreSQL and Redis.

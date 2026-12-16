@@ -79,6 +79,33 @@ poetry run python tools/set_tag.py https://cupcake-k3s-1.your-tailnet.ts.net doc
    by a cupcake-master without them gets both from **Sync Schemas** and **Load Column Templates** under
    **Maintenance**.
 
+## Backup format
+
+1. In `cupcake-portable-format`, raise `VERSION` and `package.json`, and note what the version adds in
+   `spec/compatibility-policy.md`.
+2. Write its example backups and freeze them:
+
+    ```bash
+    node tools/generate-fixtures.mjs
+    node tools/freeze-fixtures.mjs --version 1.2.0
+    node tools/conformance.mjs
+    ```
+
+3. Tag the release, `v1.2.0`, and publish it on GitHub.
+4. Move each app's submodule to the tag and run its fixture test; see [Testing]({filename}testing.md):
+
+    ```bash
+    cd cupcake-portable-format && git fetch --tags && git checkout v1.2.0
+    ```
+
+The submodule's new commit is committed with the app.
+
+## Tutorial notebook
+
+`node TutorialSeed/build-seed.mjs` in `CupcakeiOS` writes the tutorial backup and tutorials into both apps. A change to
+its records raises `seedVersion` in `TutorialSeed/source/seed-version.json`; apps with an older tutorial notebook
+upgrade it. Both apps are committed with the same build's output.
+
 ## Appliance images
 
 `build-appliance-images.yml` in cupcake-webgui is started by hand, with the branches or tags of the backend, Cupcake

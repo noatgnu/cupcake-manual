@@ -702,12 +702,6 @@
       "lineup": "steps-tutorials",
       "file": "steps-tutorials/tutorial-start-session.png",
       "caption": "The tutorial callout shows the current step while you work in the sample protocol."
-    },
-    {
-      "name": "tutorial-template-reagents",
-      "lineup": "steps-tutorials",
-      "file": "steps-tutorials/tutorial-template-reagents.png",
-      "caption": "Dynamic reagent badges in Phosphorylation step 1 during the template reagents tutorial."
     }
   ]
 }
