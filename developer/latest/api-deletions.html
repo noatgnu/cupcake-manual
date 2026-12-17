@@ -47,6 +47,63 @@
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>API: deletions</h1>
 <article class="manual"><p><a href="./api-reference.html">API reference</a></p>
+<h2 id="post-apiv1deleted-resourceslookup">POST /api/v1/deleted-resources/lookup/</h2>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: DeletedResourceLookupRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td>array of DeletedResourceQueryRequest</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>DeletedResourceLookupResponse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: DeletedResourceLookupResponse</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>results</code></td>
+<td>array of DeletedResource</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="get-apiv1deletions">GET /api/v1/deletions/</h2>
 <p>Read-only feed of deletion tombstones for mobile delta sync.</p>
 <p>A <code>?since=&lt;ISO timestamp&gt;</code> query param restricts results to deletions recorded after that
@@ -229,6 +286,63 @@ with no way for an offline-first client to tell "deleted" apart from "not yet sy
 <td>integer, or null</td>
 <td>yes</td>
 <td>read only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-apiv1resource-availability">POST /api/v1/resource-availability/</h2>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: DeletedResourceLookupRequestRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td>array of DeletedResourceQueryRequest</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>ResourceAvailabilityResponse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: ResourceAvailabilityResponse</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>results</code></td>
+<td>array of ResourceAvailability</td>
+<td>yes</td>
+<td></td>
 </tr>
 </tbody>
 </table></article>
