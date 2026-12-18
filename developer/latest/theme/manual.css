@@ -48,3 +48,11 @@ figure.shot figcaption { font-size: 0.8125rem; color: var(--muted); margin-top: 
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: var(--code-comment); font-style: italic; }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: var(--code-number); }
 .highlight .nf, .highlight .nb, .highlight .nc, .highlight .nv, .highlight .na, .highlight .bp { color: var(--code-name); }
+.apps { display: inline-flex; gap: 0.3rem; margin-left: 0.4rem; vertical-align: middle; color: var(--muted); }
+.app-icon { display: inline-flex; line-height: 0; }
+.app-icon svg { width: 0.95em; height: 0.95em; }
+h1 .app-icon svg { width: 0.75em; height: 0.75em; }
+.pages .apps { margin-left: 0.3rem; opacity: 0.8; }
+.apps-legend { color: var(--muted); font-size: 0.8125rem; margin: -0.5rem 0 1rem; }
+.apps-legend-item { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0.6rem; }
+.apps-legend .app-icon svg { width: 1em; height: 1em; }
