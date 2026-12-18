@@ -29,6 +29,10 @@ Built-in tutorials guide you through core workflows directly in the app:
 - **Use hands-free Bench Mode**: log notes by command, advance steps, start timers, and review sensors, OCR, and wearables.
 - **Calculations and audit trail**: save Calculator and Molarity Calculator notes and scratch entries to preserve history.
 - **Manage lab stock and restocking**: add stored reagents, restock with an **Add** action, and review labels and alerts.
+- **Bench Mode commands for stock and measurements**: log Bench Values readings, reserve stock, and record protocol variations by command.
+- **Explore lab instruments**: browse cached instruments, inspect equipment details, and review bookings, maintenance, and labels.
+- **Sketches and media notes**: review bundled photo and audio transcripts, draw and save a Sketch, and log step observations.
+- **Control multiple step timers**: resume a paused timer, run a second timer concurrently, reset a timer, and review completion alerts.
 
 ## Finish, exit, or reset
 
