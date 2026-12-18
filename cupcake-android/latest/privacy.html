@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · Cupcake for Android manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Android manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+        <li><a href="./tablet.html" >Using a tablet</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
+        <li><a href="./tutorials.html" >Tutorials</a></li>
+        <li><a href="./privacy.html" aria-current="page">Privacy policy</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Privacy policy</h1>
+<article class="manual"><ul>
+<li><strong>Effective date</strong>: December 17, 2026</li>
+<li><strong>Applies to</strong>: Cupcake LIMS for Android and Wear OS (<code>info.proteo.cupcakelims</code>)</li>
+<li><strong>Developer</strong>: Toan Phung (<a href="mailto:toan.phung@proteo.info">toan.phung@proteo.info</a>)</li>
+</ul>
+<h2 id="overview">Overview</h2>
+<p>Cupcake LIMS is a self-hosted laboratory notebook and inventory client. You can use Cupcake offline (including its built-in interactive tutorials) or connect it to a Cupcake server operated by you, your laboratory, or your institution.</p>
+<p><strong>The developer does not operate a central user-data backend for Cupcake LIMS, does not collect or sell your personal data, and does not include third-party advertising or analytics SDKs.</strong></p>
+<h2 id="data-stored-on-your-device">Data stored on your device</h2>
+<p>All local data stays on your device unless you choose to connect to a self-hosted server or export a backup:</p>
+<ul>
+<li><strong>Offline workspace and cache</strong>: protocols, sessions, annotations, reagents, storage items, instrument metadata, and interactive tutorial records are stored locally on your device.</li>
+<li><strong>Credentials and tokens</strong>: server URLs and authentication tokens are stored locally using Android Keystore and <code>EncryptedSharedPreferences</code>.</li>
+<li><strong>Wear OS companion</strong>: when you use a paired Wear OS watch, Cupcake caches active Bench Mode steps, timers, and offline voice notes or BLE sensor readings locally on the watch and transfers them back to your paired phone over the Android Wearable Data Layer.</li>
+<li><strong>Portable backups (<code>.cupcakebackup</code>)</strong>: encrypted backups are created only when you explicitly export them and are saved or shared only to locations you choose.</li>
+</ul>
+<h2 id="self-hosted-server-communication">Self-hosted server communication</h2>
+<p>When you sign in to a Cupcake server URL that you enter:</p>
+<ul>
+<li>The app communicates directly with that server over your network.</li>
+<li>Protocols, session notes, media attachments, inventory changes, and account credentials are sent only to the server you configured.</li>
+<li>The developer has no access to your self-hosted server or any data stored on it. Data processed by your server is governed by the privacy policy and administration practices of the person or institution operating that server.</li>
+</ul>
+<h2 id="device-permissions">Device permissions</h2>
+<p>Cupcake LIMS requests hardware permissions only for laboratory workflows and never sends permission data to the developer:</p>
+<ul>
+<li><strong>Camera</strong>: used to scan barcodes and QR codes on reagents and storage containers, and to capture photos or video annotations for protocol steps.</li>
+<li><strong>Microphone</strong>: used to record voice notes and run on-device speech-to-text transcription and hands-free Bench Mode commands using whisper.cpp and Sherpa-ONNX.</li>
+<li><strong>NFC</strong>: used to read and write passive NFC tags attached to reagent bottles, storage locations, and laboratory instruments.</li>
+<li><strong>Bluetooth (BLE)</strong>: used on Android and Wear OS to connect locally to Bluetooth Low Energy laboratory sensors (such as balances, pH meters, and temperature probes) to log readings into your protocol steps. Location is not collected through Bluetooth scanning (<code>neverForLocation</code> on Android 12 and newer; legacy <code>ACCESS_FINE_LOCATION</code> is requested only on Android 11 and older where required by the OS for BLE discovery).</li>
+<li><strong>Notifications</strong>: used to deliver local timer alerts and Bench Mode reminders.</li>
+<li><strong>Network Access</strong>: used to connect to the self-hosted Cupcake server you configure, and to download optional models and reference data from public sources when you choose to (see below).</li>
+</ul>
+<h2 id="on-device-processing-and-third-party-libraries">On-device processing and third-party libraries</h2>
+<p>Cupcake LIMS performs barcode scanning, optical character recognition (OCR), speech recognition, and optional text translation locally on your device:</p>
+<ul>
+<li>Barcode scanning, text recognition, and optional translation use Google ML Kit on-device libraries. If you invoke translation for a new language pair, ML Kit downloads the required offline language model from Google.</li>
+<li>Speech transcription runs offline on-device using whisper.cpp, and the Bench Mode wake word runs offline on-device using Sherpa-ONNX.</li>
+<li>The optional Bench Mode assistant runs a small language model offline on-device.</li>
+<li>Cupcake LIMS does not embed advertising networks, behavioral tracking, or third-party crash or analytics collectors. Platform-level crash diagnostics are controlled strictly by your Android OS and Google Play settings.</li>
+</ul>
+<h2 id="optional-downloads-from-public-sources">Optional downloads from public sources</h2>
+<p>Some features download files from public hosting services the first time you use them. These downloads fetch files only; they do not include your account, your server address, or any of your laboratory data:</p>
+<ul>
+<li><strong>Ontology snapshots</strong>: prebuilt ontology databases for offline lookup are downloaded from the Cupcake GitHub releases page.</li>
+<li><strong>Speech-to-text models</strong>: whisper.cpp models are downloaded from Hugging Face when you select a transcription model.</li>
+<li><strong>Bench Mode wake-word model</strong>: the hands-free wake-word model is downloaded from the sherpa-onnx GitHub releases page.</li>
+<li><strong>Bench Mode assistant model</strong>: the optional on-device language model (Qwen2.5-1.5B-Instruct) is downloaded from Hugging Face when you enable it.</li>
+<li><strong>Translation models</strong>: Google ML Kit downloads offline language models from Google when you first translate a new language pair.</li>
+<li><strong>Help</strong>: the in-app manual link opens this manual on GitHub Pages in your browser.</li>
+</ul>
+<p>These services may log standard request information such as your IP address under their own privacy policies.</p>
+<h2 id="data-retention-and-deletion">Data retention and deletion</h2>
+<ul>
+<li><strong>Local device data</strong>: you can delete local data at any time by signing out, removing a server account inside the app, resetting tutorials, clearing app data in Android Settings, or uninstalling the app.</li>
+<li><strong>Self-hosted server data</strong>: retention, export, and deletion of data synced to your self-hosted Cupcake server are managed by your server's administrator.</li>
+</ul>
+<h2 id="childrens-privacy">Children's privacy</h2>
+<p>Cupcake LIMS is designed for scientific and laboratory professionals and students in academic or industrial environments. It is not directed to children under 13, and the developer does not knowingly collect personal information from children.</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>If this Privacy Policy is updated, the revised version will be published in this manual with an updated effective date.</p>
+<h2 id="contact">Contact</h2>
+<p>If you have questions about this Privacy Policy, contact Toan Phung at <a href="mailto:toan.phung@proteo.info">toan.phung@proteo.info</a>.</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>
