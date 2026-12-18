@@ -3,6 +3,7 @@ Order: 12
 Appliance: yes
 Summary: Storage, backups, Wi-Fi and power on a Cupcake appliance.
 Screens: admin/storage, admin/backup, admin/wifi, admin/power
+Apps: web
 
 ## Storage
 

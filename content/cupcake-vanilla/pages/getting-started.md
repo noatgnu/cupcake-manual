@@ -29,5 +29,5 @@ After signing in, Cupcake Vanilla opens on Metadata Management:
 The navigation bar leads to the tables, templates, vocabularies, favourites and lab groups, and the account menu to
 your profile, device tokens and, for staff, the administration pages.
 
-If you run the standalone Cupcake Vanilla Desktop app on macOS, Windows, or Linux, see
-[Desktop app backup and restore]({filename}desktop-backup.md) for local SQLite and media backups.
+Cupcake Vanilla also comes as a desktop app for macOS, Windows and Linux that runs on one computer with no server;
+see [The desktop app]({filename}desktop-app.md).

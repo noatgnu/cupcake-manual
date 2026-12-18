@@ -3,6 +3,7 @@ Order: 16
 Appliance: yes
 Summary: Storage, backups, Wi-Fi, remote access, plugins and power on a Cupcake appliance.
 Screens: admin/storage, admin/backup, admin/wifi, admin/remote-access, admin/plugins, admin/power
+Apps: web
 
 ## Storage
 

@@ -143,3 +143,40 @@ def test_a_manual_linking_to_the_api_reference_builds_without_a_schema(project, 
     assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) == 0
     assert "had no OpenAPI schema" in (out / "api-reference.html").read_text()
     assert not (out / "api-old.html").exists()
+
+
+def test_sections_show_which_apps_can_use_them(project, monkeypatch):
+    shots, pages, out = project
+    monkeypatch.setenv("MANUAL_PLATFORMS", "web,desktop")
+    write(pages, "sessions", "Title: Sessions\nOrder: 01\n\n## Starting\n\nStart one.\n\n"
+          "## Live sessions {: apps=\"web\" }\n\nCall the others.\n")
+    write(pages, "desktop", "Title: Desktop\nOrder: 02\nApps: desktop\n\n## Quitting\n\nQuit it.\n")
+    assert build(shots, out) == 0
+    page = (out / "sessions.html").read_text()
+    assert 'Starting <span class="apps" role="img" aria-label="Available in: Web, Desktop app">' in page
+    assert 'Live sessions <span class="apps" role="img" aria-label="Available in: Web">' in page
+    assert 'apps="web"' not in page
+    desktop = (out / "desktop.html").read_text()
+    assert 'Quitting <span class="apps" role="img" aria-label="Available in: Desktop app">' in desktop
+    assert desktop.count('aria-label="Available in: Desktop app"') >= 3
+    assert "Each section is marked with where it applies" in (out / "index.html").read_text()
+    assert "Available in" not in (out / "search-index.js").read_text()
+
+
+def test_manuals_without_apps_have_no_icons(project):
+    shots, pages, out = project
+    write(pages, "sessions", "Title: Sessions\nOrder: 01\n\n## Starting\n\nStart one.\n")
+    assert build(shots, out) == 0
+    assert 'class="apps"' not in (out / "sessions.html").read_text()
+    assert "Each section is marked" not in (out / "index.html").read_text()
+
+
+@pytest.mark.parametrize("text", [
+    "Title: Sessions\nOrder: 01\nApps: phone\n\n## Starting\n\nStart one.\n",
+    "Title: Sessions\nOrder: 01\nApps: desktop\n\n## Starting {: apps=\"web\" }\n\nStart one.\n",
+])
+def test_apps_that_do_not_fit_stop_the_build(project, monkeypatch, text):
+    shots, pages, out = project
+    monkeypatch.setenv("MANUAL_PLATFORMS", "web,desktop")
+    write(pages, "sessions", text)
+    assert build(shots, out) != 0

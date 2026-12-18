@@ -4,10 +4,190 @@
   "taken": "2026-11-27T17:36:28+0000",
   "screenshots": [
     {
+      "name": "backup-update-01-overview",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/backup-update-01-overview.png",
+      "caption": "The installed backend version, the versions to install, and the backups"
+    },
+    {
+      "name": "backup-update-02-installing",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/backup-update-02-installing.png",
+      "caption": "Installing a new version: the download, while the backend keeps running"
+    },
+    {
+      "name": "backup-update-03-updated",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/backup-update-03-updated.png",
+      "caption": "The update finished, with the way back to the earlier version"
+    },
+    {
+      "name": "backup-update-04-restore",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/backup-update-04-restore.png",
+      "caption": "Restoring an older database backup asks first"
+    },
+    {
+      "name": "debug-console",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/debug-console.png",
+      "caption": "The debug console with the backend log"
+    },
+    {
+      "name": "management-01-overview",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/management-01-overview.png",
+      "caption": "The reference data already loaded, and the commands that load more"
+    },
+    {
+      "name": "management-02-ontology-options",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/management-02-ontology-options.png",
+      "caption": "Choosing which ontologies to load"
+    },
+    {
+      "name": "management-03-output",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/management-03-output.png",
+      "caption": "The output of a command as it runs"
+    },
+    {
+      "name": "password-reset",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/password-reset.png",
+      "caption": "Resetting the password of an account"
+    },
+    {
+      "name": "setup-01-backend-portable",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-01-backend-portable.png",
+      "caption": "Choosing the portable backend, which brings its own Python"
+    },
+    {
+      "name": "setup-02-backend-native",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-02-backend-native.png",
+      "caption": "Choosing the native backend and the Python on this computer"
+    },
+    {
+      "name": "setup-03-backend-downloading",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-03-backend-downloading.png",
+      "caption": "Downloading the backend"
+    },
+    {
+      "name": "setup-04-backend-downloaded",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-04-backend-downloaded.png",
+      "caption": "The backend downloaded; Cupcake starts it next"
+    },
+    {
+      "name": "setup-05-backend-failed",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-05-backend-failed.png",
+      "caption": "A download that failed, with the reason and a retry"
+    },
+    {
+      "name": "setup-05b-no-portable-release",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-05b-no-portable-release.png",
+      "caption": "GitHub could not be read: no portable version, with a retry"
+    },
+    {
+      "name": "setup-06-valkey",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-06-valkey.png",
+      "caption": "Downloading Valkey, the cache server for background tasks"
+    },
+    {
+      "name": "setup-07-python",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-07-python.png",
+      "caption": "Choosing the Python installation for a native backend"
+    },
+    {
+      "name": "setup-09-admin-account",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-09-admin-account.png",
+      "caption": "Creating the admin account and choosing automatic sign-in"
+    },
+    {
+      "name": "setup-10-admin-created",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/setup-10-admin-created.png",
+      "caption": "The admin account created"
+    },
+    {
+      "name": "sign-in-01-login-screen",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/sign-in-01-login-screen.png",
+      "caption": "Using the login screen, with a sign-in that lasts 7 days"
+    },
+    {
+      "name": "sign-in-02-automatic",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/sign-in-02-automatic.png",
+      "caption": "Signing in automatically as one account"
+    },
+    {
+      "name": "sign-in-03-saved",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/sign-in-03-saved.png",
+      "caption": "The sign-in choice saved"
+    },
+    {
+      "name": "start-01-splash",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/start-01-splash.png",
+      "caption": "Cupcake starting its services, one by one"
+    },
+    {
+      "name": "start-02-splash-ready",
+      "lineup": "cupcake-wails-launcher",
+      "file": "cupcake-wails-launcher/start-02-splash-ready.png",
+      "caption": "Every service running, just before the main window opens"
+    },
+    {
+      "name": "cupcake-admin-backup",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-backup.png",
+      "caption": "Backups"
+    },
+    {
+      "name": "cupcake-admin-plugins",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-plugins.png",
+      "caption": "Plugins"
+    },
+    {
+      "name": "cupcake-admin-power",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-power.png",
+      "caption": "Restarting or shutting down the appliance"
+    },
+    {
+      "name": "cupcake-admin-remote-access",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-remote-access.png",
+      "caption": "Remote access"
+    },
+    {
       "name": "cupcake-admin-site",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-admin-site.png",
       "caption": "Site settings"
+    },
+    {
+      "name": "cupcake-admin-storage",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-storage.png",
+      "caption": "Appliance storage"
+    },
+    {
+      "name": "cupcake-admin-wifi",
+      "lineup": "gui-cupcake",
+      "file": "gui-cupcake/cupcake-admin-wifi.png",
+      "caption": "WiFi"
     },
     {
       "name": "cupcake-admin-workers",
@@ -526,6 +706,24 @@
       "caption": "The steps hidden to give the metadata table more room"
     },
     {
+      "name": "job-project-assignment",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-assignment.png",
+      "caption": "The job belongs to the project that contains the session."
+    },
+    {
+      "name": "job-project-suggestion-saved",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-suggestion-saved.png",
+      "caption": "The job metadata table shows the organism value after saving."
+    },
+    {
+      "name": "job-project-suggestions",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/job-project-suggestions.png",
+      "caption": "The metadata editor offers the organism value from a session annotation in the same project."
+    },
+    {
       "name": "labgroup-01-new",
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/labgroup-01-new.png",
@@ -632,6 +830,48 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/notification-02-read.png",
       "caption": "A notification marked as read"
+    },
+    {
+      "name": "plugin-01-page",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-01-page.png",
+      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
+    },
+    {
+      "name": "plugin-02-preview",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-02-preview.png",
+      "caption": "What the package adds, before it is installed"
+    },
+    {
+      "name": "plugin-03-installed",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-03-installed.png",
+      "caption": "The plugin installed, registered with the backend and running"
+    },
+    {
+      "name": "plugin-04-opened",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-04-opened.png",
+      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
+    },
+    {
+      "name": "plugin-05-stopped",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-05-stopped.png",
+      "caption": "A stopped plugin, with Start to run it again"
+    },
+    {
+      "name": "plugin-06-uninstall",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-06-uninstall.png",
+      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
+    },
+    {
+      "name": "plugin-07-uninstalled",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/plugin-07-uninstalled.png",
+      "caption": "The plugin is gone from the list"
     },
     {
       "name": "profile-01-page",
@@ -1028,114 +1268,6 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/user-03-edit.png",
       "caption": "Making the user staff"
-    },
-    {
-      "name": "cupcake-admin-backup",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "cupcake-admin-plugins",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-plugins.png",
-      "caption": "Plugins"
-    },
-    {
-      "name": "cupcake-admin-power",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
-    },
-    {
-      "name": "cupcake-admin-remote-access",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-remote-access.png",
-      "caption": "Remote access"
-    },
-    {
-      "name": "cupcake-admin-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
-      "name": "cupcake-admin-wifi",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-wifi.png",
-      "caption": "WiFi"
-    },
-    {
-      "name": "plugin-01-page",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-01-page.png",
-      "caption": "The Plugins page: installing a plugin from its package, and the plugins installed"
-    },
-    {
-      "name": "plugin-02-preview",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-02-preview.png",
-      "caption": "What the package adds, before it is installed"
-    },
-    {
-      "name": "plugin-03-installed",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-03-installed.png",
-      "caption": "The plugin installed, registered with the backend and running"
-    },
-    {
-      "name": "plugin-04-opened",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-04-opened.png",
-      "caption": "The plugin's page: the appliance's temperature now, over the last minutes, and alerts"
-    },
-    {
-      "name": "plugin-05-stopped",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-05-stopped.png",
-      "caption": "A stopped plugin, with Start to run it again"
-    },
-    {
-      "name": "plugin-06-uninstall",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-06-uninstall.png",
-      "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
-    },
-    {
-      "name": "plugin-07-uninstalled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-07-uninstalled.png",
-      "caption": "The plugin is gone from the list"
-    },
-    {
-      "name": "job-project-assignment",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-project-assignment.png",
-      "caption": "The job belongs to the project that contains the session."
-    },
-    {
-      "name": "job-project-suggestion-saved",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-project-suggestion-saved.png",
-      "caption": "The job metadata table shows the organism value after saving."
-    },
-    {
-      "name": "job-project-suggestions",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/job-project-suggestions.png",
-      "caption": "The metadata editor offers the organism value from a session annotation in the same project."
-    },
-    {
-      "name": "desktop-backup-01-management",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/desktop-backup-01-management.png",
-      "caption": "Cupcake Desktop System Management lists Database Backup, Media Backup, Restore Database, Restore Media, and Import Pre-built Database with current backup counts."
-    },
-    {
-      "name": "desktop-backup-02-output",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/desktop-backup-02-output.png",
-      "caption": "Cupcake Desktop streams live Django dbbackup output in the System Management console when creating or restoring backups."
     }
   ]
 }

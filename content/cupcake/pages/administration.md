@@ -5,15 +5,20 @@ Screens: admin, admin/site-config, admin/worker-status, home/users
 
 ## Site settings
 
-**Site Configuration** sets the site's name, logo and colour, registration and ORCID sign-in, the reagent booking
-deletion window, and the default Whisper model for transcription. **UI Feature Visibility** shows or hides metadata
-tables, instruments, sessions, protocols, messages, notifications, storage, live sessions and billing.
+**Site Configuration** sets the site's name, logo and colour, registration and ORCID sign-in, and the reagent booking
+deletion window. **UI Feature Visibility** shows or hides metadata tables, instruments, sessions, protocols, messages,
+notifications, storage and billing.
 
 ![](shot:steps-cupcake/site-01-settings)
 
 Change the settings and choose **Save Changes**.
 
 ![](shot:steps-cupcake/site-02-changed)
+
+## Transcription and live sessions {: apps="web" }
+
+**Site Configuration** also sets the default Whisper model used to transcribe recordings, and **UI Feature
+Visibility** shows or hides live sessions.
 
 ## Background workers
 

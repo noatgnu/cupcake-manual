@@ -47,8 +47,7 @@ The session shows the protocol's sections and the current step, with its instruc
 
     ![](shot:steps-cupcake/annotation-01-upload)
 
-- **Record**: an audio, video or screen recording, made in the browser; audio and video can be transcribed
-  automatically.
+- **Record**: an audio, video or screen recording, made in the browser.
 - **Sketch**: a drawing, with a mouse, a pen or a finger. Choose the colour and brush size, undo and redo, or erase.
 
     ![](shot:steps-cupcake/annotation-02-sketch)
@@ -75,6 +74,10 @@ Choose **Save**. The step lists its annotations; **Hide scratched** hides those 
 
 **Book** beside a reagent reserves a quantity of it from storage. A booking can be deleted until the site's deletion
 window before it starts.
+
+## Transcription {: apps="web" }
+
+Audio and video recordings can be transcribed automatically, and the transcript is kept with the recording.
 
 ## Timers
 
@@ -109,6 +112,8 @@ dates, and its **editors** and **viewers**: editors can change the session, view
 2. Choose **Editor** or **Viewer**, then **Save Changes**.
 
     ![](shot:steps-cupcake/share-02-viewer)
+
+## Live sessions {: apps="web" }
 
 **Live Session** opens a video call with the others in the session.
 

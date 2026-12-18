@@ -6,14 +6,18 @@ Screens: admin/site-config, admin/users
 ## Site settings
 
 **Site Configuration** sets the site's name, logo and main colour, and whether "Powered by CUPCAKE Vanilla" is shown.
-Under **Authentication Settings** it turns public registration and ORCID sign-in on or off. **Audio/Video
-Transcription** chooses the Whisper model used to transcribe recordings and shows the background workers.
+Under **Authentication Settings** it turns public registration and ORCID sign-in on or off.
 
 ![](shot:gui-vanilla/vanilla-admin-site)
 
 To change a setting, such as the site's name, edit it and click **Save Configuration**.
 
 ![](shot:steps-vanilla/vanilla-site-02-changed)
+
+## Transcription {: apps="web" }
+
+**Audio/Video Transcription**, in **Site Configuration**, chooses the Whisper model used to transcribe recordings and
+shows the background workers.
 
 ## Users
 

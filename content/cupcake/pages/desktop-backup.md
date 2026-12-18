@@ -1,60 +1,52 @@
-Title: Desktop app backup and restore
-Order: 18
-Summary: Backing up and restoring the SQLite database and uploaded media in the Cupcake Desktop (Wails) app on macOS, Windows, and Linux.
+Title: Desktop app: backups and updates
+Order: 20
+Summary: Backing up and restoring the desktop app's database and files, and installing another version of its backend.
+Apps: desktop
 
-The **Cupcake Desktop** app (`cupcake-wails`) runs a bundled local Django backend, SQLite database, and media folder on
-macOS, Windows, and Linux. Its backup manager creates local database and media backups using Django's `dbbackup` and
-`mediabackup` management commands and can restore them from the **System Management** window.
+**Management -> Backup and Update** looks after the desktop app's backups and the version of its backend. Database
+Setup also opens it, with **Backup and Update...** at its top.
 
-> **Looking for native macOS, iOS, or Android client backups?** The native Apple and Android clients use encrypted
-> portable `.cupcakebackup` archives managed in **Settings -> Backup & Restore** so notebooks can be restored offline
-> across macOS, iOS, iPadOS, and Android. For server/appliance backups, see
-> [Running the appliance]({filename}appliance.md).
+> Running Cupcake on an appliance or a server? See [Running the appliance]({filename}appliance.md). The Cupcake apps
+> for macOS, iOS and Android keep their own backups, described in their manuals.
 
-## Opening System Management
+![](shot:cupcake-wails-launcher/backup-update-01-overview)
 
-In the Cupcake Desktop application menu bar, choose **Management -> Database Setup**.
+## Making a backup
 
-![](shot:steps-cupcake/desktop-backup-01-management)
+Choose **Back up now**. It backs up the database and the uploaded files, as two backups, and lists them. Each backup
+shows when it was made and its size.
 
-The right-hand command list shows current backup counts next to each backup and restore command:
+Backups go into the folder shown next to **Folder**: the `backend/backups` folder inside the
+[data folder]({filename}desktop-app.md) at first. **Change...** picks another folder, such as one on an external drive
+or one that is backed up, and **Use default** goes back to the first. **Open** shows the folder in Finder, File
+Explorer or the file manager.
 
-- **Database Backup**: dumps the local SQLite database into the configured backup directory.
-- **Media Backup**: archives uploaded media files (annotations, attachments, and generated files) into the backup
-  directory.
-- **Restore Database**: restores the SQLite database from the newest database backup in the backup directory.
-- **Restore Media**: restores uploaded media files from the newest media backup in the backup directory.
-- **Import Pre-built Database**: replaces the local SQLite database with a pre-populated SQLite file you select.
+## Restoring a backup
 
-## Creating a backup
+Choose **Restore** next to the backup to go back to. Database and file backups are restored on their own, so restore
+both to go back to one moment. The desktop app asks first, because a restore replaces what is there now.
 
-1. Open **Management -> Database Setup**.
-2. Click **Run** next to **Database Backup** to back up the SQLite database.
-3. Click **Run** next to **Media Backup** to archive uploaded media files.
-4. Watch the **Output** console at the bottom of the window for live progress and confirmation.
+![](shot:cupcake-wails-launcher/backup-update-04-restore)
 
-![](shot:steps-cupcake/desktop-backup-02-output)
+Reload the main window afterwards to see the restored data. **Delete** removes a backup for good, also after asking.
 
-## Where backups are stored and copying them off-computer
+## Installing another backend version
 
-By default, Cupcake Desktop writes backups under `<User Data Folder>/backend/backups` (unless you have configured a
-custom backup directory).
+**Installed** shows the backend version the desktop app runs, and **Install** lists the versions it can install, the
+newest first. Pick one and choose **Install**:
 
-1. Choose **Management -> Open User Data Folder** in the menu bar to open your local data folder in Finder, File
-   Explorer, or your Linux file manager.
-2. Open the `backend/backups` folder and copy the generated database and media backup archives to external storage or
-   institutional backup storage so your data survives hardware failure.
+1. The desktop app downloads the new version while Cupcake keeps running.
+2. It backs up the database and the files.
+3. It stops the backend, puts the new version in its place and starts it.
 
-## Restoring from a backup
+![](shot:cupcake-wails-launcher/backup-update-02-installing)
 
-1. Ensure the backup archives you want to restore are present in the configured backup directory (by default
-   `<User Data Folder>/backend/backups`).
-2. Open **Management -> Database Setup**.
-3. Click **Run** next to **Restore Database** to restore the latest database backup, and click **Run** next to
-   **Restore Media** to restore the latest media archive.
-4. Wait for the **Output** console to report completion, then refresh or restart the desktop app if prompted.
+If the new version does not start, the desktop app puts the earlier version back by itself, with the database and
+files from the backup, and says what went wrong.
 
-## Automatic backups during backend updates
+## Going back to the earlier version
 
-When you update the bundled backend in **Management -> Backend Setup**, Cupcake Desktop can automatically create a
-database and media backup before applying the update so you can roll back if an upgrade fails.
+After an update, **Go back to** returns to the version that was installed before it. The database and files return to
+how they were before the update, so changes made since then are lost; the desktop app asks first.
+
+![](shot:cupcake-wails-launcher/backup-update-03-updated)

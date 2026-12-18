@@ -9,6 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from pelican import signals
 
+from .platforms import PlatformProblem, badge, legend, mark_sections, parse
 from .shots import STATE, reset, shot_file
 
 IMAGE_WIDTH = 1400
@@ -21,11 +22,26 @@ class ManualProblem(Exception):
 
 def _start(pelican):
     reset()
+    known = pelican.settings.get("MANUAL_PLATFORMS") or []
+    pelican.settings["MANUAL_APPS_LEGEND"] = legend(known) if known else ""
     COLLECTED["pages"] = []
 
 
 def _collect(generator):
     COLLECTED["pages"] = sorted(generator.pages + generator.hidden_pages, key=lambda page: getattr(page, "order", "99"))
+
+
+def _mark_apps(page):
+    known = page.settings.get("MANUAL_PLATFORMS") or []
+    if not known or type(page).__name__ != "Page":
+        return
+    where = page.source_path
+    try:
+        apps = parse(page.metadata.get("apps", ", ".join(known)), known, where)
+        page._content = mark_sections(page._content, apps, known, where)
+    except PlatformProblem as problem:
+        raise ManualProblem(str(problem)) from problem
+    page.apps_badge = badge(apps)
 
 
 def _plain(content):
@@ -78,5 +94,6 @@ def _finish(pelican):
 
 def register():
     signals.initialized.connect(_start)
+    signals.content_object_init.connect(_mark_apps)
     signals.page_generator_finalized.connect(_collect)
     signals.finalized.connect(_finish)
