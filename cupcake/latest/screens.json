@@ -1,7 +1,7 @@
 {
  "app": "cupcake",
  "version": "latest",
- "built": "2026-12-19T14:03:30+00:00",
+ "built": "2026-12-19T18:41:16+00:00",
  "screenshots_label": "0.0.34",
  "screens": {
   "login": "getting-started.html",
