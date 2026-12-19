@@ -377,7 +377,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-macos",
       "file": "steps-macos/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step’s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -570,6 +570,18 @@
       "lineup": "steps-tutorials",
       "file": "steps-tutorials/tutorial-start-session.png",
       "caption": "The tutorial callout shows the current step while you work in the sample protocol."
+    },
+    {
+      "name": "tutorial-list",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-list.png",
+      "caption": "Tutorials are grouped by topic, with each one's status and estimated time."
+    },
+    {
+      "name": "tutorial-search",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-search.png",
+      "caption": "Search tutorials narrows the list to matching tutorials."
     }
   ]
 }

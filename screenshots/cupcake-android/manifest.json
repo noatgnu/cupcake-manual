@@ -730,7 +730,19 @@
       "name": "tutorial-start-session",
       "lineup": "steps-tutorials",
       "file": "steps-tutorials/tutorial-start-session.png",
-      "caption": "The tutorial callout shows the current step while you work in the sample protocol."
+      "caption": "The callout guides you to start a session from the sample protocol."
+    },
+    {
+      "name": "tutorial-list",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-list.png",
+      "caption": "Tutorials are grouped by topic, with each one's status and estimated time."
+    },
+    {
+      "name": "tutorial-search",
+      "lineup": "steps-tutorials",
+      "file": "steps-tutorials/tutorial-search.png",
+      "caption": "Search tutorials narrows the list to matching tutorials."
     }
   ]
 }
