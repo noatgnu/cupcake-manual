@@ -17,7 +17,6 @@ Type in **Search tutorials** at the top of the list to find a tutorial by its ti
 
 ## How the interactive guide works
 
-Tutorials open in a separate offline practice notebook preloaded with sample lab data (protocols, sessions, storage locations, reagents, instruments, projects, and jobs). Nothing you change there affects your own notebooks or syncs to any server. Network sync, backup export, and live hardware actions (such as Bluetooth sensors, NFC tag writing, and Wear OS sync) are paused or simulated while you practise.
 Tutorials open in a separate offline practice notebook preloaded with sample lab data (protocols, sessions, storage locations, reagents, instruments, projects, jobs, and a sample metadata table). Nothing you change there affects your own notebooks or syncs to any server. Network sync, backup export, and live hardware actions (such as Bluetooth sensors, NFC tag writing, and Wear OS sync) are paused or simulated while you practise.
 
 The floating callout shows the current step and highlights the target control when it is on screen. Cupcake advances automatically as soon as you complete each action. For overview steps, choose **Next** or **Finish**. Use **Back**, **Skip step**, or **Exit** on the callout at any time.
