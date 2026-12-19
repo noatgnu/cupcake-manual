@@ -76,22 +76,10 @@
       "caption": "Downloading the backend"
     },
     {
-      "name": "setup-04-backend-downloaded",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/setup-04-backend-downloaded.png",
-      "caption": "The backend downloaded; Cupcake starts it next"
-    },
-    {
       "name": "setup-05-backend-failed",
       "lineup": "cupcake-vanilla-wails-launcher",
       "file": "cupcake-vanilla-wails-launcher/setup-05-backend-failed.png",
       "caption": "A download that failed, with the reason and a retry"
-    },
-    {
-      "name": "setup-05b-no-portable-release",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/setup-05b-no-portable-release.png",
-      "caption": "GitHub could not be read: no portable version, with a retry"
     },
     {
       "name": "setup-06-valkey",
@@ -100,22 +88,10 @@
       "caption": "Downloading Valkey, the cache server for background tasks"
     },
     {
-      "name": "setup-07-python",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/setup-07-python.png",
-      "caption": "Choosing the Python installation for a native backend"
-    },
-    {
       "name": "setup-09-admin-account",
       "lineup": "cupcake-vanilla-wails-launcher",
       "file": "cupcake-vanilla-wails-launcher/setup-09-admin-account.png",
       "caption": "Creating the admin account and choosing automatic sign-in"
-    },
-    {
-      "name": "setup-10-admin-created",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/setup-10-admin-created.png",
-      "caption": "The admin account created"
     },
     {
       "name": "sign-in-01-login-screen",
@@ -130,34 +106,10 @@
       "caption": "Signing in automatically as one account"
     },
     {
-      "name": "sign-in-03-saved",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/sign-in-03-saved.png",
-      "caption": "The sign-in choice saved"
-    },
-    {
       "name": "start-01-splash",
       "lineup": "cupcake-vanilla-wails-launcher",
       "file": "cupcake-vanilla-wails-launcher/start-01-splash.png",
       "caption": "Cupcake starting its services, one by one"
-    },
-    {
-      "name": "start-02-splash-ready",
-      "lineup": "cupcake-vanilla-wails-launcher",
-      "file": "cupcake-vanilla-wails-launcher/start-02-splash-ready.png",
-      "caption": "Every service running, just before the main window opens"
-    },
-    {
-      "name": "vanilla-admin-backup",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "vanilla-admin-power",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
     },
     {
       "name": "vanilla-admin-site",
@@ -166,22 +118,10 @@
       "caption": "Site settings"
     },
     {
-      "name": "vanilla-admin-storage",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
       "name": "vanilla-admin-users",
       "lineup": "gui-vanilla",
       "file": "gui-vanilla/vanilla-admin-users.png",
       "caption": "Managing users"
-    },
-    {
-      "name": "vanilla-admin-wifi",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-admin-wifi.png",
-      "caption": "WiFi"
     },
     {
       "name": "vanilla-column-templates",
@@ -242,12 +182,6 @@
       "lineup": "gui-vanilla",
       "file": "gui-vanilla/vanilla-tables.png",
       "caption": "Metadata tables"
-    },
-    {
-      "name": "vanilla-vocabularies",
-      "lineup": "gui-vanilla",
-      "file": "gui-vanilla/vanilla-vocabularies.png",
-      "caption": "Vocabularies"
     },
     {
       "name": "column-template-01-new",
@@ -514,12 +448,6 @@
       "caption": "A column's settings: required, hidden, read-only, staff only and its ontology"
     },
     {
-      "name": "table-settings-02-required",
-      "lineup": "steps-vanilla",
-      "file": "steps-vanilla/table-settings-02-required.png",
-      "caption": "The column marked Required"
-    },
-    {
       "name": "table-share-01-link",
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/table-share-01-link.png",
@@ -644,12 +572,6 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vanilla-profile-02-saved.png",
       "caption": "The change saved"
-    },
-    {
-      "name": "vanilla-site-01-settings",
-      "lineup": "steps-vanilla",
-      "file": "steps-vanilla/vanilla-site-01-settings.png",
-      "caption": "Site settings: the name, logo, colour, sign-in and transcription model"
     },
     {
       "name": "vanilla-site-02-changed",

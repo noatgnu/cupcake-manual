@@ -13,12 +13,12 @@ The first time it opens, the desktop app downloads the backend, the part of Cupc
 asks how to run it.
 
 - **Portable** brings its own Python, so nothing else needs to be installed. Pick a version, newest first, and choose
-  **Begin Download**.
+  **Download**.
 
   ![](shot:cupcake-vanilla-wails-launcher/setup-01-backend-portable)
 
 - **Native** uses a Python installed on this computer, or one installed for you by uv. Pick the version and the Python,
-  then choose **Start Orchestration**. Use it when no portable version is offered for your system.
+  then choose **Set Up**. Use it when no portable version is offered for your system.
 
   ![](shot:cupcake-vanilla-wails-launcher/setup-02-backend-native)
 

@@ -76,22 +76,10 @@
       "caption": "Downloading the backend"
     },
     {
-      "name": "setup-04-backend-downloaded",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/setup-04-backend-downloaded.png",
-      "caption": "The backend downloaded; Cupcake starts it next"
-    },
-    {
       "name": "setup-05-backend-failed",
       "lineup": "cupcake-wails-launcher",
       "file": "cupcake-wails-launcher/setup-05-backend-failed.png",
       "caption": "A download that failed, with the reason and a retry"
-    },
-    {
-      "name": "setup-05b-no-portable-release",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/setup-05b-no-portable-release.png",
-      "caption": "GitHub could not be read: no portable version, with a retry"
     },
     {
       "name": "setup-06-valkey",
@@ -100,22 +88,10 @@
       "caption": "Downloading Valkey, the cache server for background tasks"
     },
     {
-      "name": "setup-07-python",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/setup-07-python.png",
-      "caption": "Choosing the Python installation for a native backend"
-    },
-    {
       "name": "setup-09-admin-account",
       "lineup": "cupcake-wails-launcher",
       "file": "cupcake-wails-launcher/setup-09-admin-account.png",
       "caption": "Creating the admin account and choosing automatic sign-in"
-    },
-    {
-      "name": "setup-10-admin-created",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/setup-10-admin-created.png",
-      "caption": "The admin account created"
     },
     {
       "name": "sign-in-01-login-screen",
@@ -130,64 +106,10 @@
       "caption": "Signing in automatically as one account"
     },
     {
-      "name": "sign-in-03-saved",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/sign-in-03-saved.png",
-      "caption": "The sign-in choice saved"
-    },
-    {
       "name": "start-01-splash",
       "lineup": "cupcake-wails-launcher",
       "file": "cupcake-wails-launcher/start-01-splash.png",
       "caption": "Cupcake starting its services, one by one"
-    },
-    {
-      "name": "start-02-splash-ready",
-      "lineup": "cupcake-wails-launcher",
-      "file": "cupcake-wails-launcher/start-02-splash-ready.png",
-      "caption": "Every service running, just before the main window opens"
-    },
-    {
-      "name": "cupcake-admin-backup",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-backup.png",
-      "caption": "Backups"
-    },
-    {
-      "name": "cupcake-admin-plugins",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-plugins.png",
-      "caption": "Plugins"
-    },
-    {
-      "name": "cupcake-admin-power",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-power.png",
-      "caption": "Restarting or shutting down the appliance"
-    },
-    {
-      "name": "cupcake-admin-remote-access",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-remote-access.png",
-      "caption": "Remote access"
-    },
-    {
-      "name": "cupcake-admin-site",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-site.png",
-      "caption": "Site settings"
-    },
-    {
-      "name": "cupcake-admin-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-storage.png",
-      "caption": "Appliance storage"
-    },
-    {
-      "name": "cupcake-admin-wifi",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-admin-wifi.png",
-      "caption": "WiFi"
     },
     {
       "name": "cupcake-admin-workers",
@@ -214,34 +136,10 @@
       "caption": "Service tiers"
     },
     {
-      "name": "cupcake-column-templates",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-column-templates.png",
-      "caption": "Metadata column templates"
-    },
-    {
-      "name": "cupcake-devices",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-devices.png",
-      "caption": "Device tokens"
-    },
-    {
       "name": "cupcake-home",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-home.png",
       "caption": "The home dashboard"
-    },
-    {
-      "name": "cupcake-instrument",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-instrument.png",
-      "caption": "An instrument"
-    },
-    {
-      "name": "cupcake-job-submit",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-job-submit.png",
-      "caption": "Submitting an instrument job"
     },
     {
       "name": "cupcake-jobs",
@@ -262,24 +160,6 @@
       "caption": "Signing in"
     },
     {
-      "name": "cupcake-messages",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-messages.png",
-      "caption": "Reading a message thread"
-    },
-    {
-      "name": "cupcake-notifications",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-notifications.png",
-      "caption": "Notifications"
-    },
-    {
-      "name": "cupcake-profile",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-profile.png",
-      "caption": "Your profile"
-    },
-    {
       "name": "cupcake-projects",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-projects.png",
@@ -292,46 +172,16 @@
       "caption": "Editing a protocol's sections and steps"
     },
     {
-      "name": "cupcake-protocols",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-protocols.png",
-      "caption": "Protocols"
-    },
-    {
       "name": "cupcake-session",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-session.png",
       "caption": "Working through a session step by step"
     },
     {
-      "name": "cupcake-session-timer",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-session-timer.png",
-      "caption": "A step timer running in a session"
-    },
-    {
       "name": "cupcake-sessions",
       "lineup": "gui-cupcake",
       "file": "gui-cupcake/cupcake-sessions.png",
       "caption": "Sessions"
-    },
-    {
-      "name": "cupcake-storage",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-storage.png",
-      "caption": "A storage location"
-    },
-    {
-      "name": "cupcake-table-templates",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-table-templates.png",
-      "caption": "Metadata table templates"
-    },
-    {
-      "name": "cupcake-timers",
-      "lineup": "gui-cupcake",
-      "file": "gui-cupcake/cupcake-timers.png",
-      "caption": "Timers"
     },
     {
       "name": "cupcake-users",
@@ -866,12 +716,6 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/plugin-06-uninstall.png",
       "caption": "Uninstalling a plugin asks first; its service, files and registration are removed"
-    },
-    {
-      "name": "plugin-07-uninstalled",
-      "lineup": "steps-cupcake",
-      "file": "steps-cupcake/plugin-07-uninstalled.png",
-      "caption": "The plugin is gone from the list"
     },
     {
       "name": "profile-01-page",
