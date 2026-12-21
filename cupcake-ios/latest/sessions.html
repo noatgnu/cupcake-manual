@@ -38,12 +38,63 @@
 <figure class="shot"><img src="img/gui-ios--sessions-list.webp" alt="Sessions: your lab notebook for running a protocol step by step." loading="lazy" tabindex="0" role="button" aria-label="Sessions: your lab notebook for running a protocol step by step. Click to zoom."><figcaption>Sessions: your lab notebook for running a protocol step by step.</figcaption></figure>
 <h2 id="example-session">Example session</h2>
 <p>The <strong>Rab10 Overnight Culture</strong> example uses <strong>Expression and purification of Rab10 (1-181)</strong>. Open the <strong>Overnight culture</strong> section to see the steps and add an annotation to the step it belongs to.</p>
-<p>In <strong>Notebook View</strong>, section headings group the numbered steps. Step annotations appear under <strong>Annotations</strong>. <strong>Add to Step</strong> opens the picker with the destination shown above the tools.</p>
+<p>Turn on <strong>Notebook View</strong> in <strong>View Options</strong> to read the session as one page. Section headings group the numbered steps. Step annotations appear under <strong>Annotations</strong>. <strong>Add to Step</strong> opens the picker with the destination shown above the tools.</p>
 <figure class="shot"><img src="img/steps-ios--rab10-notebook.webp" alt="Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations." loading="lazy" tabindex="0" role="button" aria-label="Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations. Click to zoom."><figcaption>Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations.</figcaption></figure>
 <figure class="shot"><img src="img/steps-ios--rab10-notebook-add.webp" alt="Add to Step identifies the Rab10 step before presenting the annotation tools." loading="lazy" tabindex="0" role="button" aria-label="Add to Step identifies the Rab10 step before presenting the annotation tools. Click to zoom."><figcaption>Add to Step identifies the Rab10 step before presenting the annotation tools.</figcaption></figure>
 <p>On iPad, the session list and Notebook View can be visible at the same time.</p>
 <figure class="shot"><img src="img/gui-ipados--rab10-notebook.webp" alt="Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations." loading="lazy" tabindex="0" role="button" aria-label="Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations. Click to zoom."><figcaption>Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations.</figcaption></figure>
 <figure class="shot"><img src="img/gui-ipados--rab10-notebook-add.webp" alt="On iPad, the annotation picker identifies the target step and shows the available tools." loading="lazy" tabindex="0" role="button" aria-label="On iPad, the annotation picker identifies the target step and shows the available tools. Click to zoom."><figcaption>On iPad, the annotation picker identifies the target step and shows the available tools.</figcaption></figure>
+<h2 id="session-toolbar-and-view-options">Session toolbar and View Options</h2>
+<p>The session toolbar keeps three controls: <strong>Bench Mode</strong>, <strong>View Options</strong> (the slider icon), and, for synced
+sessions, the <strong>Session Actions</strong> menu (<code>...</code>).</p>
+<p><strong>View Options</strong> slides up from the bottom of the screen on iPhone and opens as a popover on iPad. Each change applies
+straight away. Swipe down or tap outside the panel to close it. It holds:</p>
+<ul>
+<li><strong>Protocol</strong> / <strong>Notes</strong>: switch between the steps of the attached protocols and the session-level notes.</li>
+<li><strong>Protocol</strong>: choose which protocol to show, when the session has more than one.</li>
+<li><strong>Notebook View</strong>: show the whole session as one page.</li>
+<li><strong>Hide Scratched</strong>: hide annotations that have been crossed out.</li>
+<li><strong>Pin to Apple Watch</strong>: keep this session cached on your watch (see
+  <a href="./bench-mode.html#caching-sessions-on-apple-watch">Hands-Free Bench Mode</a>).</li>
+</ul>
+<p><strong>Session Actions</strong> holds <strong>Refresh</strong>, <strong>Edit Session</strong>, <strong>Export to protocols.io…</strong>, <strong>Manage Access</strong>, and
+<strong>Delete Session</strong>. On iPad it also holds <strong>Open in New Window</strong>.</p>
+<h3 id="keyboard-shortcuts-on-ipad">Keyboard shortcuts on iPad</h3>
+<p>With a keyboard attached, hold <code>⌘</code> to see the <strong>Session</strong> menu.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⌘1</code></td>
+<td>Show Protocol</td>
+</tr>
+<tr>
+<td><code>⌘2</code></td>
+<td>Show Notes</td>
+</tr>
+<tr>
+<td><code>⌘⇧B</code></td>
+<td>Notebook View on or off</td>
+</tr>
+<tr>
+<td><code>⌘⇧H</code></td>
+<td>Hide Scratched on or off</td>
+</tr>
+<tr>
+<td><code>⌘⇧M</code></td>
+<td>Bench Mode</td>
+</tr>
+<tr>
+<td><code>⌘⌥V</code></td>
+<td>View Options</td>
+</tr>
+</tbody>
+</table>
 <h2 id="starting-a-session">Starting a session</h2>
 <ol>
 <li>
@@ -81,7 +132,7 @@ folder.</p>
 </li>
 </ol>
 <h2 id="sharing-and-exporting">Sharing and exporting</h2>
-<p>The toolbar overflow menu (<code>...</code>) provides <strong>Manage Access</strong>, which grants specific people editor or viewer access the
+<p>The <strong>Session Actions</strong> menu (<code>...</code>) provides <strong>Manage Access</strong>, which grants specific people editor or viewer access the
 same way it does for protocols (see <a href="./protocols.html">Protocols</a>), and <strong>Export to protocols.io</strong>, which copies
 the session's steps and annotations to your protocols.io account as a new protocol version.</p>
 <h2 id="hands-free-bench-mode">Hands-free Bench Mode</h2>
