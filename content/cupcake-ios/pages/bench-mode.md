@@ -230,8 +230,8 @@ To keep watch storage lean and sync instant, Cupcake enforces a **4-session cach
 
 - **Automatic active session**: Opening any session in Bench Mode on iPhone automatically pushes that session's latest
   snapshot to Apple Watch.
-- **Up to 3 pinned sessions**: Open any session on iPhone, tap the **`...`** toolbar menu, and choose **Pin to Apple
-  Watch** (toggling to **Pinned to Apple Watch**). You can also tap **Sync to Apple Watch** from Bench Mode's controls
+- **Up to 3 pinned sessions**: Open any session on iPhone, tap **View Options** in the toolbar, and turn on
+  **Pin to Apple Watch**. You can also tap **Sync to Apple Watch** from Bench Mode's controls
   menu at any time to push an immediate update.
 
 ![](shot:steps-ios/bench-13-watch-pin-ios)

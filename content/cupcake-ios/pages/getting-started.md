@@ -66,3 +66,7 @@ restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See
 ## Guided tutorials
 
 Use the [guided tutorials]({filename}tutorials.md) to practise in an offline notebook with sample data.
+
+## Open source licenses
+
+In **Settings**, choose **Help > Open Source Licenses** to see the open source software Cupcake is built with. Select a library to read its version, authors, and full license text. The list is generated from the app's dependencies each time the app is built, so it always matches the version you have installed.

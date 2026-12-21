@@ -54,8 +54,24 @@ session annotation can appear as a suggestion in the metadata editor of a job in
 
 ## Managing a session
 
-The top bar provides shortcuts to annotation **Folders**, **Edit session**, and the overflow menu (⋮), which holds
-**Hide scratched**, **Manage access**, **Export to protocols.io**, and **Delete session**.
+The top bar keeps three controls: **Bench Mode**, **View options** (the sliders icon), and the overflow menu (⋮).
+
+**View options** opens a sheet from the bottom of the screen with two switches, **Hide scratched** and **Pin to Wear OS
+watch**. Each change applies straight away. Swipe down, tap outside the sheet, or press Back to close it.
+
+The overflow menu holds **Folders**, **Edit session**, **Manage access**, **Export to protocols.io**, and
+**Delete session**.
+
+### Keyboard shortcuts
+
+With a hardware keyboard attached, these shortcuts work on the session screen. Press `Meta` + `/` to see them in the
+system shortcut list under **Session**.
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Shift+H` | Hide scratched on or off |
+| `Ctrl+Shift+M` | Bench Mode |
+| `Ctrl+Alt+V` | View options |
 
 ![](shot:steps-android/session-08-overflow)
 

@@ -30,6 +30,7 @@ Built-in tutorials guide you through core workflows directly in the app:
 ### Getting started
 
 - **Find your way around**: tour the main tabs for sessions, stock, jobs, and protocols, and learn where Settings and Help live.
+- **Back up your notebook**: export an encrypted backup and learn how restoring one works. The export is simulated, so no file is saved.
 
 ### Sessions
 
@@ -42,11 +43,13 @@ Built-in tutorials guide you through core workflows directly in the app:
 
 - **Author a protocol from scratch**: build a new protocol with sections, timed steps, and attached reagents.
 - **Work with template reagents**: scale dynamic reagent badges and insert reagent tokens into steps.
+- **Edit a protocol**: rename a section and give a step a timed duration.
 
 ### Stock
 
 - **Find and use a reagent**: locate stock, record a **Reserve** action, and trace protocol usage.
 - **Manage lab stock and restocking**: add stored reagents, restock with an **Add** action, and review labels and alerts.
+- **Scan a reagent**: open a reagent by scanning its barcode, and link a new label to an existing reagent. The tutorial uses a simulated scanner, so no camera is needed.
 
 ### Bench Mode
 

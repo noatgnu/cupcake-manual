@@ -340,7 +340,7 @@
       "name": "session-08-overflow",
       "lineup": "steps-android",
       "file": "steps-android/session-08-overflow.png",
-      "caption": "The session overflow menu holds Hide scratched, Manage access, export, and delete."
+      "caption": "The session overflow menu holds Folders, Edit session, Manage access, export, and delete."
     },
     {
       "name": "storage-01-create-location",
@@ -634,7 +634,7 @@
       "name": "bench-13-wear-pin-android",
       "lineup": "steps-android",
       "file": "steps-android/bench-13-wear-pin-android.png",
-      "caption": "Open the session overflow menu on your Android phone and choose Pin to Wear OS Watch to cache up to 3 pinned sessions alongside your most recently opened Bench Mode session."
+      "caption": "Open View options in the session top bar on your Android phone and turn on Pin to Wear OS watch to cache up to 3 pinned sessions alongside your most recently opened Bench Mode session."
     },
     {
       "name": "bench-14-wear-sessions",

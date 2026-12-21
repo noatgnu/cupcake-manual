@@ -11,7 +11,7 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
 
-In **Notebook View**, section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
+Turn on **Notebook View** in **View Options** to read the session as one page. Section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
 
 ![](shot:steps-ios/rab10-notebook)
 
@@ -22,6 +22,37 @@ On iPad, the session list and Notebook View can be visible at the same time.
 ![](shot:gui-ipados/rab10-notebook)
 
 ![](shot:gui-ipados/rab10-notebook-add)
+
+## Session toolbar and View Options
+
+The session toolbar keeps three controls: **Bench Mode**, **View Options** (the slider icon), and, for synced
+sessions, the **Session Actions** menu (`...`).
+
+**View Options** slides up from the bottom of the screen on iPhone and opens as a popover on iPad. Each change applies
+straight away. Swipe down or tap outside the panel to close it. It holds:
+
+- **Protocol** / **Notes**: switch between the steps of the attached protocols and the session-level notes.
+- **Protocol**: choose which protocol to show, when the session has more than one.
+- **Notebook View**: show the whole session as one page.
+- **Hide Scratched**: hide annotations that have been crossed out.
+- **Pin to Apple Watch**: keep this session cached on your watch (see
+  [Hands-Free Bench Mode]({filename}bench-mode.md#caching-sessions-on-apple-watch)).
+
+**Session Actions** holds **Refresh**, **Edit Session**, **Export to protocols.io…**, **Manage Access**, and
+**Delete Session**. On iPad it also holds **Open in New Window**.
+
+### Keyboard shortcuts on iPad
+
+With a keyboard attached, hold `⌘` to see the **Session** menu.
+
+| Shortcut | Action |
+|---|---|
+| `⌘1` | Show Protocol |
+| `⌘2` | Show Notes |
+| `⌘⇧B` | Notebook View on or off |
+| `⌘⇧H` | Hide Scratched on or off |
+| `⌘⇧M` | Bench Mode |
+| `⌘⌥V` | View Options |
 
 ## Starting a session
 
@@ -63,7 +94,7 @@ session annotation can appear as a suggestion in the metadata editor of a job in
 
 ## Sharing and exporting
 
-The toolbar overflow menu (`...`) provides **Manage Access**, which grants specific people editor or viewer access the
+The **Session Actions** menu (`...`) provides **Manage Access**, which grants specific people editor or viewer access the
 same way it does for protocols (see [Protocols]({filename}protocols.md)), and **Export to protocols.io**, which copies
 the session's steps and annotations to your protocols.io account as a new protocol version.
 

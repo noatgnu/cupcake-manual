@@ -233,8 +233,8 @@ To keep watch storage lean and sync instant, Cupcake LIMS enforces a **4-session
 
 - **Automatic active session**: Opening any session in Bench Mode on your Android phone automatically pushes that
   session's latest snapshot to your paired Wear OS watch over the Wearable Data Layer.
-- **Up to 3 pinned sessions**: Open any session on your phone, tap the **`⋮`** overflow menu, and choose **Pin to Wear
-  OS Watch** (toggling to **Pinned to Wear OS Watch**). You can also tap **Sync to Wear OS Watch** from Bench Mode's
+- **Up to 3 pinned sessions**: Open any session on your phone, tap **View options** in the top bar, and turn on
+  **Pin to Wear OS watch**. You can also tap **Sync to Wear OS Watch** from Bench Mode's
   controls menu at any time to push an immediate update.
 
 ![](shot:steps-android/bench-13-wear-pin-android)

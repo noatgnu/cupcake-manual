@@ -11,7 +11,7 @@ A session is one run of one or more protocols. Everyone in the session sees the 
 
 The **Rab10 Overnight Culture** example uses **Expression and purification of Rab10 (1-181)**. Open the **Overnight culture** section to see the steps and add an annotation to the step it belongs to.
 
-In **Notebook View**, section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
+Click **Notebook View** in the toolbar (or press `⌘⇧B`) to read the session as one page. Section headings group the numbered steps. Step annotations appear under **Annotations**. **Add to Step** opens the picker with the destination shown above the tools.
 
 ![](shot:steps-macos/rab10-notebook)
 
@@ -55,6 +55,19 @@ session annotation can appear as a suggestion in the metadata editor of a job in
     folder.
 
     ![](shot:steps-macos/session-07-annotation-added)
+
+## Session menu and keyboard shortcuts
+
+The **Session** menu in the menu bar repeats the session view controls with keyboard shortcuts. Items that do not apply
+to the current view are dimmed.
+
+| Shortcut | Action |
+|---|---|
+| `⌘1` | Show Protocol |
+| `⌘2` | Show Notes |
+| `⌘⇧B` | Notebook View on or off |
+| `⌘⇧H` | Hide Scratched on or off |
+| `⌘⇧M` | Bench Mode |
 
 ## Sharing and exporting
 

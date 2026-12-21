@@ -575,7 +575,7 @@
       "name": "bench-13-watch-pin-ios",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-13-watch-pin-ios.png",
-      "caption": "Open the session toolbar menu on iPhone and choose Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session."
+      "caption": "Open View Options in the session toolbar on iPhone and turn on Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session."
     },
     {
       "name": "bench-14-watch-sessions",
