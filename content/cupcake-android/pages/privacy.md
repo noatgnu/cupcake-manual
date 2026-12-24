@@ -1,5 +1,5 @@
 Title: Privacy policy
-Order: 13
+Order: 14
 Summary: How Cupcake LIMS for Android and Wear OS handles local data, self-hosted servers, and device permissions.
 
 - **Effective date**: December 17, 2026

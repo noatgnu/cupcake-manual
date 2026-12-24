@@ -1,5 +1,5 @@
 Title: Privacy policy
-Order: 11
+Order: 12
 Summary: How Cupcake for Mac handles local data, self-hosted servers, and device permissions.
 
 - **Effective date**: December 17, 2026
@@ -40,7 +40,7 @@ Cupcake requests hardware permissions only for laboratory workflows and never se
 
 ## On-device processing and diagnostics
 
-Text recognition runs locally using Apple's on-device frameworks. Speech transcription runs locally using Apple's speech frameworks or WhisperKit, and the Bench Mode wake word runs locally using sherpa-onnx. Cupcake does not embed advertising networks, behavioral tracking, or third-party crash or analytics collectors. Platform-level crash diagnostics are controlled strictly by your macOS privacy settings.
+Text recognition runs locally using Apple's on-device frameworks. Speech transcription runs locally using Apple's speech frameworks or WhisperKit, optional translation of transcripts to English uses Apple's on-device Translation framework (your Mac may download a language the first time you translate from it), and the Bench Mode wake word runs locally using sherpa-onnx. Cupcake does not embed advertising networks, behavioral tracking, or third-party crash or analytics collectors. Platform-level crash diagnostics are controlled strictly by your macOS privacy settings.
 
 ## Optional downloads from public sources
 

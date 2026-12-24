@@ -1,5 +1,5 @@
 Title: Privacy policy
-Order: 11
+Order: 12
 Summary: How Cupcake for iPhone, iPad, and Apple Watch handles local data, self-hosted servers, and device permissions.
 
 - **Effective date**: December 17, 2026
@@ -42,7 +42,7 @@ Cupcake requests hardware permissions only for laboratory workflows and never se
 
 ## On-device processing and diagnostics
 
-Barcode scanning and text recognition run locally using Apple's on-device frameworks. Speech transcription runs locally using Apple's speech frameworks or WhisperKit, and the Bench Mode wake word runs locally using sherpa-onnx. Cupcake does not embed advertising networks, behavioral tracking, or third-party crash or analytics collectors. Platform-level crash diagnostics are controlled strictly by your Apple OS privacy settings.
+Barcode scanning and text recognition run locally using Apple's on-device frameworks. Speech transcription runs locally using Apple's speech frameworks or WhisperKit, optional translation of transcripts to English uses Apple's on-device Translation framework (your device may download a language the first time you translate from it), and the Bench Mode wake word runs locally using sherpa-onnx. Cupcake does not embed advertising networks, behavioral tracking, or third-party crash or analytics collectors. Platform-level crash diagnostics are controlled strictly by your Apple OS privacy settings.
 
 ## Optional downloads from public sources
 

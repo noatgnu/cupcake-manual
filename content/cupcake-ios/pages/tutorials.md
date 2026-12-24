@@ -1,5 +1,5 @@
 Title: Tutorials
-Order: 10
+Order: 11
 Summary: How to open, navigate, exit, and reset Cupcake's built-in interactive tutorials in an offline practice notebook.
 
 ## Where to open tutorials

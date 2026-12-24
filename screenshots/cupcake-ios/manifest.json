@@ -1,5 +1,5 @@
 {
-  "label": "0.0.1-dev",
+  "label": "2026-12-23T22:18:30+0000",
   "screenshots": [
     {
       "name": "settings-transcription",
@@ -455,7 +455,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step’s original 20:00 duration."
+      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -714,6 +714,54 @@
       "lineup": "steps-tutorials",
       "file": "steps-tutorials/tutorial-search.png",
       "caption": "Search tutorials narrows the list to matching tutorials."
+    },
+    {
+      "name": "dictation-01-my-terms",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-01-my-terms.png",
+      "caption": "My Dictation Terms in Settings > Transcription, with a spoken form under Said as."
+    },
+    {
+      "name": "dictation-06-transcribed",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-06-transcribed.png",
+      "caption": "The transcripts fill in on their own once each note has been transcribed."
+    },
+    {
+      "name": "dictation-05-queued",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-05-queued.png",
+      "caption": "Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel."
+    },
+    {
+      "name": "dictation-04-record",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-04-record.png",
+      "caption": "A recording ready in Record Audio Note. Save closes the sheet straight away and the note is transcribed in the background."
+    },
+    {
+      "name": "dictation-03-protocol-terms",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-03-protocol-terms.png",
+      "caption": "Dictation Terms on a protocol are used in every session of that protocol."
+    },
+    {
+      "name": "dictation-02-project-terms",
+      "lineup": "steps-ios",
+      "file": "steps-ios/dictation-02-project-terms.png",
+      "caption": "A project's Dictation Terms are shared with everyone in the project."
+    },
+    {
+      "name": "downloads-01-settings",
+      "lineup": "steps-ios",
+      "file": "steps-ios/downloads-01-settings.png",
+      "caption": "While a download is queued, Downloads on This Device appears at the top of Settings > Transcription."
+    },
+    {
+      "name": "downloads-02-list",
+      "lineup": "steps-ios",
+      "file": "steps-ios/downloads-02-list.png",
+      "caption": "Each download can be paused, resumed or cancelled, and large downloads wait for Wi-Fi unless you turn off Only on Wi-Fi."
     }
   ]
 }

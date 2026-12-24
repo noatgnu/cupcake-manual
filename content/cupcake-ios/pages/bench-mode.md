@@ -304,7 +304,7 @@ In loud rooms where continuous voice listening is impractical, you can drive Ben
 - **iPhone Action Button and Shortcuts**: Cupcake exposes offline App Shortcuts (*Start Cupcake Timer*, *Log Cupcake
   Note*, and *Reserve Cupcake Reagent*) that you can bind to the Action Button or invoke via Siri while offline.
 
-## Setting up offline wake word, on-device SLM, and custom vocabulary
+## Setting up offline wake word, on-device SLM, and dictation terms
 
 Open **Settings > Transcription**:
 
@@ -316,7 +316,8 @@ Open **Settings > Transcription**:
    without retraining the model, and pick your default **Sensitivity** preset.
 4. Under **Bench Mode On-Device SLM (Experimental)**, check the active engine status (**Apple Foundation Models** on
    supported devices or **Multi-Clause Parser** fallback) and toggle **Enable Free-Form Multi-Entity Narration**.
-5. Add lab jargon, protein names, or reagent abbreviations under **Custom Vocabulary**. Cupcake combines those terms
-   with the active protocol's step text, reagents, and cached Favourite display names to prime on-device recognition.
+5. Add lab jargon, protein names, or reagent abbreviations under **My Dictation Terms**. Cupcake combines those terms
+   with the session's project and protocol terms, the active protocol's step text and reagents, and cached Favourite
+   display names to prime on-device recognition (see [Dictation and Translation]({filename}dictation.md)).
 
 ![](shot:steps-ios/bench-05-settings)

@@ -215,7 +215,7 @@ or Bluetooth keypad, a programmable macro pad, or a USB foot pedal:
 You can also use a Bluetooth headset play/pause button to trigger voice command listening hands-free while moving around
 the bench.
 
-## Setting up offline wake word, on-device SLM, and custom vocabulary
+## Setting up offline wake word, on-device SLM, and dictation terms
 
 Open **Settings > Transcription** (`Cmd+,`):
 
@@ -227,7 +227,8 @@ Open **Settings > Transcription** (`Cmd+,`):
    with no model retraining, and choose a default **Sensitivity** preset.
 4. Under **Bench Mode On-Device SLM (Experimental)**, inspect the active runtime status (**Apple Foundation Models** on
    supported Macs or **Multi-Clause Parser** fallback) and toggle **Enable Free-Form Multi-Entity Narration**.
-5. Add protocol jargon, buffer names, or instrument models under **Custom Vocabulary** to boost on-device recognition
-   alongside your active protocol's reagents and cached Favourite display names.
+5. Add protocol jargon, buffer names, or instrument models under **My Dictation Terms** to boost on-device
+   recognition alongside the session's project and protocol terms, your active protocol's reagents, and cached
+   Favourite display names (see [Dictation and Translation]({filename}dictation.md)).
 
 ![](shot:steps-macos/bench-05-settings)

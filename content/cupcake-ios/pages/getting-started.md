@@ -53,9 +53,33 @@ many terms each has.
 
 ## Transcription
 
-**Transcription** sets how audio and video annotations are transcribed.
+**Transcription** sets how audio and video annotations are transcribed, which WhisperKit models are downloaded, and
+your personal **My Dictation Terms**. See [Dictation and Translation]({filename}dictation.md) for choosing an engine,
+recording in other languages, translating to English and adding dictation terms.
 
 ![](shot:gui-ios/settings-transcription)
+
+## Downloads on this device
+
+Whisper models, the Bench Mode wake-word model and offline ontology data download in a queue on your device. Start a
+download from **Settings** and carry on working: the download keeps going while you use other parts of the app, and
+continues in the background if you switch to another app. At most two downloads run at once; the rest wait their turn.
+
+![](shot:steps-ios/downloads-01-settings)
+
+While anything is queued, **Downloads on This Device** appears at the top of **Settings > Transcription** and
+**Settings > Offline Ontology Data**. Open it to pause, resume or cancel a download. A paused download picks up where it
+stopped. If a download fails because the connection dropped, Cupcake tries again on its own, up to three times; after
+that it is marked **Failed** and you can retry it. The same list also appears under **On this device** in **Async
+Tasks**.
+
+![](shot:steps-ios/downloads-02-list)
+
+Downloads larger than 100 MB, such as the larger WhisperKit models, wait for Wi-Fi by default. Turn off **Only on
+Wi-Fi** on a download to let it use mobile data.
+
+If you record a dictation note while the model it needs is still downloading, the note waits and is transcribed on your
+device once the download finishes, rather than being sent to the server.
 
 ## Backup & Restore
 

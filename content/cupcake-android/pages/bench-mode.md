@@ -307,7 +307,7 @@ In noisy fume hoods or shared spaces, you can control Bench Mode with external h
 | `C` | Confirm pending mutation |
 | `Escape` | Cancel pending mutation |
 
-## Setting up offline wake word, on-device SLM, and custom vocabulary
+## Setting up offline wake word, on-device SLM, and dictation terms
 
 Open **More > Transcription**:
 
@@ -322,7 +322,8 @@ Open **More > Transcription**:
    1.5B Instruct (Q8, ~1.6 GB)** MediaPipe model (or tap **Import Local MediaPipe Model (.task / .bin)** to sideload a
    model file), then turn on **Enable Free-Form Multi-Entity Narration**. You can delete the downloaded model at any
    time to free storage while keeping the built-in multi-clause parser active.
-5. Add domain jargon under **Custom Vocabulary**. Cupcake LIMS combines those terms with the active protocol's step
-   text, reagents, and cached Favourite display names to improve on-device recognition.
+5. Add domain jargon under **My Dictation Terms**. Cupcake LIMS combines those terms with the session's project and
+   protocol terms, the active protocol's step text and reagents, and cached Favourite display names to improve
+   on-device recognition (see [Dictation and Translation]({filename}dictation.md)).
 
 ![](shot:steps-android/bench-05-settings)

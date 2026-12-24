@@ -53,9 +53,29 @@ many terms each has.
 ## Transcription
 
 **Transcription** chooses the engine used to transcribe audio and video annotations: on-device, Whisper, or
-server-only, with the spoken language and downloadable Whisper models managed from the same screen.
+server-only, with the spoken language, downloadable Whisper models and your personal **My Dictation Terms** managed
+from the same screen. See [Dictation and Translation]({filename}dictation.md) for choosing an engine, recording in
+other languages, translating to English and adding dictation terms.
 
 ![](shot:gui-android/settings-transcription)
+
+## Downloads on this device
+
+Whisper models, the Bench Mode language model, the wake-word model and offline ontology data download in a queue on
+your phone. Start a download from **Settings** and carry on working: the download keeps going when you leave the
+screen or switch to another app, and Android shows its progress in a notification. At most two downloads run at once;
+the rest wait their turn.
+
+To see what is downloading, open **More > Async Tasks**. Downloads appear under **On this device**, above the tasks
+running on the server. Each download can be paused, resumed or cancelled. A paused download picks up where it stopped.
+If a download fails because the connection dropped, Cupcake LIMS tries again on its own, up to three times; after that
+it is marked **Failed** and you can retry it.
+
+Downloads larger than 100 MB, such as the Bench Mode language model and the larger Whisper models, wait for Wi-Fi by
+default. Turn off **Only on Wi-Fi** on a download to let it use mobile data.
+
+If you record a dictation note while the Whisper model it needs is still downloading, the note waits and is transcribed
+on your phone once the download finishes, rather than being sent to the server.
 
 ## Backup & Restore
 

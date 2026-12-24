@@ -1,5 +1,5 @@
 Title: Backup, restore and recovery
-Order: 09
+Order: 10
 Summary: Exporting encrypted off-device backups, restoring them offline on Apple or Android devices, reconciling changes with a server, and recovering from a failed upgrade.
 
 Cupcake stores your local notebook on your iPhone or iPad, including offline protocols, sessions, annotations, metadata

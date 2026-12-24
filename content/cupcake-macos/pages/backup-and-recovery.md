@@ -1,5 +1,5 @@
 Title: Backup, restore and recovery
-Order: 09
+Order: 10
 Summary: Exporting encrypted off-device backups on macOS, restoring them offline across Apple and Android devices, reconciling changes with a server, and recovering from a failed upgrade.
 
 Cupcake for Mac stores your local notebook inside the app's local storage, including offline protocols, sessions,

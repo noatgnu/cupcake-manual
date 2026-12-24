@@ -1,5 +1,5 @@
 Title: Backup, restore and recovery
-Order: 11
+Order: 12
 Summary: Exporting encrypted off-device backups on Android, restoring them offline across Android and Apple devices, reconciling changes with a server, and recovering from a failed upgrade.
 
 Cupcake for Android stores your local notebook on your phone or tablet, including offline protocols, sessions,

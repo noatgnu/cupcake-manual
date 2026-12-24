@@ -52,6 +52,26 @@ session annotation can appear as a suggestion in the metadata editor of a job in
 
     ![](shot:steps-android/session-07-annotation-added)
 
+## Session annotations
+
+Some notes belong to the whole session rather than one step, such as a photo of the bench setup or a spoken summary at
+the end of the run. The **Session annotations** section sits under the session status, above the protocols.
+
+1. Tap **Add annotation** in that section and choose **Photo**, **Video**, **Record video**, **Audio note** or
+   **Sketch**.
+2. An audio note or recorded video is saved as soon as you tap **Save**. When an on-device engine is selected in
+   **Settings > Transcription**, it then joins the on-device transcription queue, so you can keep working while it is
+   transcribed.
+
+    ![](shot:steps-android/session-annotations-01-queued)
+
+3. The transcript appears under the note when the device finishes, and the note syncs to the server like any other.
+
+    ![](shot:steps-android/session-annotations-02-transcribed)
+
+Session annotations have the same menu (⋮) as step annotations, so you can scratch or delete them. Readings that Bench
+Mode records for the session also appear in this list.
+
 ## Managing a session
 
 The top bar keeps three controls: **Bench Mode**, **View options** (the sliders icon), and the overflow menu (⋮).
