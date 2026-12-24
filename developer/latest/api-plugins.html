@@ -614,12 +614,6 @@ used for all subsequent plugin-originated calls.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
 <td><code>base_url</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -628,24 +622,6 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>is_active</code></td>
 <td>boolean</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>lifecycle_status</code></td>
-<td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>progress_message</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>progress_data</code></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -711,9 +687,9 @@ used for all subsequent plugin-originated calls.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -730,20 +706,20 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -948,9 +924,9 @@ startup token, which the install script writes to the plugin's env file.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -967,20 +943,20 @@ startup token, which the install script writes to the plugin's env file.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -1115,9 +1091,9 @@ broadcasts a lifecycle event so the frontend updates in real time.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -1134,20 +1110,20 @@ broadcasts a lifecycle event so the frontend updates in real time.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -1267,9 +1243,9 @@ broadcasts a lifecycle event so the frontend updates in real time.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -1286,20 +1262,20 @@ broadcasts a lifecycle event so the frontend updates in real time.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -1412,9 +1388,9 @@ used for all subsequent plugin-originated calls.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -1431,20 +1407,20 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -1534,12 +1510,6 @@ used for all subsequent plugin-originated calls.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
 <td><code>base_url</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -1548,24 +1518,6 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>is_active</code></td>
 <td>boolean</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>lifecycle_status</code></td>
-<td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>progress_message</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>progress_data</code></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -1631,9 +1583,9 @@ used for all subsequent plugin-originated calls.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -1650,20 +1602,20 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -1768,7 +1720,7 @@ used for all subsequent plugin-originated calls.</p>
 <tbody>
 <tr>
 <td><code>scope</code></td>
-<td>ScopeEnum</td>
+<td>PluginBroadcastScopeEnum</td>
 <td></td>
 <td></td>
 </tr>
@@ -2084,9 +2036,9 @@ used for all subsequent plugin-originated calls.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -2103,20 +2055,20 @@ used for all subsequent plugin-originated calls.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>
@@ -2263,9 +2215,9 @@ file must be updated and the plugin service restarted.</p>
 </tr>
 <tr>
 <td><code>manifest_cache</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>base_url</code></td>
@@ -2282,20 +2234,20 @@ file must be updated and the plugin service restarted.</p>
 <tr>
 <td><code>lifecycle_status</code></td>
 <td>PluginLifecycleStatusEnum</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_message</code></td>
 <td>string</td>
-<td></td>
-<td></td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>progress_data</code></td>
-<td></td>
-<td></td>
-<td></td>
+<td>object</td>
+<td>yes</td>
+<td>read only</td>
 </tr>
 <tr>
 <td><code>connection_verified_at</code></td>

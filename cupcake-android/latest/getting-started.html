@@ -26,6 +26,7 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
@@ -64,8 +65,23 @@ many terms each has.</p>
 <figure class="shot"><img src="img/gui-android--settings-vocabularies.webp" alt="Browsing the vocabularies available to metadata columns." loading="lazy" tabindex="0" role="button" aria-label="Browsing the vocabularies available to metadata columns. Click to zoom."><figcaption>Browsing the vocabularies available to metadata columns.</figcaption></figure>
 <h2 id="transcription">Transcription</h2>
 <p><strong>Transcription</strong> chooses the engine used to transcribe audio and video annotations: on-device, Whisper, or
-server-only, with the spoken language and downloadable Whisper models managed from the same screen.</p>
+server-only, with the spoken language, downloadable Whisper models and your personal <strong>My Dictation Terms</strong> managed
+from the same screen. See <a href="./dictation.html">Dictation and Translation</a> for choosing an engine, recording in
+other languages, translating to English and adding dictation terms.</p>
 <figure class="shot"><img src="img/gui-android--settings-transcription.webp" alt="Transcription settings for audio and video annotations." loading="lazy" tabindex="0" role="button" aria-label="Transcription settings for audio and video annotations. Click to zoom."><figcaption>Transcription settings for audio and video annotations.</figcaption></figure>
+<h2 id="downloads-on-this-device">Downloads on this device</h2>
+<p>Whisper models, the Bench Mode language model, the wake-word model and offline ontology data download in a queue on
+your phone. Start a download from <strong>Settings</strong> and carry on working: the download keeps going when you leave the
+screen or switch to another app, and Android shows its progress in a notification. At most two downloads run at once;
+the rest wait their turn.</p>
+<p>To see what is downloading, open <strong>More &gt; Async Tasks</strong>. Downloads appear under <strong>On this device</strong>, above the tasks
+running on the server. Each download can be paused, resumed or cancelled. A paused download picks up where it stopped.
+If a download fails because the connection dropped, Cupcake LIMS tries again on its own, up to three times; after that
+it is marked <strong>Failed</strong> and you can retry it.</p>
+<p>Downloads larger than 100 MB, such as the Bench Mode language model and the larger Whisper models, wait for Wi-Fi by
+default. Turn off <strong>Only on Wi-Fi</strong> on a download to let it use mobile data.</p>
+<p>If you record a dictation note while the Whisper model it needs is still downloading, the note waits and is transcribed
+on your phone once the download finishes, rather than being sent to the server.</p>
 <h2 id="backup-restore">Backup &amp; Restore</h2>
 <p><strong>Backup &amp; Restore</strong> under <strong>Settings</strong> exports encrypted <code>.cupcakebackup</code> archives off your device, restores backups
 offline, reconciles restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dictation and Translation · Cupcake for Android manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Android manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./storage.html" >Storage and reagents</a></li>
+        <li><a href="./instruments.html" >Instruments</a></li>
+        <li><a href="./tablet.html" >Using a tablet</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" aria-current="page">Dictation and Translation</a></li>
+        <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
+        <li><a href="./tutorials.html" >Tutorials</a></li>
+        <li><a href="./privacy.html" >Privacy policy</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Dictation and Translation</h1>
+<article class="manual"><p>Cupcake LIMS transcribes the audio and video annotations you record during a session and keeps the transcript with the
+recording. Recordings in other languages can also be translated to English on your device. <strong>Dictation terms</strong> teach the
+transcription engine the names your lab uses, so a note about RAB8A or Superdex 75 comes out spelled correctly.</p>
+<h2 id="choosing-a-transcription-engine-and-language">Choosing a transcription engine and language</h2>
+<p>Open <strong>More</strong>, then <strong>Settings</strong>, and select <strong>Transcription</strong>. Under <strong>Engine</strong>, choose:</p>
+<ul>
+<li><strong>Device</strong> to use your phone's built-in speech recognition. It needs no download, but how well it handles languages
+  other than English depends on your phone.</li>
+<li><strong>Whisper</strong> to run OpenAI Whisper models entirely on your device. Download a model under <strong>Whisper Models</strong> first. Use
+  a <strong>multilingual</strong> model for any language other than English; the <strong>English</strong> models only understand English.</li>
+<li><strong>Server only</strong> to send recordings to your Cupcake server for transcription.</li>
+</ul>
+<p>Choose the language you will speak under <strong>Spoken Language</strong>: English, Spanish, French, German, Chinese (Simplified) or
+Japanese. The spoken language is shared across all your server instances; only the engine can differ per instance,
+under <strong>This Instance</strong>.</p>
+<p>For dictation in a language other than English, <strong>Whisper</strong> with the <strong>Small (multilingual)</strong> model gives the best
+results Cupcake LIMS offers. In our testing with French, German, Spanish, Chinese and Japanese lab notes, the small
+model kept about two in three key details (amounts, temperatures, gene names) through transcription and translation. The
+tiny and base models are only suitable for short, simple notes.</p>
+<p>If you choose Chinese (Simplified), Cupcake LIMS writes Whisper transcripts in Simplified characters even when the model
+produces Traditional ones. This needs Android 10 or later.</p>
+<h2 id="recording-several-notes-in-a-row">Recording several notes in a row</h2>
+<p>When you save an audio note, the dialog closes straight away and Cupcake LIMS transcribes the recording on your device
+in the background. You can record the next note while the first one is still being transcribed. Notes are transcribed
+one at a time, oldest first, and each note shows <strong>Waiting to transcribe on this device…</strong> or <strong>Transcribing on this
+device…</strong> until its transcript appears.</p>
+<figure class="shot"><img src="img/steps-android--dictation-05-queued.webp" alt="Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel." loading="lazy" tabindex="0" role="button" aria-label="Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel. Click to zoom."><figcaption>Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel.</figcaption></figure>
+<p>While notes are waiting, Android shows a <strong>Transcribing</strong> notification. Transcription carries on if you leave Cupcake
+LIMS, and anything left unfinished resumes the next time the app runs. Tap <strong>Cancel</strong> beside a note to stop
+transcribing it on your device; your Cupcake server then transcribes it instead. If a recording cannot be transcribed on
+your device, it is handed to the server in the same way.</p>
+<p>This applies when your engine is <strong>Whisper</strong> or <strong>Device</strong> and the spoken language is available on your phone. With
+<strong>Server only</strong>, recordings are transcribed by your server after they upload.</p>
+<h2 id="translating-a-transcript-to-english">Translating a transcript to English</h2>
+<p>When your spoken language is not English, the recording dialog shows <strong>Also translate to English</strong>. Switch it on before
+you tap <strong>Save</strong>. Once the note is transcribed, the English translation is saved with the recording and appears under
+the original transcript.</p>
+<figure class="shot"><img src="img/steps-android--dictation-04-record.webp" alt="Record Audio with Also translate to English switched on. Save closes the dialog straight away." loading="lazy" tabindex="0" role="button" aria-label="Record Audio with Also translate to English switched on. Save closes the dialog straight away. Click to zoom."><figcaption>Record Audio with Also translate to English switched on. Save closes the dialog straight away.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--dictation-06-transcribed.webp" alt="The transcripts fill in on their own, with the English translation under the note that asked for it." loading="lazy" tabindex="0" role="button" aria-label="The transcripts fill in on their own, with the English translation under the note that asked for it. Click to zoom."><figcaption>The transcripts fill in on their own, with the English translation under the note that asked for it.</figcaption></figure>
+<p>Translation runs on your device using Google ML Kit. The first time you translate from a language, ML Kit downloads that
+language's offline model from Google (see <a href="./privacy.html">Privacy</a>). Gene names and other identifiers keep the
+exact spelling from the original transcript, so <code>RAB8A</code> stays <code>RAB8A</code> rather than becoming <code>Rab8a</code>.</p>
+<p>Translations are only as good as the transcript they start from. Read the original transcript before relying on the
+English version, especially for numbers and gene names.</p>
+<h2 id="dictation-terms">Dictation terms</h2>
+<p>Dictation terms are names the engine should expect to hear: genes and proteins, reagents, cell lines, columns and
+instruments. Cupcake LIMS keeps three lists and combines them whenever you record:</p>
+<ul>
+<li><strong>My Dictation Terms</strong>, at the bottom of <strong>Settings &gt; Transcription</strong>, are your own terms. They are used in every
+  session you run, are private to your account, and sync to your account on each server you sign in to.</li>
+<li><strong>Project terms</strong> are listed under <strong>Dictation Terms</strong> on a project's page. Open <strong>More</strong>, then <strong>Projects</strong>, and
+  select a project. Everyone in the project shares them, and they are used when dictating in that project's sessions.</li>
+<li><strong>Protocol terms</strong> are opened from a protocol's overflow menu with <strong>Dictation terms</strong>. Everyone who can see the
+  protocol shares them, and they are used in every session of that protocol.</li>
+</ul>
+<p>Cupcake LIMS also adds the protocol's own step text and reagent names automatically, so you only need to add names that
+do not already appear in the protocol.</p>
+<figure class="shot"><img src="img/steps-android--dictation-02-project-terms.webp" alt="A project&#x27;s Dictation Terms are shared with everyone in the project." loading="lazy" tabindex="0" role="button" aria-label="A project&#x27;s Dictation Terms are shared with everyone in the project. Click to zoom."><figcaption>A project&#x27;s Dictation Terms are shared with everyone in the project.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--dictation-03-protocol-terms.webp" alt="Dictation terms on a protocol are used in every session of that protocol." loading="lazy" tabindex="0" role="button" aria-label="Dictation terms on a protocol are used in every session of that protocol. Click to zoom."><figcaption>Dictation terms on a protocol are used in every session of that protocol.</figcaption></figure>
+<p>To add a term, type it under <strong>Term</strong> exactly as it should be written, for example <code>RAB8A</code>, and tap <strong>Add</strong>. Tap
+<strong>Edit</strong> or <strong>Remove</strong> beside a term to change it. Terms on a shared list can only be changed by people who can edit
+that project or protocol.</p>
+<h3 id="telling-cupcake-lims-how-a-term-is-said">Telling Cupcake LIMS how a term is said</h3>
+<p>Names said letter by letter and number by number need nothing extra. Cupcake LIMS already turns <code>rab eight a</code> and
+<code>rab 8a</code> into <code>RAB8A</code>, as long as <code>RAB8A</code> is a term or appears in the protocol. Some names are not said the way
+they are written, though. Fill in <strong>Said as</strong> with the way people say the term, for example <code>lark two</code> for <code>LRRK2</code>.
+When the transcript contains the spoken form, Cupcake LIMS replaces it with the term as written.</p>
+<figure class="shot"><img src="img/steps-android--dictation-01-my-terms.webp" alt="My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as." loading="lazy" tabindex="0" role="button" aria-label="My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as. Click to zoom."><figcaption>My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as.</figcaption></figure>
+<p><strong>Said as</strong> matches words written in the Latin alphabet. It does not yet match a name written in another script, such
+as katakana in a Japanese transcript.</p>
+<h3 id="terms-in-other-languages">Terms in other languages</h3>
+<p>Lab notes in another language often contain English words such as "western blot", "knockout" or "SDS-PAGE", and these
+are the words engines most often get wrong. Adding them as dictation terms helps Whisper recognise them inside French,
+German, Spanish, Chinese or Japanese speech.</p>
+<h3 id="working-offline-and-backups">Working offline and backups</h3>
+<p>You can add, edit and remove dictation terms without a connection. Changes are queued and sync the next time you
+connect. Dictation terms are included in encrypted backups, so they come back when you restore a notebook (see
+<a href="./backup-and-recovery.html">Backup and Recovery</a>).</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>

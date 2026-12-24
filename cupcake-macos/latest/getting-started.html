@@ -24,6 +24,7 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
@@ -61,8 +62,24 @@ connection.</p>
 many terms each has.</p>
 <figure class="shot"><img src="img/gui-macos--settings-vocabularies.webp" alt="Browsing the vocabularies available to metadata columns." loading="lazy" tabindex="0" role="button" aria-label="Browsing the vocabularies available to metadata columns. Click to zoom."><figcaption>Browsing the vocabularies available to metadata columns.</figcaption></figure>
 <h2 id="transcription">Transcription</h2>
-<p><strong>Transcription</strong> sets how audio and video annotations are transcribed.</p>
+<p><strong>Transcription</strong> sets how audio and video annotations are transcribed, which WhisperKit models are downloaded, and
+your personal <strong>My Dictation Terms</strong>. See <a href="./dictation.html">Dictation and Translation</a> for choosing an engine,
+recording in other languages, translating to English and adding dictation terms.</p>
 <figure class="shot"><img src="img/gui-macos--settings-transcription.webp" alt="Transcription settings for audio and video annotations." loading="lazy" tabindex="0" role="button" aria-label="Transcription settings for audio and video annotations. Click to zoom."><figcaption>Transcription settings for audio and video annotations.</figcaption></figure>
+<h2 id="downloads-on-this-device">Downloads on this device</h2>
+<p>Whisper models, the Bench Mode wake-word model and offline ontology data download in a queue on your Mac. Start a
+download from <strong>Settings</strong> and carry on working: you can close Settings, and the download keeps going in the
+background. At most two downloads run at once; the rest wait their turn.</p>
+<figure class="shot"><img src="img/steps-macos--downloads-01-settings.webp" alt="A model download started from Settings &gt; Transcription runs in the on-device download queue." loading="lazy" tabindex="0" role="button" aria-label="A model download started from Settings &gt; Transcription runs in the on-device download queue. Click to zoom."><figcaption>A model download started from Settings &gt; Transcription runs in the on-device download queue.</figcaption></figure>
+<p>To see what is downloading, choose <strong>Window &gt; Async Tasks</strong>. Downloads appear under <strong>On this device</strong>, above the tasks
+running on the server. Each download can be paused, resumed or cancelled. A paused download picks up where it stopped.
+If a download fails because the connection dropped, Cupcake tries again on its own, up to three times; after that it is
+marked <strong>Failed</strong> and you can retry it.</p>
+<figure class="shot"><img src="img/steps-macos--downloads-02-task-center.webp" alt="Async Tasks lists downloads on this device above the server tasks, with Pause, Resume, Cancel and an Only on Wi-Fi switch." loading="lazy" tabindex="0" role="button" aria-label="Async Tasks lists downloads on this device above the server tasks, with Pause, Resume, Cancel and an Only on Wi-Fi switch. Click to zoom."><figcaption>Async Tasks lists downloads on this device above the server tasks, with Pause, Resume, Cancel and an Only on Wi-Fi switch.</figcaption></figure>
+<p>Downloads larger than 100 MB, such as the larger WhisperKit models, wait for an unmetered connection by default. Turn
+off <strong>Only on Wi-Fi</strong> on a download to let it use any connection.</p>
+<p>If you record a dictation note while the model it needs is still downloading, the note waits and is transcribed on your
+Mac once the download finishes, rather than being sent to the server.</p>
 <h2 id="backup-restore">Backup &amp; Restore</h2>
 <p><strong>Backup &amp; Restore</strong> exports encrypted <code>.cupcakebackup</code> archives off your Mac, restores backups offline, reconciles
 restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See

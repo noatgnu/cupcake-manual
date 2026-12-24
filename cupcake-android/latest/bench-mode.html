@@ -26,6 +26,7 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" aria-current="page">Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
@@ -384,7 +385,7 @@ sessions.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="setting-up-offline-wake-word-on-device-slm-and-custom-vocabulary">Setting up offline wake word, on-device SLM, and custom vocabulary</h2>
+<h2 id="setting-up-offline-wake-word-on-device-slm-and-dictation-terms">Setting up offline wake word, on-device SLM, and dictation terms</h2>
 <p>Open <strong>More &gt; Transcription</strong>:</p>
 <ol>
 <li>Under <strong>Bench Mode Wake Word</strong>, tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device
@@ -398,8 +399,9 @@ sessions.</p>
    1.5B Instruct (Q8, ~1.6 GB)</strong> MediaPipe model (or tap <strong>Import Local MediaPipe Model (.task / .bin)</strong> to sideload a
    model file), then turn on <strong>Enable Free-Form Multi-Entity Narration</strong>. You can delete the downloaded model at any
    time to free storage while keeping the built-in multi-clause parser active.</li>
-<li>Add domain jargon under <strong>Custom Vocabulary</strong>. Cupcake LIMS combines those terms with the active protocol's step
-   text, reagents, and cached Favourite display names to improve on-device recognition.</li>
+<li>Add domain jargon under <strong>My Dictation Terms</strong>. Cupcake LIMS combines those terms with the session's project and
+   protocol terms, the active protocol's step text and reagents, and cached Favourite display names to improve
+   on-device recognition (see <a href="./dictation.html">Dictation and Translation</a>).</li>
 </ol>
 <figure class="shot"><img src="img/steps-android--bench-05-settings.webp" alt="More &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device MediaPipe SLM download or local import, Bench Action QR Deck export, and custom vocabulary." loading="lazy" tabindex="0" role="button" aria-label="More &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device MediaPipe SLM download or local import, Bench Action QR Deck export, and custom vocabulary. Click to zoom."><figcaption>More &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device MediaPipe SLM download or local import, Bench Action QR Deck export, and custom vocabulary.</figcaption></figure></article>
 </div>

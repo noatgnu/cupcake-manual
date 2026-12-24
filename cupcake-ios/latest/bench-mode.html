@@ -24,6 +24,7 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" aria-current="page">Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
@@ -380,7 +381,7 @@ sessions.</p>
 <li><strong>iPhone Action Button and Shortcuts</strong>: Cupcake exposes offline App Shortcuts (<em>Start Cupcake Timer</em>, <em>Log Cupcake
   Note</em>, and <em>Reserve Cupcake Reagent</em>) that you can bind to the Action Button or invoke via Siri while offline.</li>
 </ul>
-<h2 id="setting-up-offline-wake-word-on-device-slm-and-custom-vocabulary">Setting up offline wake word, on-device SLM, and custom vocabulary</h2>
+<h2 id="setting-up-offline-wake-word-on-device-slm-and-dictation-terms">Setting up offline wake word, on-device SLM, and dictation terms</h2>
 <p>Open <strong>Settings &gt; Transcription</strong>:</p>
 <ol>
 <li>Under <strong>Bench Mode Wake Word</strong>, tap <strong>Download</strong> beside <strong>Offline Wake-Word Model</strong> to fetch the on-device
@@ -391,8 +392,9 @@ sessions.</p>
    without retraining the model, and pick your default <strong>Sensitivity</strong> preset.</li>
 <li>Under <strong>Bench Mode On-Device SLM (Experimental)</strong>, check the active engine status (<strong>Apple Foundation Models</strong> on
    supported devices or <strong>Multi-Clause Parser</strong> fallback) and toggle <strong>Enable Free-Form Multi-Entity Narration</strong>.</li>
-<li>Add lab jargon, protein names, or reagent abbreviations under <strong>Custom Vocabulary</strong>. Cupcake combines those terms
-   with the active protocol's step text, reagents, and cached Favourite display names to prime on-device recognition.</li>
+<li>Add lab jargon, protein names, or reagent abbreviations under <strong>My Dictation Terms</strong>. Cupcake combines those terms
+   with the session's project and protocol terms, the active protocol's step text and reagents, and cached Favourite
+   display names to prime on-device recognition (see <a href="./dictation.html">Dictation and Translation</a>).</li>
 </ol>
 <figure class="shot"><img src="img/steps-ios--bench-05-settings.webp" alt="Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary." loading="lazy" tabindex="0" role="button" aria-label="Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary. Click to zoom."><figcaption>Settings &gt; Transcription configures the offline sherpa-onnx wake-word model, experimental on-device SLM narration, Bench Action QR Deck export, and custom vocabulary.</figcaption></figure></article>
 </div>

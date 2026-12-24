@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dictation and Translation · Cupcake for Mac manual</title>
+  <link rel="stylesheet" href="./theme/manual.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html">Cupcake for Mac manual</a>
+    <span class="version" id="manual-version" data-version="latest">latest</span>
+    <select id="manual-versions" aria-label="Manual version" hidden></select>
+    <input id="manual-search" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="pages" aria-label="Manual pages">
+      <ul>
+        <li><a href="./getting-started.html" >Getting started</a></li>
+        <li><a href="./protocols.html" >Protocols</a></li>
+        <li><a href="./sessions.html" >Sessions</a></li>
+        <li><a href="./jobs.html" >Instrument jobs</a></li>
+        <li><a href="./inventory.html" >Storage and instruments</a></li>
+        <li><a href="./favourites.html" >Favourites</a></li>
+        <li><a href="./timers.html" >Timers</a></li>
+        <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" aria-current="page">Dictation and Translation</a></li>
+        <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
+        <li><a href="./tutorials.html" >Tutorials</a></li>
+        <li><a href="./privacy.html" >Privacy policy</a></li>
+      </ul>
+    </nav>
+    <main>
+      <p id="manual-older" class="notice" hidden></p>
+      <div id="manual-results" hidden></div>
+      <div id="manual-content"><h1>Dictation and Translation</h1>
+<article class="manual"><p>Cupcake transcribes the audio and video annotations you record during a session and keeps the transcript with the
+recording. Recordings in other languages can also be translated to English on your Mac. <strong>Dictation terms</strong> teach the
+transcription engine the names your lab uses, so a note about RAB8A or Superdex 75 comes out spelled correctly.</p>
+<h2 id="choosing-a-transcription-engine">Choosing a transcription engine</h2>
+<p>Open <strong>Settings</strong>, select <strong>Transcription</strong>, and pick an engine under <strong>Engine</strong>:</p>
+<ul>
+<li><strong>Apple</strong> uses Apple's speech recognition. It needs no download and works well for English. For other languages it
+  may need an internet connection if your Mac has no on-device model for that language.</li>
+<li><strong>WhisperKit</strong> runs OpenAI Whisper models entirely on your Mac. Download a model under <strong>WhisperKit Models</strong> and
+  select it. Larger models are slower to download and run but noticeably more accurate.</li>
+</ul>
+<p>For dictation in a language other than English, <strong>WhisperKit</strong> with the largest model your Mac can run gives the best
+results. In our testing with French, German, Spanish, Chinese and Japanese lab notes, the turbo model kept about four in
+five key details (amounts, temperatures, gene names) through transcription and translation, compared with about half
+for the Apple engine. The small model is a reasonable middle ground; the base and tiny models are only suitable for
+short, simple notes.</p>
+<p>If you sign in to more than one server, <strong>Override for This Instance</strong> lets one server use a different engine.
+Downloaded models are shared across all instances.</p>
+<h2 id="recording-in-another-language">Recording in another language</h2>
+<p>When you add an <strong>Audio</strong> annotation, choose the language you will speak from <strong>Spoken Language</strong> before recording.
+Cupcake offers English, Spanish, French, German, Chinese (Simplified) and Japanese. If you choose Chinese (Simplified),
+Cupcake writes the transcript in Simplified characters even when the model produces Traditional ones.</p>
+<p>If the Apple engine has no on-device model for the language you chose, the sheet tells you that transcription will use
+network recognition and needs an internet connection.</p>
+<h2 id="recording-several-notes-in-a-row">Recording several notes in a row</h2>
+<p>When you save an audio note on a step, the sheet closes straight away and Cupcake transcribes the recording on your Mac
+in the background. You can record the next note while the first one is still being transcribed. Notes are transcribed
+one at a time, oldest first, and each note shows <strong>Waiting to transcribe on this device…</strong> or <strong>Transcribing on this
+device…</strong> until its transcript appears.</p>
+<figure class="shot"><img src="img/steps-macos--dictation-05-queued.webp" alt="Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel." loading="lazy" tabindex="0" role="button" aria-label="Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel. Click to zoom."><figcaption>Both notes are saved. Each one shows its place in the on-device transcription queue, with Cancel.</figcaption></figure>
+<p>Transcription runs while Cupcake is open, and anything left unfinished resumes the next time you open it. Click
+<strong>Cancel</strong> beside a note to stop transcribing it on your Mac; your Cupcake server then transcribes it instead. If a
+recording cannot be transcribed on your Mac, it is handed to the server in the same way.</p>
+<h2 id="translating-a-transcript-to-english">Translating a transcript to English</h2>
+<p>When your spoken language is not English, Record Audio Note shows <strong>Also translate to English</strong>. Switch it on before
+you click <strong>Save</strong>. Once the note is transcribed, the English translation is saved with the recording and appears under
+the original transcript.</p>
+<figure class="shot"><img src="img/steps-macos--dictation-04-record.webp" alt="Record Audio Note with Also translate to English switched on. Save closes the sheet straight away." loading="lazy" tabindex="0" role="button" aria-label="Record Audio Note with Also translate to English switched on. Save closes the sheet straight away. Click to zoom."><figcaption>Record Audio Note with Also translate to English switched on. Save closes the sheet straight away.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--dictation-06-transcribed.webp" alt="The transcripts fill in on their own, with the English translation under the note that asked for it." loading="lazy" tabindex="0" role="button" aria-label="The transcripts fill in on their own, with the English translation under the note that asked for it. Click to zoom."><figcaption>The transcripts fill in on their own, with the English translation under the note that asked for it.</figcaption></figure>
+<p>Translation uses Apple's on-device translation and needs macOS 26 or later. The switch only appears once the language
+is downloaded for translation on your Mac; you can download languages in System Settings &gt; General &gt; Language &amp; Region</p>
+<blockquote>
+<p>Translation Languages.</p>
+</blockquote>
+<p>Translations are only as good as the transcript they start from. Read the original transcript before relying on the
+English version, especially for numbers and gene names.</p>
+<h2 id="dictation-terms">Dictation terms</h2>
+<p>Dictation terms are names the engine should expect to hear: genes and proteins, reagents, cell lines, columns and
+instruments. Cupcake keeps three lists and combines them whenever you record:</p>
+<ul>
+<li><strong>My Dictation Terms</strong>, in <strong>Settings &gt; Transcription</strong>, are your own terms. They are used in every session you run
+  and are private to your account.</li>
+<li><strong>Project terms</strong> are listed on a project's page. Open <strong>Jobs</strong>, then the folder button (<strong>Projects</strong>) in the
+  toolbar, and select a project. Everyone in the project shares them, and they are used when dictating in that
+  project's sessions.</li>
+<li><strong>Protocol terms</strong> are opened with the speech bubble button (<strong>Dictation Terms</strong>) in a protocol's
+  toolbar. Everyone who can see the protocol shares them, and they are used in every session of that protocol.</li>
+</ul>
+<p>Cupcake also adds the protocol's own step text and reagent names automatically, so you only need to add names that do
+not already appear in the protocol.</p>
+<figure class="shot"><img src="img/steps-macos--dictation-02-project-terms.webp" alt="A project&#x27;s Dictation Terms are shared with everyone in the project." loading="lazy" tabindex="0" role="button" aria-label="A project&#x27;s Dictation Terms are shared with everyone in the project. Click to zoom."><figcaption>A project&#x27;s Dictation Terms are shared with everyone in the project.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--dictation-03-protocol-terms.webp" alt="Dictation Terms on a protocol are used in every session of that protocol." loading="lazy" tabindex="0" role="button" aria-label="Dictation Terms on a protocol are used in every session of that protocol. Click to zoom."><figcaption>Dictation Terms on a protocol are used in every session of that protocol.</figcaption></figure>
+<p>To add a term, type it under <strong>Term</strong> exactly as it should be written, for example <code>RAB8A</code>, and click <strong>Add</strong>. Use the
+pencil button beside a term to edit it, and the minus button to remove it. Terms someone else added to a shared list can
+only be changed by people who can edit that project or protocol.</p>
+<h3 id="telling-cupcake-how-a-term-is-said">Telling Cupcake how a term is said</h3>
+<p>Names said letter by letter and number by number need nothing extra. Cupcake already turns <code>rab eight a</code> and
+<code>rab 8a</code> into <code>RAB8A</code>, as long as <code>RAB8A</code> is a term or appears in the protocol. Some names are not said the way
+they are written, though. Fill in <strong>Said as</strong> with the way people say the term, for example <code>lark two</code> for <code>LRRK2</code>.
+When the transcript contains the spoken form, Cupcake replaces it with the term as written.</p>
+<figure class="shot"><img src="img/steps-macos--dictation-01-my-terms.webp" alt="My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as." loading="lazy" tabindex="0" role="button" aria-label="My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as. Click to zoom."><figcaption>My Dictation Terms in Settings &gt; Transcription, with a spoken form under Said as.</figcaption></figure>
+<p><strong>Said as</strong> matches words written in the Latin alphabet. It does not yet match a name written in another script, such
+as katakana in a Japanese transcript.</p>
+<h3 id="terms-in-other-languages">Terms in other languages</h3>
+<p>Lab notes in another language often contain English words such as "western blot", "knockout" or "SDS-PAGE", and these
+are the words engines most often get wrong. Adding them as dictation terms helps WhisperKit recognise them inside
+French, German, Spanish, Chinese or Japanese speech. The Apple engine uses dictation terms for English only.</p>
+<h3 id="working-offline-and-backups">Working offline and backups</h3>
+<p>You can add, edit and remove dictation terms without a connection. Changes are queued and sync the next time you
+connect. Dictation terms are included in encrypted backups, so they come back when you restore a notebook (see
+<a href="./backup-and-recovery.html">Backup and Recovery</a>).</p></article>
+</div>
+    </main>
+  </div>
+  <script src="./search-index.js"></script>
+  <script src="./theme/search.js"></script>
+  <script src="./theme/versions.js"></script>
+  <script src="./theme/lightbox.js"></script>
+</body>
+</html>

@@ -24,6 +24,7 @@
         <li><a href="./favourites.html" >Favourites</a></li>
         <li><a href="./timers.html" >Timers</a></li>
         <li><a href="./bench-mode.html" >Hands-Free Bench Mode</a></li>
+        <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
@@ -61,8 +62,25 @@ connection.</p>
 many terms each has.</p>
 <figure class="shot"><img src="img/gui-ios--settings-vocabularies.webp" alt="Browsing the vocabularies available to metadata columns." loading="lazy" tabindex="0" role="button" aria-label="Browsing the vocabularies available to metadata columns. Click to zoom."><figcaption>Browsing the vocabularies available to metadata columns.</figcaption></figure>
 <h2 id="transcription">Transcription</h2>
-<p><strong>Transcription</strong> sets how audio and video annotations are transcribed.</p>
+<p><strong>Transcription</strong> sets how audio and video annotations are transcribed, which WhisperKit models are downloaded, and
+your personal <strong>My Dictation Terms</strong>. See <a href="./dictation.html">Dictation and Translation</a> for choosing an engine,
+recording in other languages, translating to English and adding dictation terms.</p>
 <figure class="shot"><img src="img/gui-ios--settings-transcription.webp" alt="Transcription settings for audio and video annotations." loading="lazy" tabindex="0" role="button" aria-label="Transcription settings for audio and video annotations. Click to zoom."><figcaption>Transcription settings for audio and video annotations.</figcaption></figure>
+<h2 id="downloads-on-this-device">Downloads on this device</h2>
+<p>Whisper models, the Bench Mode wake-word model and offline ontology data download in a queue on your device. Start a
+download from <strong>Settings</strong> and carry on working: the download keeps going while you use other parts of the app, and
+continues in the background if you switch to another app. At most two downloads run at once; the rest wait their turn.</p>
+<figure class="shot"><img src="img/steps-ios--downloads-01-settings.webp" alt="While a download is queued, Downloads on This Device appears at the top of Settings &gt; Transcription." loading="lazy" tabindex="0" role="button" aria-label="While a download is queued, Downloads on This Device appears at the top of Settings &gt; Transcription. Click to zoom."><figcaption>While a download is queued, Downloads on This Device appears at the top of Settings &gt; Transcription.</figcaption></figure>
+<p>While anything is queued, <strong>Downloads on This Device</strong> appears at the top of <strong>Settings &gt; Transcription</strong> and
+<strong>Settings &gt; Offline Ontology Data</strong>. Open it to pause, resume or cancel a download. A paused download picks up where it
+stopped. If a download fails because the connection dropped, Cupcake tries again on its own, up to three times; after
+that it is marked <strong>Failed</strong> and you can retry it. The same list also appears under <strong>On this device</strong> in <strong>Async
+Tasks</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--downloads-02-list.webp" alt="Each download can be paused, resumed or cancelled, and large downloads wait for Wi-Fi unless you turn off Only on Wi-Fi." loading="lazy" tabindex="0" role="button" aria-label="Each download can be paused, resumed or cancelled, and large downloads wait for Wi-Fi unless you turn off Only on Wi-Fi. Click to zoom."><figcaption>Each download can be paused, resumed or cancelled, and large downloads wait for Wi-Fi unless you turn off Only on Wi-Fi.</figcaption></figure>
+<p>Downloads larger than 100 MB, such as the larger WhisperKit models, wait for Wi-Fi by default. Turn off <strong>Only on
+Wi-Fi</strong> on a download to let it use mobile data.</p>
+<p>If you record a dictation note while the model it needs is still downloading, the note waits and is transcribed on your
+device once the download finishes, rather than being sent to the server.</p>
 <h2 id="backup-restore">Backup &amp; Restore</h2>
 <p><strong>Backup &amp; Restore</strong> exports encrypted <code>.cupcakebackup</code> archives off your device, restores backups offline, reconciles
 restored notebooks with a server, and recovers saved upgrade recovery ZIPs. See

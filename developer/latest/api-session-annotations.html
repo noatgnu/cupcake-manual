@@ -1719,6 +1719,81 @@
 </tr>
 </tbody>
 </table>
+<h2 id="post-apiv1session-annotationsidretrigger_transcription">POST /api/v1/session-annotations/{id}/retrigger_transcription/</h2>
+<p>ViewSet for managing session annotations with metadata support.</p>
+<p>Provides CRUD operations and metadata table management for session annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>path</td>
+<td>integer</td>
+<td>yes</td>
+<td>A unique integer value identifying this session annotation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>TranscriptionQueued</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>Error</td>
+</tr>
+<tr>
+<td>404</td>
+<td></td>
+<td>Error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: TranscriptionQueued</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>annotation_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="patch-apiv1session-annotationsidupdate_column_valuecolumn_id">PATCH /api/v1/session-annotations/{id}/update_column_value/{column_id}/</h2>
 <p>Update the value of a metadata column.</p>
 <table>
