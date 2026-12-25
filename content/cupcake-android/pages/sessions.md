@@ -52,6 +52,17 @@ session annotation can appear as a suggestion in the metadata editor of a job in
 
     ![](shot:steps-android/session-07-annotation-added)
 
+4. When a run differs from the protocol, tap **Add variation** under the step. Describe the change and enter how long
+   the step actually took in the **d**, **h**, **m** and **s** boxes. Values roll over, so 90 minutes is saved as
+   1h 30m. **Add variation** appears once the session and its protocol have synced, because variations are saved on
+   the server.
+
+    ![](shot:steps-android/session-variation-01-dialog)
+
+    **Save** adds the variation under the step, where everyone in the session can see it.
+
+    ![](shot:steps-android/session-variation-02-added)
+
 ## Session annotations
 
 Some notes belong to the whole session rather than one step, such as a photo of the bench setup or a spoken summary at
