@@ -26,10 +26,10 @@ protocol's reagents, cached Favourites, and offline ontologies.
 |---|---|---|
 | Navigation | *"Next step"*, *"Previous step"*, *"Go to step 4"*, *"Read step"*, *"Read reagents"* | Moves the active step or reads it aloud |
 | Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"* | Controls the active step's preset timer and schedules local alerts |
-| Notes & Audio | *"Note: pellets lysed cleanly on ice"*, *"Record audio"* | Appends a local step annotation or opens audio capture |
+| Notes & Audio | *"Note: culture fully opaque in the morning"*, *"Record audio"* | Appends a local step annotation or opens audio capture |
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
-| Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
+| Variations | *"Variation: shaken at 200 rpm instead of 180"* | Proposes a step variation for confirmation |
 | Inventory | *"Used 20 micrograms of Trypsin (MS Grade)"* | Matches a stored reagent and proposes reserving stock |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
 | Calculators | *"Molarity 50 millimolar Tris in 100 milliliters"* | Computes mass and reads the result back |

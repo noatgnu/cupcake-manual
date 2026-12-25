@@ -6,6 +6,9 @@ Any protocol step with a duration displays a shared countdown timer inside its s
 a timer updates it live for everyone viewing the same session across devices, and schedules a local completion alert on
 your Mac.
 
+Timers under an hour count down as minutes and seconds, such as 12:30. Longer timers add hours, so a four-hour step
+starts at 4:00:00. Step lists show durations in short form, such as 1h 30m or 1d 4h.
+
 ## Controlling a step timer
 
 1. Open a session running a protocol with timed steps (see [Sessions]({filename}sessions.md)). Each timed step shows its

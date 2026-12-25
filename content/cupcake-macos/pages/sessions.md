@@ -69,6 +69,26 @@ to the current view are dimmed.
 | `⌘⇧H` | Hide Scratched on or off |
 | `⌘⇧M` | Bench Mode |
 
+## Session notes
+
+Some notes belong to the whole session rather than one step, such as a photo of the bench setup or a spoken summary at
+the end of the run.
+
+1. Choose **Notes** in the toolbar, or press `⌘2`.
+2. Click **Add Annotation...** under **Session Notes** and choose **Photo**, **Video**, **Sketch** or **Audio**.
+3. An audio note or recorded video is saved as soon as you click **Save**. When an on-device engine is selected
+   in **Settings > Transcription**, it then joins the on-device transcription queue, so you can keep working while it
+   is transcribed.
+
+    ![](shot:steps-macos/session-annotations-01-queued)
+
+4. The transcript appears under the note when the device finishes, and the note syncs to the server like any other.
+
+    ![](shot:steps-macos/session-annotations-02-transcribed)
+
+Session notes have the same menu as step annotations, so you can scratch or delete them, and **Browse Folders** sorts
+them into folders.
+
 ## Sharing and exporting
 
 The detail toolbar provides **Manage Access**, which grants specific people editor or viewer access the same way it

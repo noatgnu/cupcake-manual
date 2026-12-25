@@ -15,7 +15,9 @@ the outbox when you reconnect.
     ![](shot:steps-android/bench-01-open)
 
 2. Tap the microphone button at the bottom to speak a command, type a command directly, open Instrument OCR or **Bench
-   Scan Stand**, tap the camera button to capture a step photo, or move between steps with the arrow buttons at the top.
+   Scan Stand**, or tap the camera button to capture a step photo. On a phone, **Mark Step Done** and the previous and
+   next step buttons sit in the bottom panel, just above the microphone button. On a tablet, and in Focus Mode, they
+   sit next to the step title.
 
 ## Voice and deterministic commands
 
@@ -26,10 +28,10 @@ active protocol's reagents, cached Favourites, and offline ontologies.
 |---|---|---|
 | Navigation | *"Next step"*, *"Previous step"*, *"Go to step 4"*, *"Read step"*, *"Read reagents"* | Moves the active step or reads it aloud |
 | Timers | *"Start timer"*, *"Pause timer"*, *"Reset timer"* | Controls the active step's preset timer and schedules local alerts |
-| Notes & Photos | *"Note: pellets lysed cleanly on ice"*, *"Take photo"* | Appends a local step note or launches camera capture |
+| Notes & Photos | *"Note: culture fully opaque in the morning"*, *"Take photo"* | Appends a local step note or launches camera capture |
 | Instrument OCR | *"Read balance"*, *"Read pH"*, *"Read temperature"*, *"Read display"*, *"Start OCR stream"*, *"Record pH"* | Opens on-device display OCR (static snapshot or continuous WebVTT stream) with matching ROI preset |
 | BLE Lab Sensors | *"Connect sensor"*, *"Connect balance"*, *"Pair pH meter"*, *"Log sensor reading"* | Opens BLE Lab Sensors or logs the connected instrument's live reading into the active step |
-| Variations | *"Variation: incubated 25 minutes instead of 20"* | Proposes a step variation for confirmation |
+| Variations | *"Variation: shaken at 200 rpm instead of 180"* | Proposes a step variation for confirmation |
 | Inventory | *"Used 20 micrograms of Trypsin (MS Grade)"* | Matches a stored reagent and proposes reserving stock |
 | SDRF Metadata | *"Set instrument to Orbitrap Velos"* | Resolves via cached Favourites or offline ontology terms |
 | Calculators | *"Molarity 50 millimolar Tris in 100 milliliters"* | Computes mass and reads the result back |

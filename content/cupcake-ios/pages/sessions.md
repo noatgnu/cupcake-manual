@@ -92,6 +92,26 @@ session annotation can appear as a suggestion in the metadata editor of a job in
 
     ![](shot:steps-ios/session-07-annotation-added)
 
+## Session notes
+
+Some notes belong to the whole session rather than one step, such as a photo of the bench setup or a spoken summary at
+the end of the run.
+
+1. Open **View Options** and choose **Notes**, or press `⌘2` on iPad with a keyboard.
+2. Tap **Add Annotation...** under **Session Notes** and choose **Photo**, **Video**, **Sketch** or **Audio**.
+3. An audio note or recorded video is saved as soon as you tap **Save**. When an on-device engine is selected
+   in **Settings > Transcription**, it then joins the on-device transcription queue, so you can keep working while it
+   is transcribed.
+
+    ![](shot:steps-ios/session-annotations-01-queued)
+
+4. The transcript appears under the note when the device finishes, and the note syncs to the server like any other.
+
+    ![](shot:steps-ios/session-annotations-02-transcribed)
+
+Session notes have the same menu as step annotations, so you can scratch or delete them, and **Browse Folders** sorts
+them into folders.
+
 ## Sharing and exporting
 
 The **Session Actions** menu (`...`) provides **Manage Access**, which grants specific people editor or viewer access the

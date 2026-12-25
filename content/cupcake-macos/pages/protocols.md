@@ -38,7 +38,8 @@ title or description.
     ![](shot:steps-macos/protocol-05-section-added)
 
 4. Click **Add Step** to open **New Step**, enter the step text (with rich-text formatting and reagent tokens), and
-   optionally set **Duration** in minutes.
+   optionally set a **Duration** using the days, hours, minutes and seconds boxes. Values roll over, so 90 minutes is
+   saved as 1h 30m.
 
     ![](shot:steps-macos/protocol-06-add-step)
 

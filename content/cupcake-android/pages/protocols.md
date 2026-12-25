@@ -34,7 +34,7 @@ or description.
     ![](shot:steps-android/protocol-05-section-added)
 
 4. Select the section to open it, then tap **Add Step** at the bottom. Enter the step description and an optional
-   duration in minutes.
+   duration using the **d**, **h**, **m** and **s** boxes. Values roll over, so 90 minutes is saved as 1h 30m.
 
     ![](shot:steps-android/protocol-06-add-step)
 

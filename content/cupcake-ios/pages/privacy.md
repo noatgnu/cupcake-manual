@@ -1,5 +1,5 @@
 Title: Privacy policy
-Order: 12
+Order: 13
 Summary: How Cupcake for iPhone, iPad, and Apple Watch handles local data, self-hosted servers, and device permissions.
 
 - **Effective date**: December 17, 2026

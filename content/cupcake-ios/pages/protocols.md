@@ -39,7 +39,8 @@ description.
     ![](shot:steps-ios/protocol-05-section-added)
 
 4. Tap **Add Step** at the bottom of the section to enter the step text (with rich-text formatting and reagent tokens)
-   and an optional **Duration** in minutes.
+   and an optional **Duration** using the days, hours, minutes and seconds boxes. Values roll over, so 90 minutes is
+   saved as 1h 30m.
 
     ![](shot:steps-ios/protocol-06-add-step)
 

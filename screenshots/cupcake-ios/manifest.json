@@ -1,5 +1,5 @@
 {
-  "label": "2026-12-23T22:18:30+0000",
+  "label": "2026-12-25T13:44:14+0000",
   "screenshots": [
     {
       "name": "settings-transcription",
@@ -191,31 +191,31 @@
       "name": "protocol-04-add-section",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-04-add-section.png",
-      "caption": "Renaming the newly added section in Edit Section."
+      "caption": "Naming a section to group related steps."
     },
     {
       "name": "protocol-05-section-added",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-05-section-added.png",
-      "caption": "The section view before steps are added."
+      "caption": "The section screen ready for adding steps."
     },
     {
       "name": "protocol-06-add-step",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-06-add-step.png",
-      "caption": "Adding a protocol step with its text and 20-minute duration."
+      "caption": "Entering the step instructions and an optional duration in days, hours, minutes and seconds."
     },
     {
       "name": "protocol-07-step-added",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-07-step-added.png",
-      "caption": "The saved step with its duration shown underneath."
+      "caption": "The saved step appears inside the section with its 20 minute duration."
     },
     {
       "name": "protocol-13-insert-reagent-button",
       "lineup": "steps-ios",
       "file": "steps-ios/protocol-13-insert-reagent-button.png",
-      "caption": "The eyedropper button opens a picker of attached reagents and their properties."
+      "caption": "The Insert Reagent button opens a picker of attached reagents and their properties."
     },
     {
       "name": "protocol-14-reagent-token-picker",
@@ -251,43 +251,43 @@
       "name": "session-01-create",
       "lineup": "steps-ios",
       "file": "steps-ios/session-01-create.png",
-      "caption": "New Session prompts for a run name, visibility, and attached protocols."
+      "caption": "New Session lets you name the run, set visibility, and attach protocols."
     },
     {
       "name": "session-02-filled",
       "lineup": "steps-ios",
       "file": "steps-ios/session-02-filled.png",
-      "caption": "Naming the session and selecting the Rab10 protocol."
+      "caption": "Naming the session and attaching the protocol to run."
     },
     {
       "name": "session-03-detail",
       "lineup": "steps-ios",
       "file": "steps-ios/session-03-detail.png",
-      "caption": "The created session opens with its attached protocol sections and steps."
+      "caption": "A session opens with its attached protocol sections, steps, and timers."
     },
     {
       "name": "session-04-timer-running",
       "lineup": "steps-ios",
       "file": "steps-ios/session-04-timer-running.png",
-      "caption": "The step countdown timer running with Stop and Reset controls."
+      "caption": "Starting a step timer counts down live with Stop and Reset controls."
     },
     {
       "name": "session-05-annotation-picker",
       "lineup": "steps-ios",
       "file": "steps-ios/session-05-annotation-picker.png",
-      "caption": "The Add Annotation sheet offers Text, Photo, Video, Sketch, calculators, Audio, and Booking."
+      "caption": "Add Annotation lists text, photo, video, sketch, audio, and calculator types."
     },
     {
       "name": "session-06-note-filled",
       "lineup": "steps-ios",
       "file": "steps-ios/session-06-note-filled.png",
-      "caption": "Entering a text annotation for the current step."
+      "caption": "Recording a step annotation in the Add Note sheet."
     },
     {
       "name": "session-07-annotation-added",
       "lineup": "steps-ios",
       "file": "steps-ios/session-07-annotation-added.png",
-      "caption": "The saved note attached directly beneath the running step."
+      "caption": "Saved annotations appear directly under the step they belong to."
     },
     {
       "name": "job-01-create",
@@ -437,25 +437,25 @@
       "name": "timer-01-step",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-01-step.png",
-      "caption": "A timed protocol step displays its duration alongside Start."
+      "caption": "A timed protocol step displays its duration alongside Start Timer."
     },
     {
       "name": "timer-02-running",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-02-running.png",
-      "caption": "Starting the timer counts down live with Stop and Reset controls and pulsing running indicators."
+      "caption": "Starting the timer counts down live with Stop and Reset controls and a pulsing running indicator."
     },
     {
       "name": "timer-03-paused",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-03-paused.png",
-      "caption": "Stopping the timer holds the remaining countdown, ready to resume with Start or restore with Reset."
+      "caption": "Stopping the timer holds the remaining countdown, ready to Resume or Reset."
     },
     {
       "name": "timer-04-reset",
       "lineup": "steps-ios",
       "file": "steps-ios/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step's original 240:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -473,7 +473,7 @@
       "name": "bench-03-confirmation",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-03-confirmation.png",
-      "caption": "State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm or Cancel approval."
+      "caption": "State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm or Cancel approval."
     },
     {
       "name": "bench-04-controls-menu",
@@ -491,7 +491,7 @@
       "name": "bench-06-ocr-static",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-06-ocr-static.png",
-      "caption": "Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image."
+      "caption": "Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and units on-device, and saves both the reading note and cropped proof image."
     },
     {
       "name": "bench-07-ocr-stream",
@@ -545,7 +545,7 @@
       "name": "bench-08-scan-stand",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-08-scan-stand.png",
-      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked reservation confirmations inline."
+      "caption": "Bench Scan Stand continuously reads reagent labels and Bench Action QR cards with a 2.5-second cooldown, surfacing step-linked deduction confirmations inline."
     },
     {
       "name": "bench-09-qr-deck",
@@ -557,7 +557,7 @@
       "name": "bench-10-slm-proposal",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-10-slm-proposal.png",
-      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved."
+      "caption": "Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved."
     },
     {
       "name": "bench-11-ble-sensors",
@@ -575,7 +575,7 @@
       "name": "bench-13-watch-pin-ios",
       "lineup": "steps-ios",
       "file": "steps-ios/bench-13-watch-pin-ios.png",
-      "caption": "Open View Options in the session toolbar on iPhone and turn on Pin to Apple Watch to cache up to 3 pinned sessions on Apple Watch alongside your most recently opened Bench Mode session."
+      "caption": "Pin up to 3 sessions from View Options in Session Detail so they stay cached on Apple Watch alongside your most recently opened Bench Mode session."
     },
     {
       "name": "bench-14-watch-sessions",
@@ -629,25 +629,25 @@
       "name": "rab10-notebook",
       "lineup": "steps-ios",
       "file": "steps-ios/rab10-notebook.png",
-      "caption": "Notebook View separates the Rab10 protocol sections, numbered steps, and step annotations."
+      "caption": "Notebook View shows the protocol and annotations together."
     },
     {
       "name": "rab10-notebook-add",
       "lineup": "steps-ios",
       "file": "steps-ios/rab10-notebook-add.png",
-      "caption": "Add to Step identifies the Rab10 step before presenting the annotation tools."
+      "caption": "The annotation picker shows the target step above the tools."
     },
     {
       "name": "rab10-protocol-section",
       "lineup": "steps-ios",
       "file": "steps-ios/rab10-protocol-section.png",
-      "caption": "The Overnight culture section in the seeded Rab10 protocol."
+      "caption": "The Overnight culture section of the Rab10 protocol."
     },
     {
       "name": "rab10-protocol-step",
       "lineup": "steps-ios",
       "file": "steps-ios/rab10-protocol-step.png",
-      "caption": "The step details show the resolved reagent templates and the linked LB broth medium."
+      "caption": "The step details show the resolved templates and the linked reagent."
     },
     {
       "name": "rab10-notebook",
@@ -762,6 +762,36 @@
       "lineup": "steps-ios",
       "file": "steps-ios/downloads-02-list.png",
       "caption": "Each download can be paused, resumed or cancelled, and large downloads wait for Wi-Fi unless you turn off Only on Wi-Fi."
+    },
+    {
+      "name": "session-annotations-02-transcribed",
+      "lineup": "steps-ios",
+      "file": "steps-ios/session-annotations-02-transcribed.png",
+      "caption": "The transcript fills in under the session audio note when the device finishes."
+    },
+    {
+      "name": "session-annotations-01-queued",
+      "lineup": "steps-ios",
+      "file": "steps-ios/session-annotations-01-queued.png",
+      "caption": "A session audio note in Notes mode, saved straight away and waiting in the on-device transcription queue."
+    },
+    {
+      "name": "inventory-storage-location",
+      "lineup": "gui-ipados",
+      "file": "gui-ipados/inventory-storage-location.png",
+      "caption": "Browsing a storage location's contents."
+    },
+    {
+      "name": "bench-mode-ipad",
+      "lineup": "gui-ipados",
+      "file": "gui-ipados/bench-mode-ipad.png",
+      "caption": "On iPadOS, Bench Mode uses two columns: step instructions, the checklist and the timer on the left, and the current step and active hotkeys on the right."
+    },
+    {
+      "name": "bench-focus-mode",
+      "lineup": "steps-ios",
+      "file": "steps-ios/bench-focus-mode.png",
+      "caption": "Focus Mode keeps the step, its timer and one large Speak button, with Check Off and step navigation under the step title."
     }
   ]
 }

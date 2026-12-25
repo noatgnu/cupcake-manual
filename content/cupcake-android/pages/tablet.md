@@ -1,8 +1,9 @@
 Title: Using a tablet
 Order: 07
-Summary: How navigation and list screens adapt to a tablet's larger screen.
+Summary: How navigation, list screens, sessions and Bench Mode adapt to a tablet's larger screen.
 
-On a tablet, Cupcake adapts its navigation and its list screens to make use of the extra width.
+On a tablet, or on a foldable or large phone held in landscape, Cupcake uses the extra width to show more at once.
+Everything works the same way as on a phone: the layout changes, the features do not.
 
 ## Navigation rail
 
@@ -13,13 +14,59 @@ Storage and More reachable with a single tap without taking up width that could 
 
 ## Two-pane lists
 
-Protocols, Sessions, Jobs, Storage and Instruments show their list and the selected item's detail side by side,
-instead of the detail covering the list. Selecting a different item just updates the detail pane.
+Lists and the selected item's detail sit side by side instead of the detail covering the list. Selecting a different
+item just updates the detail pane, and the back button or back gesture clears the selection before leaving the screen.
+
+### Protocols
+
+Selecting a protocol shows its sections, durations and sync state next to the list. **Start Session**, editing and the
+overflow menu all work from the detail pane. See [Protocols]({filename}protocols.md).
 
 ![](shot:gui-android-tablet/tablet-protocol-detail)
 
-The same applies to Jobs, including its metadata table.
+### Sessions
+
+The session list stays visible beside the open session, so you can move between runs without losing your place. Steps,
+reagent checklists, timers and annotations work exactly as on a phone. See [Sessions]({filename}sessions.md).
+
+![](shot:gui-android-tablet/tablet-session-detail)
+
+### Jobs
+
+Jobs shows its list beside the selected job's funding, lab group, staff and metadata table. See [Jobs]({filename}jobs.md).
 
 ![](shot:gui-android-tablet/tablet-jobs)
 
 ![](shot:gui-android-tablet/tablet-job-detail)
+
+### Storage
+
+Storage shows the current location's sub-locations and reagents beside the selected reagent's quantity, history,
+metadata and documents. See [Storage]({filename}storage.md).
+
+![](shot:gui-android-tablet/tablet-storage)
+
+### Instruments, Projects and Lab Groups
+
+Screens opened from **More**, such as Instruments, Projects, Lab Groups and session folders, open as full-screen pages
+with the same list and detail layout. Use back to return to the navigation rail. See
+[Instruments]({filename}instruments.md).
+
+![](shot:gui-android-tablet/tablet-instruments)
+
+![](shot:gui-android-tablet/tablet-projects)
+
+## Bench Mode
+
+Bench Mode splits into two panes on a tablet: the current step's instructions, timer and **Mark Step Done** on the left,
+and live status, hotkeys and controllers, and recent step notes on the right. The command bar stays at
+the bottom. See [Bench Mode]({filename}bench-mode.md).
+
+![](shot:gui-android-tablet/bench-mode-tablet)
+
+## Keyboards, keypads and foot pedals
+
+A tablet on a stand works well with a hardware keyboard or a Bluetooth keypad. The session screen has its own
+[keyboard shortcuts]({filename}sessions.md#keyboard-shortcuts), and Bench Mode accepts
+[hardware triggers and HID hotkeys]({filename}bench-mode.md#hardware-triggers-and-hid-hotkeys) from keyboards, macro pads,
+foot pedals and headset buttons.
