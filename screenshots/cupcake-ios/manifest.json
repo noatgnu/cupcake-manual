@@ -1,5 +1,5 @@
 {
-  "label": "2026-12-25T13:44:14+0000",
+  "label": "2026-12-27T15:22:25+0000",
   "screenshots": [
     {
       "name": "settings-transcription",
@@ -792,6 +792,72 @@
       "lineup": "steps-ios",
       "file": "steps-ios/bench-focus-mode.png",
       "caption": "Focus Mode keeps the step, its timer and one large Speak button, with Check Off and step navigation under the step title."
+    },
+    {
+      "name": "job-notes-01-empty",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-notes-01-empty.png",
+      "caption": "Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as."
+    },
+    {
+      "name": "job-notes-02-add",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-notes-02-add.png",
+      "caption": "Add Note offers text, photos, video, sketches and audio recordings."
+    },
+    {
+      "name": "job-notes-03-notes",
+      "lineup": "steps-ios",
+      "file": "steps-ios/job-notes-03-notes.png",
+      "caption": "The requester's note and the core staff recording, with its on-device transcript."
+    },
+    {
+      "name": "metadata-editor-01-summary",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-01-summary.png",
+      "caption": "The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor."
+    },
+    {
+      "name": "metadata-editor-02-groups",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-02-groups.png",
+      "caption": "On iPhone, Groups lists each column by its shared values and collapses unique-per-sample columns into a single expandable row."
+    },
+    {
+      "name": "metadata-editor-03-sample-card",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-03-sample-card.png",
+      "caption": "Sample view shows every column for one sample at a time, with previous and next controls for checking samples at the instrument."
+    },
+    {
+      "name": "metadata-editor-04-overview-map",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-04-overview-map.png",
+      "caption": "Map view shows one square per cell coloured and marked by state, with zoom steps and tap-to-jump into any column."
+    },
+    {
+      "name": "metadata-editor-05-paste-preview",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-05-paste-preview.png",
+      "caption": "Paste TSV previews every parsed cell change and flags invalid or locked cells before applying."
+    },
+    {
+      "name": "metadata-editor-06-find-replace",
+      "lineup": "steps-ios",
+      "file": "steps-ios/metadata-editor-06-find-replace.png",
+      "caption": "Find & Replace previews every matching cell across the current column or whole table before replacing."
+    },
+    {
+      "name": "metadata-editor-grid",
+      "lineup": "gui-ipados",
+      "file": "gui-ipados/metadata-editor-grid.png",
+      "caption": "On iPad, the full-screen metadata editor opens in Grid layout with a frozen sample column, pinned column headers, spreadsheet tools, and an Open in New Window option."
+    },
+    {
+      "name": "metadata-editor-grouped",
+      "lineup": "gui-ipados",
+      "file": "gui-ipados/metadata-editor-grouped.png",
+      "caption": "Switch the toolbar picker to Grouped to review and edit shared values per column."
     }
   ]
 }

@@ -550,7 +550,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-android",
       "file": "steps-android/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step’s original 20:00 duration."
+      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -833,6 +833,72 @@
       "lineup": "steps-android",
       "file": "steps-android/session-annotations-02-transcribed.png",
       "caption": "The transcript fills in under the session audio note when the device finishes."
+    },
+    {
+      "name": "job-notes-01-empty",
+      "lineup": "steps-android",
+      "file": "steps-android/job-notes-01-empty.png",
+      "caption": "The Notes section at the bottom of a job, posting as the requester."
+    },
+    {
+      "name": "job-notes-02-add",
+      "lineup": "steps-android",
+      "file": "steps-android/job-notes-02-add.png",
+      "caption": "Add note offers text, photo, video, sketch and audio."
+    },
+    {
+      "name": "job-notes-03-notes",
+      "lineup": "steps-android",
+      "file": "steps-android/job-notes-03-notes.png",
+      "caption": "A requester note and a core staff audio note, each with its colour indicator and the transcript."
+    },
+    {
+      "name": "metadata-editor-01-summary",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-01-summary.png",
+      "caption": "The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor."
+    },
+    {
+      "name": "metadata-editor-02-groups",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-02-groups.png",
+      "caption": "On Android phones, Groups lists each column by its shared values and collapses unique-per-sample columns into a single expandable row."
+    },
+    {
+      "name": "metadata-editor-03-sample-card",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-03-sample-card.png",
+      "caption": "Sample view shows every column for one sample at a time, with previous and next controls for checking samples at the instrument."
+    },
+    {
+      "name": "metadata-editor-04-overview-map",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-04-overview-map.png",
+      "caption": "Map view shows one square per cell coloured and marked by state, with zoom steps and tap-to-jump into any column."
+    },
+    {
+      "name": "metadata-editor-05-paste-preview",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-05-paste-preview.png",
+      "caption": "Paste TSV previews every parsed cell change and flags invalid or locked cells before applying."
+    },
+    {
+      "name": "metadata-editor-06-find-replace",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-editor-06-find-replace.png",
+      "caption": "Find & Replace previews every matching cell across the current column or whole table before replacing."
+    },
+    {
+      "name": "metadata-editor-grid",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/metadata-editor-grid.png",
+      "caption": "On an Android tablet, the full-screen metadata editor opens in Grid layout with a frozen sample column, pinned column headers, and spreadsheet tools."
+    },
+    {
+      "name": "metadata-editor-grouped",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/metadata-editor-grouped.png",
+      "caption": "Switch the toolbar toggle to Grouped to review and edit shared values per column."
     }
   ]
 }

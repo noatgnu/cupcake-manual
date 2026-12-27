@@ -44,7 +44,7 @@ belongs to, so you can see where it will go before you choose a tool.
 
 ### Jobs
 
-Select a job to see its funding, lab group, staff and metadata table beside the job list.
+Select a job to see its funding, lab group, staff and metadata summary beside the job list.
 
 ![](shot:gui-ipados/jobs-detail)
 
@@ -67,12 +67,17 @@ Split View, or in Stage Manager.
 - **Protocols, steps and jobs**: tap the **Open in New Window** button in the toolbar.
 - **Sessions**: choose **Open in New Window** from the **Session Actions** menu (`...`). Each step in the session list
   also has its own new-window button, so you can keep one step open while you work on another.
-- **Metadata tables**: in a job, tap **Open Full Table View**. The table opens in its own window next to the job, and
-  editing a value opens the editor in a further window.
+- **Metadata editor**: in a job, tap **Open Editor**. The metadata editor opens full screen in **Grid** layout with a
+  frozen sample column, pinned column headers, and spreadsheet tools (range selection, Fill Down, Fill Series, Clear,
+  Copy and Paste TSV, Find & Replace, and Undo/Redo). Use the toolbar switcher to toggle between **Grid** and
+  **Grouped** layouts, or tap **Open in New Window** to move the editor into its own window for Split View or Stage
+  Manager. See [Metadata editor]({filename}jobs.md#metadata-editor).
 - **Templates, metadata tables and lab groups**: the buttons in the Jobs toolbar open their managers as separate
   windows instead of sheets.
 
-![](shot:gui-ipados/jobs-metadata-table)
+![](shot:gui-ipados/metadata-editor-grid)
+
+![](shot:gui-ipados/metadata-editor-grouped)
 
 The full table's export menu offers **Export as SDRF** and **Export as Excel**.
 

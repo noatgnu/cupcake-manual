@@ -1,5 +1,5 @@
 {
-  "label": "2026-12-25T14:21:31+0000",
+  "label": "2026-12-27T15:17:46+0000",
   "screenshots": [
     {
       "name": "settings-api-tokens",
@@ -642,6 +642,54 @@
       "lineup": "steps-macos",
       "file": "steps-macos/session-annotations-02-transcribed.png",
       "caption": "The transcript fills in under the session audio note when the device finishes."
+    },
+    {
+      "name": "job-notes-01-empty",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-notes-01-empty.png",
+      "caption": "Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as."
+    },
+    {
+      "name": "job-notes-02-add",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-notes-02-add.png",
+      "caption": "Add Note offers text, photos, video, sketches and audio recordings."
+    },
+    {
+      "name": "job-notes-03-notes",
+      "lineup": "steps-macos",
+      "file": "steps-macos/job-notes-03-notes.png",
+      "caption": "The requester's note and the core staff recording, with its on-device transcript."
+    },
+    {
+      "name": "metadata-editor-01-summary",
+      "lineup": "steps-macos",
+      "file": "steps-macos/metadata-editor-01-summary.png",
+      "caption": "The job detail shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor."
+    },
+    {
+      "name": "metadata-editor-02-grid",
+      "lineup": "steps-macos",
+      "file": "steps-macos/metadata-editor-02-grid.png",
+      "caption": "The Metadata Table window in Grid layout with a frozen sample column, pinned headers, spreadsheet tools, and Edit menu shortcuts."
+    },
+    {
+      "name": "metadata-editor-03-grouped",
+      "lineup": "steps-macos",
+      "file": "steps-macos/metadata-editor-03-grouped.png",
+      "caption": "Grouped layout organizes each column by its distinct values while keeping the same filters, tools, and value editor."
+    },
+    {
+      "name": "metadata-editor-04-paste-preview",
+      "lineup": "steps-macos",
+      "file": "steps-macos/metadata-editor-04-paste-preview.png",
+      "caption": "Paste TSV previews parsed cells from Excel or another spreadsheet and flags ontology or validator errors before applying."
+    },
+    {
+      "name": "metadata-editor-05-find-replace",
+      "lineup": "steps-macos",
+      "file": "steps-macos/metadata-editor-05-find-replace.png",
+      "caption": "Find & Replace previews every matching cell across the current column or whole table before applying changes."
     }
   ]
 }
