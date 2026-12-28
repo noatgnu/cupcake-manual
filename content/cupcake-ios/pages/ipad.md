@@ -79,7 +79,7 @@ Split View, or in Stage Manager.
 
 ![](shot:gui-ipados/metadata-editor-grouped)
 
-The full table's export menu offers **Export as SDRF** and **Export as Excel**.
+The full table's export menu offers **Export as SDRF**, **Export as Excel**, and **Name Cupcake in the SDRF**.
 
 ![](shot:gui-ipados/jobs-metadata-export)
 

@@ -1112,6 +1112,24 @@
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/user-03-edit.png",
       "caption": "Making the user staff"
+    },
+    {
+      "name": "staff-columns-01-template-select",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/staff-columns-01-template-select.png",
+      "caption": "Selecting the columns the core facility fills in, with Mark Staff Only above the template's columns"
+    },
+    {
+      "name": "staff-columns-02-template-marked",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/staff-columns-02-template-marked.png",
+      "caption": "Staff-only columns carry a shield; tables made from the template copy the setting"
+    },
+    {
+      "name": "staff-columns-03-import-scope",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/staff-columns-03-import-scope.png",
+      "caption": "Staff choose whether an import fills all columns or only the submitter columns"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "label": "2026-12-27T15:17:46+0000",
+  "label": "2026-12-27T18:10:00+0000",
   "screenshots": [
     {
       "name": "settings-api-tokens",
@@ -690,6 +690,78 @@
       "lineup": "steps-macos",
       "file": "steps-macos/metadata-editor-05-find-replace.png",
       "caption": "Find & Replace previews every matching cell across the current column or whole table before applying changes."
+    },
+    {
+      "name": "local-sdrf-03-editor",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-03-editor.png",
+      "caption": "Standalone SDRF documents open in the full Grid and Grouped editor with offline validation, TSV export, and Attach to Job."
+    },
+    {
+      "name": "local-sdrf-01-browser",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-01-browser.png",
+      "caption": "The standalone SDRF Metadata Editor opens in its own window without signing in. Start from bundled templates or open a local SDRF file, and your local files are listed with their attach status."
+    },
+    {
+      "name": "local-sdrf-02-template",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-02-template.png",
+      "caption": "Choose from bundled sdrf-pipelines templates and set the sample count offline."
+    },
+    {
+      "name": "local-sdrf-05-replace-prompt",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-05-replace-prompt.png",
+      "caption": "Cupcake always asks before replacing a job's existing metadata table."
+    },
+    {
+      "name": "local-sdrf-07-pending-job",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-07-pending-job.png",
+      "caption": "While the upload is queued, the job shows the local file as its pending table and opens it in the editor."
+    },
+    {
+      "name": "local-sdrf-04-attach-sheet",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-04-attach-sheet.png",
+      "caption": "Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table."
+    },
+    {
+      "name": "local-sdrf-06-waiting",
+      "lineup": "steps-macos",
+      "file": "steps-macos/local-sdrf-06-waiting.png",
+      "caption": "Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy."
+    },
+    {
+      "name": "staff-columns-02-template-marked",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-02-template-marked.png",
+      "caption": "Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting."
+    },
+    {
+      "name": "staff-columns-05-staff-view",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-05-staff-view.png",
+      "caption": "Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns."
+    },
+    {
+      "name": "staff-columns-01-template-select",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-01-template-select.png",
+      "caption": "In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings."
+    },
+    {
+      "name": "staff-columns-04-submitter-view",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-04-submitter-view.png",
+      "caption": "The submitter sees the staff-only columns but cannot edit them. Every other column stays editable."
+    },
+    {
+      "name": "staff-columns-03-summary",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-03-summary.png",
+      "caption": "The submitter's job summary counts the staff-only columns that came from the template."
     }
   ]
 }

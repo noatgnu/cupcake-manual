@@ -13,6 +13,10 @@ Summary: Filling a table from SDRF, Excel or CSV files, exporting it, and checki
 - **Import / Override Columns**: maps the columns of an SDRF, Excel or CSV file onto the table's columns, by name, by
   position or by hand, shows every change before it is made, and creates the columns the table does not have.
 
+In Cupcake, importing into a job's metadata table respects staff-only columns. A submitter's import changes only the
+submitter columns and keeps staff-only columns and their values. Staff choose **All columns** or **Submitter columns**
+under **Columns to Import** in the **Import** menu.
+
 To fill a new table from an SDRF file:
 
 1. Open the table and choose **Import**, then **Import SDRF File**.

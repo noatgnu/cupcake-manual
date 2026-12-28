@@ -86,6 +86,32 @@ a **Grid / Grouped** switcher in the toolbar (remembered per device). See [Using
 - Tapping a cell or group opens the value editor with ontology autocomplete, favourites, and project session
   suggestions.
 
+### Staff-only and submitter columns
+
+Every column in a job's metadata table is either a submitter column or a staff-only column. **Submitter columns**
+describe the samples, and the person who requested the job fills them in. **Staff-only columns** hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.
+
+Staff-only columns are set on the table template in the web app or the iPhone, iPad, and Mac app, and job tables created
+from that template copy the setting:
+
+1. The job's metadata summary counts its staff-only columns.
+
+    ![](shot:steps-android/staff-columns-03-summary)
+
+2. As the submitter, open the editor and tap **Staff** under the filter. Staff-only cells show a lock and their values
+   cannot be changed. Every other column stays editable.
+
+    ![](shot:steps-android/staff-columns-04-submitter-view)
+
+3. As core staff on the job, the same columns are editable. **User** shows only the submitter columns.
+
+    ![](shot:steps-android/staff-columns-05-staff-view)
+
+Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
+submitter only write submitter columns, so staff-only columns and their values are kept.
+
 ### Spreadsheet tools and offline editing
 
 Session **Undo** and **Redo** sit in the top bar on phones (and in the tools bar on tablets). On phones, the overflow
@@ -112,6 +138,61 @@ edited cells as waiting to sync. If a column changed on the server before your e
 Inside the metadata editor, **Add Metadata Field** and **Sample Pools** let you add columns and pool samples, and the
 export options write the table out as an Excel spreadsheet or an SDRF file.
 
+## Standalone SDRF files without signing in
+
+You can open, create, edit, and validate `.sdrf.tsv` files on Android without signing in to a Cupcake server. Tap
+**SDRF Metadata Editor** (or **SDRF Editor** on tablets) next to **Continue Offline** on the start screen, or tap the
+local SDRF files button in the **Jobs** top bar when signed in.
+
+![](shot:steps-android/local-sdrf-01-browser)
+
+Tap **From Template** to start offline from one of the 14 bundled `sdrf-pipelines` schemas, **New Blank** for a minimal
+table, or **Open SDRF File** to pick an `.sdrf.tsv` file through the Android document picker.
+
+![](shot:steps-android/local-sdrf-02-template)
+
+Standalone files open in the same editor (**Groups**, **Sample**, and **Map** on phones; **Grid** and **Grouped** on
+tablets) with offline column validation, imported ontology pack checks, **Attention** filtering, **Undo** and **Redo**,
+**Copy TSV**, **Paste TSV**, and **Find & Replace**. Server-only options such as staff-only filters, project
+suggestions, favourites, and sync conflicts stay hidden. Tap the save icon in the top bar and choose **Export TSV** to
+export the file at any time. The same menu has **Name Cupcake in the SDRF**.
+
+![](shot:steps-android/local-sdrf-03-editor)
+
+### Attaching a local SDRF file to a job
+
+Once signed in to a Cupcake server, tap the attach icon in the standalone editor's top bar. Pick an existing cached job
+or create a new job (online or offline). A warning icon marks jobs that already have a metadata table or a pending
+local file.
+
+![](shot:steps-android/local-sdrf-04-attach-sheet)
+
+If the chosen job already has a metadata table or a pending local file, Cupcake always asks before replacing it.
+Attaching replaces the job's submitter columns and sample rows with your file. Columns that core staff marked
+staff-only, and their values, are always kept. If your file has values in columns that are staff-only on that job, the
+prompt names them, and those values are not uploaded.
+
+![](shot:steps-android/local-sdrf-05-replace-prompt)
+
+The attach queues in the outbox and the local file shows **Waiting to attach** until it runs. You can keep editing the
+file in the meantime.
+
+![](shot:steps-android/local-sdrf-06-waiting)
+
+The job screen shows the local file as its pending table. **Open Pending SDRF Editor** opens the same file, and editing
+it updates the queued snapshot before upload.
+
+![](shot:steps-android/local-sdrf-07-pending-job)
+
+- When the device is online, Cupcake creates the job's metadata table if needed and imports the SDRF file. Once
+  complete, the job switches to the server table, edits made while the upload was in flight are carried over, and the
+  local copy stays on your device marked **Attached to** the job.
+- If the job turns out to have a metadata table on the server that your device had not seen yet, the upload stops and
+  moves to **Sync Issues**. **Retry** replaces the server table with your file; **Discard** keeps the server table.
+- If the server rejects the file or you no longer have access to the job, the upload moves to **Sync Issues** with
+  **Retry** and **Discard**, and the local file reverts to an unattached copy.
+- Deleting a local file that is waiting to attach also cancels its queued upload.
+
 ## Using metadata from a project session
 
 Choose a **Project** when creating the job, or change it from the job details. In **Edit Session**, select the same
@@ -136,6 +217,11 @@ from here.
 ![](shot:steps-android/job-13-submitted)
 
 The export button in the metadata editor toolbar writes the table out as an Excel spreadsheet or an SDRF file.
+
+Turn on **Name Cupcake in the SDRF** in the export menu to record the app in the exported file: every row's
+`comment[sdrf annotation tool]` gets the app and its version, such as `cupcake-android v1.1`, as the SDRF specification
+asks annotation tools to be named. A tool already named in the file, including the older `comment[tool metadata]`
+column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.
 
 ![](shot:gui-android/jobs-export-menu)
 

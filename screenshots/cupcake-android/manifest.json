@@ -899,6 +899,66 @@
       "lineup": "gui-android-tablet",
       "file": "gui-android-tablet/metadata-editor-grouped.png",
       "caption": "Switch the toolbar toggle to Grouped to review and edit shared values per column."
+    },
+    {
+      "name": "local-sdrf-01-browser",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-01-browser.png",
+      "caption": "The standalone SDRF Metadata Editor opens directly from the start screen without signing in, letting you start from a bundled template or open an SDRF file from storage."
+    },
+    {
+      "name": "local-sdrf-02-template",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-02-template.png",
+      "caption": "Bundled sdrf-pipelines templates let you start a new validated SDRF table completely offline."
+    },
+    {
+      "name": "local-sdrf-03-editor",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-03-editor.png",
+      "caption": "The standalone SDRF editor validates required cells offline and includes Export TSV and Attach to Job actions in the top bar."
+    },
+    {
+      "name": "local-sdrf-04-attach-sheet",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-04-attach-sheet.png",
+      "caption": "Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table."
+    },
+    {
+      "name": "local-sdrf-05-replace-prompt",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-05-replace-prompt.png",
+      "caption": "Cupcake always asks before replacing a job's existing metadata table."
+    },
+    {
+      "name": "local-sdrf-06-waiting",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-06-waiting.png",
+      "caption": "Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy."
+    },
+    {
+      "name": "local-sdrf-07-pending-job",
+      "lineup": "steps-android",
+      "file": "steps-android/local-sdrf-07-pending-job.png",
+      "caption": "While the upload is queued, the job shows the local file as its pending table and opens it in the editor."
+    },
+    {
+      "name": "staff-columns-03-summary",
+      "lineup": "steps-android",
+      "file": "steps-android/staff-columns-03-summary.png",
+      "caption": "The submitter\u2019s job summary counts the staff-only columns that came from the template."
+    },
+    {
+      "name": "staff-columns-04-submitter-view",
+      "lineup": "steps-android",
+      "file": "steps-android/staff-columns-04-submitter-view.png",
+      "caption": "The submitter sees the staff-only columns but cannot edit them. Every other column stays editable."
+    },
+    {
+      "name": "staff-columns-05-staff-view",
+      "lineup": "steps-android",
+      "file": "steps-android/staff-columns-05-staff-view.png",
+      "caption": "Assigned core staff can fill in the staff-only columns. The User and Staff buttons filter between submitter and staff columns."
     }
   ]
 }

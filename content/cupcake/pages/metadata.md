@@ -81,5 +81,40 @@ To delete a favourite, click its delete button and confirm.
 
 
 In a job's metadata table, **Import** reads an SDRF or Excel file, **Export** writes one, **Validate SDRF** checks the
-table, and **Search & Replace** replaces values. Columns marked **Staff Only** are filled in by staff. The Cupcake
-Vanilla manual describes these tables in detail.
+table, and **Search & Replace** replaces values. The Cupcake Vanilla manual describes these tables in detail.
+
+The **Export** menu has **Name Cupcake in the SDRF**. When it is on, every row of an exported SDRF file gets the
+server's Cupcake and its version in `comment[sdrf annotation tool]`, such as `cupcake v0.0.54`, as the SDRF
+specification asks annotation tools to be named. A tool already named in the table, including the older `comment[tool
+metadata]` column, is replaced. Your browser remembers the choice, and it is off until you turn it on.
+
+## Staff-only and submitter columns
+
+Every column in a job's metadata table is either a submitter column or a staff-only column. **Submitter columns**
+describe the samples, and the person who requested the job fills them in. **Staff-only columns** hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.
+
+Staff-only columns usually come from the table template, so every job table created from it inherits them:
+
+1. Open **Table Templates**, click **Edit template** on the template, and tick the columns the core facility fills in.
+   The bar above the columns shows how many are selected.
+
+    ![](shot:steps-cupcake/staff-columns-01-template-select)
+
+2. Click **Mark Staff Only**. The columns get a shield. **Mark User Visible** turns them back into submitter columns,
+   and a single column's **Staff Only** setting is also in its settings.
+
+    ![](shot:steps-cupcake/staff-columns-02-template-marked)
+
+3. Job tables created from the template afterwards copy the setting. Tables created before the change keep their columns
+   as they were.
+
+In the job's table, staff-only columns carry a shield. For staff, **User Only** and **Staff Only** above the columns
+show only one kind, and selecting columns offers **Mark Staff Only** and **Mark User Visible**.
+
+When the submitter imports a file, only the submitter columns are imported, and staff-only columns and their values are
+kept. Staff choose the scope under **Columns to Import** in the **Import** menu: **All columns** or **Submitter
+columns**.
+
+![](shot:steps-cupcake/staff-columns-03-import-scope)

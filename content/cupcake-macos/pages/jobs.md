@@ -67,6 +67,42 @@ Switch between **Grid** and **Grouped** layouts from the window toolbar (your ch
 - Toggle **Needs attention** to show only columns with empty required cells, invalid values, or sync conflicts.
 - Use **Filter columns** to search by column name, or the staff-only filter when staff-only columns are present.
 
+### Staff-only and submitter columns
+
+Every column in a job's metadata table is either a submitter column or a staff-only column. **Submitter columns**
+describe the samples, and the person who requested the job fills them in. **Staff-only columns** hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.
+
+Staff-only columns usually come from the table template, so set them once and every new job table inherits them:
+
+1. Choose **Window > Metadata Table Templates** (or **Table Templates** in the Jobs toolbar) and pick a template. Click
+   **Edit**, then **Select**, and tick the columns core staff fill in.
+
+    ![](shot:steps-macos/staff-columns-01-template-select)
+
+2. Click **Staff Only**. The columns get an orange shield. Click **Done** to leave multi-select. **Clear Staff Only**
+   turns the setting off again.
+
+    ![](shot:steps-macos/staff-columns-02-template-marked)
+
+3. Job tables created from the template afterwards copy the setting. The job's metadata summary counts its staff-only
+   columns.
+
+    ![](shot:steps-macos/staff-columns-03-summary)
+
+4. As the submitter, open the editor and choose **Staff** under **Show**. Staff-only cells show a lock and their values
+   cannot be changed. Every other column stays editable.
+
+    ![](shot:steps-macos/staff-columns-04-submitter-view)
+
+5. As core staff on the job, the same columns are editable. **User** shows only the submitter columns.
+
+    ![](shot:steps-macos/staff-columns-05-staff-view)
+
+Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
+submitter only write submitter columns, so staff-only columns and their values are kept.
+
 ### Spreadsheet tools and keyboard shortcuts
 
 The spreadsheet tools bar and the macOS **Edit** menu work together on the grid:
@@ -93,7 +129,66 @@ send your changes anyway, or **Use Server** to take the server's version.
 Use **Sample Pools**, the import menu, and the export menu in the window toolbar to pool samples, import SDRF files, or
 export the table as an **SDRF** file or an **Excel** spreadsheet.
 
+Turn on **Name Cupcake in the SDRF** in the export menu to record the app in the exported file: every row's
+`comment[sdrf annotation tool]` gets the app and its version, such as `cupcake-macos v1.1`, as the SDRF specification
+asks annotation tools to be named. A tool already named in the file, including the older `comment[tool metadata]`
+column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.
+
 ![](shot:steps-macos/job-08-export-menu)
+
+## Standalone SDRF files without signing in
+
+You can open, create, edit, and validate `.sdrf.tsv` files on your Mac without signing in to a Cupcake server. Click
+**SDRF Metadata Editor** next to **Continue Offline** on the sign-in screen, choose **File > SDRF Metadata Editor...**,
+or click the local SDRF files button in the **Jobs** toolbar when signed in.
+
+![](shot:steps-macos/local-sdrf-01-browser)
+
+Click **New from SDRF Template** to start offline from one of the 14 bundled `sdrf-pipelines` schemas, **New Blank
+SDRF** for a minimal table, or **Open SDRF File...** to open a normal `.sdrf.tsv` document from Finder.
+
+![](shot:steps-macos/local-sdrf-02-template)
+
+Standalone documents open in the same **Grid** and **Grouped** editor with offline column validation, imported ontology
+pack checks, **Needs attention**, spreadsheet tools, keyboard shortcuts, and an export menu in the toolbar with **Export
+TSV** and **Name Cupcake in the SDRF**. Server-only controls such as staff-only filters, project suggestions,
+favourites, and sync conflicts stay hidden.
+
+![](shot:steps-macos/local-sdrf-03-editor)
+
+### Attaching a local SDRF file to a job
+
+Once you are signed in to a Cupcake server, click **Attach to Job** in the document window toolbar. Choose an existing
+cached job or create a new job (including offline). A warning icon marks jobs that already have a metadata table or a
+pending local file.
+
+![](shot:steps-macos/local-sdrf-04-attach-sheet)
+
+If the target job already has a metadata table or a pending local file, Cupcake always asks before replacing it.
+Attaching replaces the job's submitter columns and sample rows with your file. Columns that core staff marked
+staff-only, and their values, are always kept. If your file has values in columns that are staff-only on that job, the
+prompt names them, and those values are not uploaded.
+
+![](shot:steps-macos/local-sdrf-05-replace-prompt)
+
+The attach operation queues in the outbox and the document window shows **Waiting to attach** until it runs. You can
+keep editing the file in the meantime.
+
+![](shot:steps-macos/local-sdrf-06-waiting)
+
+The job detail shows the local file as its pending table. **Open Pending SDRF Editor** opens the same file, and edits
+you make before upload update the queued snapshot.
+
+![](shot:steps-macos/local-sdrf-07-pending-job)
+
+- When the Mac is online, Cupcake creates the job's metadata table if needed and imports the SDRF file. Once complete,
+  the job switches to the server table, edits made while the upload was in flight are carried over, and the local copy
+  stays on your Mac marked **Attached to** the job.
+- If the job turns out to have a metadata table on the server that your Mac had not seen yet, the operation stops and
+  moves to **Sync Issues**. **Retry** replaces the server table with your file; **Discard** keeps the server table.
+- If the server rejects the file or you do not have permission on the job, the operation moves to **Sync Issues** with
+  **Retry** and **Discard**, and the local file reverts to an unattached copy.
+- Deleting a local file that is waiting to attach also cancels its queued upload.
 
 ## Using metadata from a project session
 
