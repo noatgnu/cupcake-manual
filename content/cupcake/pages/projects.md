@@ -3,8 +3,7 @@ Order: 02
 Summary: Grouping jobs and sessions into projects.
 Screens: home/projects
 
-A project groups the instrument jobs and sessions of one piece of work. **My Projects** lists your projects;
-selecting one shows its information, jobs and sessions.
+A project groups instrument jobs and sessions. Open **My Projects** and select a project to view its information, jobs and sessions.
 
 ![](shot:gui-cupcake/cupcake-projects)
 

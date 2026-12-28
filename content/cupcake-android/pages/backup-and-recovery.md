@@ -2,10 +2,9 @@ Title: Backup, restore and recovery
 Order: 12
 Summary: Exporting encrypted off-device backups on Android, restoring them offline across Android and Apple devices, reconciling changes with a server, and recovering from a failed upgrade.
 
-Cupcake for Android stores your local notebook on your phone or tablet, including offline protocols, sessions,
-annotations, metadata tables, and cached lab data. Because app storage is deleted if you uninstall the app or lose the
-device, exporting encrypted `.cupcakebackup` files off your device protects your work and lets you move notebooks
-between Android and Apple devices.
+Export an encrypted `.cupcakebackup` file to back up local protocols, sessions, annotations,
+metadata tables and cached lab data. Save the file outside the app. The backup can be restored
+on Apple and Android devices.
 
 ## Exporting an encrypted backup
 
@@ -100,12 +99,12 @@ instead of wiping your data:
 1. Tap **Try again** first if the issue may be temporary (for example, low free storage).
 2. Tap **Save recovery copy** to export the recovery ZIP through the system file picker to a private location. Note that
    a recovery ZIP contains unencrypted notebook data, so store it somewhere private.
-3. Tap **Choose another notebook** if you want to switch to another saved notebook on the device.
+3. Tap **Choose another notebook** to open another saved notebook.
 
 To recover a saved recovery ZIP once Cupcake is open:
 
 1. Open **More** -> **Backup & Restore**.
 2. Tap **Recover from Recovery ZIP** and select the saved `.zip` file.
 3. Cupcake validates the archive, runs any needed database upgrade on a staged copy, imports the notebook into an
-   isolated restored offline copy, and opens it so you can inspect your work and export a portable encrypted
+   isolated restored offline copy, and opens it so you can review the restored notebook and export a portable encrypted
    `.cupcakebackup` file.

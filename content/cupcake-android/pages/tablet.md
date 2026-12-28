@@ -2,8 +2,7 @@ Title: Using a tablet
 Order: 07
 Summary: How navigation, list screens, sessions and Bench Mode adapt to a tablet's larger screen.
 
-On a tablet, or on a foldable or large phone held in landscape, Cupcake uses the extra width to show more at once.
-Everything works the same way as on a phone: the layout changes, the features do not.
+Cupcake uses a wider layout on tablets and on foldables or large phones in landscape.
 
 ## Navigation rail
 
@@ -15,7 +14,7 @@ Storage and More reachable with a single tap without taking up width that could 
 ## Two-pane lists
 
 Lists and the selected item's detail sit side by side instead of the detail covering the list. Selecting a different
-item just updates the detail pane, and the back button or back gesture clears the selection before leaving the screen.
+item updates the detail pane, and the back button or back gesture clears the selection before leaving the screen.
 
 ### Protocols
 

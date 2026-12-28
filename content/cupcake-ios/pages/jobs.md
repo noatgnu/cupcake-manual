@@ -2,7 +2,7 @@ Title: Instrument jobs
 Order: 04
 Summary: Submitting samples to be run on an instrument, with their metadata table.
 
-An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+Use an instrument job to request sample analysis. Each job has a metadata table describing
 its samples, following the SDRF format. The **Jobs** tab lists them, searchable by name, with a status filter.
 
 ![](shot:gui-ios/jobs-list)
@@ -116,6 +116,12 @@ Staff-only columns usually come from the table template, so set them once and ev
 
 Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
 submitter only write submitter columns, so staff-only columns and their values are kept.
+
+As core staff on the job, you choose what an import writes. The import menu in the toolbar lists **User Columns Only**,
+**Staff Columns Only**, and **All Columns**. It starts at **User Columns Only**, so an import never overwrites the
+staff-only columns unless you ask for it.
+
+![](shot:steps-ios/staff-columns-06-import-scope)
 
 ### Spreadsheet tools and offline editing
 

@@ -1,11 +1,10 @@
 Title: Hands-Free Bench Mode
 Order: 10
-Summary: Running protocols hands-free on Android with on-device voice commands, optional downloadable MediaPipe SLM multi-entity narration, Bluetooth Low Energy (BLE) lab instruments, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Run protocol steps with voice commands, timers, Bluetooth instruments and instrument display capture.
 
-**Bench Mode** turns an active protocol session into a high-contrast, single-step workspace built for gloved or
-hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
-step notes, variations, reagent reservations, and SDRF metadata edits write locally to Room and sync automatically through
-the outbox when you reconnect.
+**Bench Mode** displays one step of an active session at a time.
+Use step navigation, timers, notes, variations, reagent reservations and SDRF metadata
+without a network connection. Cupcake saves changes locally and syncs them when you reconnect.
 
 ## Opening Bench Mode
 
@@ -16,7 +15,7 @@ the outbox when you reconnect.
 
 2. Tap the microphone button at the bottom to speak a command, type a command directly, open Instrument OCR or **Bench
    Scan Stand**, or tap the camera button to capture a step photo. On a phone, **Mark Step Done** and the previous and
-   next step buttons sit in the bottom panel, just above the microphone button. On a tablet, and in Focus Mode, they
+   next step buttons sit in the bottom panel, above the microphone button. On a tablet, and in Focus Mode, they
    sit next to the step title.
 
 ## Voice and deterministic commands
@@ -286,7 +285,7 @@ Open any cached session on your Wear OS watch to work through your protocol hand
   idempotently to your phone and onward to your Cupcake server on reconnect.
 - **Wear OS Ongoing Activity, Tile & Watch Face Complication**: While a preset step timer is running, Cupcake publishes
   a live **Ongoing Activity** status indicator on your Wear OS watch face and app launcher showing the active step number
-  and countdown (tapping it jumps straight back to that session's step, and pausing, resetting, or completing the timer
+  and countdown (tap it to open the session step, and pausing, resetting, or completing the timer
   clears it automatically). You can also add the **Bench Step & Timer** Tile to your Wear OS carousel to view the active
   step, start or pause its preset timer directly from the Tile, or tap to jump straight into the step, and add the
   **Cupcake Bench Timer** complication (short text, long text, or ranged progress gauge) to any compatible watch face

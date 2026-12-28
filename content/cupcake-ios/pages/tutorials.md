@@ -1,13 +1,13 @@
 Title: Tutorials
 Order: 11
-Summary: How to open, navigate, exit, and reset Cupcake's built-in interactive tutorials in an offline practice notebook.
+Summary: Start, resume and reset tutorials in the offline practice notebook.
 
-## Where to open tutorials
+## Open a tutorial
 
 - **From inside Cupcake**: open **Settings** using the gear next to the tabs, then choose **Help > Tutorial**.
 - **Before signing in**: choose **Tutorial** directly from the sign-in screen.
 
-The **Tutorials** list groups the guided walkthroughs by topic and shows each one with its estimated time and completion status. Choose **Start** beside a tutorial to begin, or **Resume** to pick up where you left off.
+The **Tutorials** list groups tutorials by topic and displays their estimated duration and status. Select **Start** to begin or **Resume** to continue.
 
 ![](shot:steps-tutorials/tutorial-list)
 
@@ -15,21 +15,19 @@ Use **Search tutorials** at the top of the screen to find a tutorial by its titl
 
 ![](shot:steps-tutorials/tutorial-search)
 
-## How the interactive guide works
+## Complete tutorial steps
 
-Tutorials open in a separate offline practice notebook preloaded with sample lab data (protocols, sessions, storage locations, reagents, instruments, projects, jobs, and a sample metadata table). Nothing you change there affects your own notebooks or syncs to any server. Network sync, backup export, and live hardware actions (such as Bluetooth sensors, NFC tag writing, and Apple Watch sync) are paused or simulated while you practise.
+Tutorials use a separate offline notebook with sample protocols, sessions, storage locations, reagents, instruments, projects, jobs and a metadata table. Tutorial edits stay in that notebook. Network sync, backup export and hardware actions such as Bluetooth sensors, NFC tag writing and Apple Watch sync are paused or simulated.
 
-The floating callout shows the current step and highlights the target control when it is on screen. Cupcake advances automatically as soon as you complete each action. For overview steps, choose **Next** or **Finish**. Use **Back**, **Skip step**, or **Exit** on the callout at any time.
+Follow the instruction in the current step. The callout highlights the control when it is visible. Cupcake advances after you complete the action. Select **Next** or **Finish** on overview steps. The callout also provides **Back**, **Skip step** and **Exit**.
 
 ![](shot:steps-tutorials/tutorial-start-session)
 
 ## Topics covered
 
-Built-in tutorials guide you through core workflows directly in the app:
-
 ### Getting started
 
-- **Find your way around**: tour the main tabs for sessions, stock, jobs, and protocols, and learn where Settings and Help live.
+- **Find your way around**: open the main tabs for sessions, stock, jobs and protocols, then locate Settings and Help.
 - **Back up your notebook**: export an encrypted backup and learn how restoring one works. The export is simulated, so no file is saved.
 
 ### Sessions
@@ -68,4 +66,4 @@ When a tutorial finishes, choose **Start next tutorial** if another unfinished t
 
 To leave at any time, choose **Exit** on the tutorial banner or on the callout. Your progress is saved so you can resume later, and closing and reopening the app always returns you to your own notebook.
 
-**Reset Tutorial**, on the tutorial banner or at the bottom of the **Tutorials** list, restores the original sample data and clears all tutorial progress. If an app update installs newer sample data, unfinished tutorials restart cleanly while completion badges stay for tutorials whose definitions are unchanged.
+**Reset Tutorial**, on the tutorial banner or at the bottom of the **Tutorials** list, restores the original sample data and clears all tutorial progress. When an update installs newer sample data, unfinished tutorials restart. Completed tutorials keep their status if their definitions are unchanged.

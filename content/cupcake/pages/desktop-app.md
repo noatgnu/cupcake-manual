@@ -3,9 +3,8 @@ Order: 18
 Summary: Installing and starting the Cupcake desktop app on macOS, Windows and Linux, and what its first start sets up.
 Apps: desktop
 
-The Cupcake desktop app runs the whole of Cupcake on one computer: its own backend, database and
-background workers, with no server to set up. It runs on macOS, Windows and Linux, and opens the same pages as the web
-version in its main window. Everything it keeps stays on the computer, in its data folder.
+The Cupcake desktop app runs the backend, database and background workers locally on macOS,
+Windows and Linux. The main window uses the web interface. The app stores data in its local data folder.
 
 ## The first start
 

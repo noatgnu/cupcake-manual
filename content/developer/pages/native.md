@@ -79,7 +79,11 @@ they are:
 | Sessions and their timers | `createSession`, `syncTimeKeeperAction` | the same |
 | A text note on a step | `createTextAnnotation` | the same |
 | A text note on a session, and a value in its metadata table | `createSessionTextAnnotation`, `setSessionAnnotationMetadataValue` | the same |
-| Metadata values and columns | `updateMetadataColumnValue`, `addMetadataColumn` | the same |
+| Metadata values and columns | `updateMetadataColumnValue`, `bulkUpdateMetadataColumnValues`, `addMetadataColumn` | the same |
+| A local SDRF file attached to a job | `attachLocalSdrfToJob` | the same |
+| A job's notes | `createInstrumentJobTextNote`, `createInstrumentJobFileNote`, `updateInstrumentJobNoteTranscription`, `requestInstrumentJobNoteTranscription` | the same |
+| Dictionary terms for transcription | `createTranscriptionTerm`, `updateTranscriptionTerm`, `deleteTranscriptionTerm` | the same |
+| A note's transcription | `updateStepAnnotationTranscription`, `updateSessionAnnotationTranscription`, `requestStepAnnotationTranscription`, `requestSessionAnnotationTranscription` | `updateAnnotationTranscription`, `requestServerTranscription` |
 | Stock and its actions | `createStoredReagent`, `updateStoredReagent`, `deleteStoredReagent`, `createReagentAction` | the same |
 | Favourite metadata values | `createFavouriteMetadataOption`, `deleteFavouriteMetadataOption` | the same |
 | Projects | `createProject` | the same |
@@ -100,6 +104,43 @@ A new operation is added on both platforms with:
 A value Bench Mode writes into a session note's metadata table is queued by column name, not column ID:
 `setSessionAnnotationMetadataValue` carries `{"columnName": ..., "value": ...}`. Its replay finds the column in the
 note's table on the server, or adds it.
+
+
+## The metadata editor
+
+One spreadsheet engine edits both a job's table on the server and a standalone SDRF file on the device.
+`MetadataSpreadsheetEngine` and `MetadataSpreadsheetSession` (`Cupcake/Features/Jobs/MetadataSpreadsheetEngine.swift`,
+`metadata/data/MetadataSpreadsheetEngine.kt`) hold selection, fill, paste, find and replace, and undo. They read and
+write through a `MetadataSpreadsheetEditBackend`:
+
+| Backend | Apple | Android |
+|---|---|---|
+| A job's table on the server | `ServerMetadataSpreadsheetBackend` in `MetadataTableDetailView.swift` | `makeServerBackend` in `MetadataTableEditorViewModel.kt` |
+| A local SDRF file | `LocalSDRFSpreadsheetBackend` | `LocalSdrfSpreadsheetBackend` |
+
+A new editing feature goes into the engine, so both kinds of table get it; only what differs between the server and a
+file belongs in a backend.
+
+`LocalSDRFDocumentStore` (`LocalSdrfDocumentStore` on Android) keeps each local file as its `.sdrf.tsv` and a
+`.meta.json` beside it, and writes back to the file the user opened or exported, through a security-scoped bookmark on
+Apple and a content URI on Android. `LocalSDRFTSVCodec` reads and writes the TSV: quoted fields, a byte order mark, CRLF
+line ends and repeated column names survive a round trip.
+
+New files start from `sdrf_bundled_templates.json`, in `Cupcake/Resources/` and `app/src/main/assets/`, so the editor
+works offline. It holds the built-in SDRF schemas of a cupcake-webgui release: `build-appliance-images.yml` runs
+`sync_schemas`, and `export_mobile_snapshot` publishes them with the release as the snapshot's `schema` dataset.
+
+**Attach to Job** queues an `attachLocalSdrfToJob` entry carrying a snapshot of the file (`LocalSDRFAttachCoordinator`,
+`LocalSdrfAttachCoordinator`). Its replay finds or creates the job's table, refuses a table that already has columns
+unless the user chose to replace it, and imports the snapshot with `replace_existing`, `override_sample_count` and
+`import_type` `user_metadata`, so staff-only columns are kept. The import's `Idempotency-Key` is the entry ID with the
+snapshot's version, so edits made while the entry waits are sent as a new version.
+
+An exported SDRF file can name the app in `comment[sdrf annotation tool]`. `SDRFAnnotationTool` (`SdrfAnnotationTool` on
+Android) builds the value, `cupcake-ios`, `cupcake-macos` or `cupcake-android` with the app's version, and writes it
+into a local file's export. For a server table it is sent as the export's `annotation_tool`. The
+**Name Cupcake in the SDRF** choice is stored on the device and starts off; the Apple app's UI test runs reset it at
+launch.
 
 ## Backups
 

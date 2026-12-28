@@ -3,7 +3,7 @@ Order: 09
 Summary: Submitting samples to be run on an instrument, with their metadata, and following the job.
 Screens: jobs, jobs/submit, jobs/:id
 
-An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+Use an instrument job to request sample analysis. Each job has a metadata table describing
 its samples.
 
 ![](shot:gui-cupcake/cupcake-jobs)

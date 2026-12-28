@@ -257,7 +257,7 @@
       "name": "job-08-export-menu",
       "lineup": "steps-macos",
       "file": "steps-macos/job-08-export-menu.png",
-      "caption": "Exporting the metadata table as an SDRF file or Excel spreadsheet."
+      "caption": "Exporting the metadata table as an SDRF file or Excel spreadsheet, with the app named in the SDRF file."
     },
     {
       "name": "job-09-submitted",
@@ -762,6 +762,12 @@
       "lineup": "steps-macos",
       "file": "steps-macos/staff-columns-03-summary.png",
       "caption": "The submitter's job summary counts the staff-only columns that came from the template."
+    },
+    {
+      "name": "staff-columns-06-import-scope",
+      "lineup": "steps-macos",
+      "file": "steps-macos/staff-columns-06-import-scope.png",
+      "caption": "Core staff choose under Columns to Import whether an import fills all columns or only the submitter columns."
     }
   ]
 }

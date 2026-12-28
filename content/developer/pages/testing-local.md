@@ -2,8 +2,8 @@ Title: Testing on a local stack
 Order: 15
 Summary: Running the backend, a worker, Redis and both apps on one machine for the client tests.
 
-When no instance or appliance is free, the client tests run against a local stack: the backend on SQLite, an RQ
-worker, Redis, and both apps served by nginx. The screens only an appliance has are skipped.
+Run the client tests against a local stack with the backend on SQLite, an RQ worker,
+Redis and both apps served by nginx. The local run skips appliance-only screens.
 
 ## Backend
 

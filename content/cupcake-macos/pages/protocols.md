@@ -78,7 +78,7 @@ protocols.io**, and **Delete Protocol**.
 
     ![](shot:steps-macos/protocol-08-rate)
 
-- **Manage Access** lists the owner, editors, and viewers, and lets you search for users to add.
+- **Manage Access** lists the owner, editors, and viewers. Use search to find users to add.
 
     ![](shot:steps-macos/protocol-09-access)
 

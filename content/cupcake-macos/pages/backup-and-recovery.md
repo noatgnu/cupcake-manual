@@ -2,10 +2,9 @@ Title: Backup, restore and recovery
 Order: 10
 Summary: Exporting encrypted off-device backups on macOS, restoring them offline across Apple and Android devices, reconciling changes with a server, and recovering from a failed upgrade.
 
-Cupcake for Mac stores your local notebook inside the app's local storage, including offline protocols, sessions,
-annotations, metadata tables, and cached lab data. Exporting encrypted `.cupcakebackup` files off your Mac protects your
-work against hardware failure or accidental deletion and lets you move notebooks between macOS, iOS, iPadOS, and Android
-devices.
+Export an encrypted `.cupcakebackup` file to back up local protocols, sessions, annotations,
+metadata tables and cached lab data. Save the file outside the app. The backup can be restored
+on Apple and Android devices.
 
 > **Using the Cupcake Desktop (Wails) app on macOS, Windows, or Linux?** Cupcake Desktop runs a bundled local Django
 > server with SQLite and backs up via **Management > Database Setup** (`Database Backup`, `Media Backup`, `Restore
@@ -112,4 +111,4 @@ To recover a saved recovery ZIP once Cupcake is open:
 1. Open **Settings…** (⌘,) -> **Backup & Restore**.
 2. Click **Recover from Recovery ZIP…** and select the saved `.zip` file.
 3. Cupcake validates the archive, imports the notebook into an isolated restored offline copy, and opens it so you can
-   inspect your work and export a portable encrypted `.cupcakebackup` file.
+   review the restored notebook and export a portable encrypted `.cupcakebackup` file.

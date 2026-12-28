@@ -2,7 +2,7 @@ Title: Instrument jobs
 Order: 04
 Summary: Submitting samples to be run on an instrument, with their metadata table.
 
-An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+Use an instrument job to request sample analysis. Each job has a metadata table describing
 its samples, following the SDRF format. The **Jobs** tab lists them, searchable by name, with a status filter.
 
 ![](shot:gui-android/jobs-list)
@@ -222,6 +222,8 @@ Turn on **Name Cupcake in the SDRF** in the export menu to record the app in the
 `comment[sdrf annotation tool]` gets the app and its version, such as `cupcake-android v1.1`, as the SDRF specification
 asks annotation tools to be named. A tool already named in the file, including the older `comment[tool metadata]`
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.
+
+![](shot:steps-android/sdrf-export-annotation-tool)
 
 ![](shot:gui-android/jobs-export-menu)
 

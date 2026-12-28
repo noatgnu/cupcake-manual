@@ -1,10 +1,10 @@
 Title: Dictation and Translation
 Order: 11
-Summary: Transcribing audio notes in English and other languages, translating them to English, and teaching Cupcake LIMS the gene, reagent and instrument names your lab uses.
+Summary: Transcribe session recordings, translate them to English and configure dictation terms.
 
-Cupcake LIMS transcribes the audio and video annotations you record during a session and keeps the transcript with the
-recording. Recordings in other languages can also be translated to English on your device. **Dictation terms** teach the
-transcription engine the names your lab uses, so a note about RAB8A or Superdex 75 comes out spelled correctly.
+Cupcake saves transcripts with session audio and video annotations. You can translate recordings
+to English on the device. Add gene, reagent and instrument names under **Dictation terms**
+to improve recognition.
 
 ## Choosing a transcription engine and language
 

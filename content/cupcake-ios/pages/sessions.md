@@ -120,6 +120,6 @@ the session's steps and annotations to your protocols.io account as a new protoc
 
 ## Hands-free Bench Mode
 
-For gloved or hands-busy bench work, tap the **Bench Mode** microphone button in the session toolbar to switch to a
+Tap the **Bench Mode** microphone button in the session toolbar to switch to a
 single-step voice, wake-word, and hotkey workspace. See [Hands-Free Bench Mode]({filename}bench-mode.md) for the full
 command reference, hardware triggers, and wake-word customization.

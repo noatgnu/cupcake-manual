@@ -3,8 +3,8 @@ Order: 20
 Summary: Backing up and restoring the desktop app's database and files, and installing another version of its backend.
 Apps: desktop
 
-**Management -> Backup and Update** looks after the desktop app's backups and the version of its backend. Database
-Setup also opens it, with **Backup and Update...** at its top.
+Open **Management > Backup and Update** to manage backups and backend updates.
+You can also open it from **Backup and Update...** in **Database Setup**.
 
 > Running Cupcake on an appliance or a server? See [Running the appliance]({filename}appliance.md). The Cupcake apps
 > for macOS, iOS and Android keep their own backups, described in their manuals.

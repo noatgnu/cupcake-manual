@@ -149,7 +149,7 @@
       "name": "jobs-metadata-export",
       "lineup": "gui-ipados",
       "file": "gui-ipados/jobs-metadata-export.png",
-      "caption": "Exporting a metadata table as Excel or SDRF."
+      "caption": "Exporting a metadata table as Excel or SDRF, with the app named in the SDRF file."
     },
     {
       "name": "inventory-storage",
@@ -335,7 +335,7 @@
       "name": "job-08-export-menu",
       "lineup": "steps-ios",
       "file": "steps-ios/job-08-export-menu.png",
-      "caption": "Exporting the metadata table as an SDRF file or Excel spreadsheet."
+      "caption": "Exporting the metadata table as an Excel spreadsheet or SDRF file, with the app named in the SDRF file."
     },
     {
       "name": "job-09-submitted",
@@ -930,6 +930,12 @@
       "lineup": "steps-ios",
       "file": "steps-ios/staff-columns-05-staff-view.png",
       "caption": "Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns."
+    },
+    {
+      "name": "staff-columns-06-import-scope",
+      "lineup": "steps-ios",
+      "file": "steps-ios/staff-columns-06-import-scope.png",
+      "caption": "Core staff choose in the import menu whether an import fills the user columns, the staff columns, or all columns."
     }
   ]
 }

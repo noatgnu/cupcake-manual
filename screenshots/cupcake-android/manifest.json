@@ -959,6 +959,12 @@
       "lineup": "steps-android",
       "file": "steps-android/staff-columns-05-staff-view.png",
       "caption": "Assigned core staff can fill in the staff-only columns. The User and Staff buttons filter between submitter and staff columns."
+    },
+    {
+      "name": "sdrf-export-annotation-tool",
+      "lineup": "steps-android",
+      "file": "steps-android/sdrf-export-annotation-tool.png",
+      "caption": "With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]."
     }
   ]
 }

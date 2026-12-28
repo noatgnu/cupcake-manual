@@ -30,8 +30,18 @@ through `remove_samples`, which numbers the remaining samples in order with `_re
 samples from every modifier and pool. `batch_change_sample_indices` moves samples to new numbers.
 
 A column also carries how it is edited: `ontology_type` names the vocabulary its values come from, `mandatory`,
-`hidden`, `readonly`, `not_applicable` and `not_available`, and `staff_only` for the columns only a job's staff fill
-in. `MetadataColumn` and `SamplePool` keep their history with django-simple-history (`history`).
+`hidden`, `readonly`, `not_applicable` and `not_available`, and `staff_only` for the columns the core facility fills in.
+`MetadataColumn` and `SamplePool` keep their history with django-simple-history (`history`).
+
+In a job's table, everyone on the job sees every column, but only the staff side can change a `staff_only` column: site
+staff, the job's assigned staff, and members of the job's lab group. `_can_edit_job_staff_only_columns(user, job)` in
+`ccv/permissions.py` holds that rule, and the column checks, the bulk actions (`bulk_update_staff_only`,
+`bulk_delete_columns`), imports and the job's own `can_edit_staff_only_columns` field all use it. Outside a job,
+`staff_only` changes nothing.
+
+A table created from a template copies each column's `staff_only`. An import with `replace_existing` deletes and
+recreates columns, and puts `staff_only` back on the columns of the same name (`_restore_staff_only_flag` in
+`ccv/tasks/import_utils.py`).
 
 ## Pools
 

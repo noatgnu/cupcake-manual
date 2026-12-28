@@ -62,6 +62,19 @@ with open("liver.sdrf.tsv", "rb") as handle:
 table = owner.get(api_url + f"metadata-tables/{table['id']}/", timeout=30).json()
 ```
 
+`override_sample_count` sets the table's sample count to the file's number of rows; without it the table keeps the
+larger of the two. `import_type` says which columns the import may write:
+
+| `import_type` | Writes |
+|---|---|
+| `user_metadata` | Only the columns that are not `staff_only`; staff-only columns and their values are kept, even with `replace_existing` |
+| `staff_metadata`, `both` | Every column |
+
+The default is `user_metadata`, except for chunked uploads (`/api/v1/chunked-upload/`), where it is `both`. The server
+narrows the value with `_effective_import_type`: anyone outside the staff side of the table's job, and any value other
+than the three above, gets `user_metadata`. The same applies to `async-import/sdrf_file/`, `async-import/excel_file/`
+and chunked uploads.
+
 ## Background tasks
 
 Exports and large imports run as background tasks. The request answers with a `task_id`; the task is read at
@@ -80,6 +93,14 @@ link = user.get(api_url + f"async-tasks/{task_id}/download_url/", timeout=30).js
 
 `async-export/sdrf_file/` exports an SDRF file the same way, and `async-import/excel_file/` imports an Excel file sent
 as a form upload with `metadata_table_id`.
+
+An SDRF export, `async-export/sdrf_file/` or `metadata-management/export_sdrf_file/`, names the application that
+produced it when sent `"include_annotation_tool": true`. Every row then gets `annotation_tool` in
+`comment[sdrf annotation tool]`, or `cupcake v<version>` without it, where the version is the backend's
+`CUPCAKE_VERSION`. `annotation_tool` must match `^[\w-]+ v[\d.]+[\w.-]*$`, the SDRF specification's pattern, or the
+request is answered 400. The apps send their own name, such as `cupcake-ios v1.4.0`. An existing
+`comment[sdrf annotation tool]` column, or the older `comment[tool metadata]`, is replaced by a single column; otherwise
+the column goes before the first `factor value[...]` column. `_with_annotation_tool` in `ccv/utils.py` does this.
 
 ## The schema
 

@@ -86,7 +86,7 @@ protocols.io**, and **Delete protocol**.
 
     ![](shot:steps-android/protocol-10-rate)
 
-- **Manage access** lists the owner, editors, and viewers, and lets you search for users to add.
+- **Manage access** lists the owner, editors, and viewers. Use search to find users to add.
 
     ![](shot:steps-android/protocol-11-access)
 

@@ -85,8 +85,10 @@ table, and **Search & Replace** replaces values. The Cupcake Vanilla manual desc
 
 The **Export** menu has **Name Cupcake in the SDRF**. When it is on, every row of an exported SDRF file gets the
 server's Cupcake and its version in `comment[sdrf annotation tool]`, such as `cupcake v0.0.54`, as the SDRF
-specification asks annotation tools to be named. A tool already named in the table, including the older `comment[tool
-metadata]` column, is replaced. Your browser remembers the choice, and it is off until you turn it on.
+specification asks annotation tools to be named. A tool already named in the table, including the older
+`comment[tool metadata]` column, is replaced. Your browser remembers the choice, and it is off until you turn it on.
+
+![](shot:steps-cupcake/sdrf-export-annotation-tool)
 
 ## Staff-only and submitter columns
 

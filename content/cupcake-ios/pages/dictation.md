@@ -1,16 +1,16 @@
 Title: Dictation and Translation
 Order: 09
-Summary: Transcribing audio notes in English and other languages, translating them to English, and teaching Cupcake the gene, reagent and instrument names your lab uses.
+Summary: Transcribe session recordings, translate them to English and configure dictation terms.
 
-Cupcake transcribes the audio and video annotations you record during a session and keeps the transcript with the
-recording. Recordings in other languages can also be translated to English on your device. **Dictation terms** teach the
-transcription engine the names your lab uses, so a note about RAB8A or Superdex 75 comes out spelled correctly.
+Cupcake saves transcripts with session audio and video annotations. You can translate recordings
+to English on the device. Add gene, reagent and instrument names under **Dictation terms**
+to improve recognition.
 
 ## Choosing a transcription engine
 
 Open **Settings**, select **Transcription**, and pick an engine under **Engine**:
 
-- **Apple** uses Apple's speech recognition. It needs no download and works well for English. For other languages it
+- **Apple** uses Apple's speech recognition. English recognition needs no download. For other languages it
   may need an internet connection if your device has no on-device model for that language.
 - **WhisperKit** runs OpenAI Whisper models entirely on your device. Download a model under **WhisperKit Models** and
   select it. Larger models are slower to download and run but noticeably more accurate.

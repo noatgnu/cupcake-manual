@@ -21,6 +21,12 @@ a `visibility` of `private`, `group` or `public`, and `is_active` and `is_locked
 change it with `can_view(user)` and `can_edit(user)`; viewsets and permission classes in each app's
 `permissions.py` call them.
 
+A job adds its own rule once it leaves draft. Site staff, the job's assigned staff and members of its lab group work on
+it: they can view and edit the job, edit its metadata table (`_can_edit_job_table`, which `MetadataTable.can_edit` falls
+back on), post staff notes, and complete or cancel it. The submitter keeps their own access. All of these call
+`_can_edit_job_staff_only_columns` in `ccv/permissions.py`, so a change to who counts as a job's staff is made there
+once.
+
 ## An endpoint
 
 An action on a viewset, with a request serializer, its OpenAPI schema and a permission check. From

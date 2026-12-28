@@ -1,11 +1,10 @@
 Title: Hands-Free Bench Mode
 Order: 08
-Summary: Running protocols hands-free with on-device voice commands, optional on-device SLM multi-entity narration, Bluetooth Low Energy (BLE) lab instruments, instrument display OCR and continuous WebVTT streams, offline wake word, Bluetooth headsets, HID keypads, and customizable audio feedback.
+Summary: Run protocol steps with voice commands, timers, Bluetooth instruments and instrument display capture.
 
-**Bench Mode** turns an active protocol session into a high-contrast, single-step workspace designed for gloved or
-hands-busy work at the bench. Everything runs on-device without a network connection: step navigation, countdown timers,
-step notes, variations, reagent reservations, and SDRF metadata edits write locally and sync automatically when you
-reconnect.
+**Bench Mode** displays one step of an active session at a time.
+Use step navigation, timers, notes, variations, reagent reservations and SDRF metadata
+without a network connection. Cupcake saves changes locally and syncs them when you reconnect.
 
 ## Opening Bench Mode
 
@@ -16,12 +15,12 @@ reconnect.
 
 2. Tap the microphone button at the bottom to speak a command, type a command directly, open Instrument OCR or **Bench
    Scan Stand**, or tap the camera button to attach a step photo. On iPhone, **Check Off** and the previous and next step
-   buttons sit in the bottom panel, just above the microphone button. On iPad they sit next to the step title, and in
+   buttons sit in the bottom panel, above the microphone button. On iPad they sit next to the step title, and in
    Focus Mode on iPhone they sit under it.
 
 ## Focus Mode
 
-Focus Mode strips Bench Mode down to the current step for gloved, eyes-busy work. It hides the status card, recent
+Focus Mode displays the current step. It hides the status card, recent
 step notes and the command log, and replaces the bottom controls with one large **Speak** button.
 
 ![](shot:steps-ios/bench-focus-mode)
@@ -298,7 +297,7 @@ Open any cached session on Apple Watch to work through your protocol hands-free:
   idempotently to iPhone and onward to your Cupcake server on reconnect.
 - **Smart Stack & Watch Face Complications**: Add the **Bench Step & Timer** widget to your Apple Watch Smart Stack or
   watch face (rectangular, circular gauge, corner, and inline complications) to see your active protocol step and live
-  preset countdown timer at a glance. Tapping the complication jumps directly into that cached session.
+  preset countdown timer. Tap the complication to open the cached session.
 
 ## Hardware triggers, hotkeys, and shortcuts
 

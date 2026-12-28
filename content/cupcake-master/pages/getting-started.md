@@ -3,8 +3,8 @@ Order: 01
 Summary: Signing in, finding your way around, notifications and appearance.
 Screens: account_login, dashboard:index
 
-cupcake-master creates and looks after Cupcake instances on a Kubernetes cluster, such as a set of Raspberry Pis. Each
-instance is a separate Cupcake with its own database, files and address.
+cupcake-master provisions and manages Cupcake instances on a Kubernetes cluster.
+Each instance has its own database, files and address.
 
 ## Signing in
 

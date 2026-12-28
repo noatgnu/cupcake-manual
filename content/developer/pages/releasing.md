@@ -16,11 +16,23 @@ started by hand with a tag.
 | `cupcake-transcribe-worker` | `dockerfiles/Dockerfile-transcribe-worker` |
 | `cupcake-nfs-server` | `dockerfiles/Dockerfile-nfs-server` |
 
+The release tag goes into `cupcake-vanilla` as the build argument and environment variable `CUPCAKE_VERSION`, which
+settings read and SDRF exports write. A backend run without it, such as one started with `runserver`, uses the package
+version, 1.0.0, instead.
+
 A build that fails on a download, such as a prebuilt binary that GitHub does not serve that moment, can be run again
 on its own:
 
 ```bash
 gh run list --workflow publish-images.yml --limit 1
+gh run rerun <run id> --failed
+```
+
+A push can also hang without failing, so its retries never start; a normal push takes under a minute. Cancel the run,
+then rerun its failed jobs: cancelled jobs count as failed, and the layers come from the build cache.
+
+```bash
+gh run cancel <run id>
 gh run rerun <run id> --failed
 ```
 

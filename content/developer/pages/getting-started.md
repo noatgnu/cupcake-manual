@@ -2,9 +2,9 @@ Title: About this manual
 Order: 01
 Summary: What the developer manual covers and the conventions it follows.
 
-The developer manual covers what spans the Cupcake repositories: how they fit together, how they are released and
-how they are tested. What belongs to one repository stays there: its README, an npm library's README, and the client
-tests' settings in `cupcake/provision/client-tests/conftest.py`. These pages link to them.
+This manual covers architecture, releases and testing across the Cupcake repositories.
+For repository-specific instructions, see the repository README, the npm package README
+or the client test configuration in `cupcake/provision/client-tests/conftest.py`.
 
 The commands and code on these pages come from runs that passed. Each one names the file, test or workflow it comes
 from. Host names, addresses and passwords are replaced:

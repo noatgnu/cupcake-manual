@@ -97,6 +97,6 @@ session's steps and annotations to your protocols.io account as a new protocol v
 
 ## Hands-free Bench Mode
 
-For gloved or hands-busy bench work, click **Bench Mode** in the session toolbar to open a resizable, floating two-pane
+Click **Bench Mode** in the session toolbar to open a resizable, floating two-pane
 window with voice commands, offline wake word, and keyboard or keypad hotkeys. See
 [Hands-Free Bench Mode]({filename}bench-mode.md) for the full command reference and customization options.

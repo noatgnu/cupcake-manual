@@ -2,9 +2,8 @@ Title: Using an iPad
 Order: 12
 Summary: How lists, windows, sessions and Bench Mode use the larger screen of an iPad, and which keyboard shortcuts work there.
 
-On iPad, Cupcake uses the extra width to show a list and the selected item side by side, and it can open protocols,
-sessions, jobs and metadata tables in their own windows. Everything works the same way as on iPhone: the layout
-changes, the features do not.
+On iPad, the list and selected item appear side by side. Protocols, sessions, jobs and
+metadata tables can open in separate windows.
 
 ## Tab bar and sidebar
 

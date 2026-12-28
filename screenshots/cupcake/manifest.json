@@ -1114,6 +1114,12 @@
       "caption": "Making the user staff"
     },
     {
+      "name": "sdrf-export-annotation-tool",
+      "lineup": "steps-cupcake",
+      "file": "steps-cupcake/sdrf-export-annotation-tool.png",
+      "caption": "With Name Cupcake in the SDRF on, the exported file records Cupcake and its version in comment[sdrf annotation tool]"
+    },
+    {
       "name": "staff-columns-01-template-select",
       "lineup": "steps-cupcake",
       "file": "steps-cupcake/staff-columns-01-template-select.png",

@@ -1,11 +1,10 @@
 Title: Hands-Free Bench Mode
 Order: 08
-Summary: Running protocols hands-free on macOS in a resizable floating Bench Mode window with voice commands, optional on-device SLM multi-entity narration, Bluetooth Low Energy (BLE) lab instruments, instrument display OCR and WebVTT streams, offline wake word, HID keypads, and customizable audio feedback.
+Summary: Run protocol steps with voice commands, timers, Bluetooth instruments and instrument display capture.
 
-**Bench Mode** on macOS opens your active protocol session in its own resizable two-pane window that can float above
-instrument acquisition software, spreadsheets, or browsers. Everything runs on-device without a network connection: step
-navigation, countdown timers, notes, variations, reagent reservations, and SDRF metadata edits write locally and sync
-automatically when you reconnect.
+**Bench Mode** opens an active session in a resizable two-pane window that can float above other windows.
+Use step navigation, timers, notes, variations, reagent reservations and SDRF metadata
+without a network connection. Cupcake saves changes locally and syncs them when you reconnect.
 
 ## Opening the Bench Mode window
 
@@ -70,7 +69,7 @@ extracts a single structured proposal containing:
 Key safety and privacy guarantees:
 
 - **100% on-device**: On macOS 26+ Macs with Apple Intelligence enabled, Cupcake runs native **Apple Foundation Models**
-  guided generation locally. On older macOS versions or ineligible Macs, Cupcake falls back seamlessly to its built-in
+  guided generation locally. On older macOS versions or ineligible Macs, Cupcake uses its built-in
   **Structured Multi-Clause Parser**.
 - **Instant deterministic path**: Single-intent commands and safety commands (*"Confirm"*, *"Cancel"*, *"Undo"*) always
   run immediately without invoking the SLM.
