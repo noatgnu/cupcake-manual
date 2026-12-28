@@ -105,7 +105,6 @@ A value Bench Mode writes into a session note's metadata table is queued by colu
 `setSessionAnnotationMetadataValue` carries `{"columnName": ..., "value": ...}`. Its replay finds the column in the
 note's table on the server, or adds it.
 
-
 ## The metadata editor
 
 One spreadsheet engine edits both a job's table on the server and a standalone SDRF file on the device.

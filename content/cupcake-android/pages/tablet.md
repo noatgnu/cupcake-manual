@@ -32,7 +32,7 @@ reagent checklists, timers and annotations work exactly as on a phone. See [Sess
 
 ### Jobs
 
-Jobs shows its list beside the selected job's funding, lab group, staff and metadata summary card. Tapping **Open Editor** opens the metadata editor full screen across the tablet in **Grid** layout with a frozen sample column, pinned column headers, and spreadsheet tools, plus a toolbar toggle for **Grouped** layout. See [Metadata editor]({filename}jobs.md#metadata-editor).
+Jobs shows its list beside the selected job's funding, lab group, staff and metadata summary card. Tapping **Open Editor** opens the metadata editor full screen across the tablet in **Grid** layout with a frozen sample column, pinned column headers, and spreadsheet tools, plus a toolbar toggle for **Grouped** layout. The export button in the toolbar exports the table as Excel or SDRF. See [Metadata editor]({filename}jobs.md#metadata-editor).
 
 ![](shot:gui-android-tablet/tablet-jobs)
 
@@ -41,6 +41,8 @@ Jobs shows its list beside the selected job's funding, lab group, staff and meta
 ![](shot:gui-android-tablet/metadata-editor-grid)
 
 ![](shot:gui-android-tablet/metadata-editor-grouped)
+
+![](shot:gui-android-tablet/metadata-editor-export)
 
 ### Storage
 

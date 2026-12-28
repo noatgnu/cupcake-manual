@@ -216,7 +216,8 @@ from here.
 
 ![](shot:steps-android/job-13-submitted)
 
-The export button in the metadata editor toolbar writes the table out as an Excel spreadsheet or an SDRF file.
+To export the table as an Excel spreadsheet or an SDRF file, open the **⋮** menu in the metadata editor toolbar and
+choose **Export as Excel** or **Export as SDRF**. On a tablet, use the export button in the toolbar.
 
 Turn on **Name Cupcake in the SDRF** in the export menu to record the app in the exported file: every row's
 `comment[sdrf annotation tool]` gets the app and its version, such as `cupcake-android v1.1`, as the SDRF specification
@@ -224,8 +225,6 @@ asks annotation tools to be named. A tool already named in the file, including t
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.
 
 ![](shot:steps-android/sdrf-export-annotation-tool)
-
-![](shot:gui-android/jobs-export-menu)
 
 ## Job notes
 

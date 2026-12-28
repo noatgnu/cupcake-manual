@@ -38,6 +38,12 @@ Excel export can include the value recommendations of your lab groups and a shee
 
 ![](shot:steps-vanilla/table-08-export-menu)
 
+Turn on **Name Cupcake in the SDRF** in the **Export** menu to record Cupcake in the exported file. Every row gets the
+server's Cupcake and its version in `comment[sdrf annotation tool]`, such as `cupcake v0.0.54`, as the SDRF
+specification asks annotation tools to be named. A tool already named in the table, including the older
+`comment[tool metadata]` column, is replaced. The same choice applies to **Bulk Export SDRF** on the tables list. Your
+browser remembers it, and it is off until you turn it on.
+
 **Open in Excel** gives a code that the Cupcake Vanilla add-in for Excel opens the table with: in Excel, open the
 add-in, choose **Use Launch Code** and enter the code.
 

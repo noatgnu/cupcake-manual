@@ -316,12 +316,6 @@
       "caption": "The samples and columns read from the SDRF file"
     },
     {
-      "name": "table-08-export-menu",
-      "lineup": "steps-vanilla",
-      "file": "steps-vanilla/table-08-export-menu.png",
-      "caption": "Exporting the table as SDRF or Excel"
-    },
-    {
       "name": "table-autofill-01",
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/table-autofill-01.png",
@@ -632,6 +626,12 @@
       "lineup": "steps-vanilla",
       "file": "steps-vanilla/vocabulary-07-delete.png",
       "caption": "Deleting a vocabulary that no column uses"
+    },
+    {
+      "name": "table-08-export-menu",
+      "lineup": "steps-vanilla",
+      "file": "steps-vanilla/table-08-export-menu.png",
+      "caption": "Exporting the table as SDRF or Excel, with Cupcake named in the SDRF file"
     }
   ]
 }

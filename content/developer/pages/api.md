@@ -94,13 +94,14 @@ link = user.get(api_url + f"async-tasks/{task_id}/download_url/", timeout=30).js
 `async-export/sdrf_file/` exports an SDRF file the same way, and `async-import/excel_file/` imports an Excel file sent
 as a form upload with `metadata_table_id`.
 
-An SDRF export, `async-export/sdrf_file/` or `metadata-management/export_sdrf_file/`, names the application that
-produced it when sent `"include_annotation_tool": true`. Every row then gets `annotation_tool` in
-`comment[sdrf annotation tool]`, or `cupcake v<version>` without it, where the version is the backend's
-`CUPCAKE_VERSION`. `annotation_tool` must match `^[\w-]+ v[\d.]+[\w.-]*$`, the SDRF specification's pattern, or the
-request is answered 400. The apps send their own name, such as `cupcake-ios v1.4.0`. An existing
-`comment[sdrf annotation tool]` column, or the older `comment[tool metadata]`, is replaced by a single column; otherwise
-the column goes before the first `factor value[...]` column. `_with_annotation_tool` in `ccv/utils.py` does this.
+An SDRF export, `async-export/sdrf_file/`, `async-export/multiple_sdrf_files/` or
+`metadata-management/export_sdrf_file/`, names the application that produced it when sent
+`"include_annotation_tool": true`. Every row then gets `annotation_tool` in `comment[sdrf annotation tool]`, or
+`cupcake v<version>` without it, where the version is the backend's `CUPCAKE_VERSION`. `annotation_tool` must match
+`^[\w-]+ v[\d.]+[\w.-]*$`, the SDRF specification's pattern, or the request is answered 400. The apps send their own
+name, such as `cupcake-ios v1.4.0`. An existing `comment[sdrf annotation tool]` column, or the older
+`comment[tool metadata]`, is replaced by a single column; otherwise the column goes before the first `factor value[...]`
+column. `_with_annotation_tool` in `ccv/utils.py` does this.
 
 ## The schema
 

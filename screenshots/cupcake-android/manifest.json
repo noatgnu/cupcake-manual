@@ -73,12 +73,6 @@
       "caption": "Jobs: submitting samples for instrument analysis and tracking metadata."
     },
     {
-      "name": "jobs-export-menu",
-      "lineup": "gui-android",
-      "file": "gui-android/jobs-export-menu.png",
-      "caption": "Exporting a metadata table as Excel or SDRF."
-    },
-    {
       "name": "storage-list",
       "lineup": "gui-android",
       "file": "gui-android/storage-list.png",
@@ -899,6 +893,12 @@
       "lineup": "gui-android-tablet",
       "file": "gui-android-tablet/metadata-editor-grouped.png",
       "caption": "Switch the toolbar toggle to Grouped to review and edit shared values per column."
+    },
+    {
+      "name": "metadata-editor-export",
+      "lineup": "gui-android-tablet",
+      "file": "gui-android-tablet/metadata-editor-export.png",
+      "caption": "The Export button exports the table as Excel or SDRF; with Name Cupcake in the SDRF ticked, the SDRF file records the app and its version."
     },
     {
       "name": "local-sdrf-01-browser",
