@@ -1192,7 +1192,8 @@
 </table>
 <h2 id="post-apiv1instrument-job-annotationsidretrigger_transcription">POST /api/v1/instrument-job-annotations/{id}/retrigger_transcription/</h2>
 <p>Retrigger transcription and translation for audio/video annotations.</p>
-<p>Only available to admin and staff users.
+<p>Staff and admin users can always retrigger. The annotation's author can request
+a transcription while the annotation has not been transcribed yet.
 Clears existing transcription data and queues a new transcription task.</p>
 <table>
 <thead>

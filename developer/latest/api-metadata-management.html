@@ -163,6 +163,18 @@
 <td>Validate the SDRF export and report the results in X-SDRF-Validation-* headers</td>
 </tr>
 <tr>
+<td><code>include_annotation_tool</code></td>
+<td>boolean</td>
+<td></td>
+<td>Write the application and version into comment[sdrf annotation tool] on every row of an SDRF export</td>
+</tr>
+<tr>
+<td><code>annotation_tool</code></td>
+<td>string</td>
+<td></td>
+<td>The application and version to write, such as cupcake-ios v1.4.0; defaults to this server's Cupcake</td>
+</tr>
+<tr>
 <td><code>pool_ids</code></td>
 <td>array of integer</td>
 <td></td>
@@ -266,6 +278,18 @@
 <td>Validate the SDRF export and report the results in X-SDRF-Validation-* headers</td>
 </tr>
 <tr>
+<td><code>include_annotation_tool</code></td>
+<td>boolean</td>
+<td></td>
+<td>Write the application and version into comment[sdrf annotation tool] on every row of an SDRF export</td>
+</tr>
+<tr>
+<td><code>annotation_tool</code></td>
+<td>string</td>
+<td></td>
+<td>The application and version to write, such as cupcake-ios v1.4.0; defaults to this server's Cupcake</td>
+</tr>
+<tr>
 <td><code>pool_ids</code></td>
 <td>array of integer</td>
 <td></td>
@@ -355,6 +379,12 @@
 <td>boolean</td>
 <td></td>
 <td>Whether to replace existing metadata columns</td>
+</tr>
+<tr>
+<td><code>override_sample_count</code></td>
+<td>boolean</td>
+<td></td>
+<td>Set the table's sample count to the number of rows in the file instead of keeping the larger count</td>
 </tr>
 <tr>
 <td><code>apply_schema_templates</code></td>
@@ -494,6 +524,12 @@
 <td>boolean</td>
 <td></td>
 <td>Whether to replace existing metadata columns</td>
+</tr>
+<tr>
+<td><code>override_sample_count</code></td>
+<td>boolean</td>
+<td></td>
+<td>Set the table's sample count to the number of rows in the file instead of keeping the larger count</td>
 </tr>
 <tr>
 <td><code>apply_schema_templates</code></td>

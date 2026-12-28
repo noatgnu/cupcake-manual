@@ -295,6 +295,221 @@
 </tr>
 </tbody>
 </table>
+<h2 id="post-apiv1resource-permissionsbulk_create">POST /api/v1/resource-permissions/bulk_create/</h2>
+<p>ViewSet for managing explicit resource permissions.</p>
+<p>Provides CRUD operations for granting and revoking resource access.</p>
+<p><strong>Request</strong></p>
+<p><code>application/json</code>: BulkResourcePermissionRequest</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>array of integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>ResourcePermissionRoleEnum</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resource_content_type</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resource_object_id</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>201</td>
+<td></td>
+<td>BulkResourcePermissionResult</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Detail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: BulkResourcePermissionResult</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created</code></td>
+<td>array of ResourcePermission</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>array of BulkPermissionError</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-apiv1resource-permissionsby_resource">GET /api/v1/resource-permissions/by_resource/</h2>
+<p>ViewSet for managing explicit resource permissions.</p>
+<p>Provides CRUD operations for granting and revoking resource access.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>query</td>
+<td>integer</td>
+<td></td>
+<td>The initial index from which to return the results.</td>
+</tr>
+<tr>
+<td><code>resource_content_type</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resource_object_id</code></td>
+<td>query</td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>query</td>
+<td>one of <code>admin</code>, <code>editor</code>, <code>owner</code>, <code>viewer</code></td>
+<td></td>
+<td>Level of access this user has * <code>owner</code> - Owner * <code>admin</code> - Administrator * <code>editor</code> - Editor * <code>viewer</code> - Viewer</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>query</td>
+<td>string</td>
+<td></td>
+<td>A search term.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Description</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td></td>
+<td>PaginatedResourcePermissionList</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>FieldErrors</td>
+</tr>
+<tr>
+<td>403</td>
+<td></td>
+<td>Detail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer</strong></p>
+<p><code>application/json</code>: PaginatedResourcePermissionList</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>previous</code></td>
+<td>string (uri), or null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>array of ResourcePermission</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="get-apiv1resource-permissionsid">GET /api/v1/resource-permissions/{id}/</h2>
 <p>ViewSet for managing explicit resource permissions.</p>
 <p>Provides CRUD operations for granting and revoking resource access.</p>

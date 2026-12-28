@@ -27,6 +27,7 @@
         <li><a href="./dictation.html" >Dictation and Translation</a></li>
         <li><a href="./backup-and-recovery.html" >Backup, restore and recovery</a></li>
         <li><a href="./tutorials.html" >Tutorials</a></li>
+        <li><a href="./ipad.html" >Using an iPad</a></li>
         <li><a href="./privacy.html" >Privacy policy</a></li>
       </ul>
     </nav>
@@ -63,21 +64,173 @@ its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them
 <figure class="shot"><img src="img/steps-ios--job-06-create-table.webp" alt="Creating a metadata table from a template with 13 samples." loading="lazy" tabindex="0" role="button" aria-label="Creating a metadata table from a template with 13 samples. Click to zoom."><figcaption>Creating a metadata table from a template with 13 samples.</figcaption></figure>
 </li>
 </ol>
-<h2 id="the-metadata-table">The metadata table</h2>
-<p>Tap <strong>Open Full Table View</strong> to review and edit every column and sample row in <strong>List</strong> or <strong>Table</strong> layout, filter
-columns, and edit individual cells with ontology autocomplete.</p>
-<figure class="shot"><img src="img/steps-ios--job-07-metadata-populated.webp" alt="The full metadata table view showing the populated SDRF sample rows." loading="lazy" tabindex="0" role="button" aria-label="The full metadata table view showing the populated SDRF sample rows. Click to zoom."><figcaption>The full metadata table view showing the populated SDRF sample rows.</figcaption></figure>
-<p>The export menu in the toolbar writes the table out as an <strong>SDRF</strong> file or an <strong>Excel</strong> spreadsheet.</p>
+<h2 id="metadata-editor">Metadata editor</h2>
+<p>Once a metadata table is attached, the job screen shows a summary card with the table name, sample count, column count,
+required empty cells, and staff-only column count instead of listing every column inline.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-01-summary.webp" alt="The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor." loading="lazy" tabindex="0" role="button" aria-label="The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor. Click to zoom."><figcaption>The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor.</figcaption></figure>
+<p>Tap <strong>Open Editor</strong> to open the dedicated metadata editor. On iPhone it pushes onto the navigation stack; on iPad it
+opens full screen with an <strong>Open in New Window</strong> button in the toolbar when you want it side by side with another
+screen.</p>
+<h3 id="views-on-iphone-and-ipad">Views on iPhone and iPad</h3>
+<p>On iPhone, switch between three views at the top of the editor:</p>
+<ul>
+<li>
+<p><strong>Groups</strong> lists each column by its distinct values and the sample ranges that share them. Tapping a group edits all
+  of its samples at once. Columns where every sample has a different value collapse into a single row such as <strong>13
+  different values</strong> that expands on tap.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-02-groups.webp" alt="On iPhone, Groups lists each column by its shared values and collapses unique-per-sample columns into a single expandable row." loading="lazy" tabindex="0" role="button" aria-label="On iPhone, Groups lists each column by its shared values and collapses unique-per-sample columns into a single expandable row. Click to zoom."><figcaption>On iPhone, Groups lists each column by its shared values and collapses unique-per-sample columns into a single expandable row.</figcaption></figure>
+</li>
+<li>
+<p><strong>Sample</strong> shows every column for one sample at a time, with previous and next buttons and horizontal swiping for
+  checking samples at the instrument.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-03-sample-card.webp" alt="Sample view shows every column for one sample at a time, with previous and next controls for checking samples at the instrument." loading="lazy" tabindex="0" role="button" aria-label="Sample view shows every column for one sample at a time, with previous and next controls for checking samples at the instrument. Click to zoom."><figcaption>Sample view shows every column for one sample at a time, with previous and next controls for checking samples at the instrument.</figcaption></figure>
+</li>
+<li>
+<p><strong>Map</strong> shows one square per cell across the whole table, using both colour and an icon for each state (filled,
+  required, invalid, N/A, locked, or waiting to sync). Zoom through colour, short-value, and full-cell steps, or tap
+  any column to jump straight to its groups. VoiceOver reads a per-column summary for each row.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-04-overview-map.webp" alt="Map view shows one square per cell coloured and marked by state, with zoom steps and tap-to-jump into any column." loading="lazy" tabindex="0" role="button" aria-label="Map view shows one square per cell coloured and marked by state, with zoom steps and tap-to-jump into any column. Click to zoom."><figcaption>Map view shows one square per cell coloured and marked by state, with zoom steps and tap-to-jump into any column.</figcaption></figure>
+</li>
+</ul>
+<p>On iPad, the editor opens in a spreadsheet <strong>Grid</strong> with a frozen sample-name column and a pinned column header row,
+and a toolbar switcher lets you toggle between <strong>Grid</strong> and <strong>Grouped</strong> layouts (remembered per device). See
+<a href="./ipad.html#working-in-several-windows">Using an iPad</a>.</p>
+<h3 id="column-rules-validation-and-needs-attention">Column rules, validation, and Needs attention</h3>
+<p>The editor enforces the rules set on the table and its columns:</p>
+<ul>
+<li>Locked tables are read-only. Read-only, hidden, and staff-only columns stay locked unless you have permission to edit
+  staff-only metadata on the job.</li>
+<li>Required cells are flagged when empty. Values are checked against column validators, allowed choices, units, and any
+  imported offline ontology packs.</li>
+<li>Tapping <strong>Attention</strong> (or <strong>Needs attention</strong> on iPad) filters the view to columns with empty required cells, invalid
+  values, or sync conflicts.</li>
+<li>Tapping a cell opens the value editor with ontology autocomplete, favourites, and project session suggestions.</li>
+</ul>
+<h3 id="staff-only-and-submitter-columns">Staff-only and submitter columns</h3>
+<p>Every column in a job's metadata table is either a submitter column or a staff-only column. <strong>Submitter columns</strong>
+describe the samples, and the person who requested the job fills them in. <strong>Staff-only columns</strong> hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.</p>
+<p>Staff-only columns usually come from the table template, so set them once and every new job table inherits them:</p>
+<ol>
+<li>
+<p>On the <strong>Jobs</strong> tab, open <strong>Table Templates</strong> from the toolbar and pick a template. Tap <strong>Edit</strong>, then <strong>Select</strong>,
+   and tick the columns core staff fill in.</p>
+<figure class="shot"><img src="img/steps-ios--staff-columns-01-template-select.webp" alt="In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings." loading="lazy" tabindex="0" role="button" aria-label="In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings. Click to zoom."><figcaption>In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings.</figcaption></figure>
+</li>
+<li>
+<p>Tap <strong>Staff Only</strong>. The columns get an orange shield. Tap <strong>Done</strong> to leave multi-select. <strong>Clear Staff Only</strong> turns
+   the setting off again.</p>
+<figure class="shot"><img src="img/steps-ios--staff-columns-02-template-marked.webp" alt="Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting." loading="lazy" tabindex="0" role="button" aria-label="Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting. Click to zoom."><figcaption>Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting.</figcaption></figure>
+</li>
+<li>
+<p>Job tables created from the template afterwards copy the setting. The job's metadata summary counts its staff-only
+   columns.</p>
+<figure class="shot"><img src="img/steps-ios--staff-columns-03-summary.webp" alt="The submitter&#x27;s job summary counts the staff-only columns that came from the template." loading="lazy" tabindex="0" role="button" aria-label="The submitter&#x27;s job summary counts the staff-only columns that came from the template. Click to zoom."><figcaption>The submitter&#x27;s job summary counts the staff-only columns that came from the template.</figcaption></figure>
+</li>
+<li>
+<p>As the submitter, open the editor and choose <strong>Staff</strong> under <strong>Show</strong>. Staff-only cells show a lock and their values
+   cannot be changed. Every other column stays editable.</p>
+<figure class="shot"><img src="img/steps-ios--staff-columns-04-submitter-view.webp" alt="The submitter sees the staff-only columns but cannot edit them. Every other column stays editable." loading="lazy" tabindex="0" role="button" aria-label="The submitter sees the staff-only columns but cannot edit them. Every other column stays editable. Click to zoom."><figcaption>The submitter sees the staff-only columns but cannot edit them. Every other column stays editable.</figcaption></figure>
+</li>
+<li>
+<p>As core staff on the job, the same columns are editable. <strong>User</strong> shows only the submitter columns.</p>
+<figure class="shot"><img src="img/steps-ios--staff-columns-05-staff-view.webp" alt="Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns." loading="lazy" tabindex="0" role="button" aria-label="Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns. Click to zoom."><figcaption>Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns.</figcaption></figure>
+</li>
+</ol>
+<p>Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
+submitter only write submitter columns, so staff-only columns and their values are kept.</p>
+<h3 id="spreadsheet-tools-and-offline-editing">Spreadsheet tools and offline editing</h3>
+<p>The tools bar below the filter gives you bulk editing tools that work offline and keep a session <strong>Undo</strong> and <strong>Redo</strong>
+history:</p>
+<ul>
+<li>
+<p><strong>Copy TSV</strong> and <strong>Paste TSV</strong> exchange tab-separated values with Excel or other spreadsheets. <strong>Paste TSV</strong> opens a
+  preview of every cell change and flags invalid or locked cells before anything is applied.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-05-paste-preview.webp" alt="Paste TSV previews every parsed cell change and flags invalid or locked cells before applying." loading="lazy" tabindex="0" role="button" aria-label="Paste TSV previews every parsed cell change and flags invalid or locked cells before applying. Click to zoom."><figcaption>Paste TSV previews every parsed cell change and flags invalid or locked cells before applying.</figcaption></figure>
+</li>
+<li>
+<p><strong>Find &amp; Replace</strong> previews every matching cell across the current column or the whole table before applying changes.</p>
+<figure class="shot"><img src="img/steps-ios--metadata-editor-06-find-replace.webp" alt="Find &amp; Replace previews every matching cell across the current column or whole table before replacing." loading="lazy" tabindex="0" role="button" aria-label="Find &amp; Replace previews every matching cell across the current column or whole table before replacing. Click to zoom."><figcaption>Find &amp; Replace previews every matching cell across the current column or whole table before replacing.</figcaption></figure>
+</li>
+<li>
+<p>In iPad <strong>Grid</strong> layout, you also have <strong>Select Range</strong>, <strong>Fill Down</strong> (copying from the top of a range, or from the
+  row above on a single cell), <strong>Fill Series</strong> (numbering samples in sequence), <strong>Clear</strong>, and hardware keyboard
+  navigation (arrow keys, <code>Tab</code>, <code>Return</code>, and <code>Delete</code>).</p>
+</li>
+</ul>
+<p>Edits apply locally straight away and merge into one queued bulk change per column while offline, marking only the
+edited cells as waiting to sync. If someone else changed the same column on the server before your edit syncs, <strong>Sync
+Issues</strong> offers <strong>Keep Mine</strong> to send your version anyway, or <strong>Use Server</strong> to take the server's version.</p>
+<p>You can also manage <strong>Sample Pools</strong>, import SDRF files, or open the export menu in the toolbar to write the table out
+as an <strong>SDRF</strong> file or an <strong>Excel</strong> spreadsheet.</p>
+<p>Turn on <strong>Name Cupcake in the SDRF</strong> in the export menu to record the app in the exported file: every row's
+<code>comment[sdrf annotation tool]</code> gets the app and its version, such as <code>cupcake-ios v1.1</code>, as the SDRF specification asks
+annotation tools to be named. A tool already named in the file, including the older <code>comment[tool metadata]</code> column, is
+replaced. Cupcake remembers the choice, and it is off until you turn it on.</p>
 <figure class="shot"><img src="img/steps-ios--job-08-export-menu.webp" alt="Exporting the metadata table as an SDRF file or Excel spreadsheet." loading="lazy" tabindex="0" role="button" aria-label="Exporting the metadata table as an SDRF file or Excel spreadsheet. Click to zoom."><figcaption>Exporting the metadata table as an SDRF file or Excel spreadsheet.</figcaption></figure>
+<h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
+<p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on your iPhone or iPad without signing in to a Cupcake
+server. Tap <strong>SDRF Metadata Editor</strong> next to <strong>Continue Offline</strong> on the sign-in screen (or tap the local SDRF files
+button in the <strong>Jobs</strong> toolbar when signed in).</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-01-browser.webp" alt="The standalone SDRF Metadata Editor opens directly from the sign-in screen without signing in, letting you start from a bundled template or open a local TSV file." loading="lazy" tabindex="0" role="button" aria-label="The standalone SDRF Metadata Editor opens directly from the sign-in screen without signing in, letting you start from a bundled template or open a local TSV file. Click to zoom."><figcaption>The standalone SDRF Metadata Editor opens directly from the sign-in screen without signing in, letting you start from a bundled template or open a local TSV file.</figcaption></figure>
+<p>Choose <strong>New from SDRF Template</strong> to start offline from one of the 14 bundled <code>sdrf-pipelines</code> schemas, <strong>New Blank
+SDRF</strong> for a minimal table, or <strong>Open SDRF File...</strong> to open an <code>.sdrf.tsv</code> file from the Files app.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-02-template.webp" alt="Bundled sdrf-pipelines templates let you create a validated SDRF table completely offline." loading="lazy" tabindex="0" role="button" aria-label="Bundled sdrf-pipelines templates let you create a validated SDRF table completely offline. Click to zoom."><figcaption>Bundled sdrf-pipelines templates let you create a validated SDRF table completely offline.</figcaption></figure>
+<p>Standalone files open in the same metadata editor with offline column validation, imported ontology pack checks,
+<strong>Attention</strong> filtering, <strong>Undo</strong> and <strong>Redo</strong>, <strong>Copy TSV</strong>, <strong>Paste TSV</strong>, and <strong>Find &amp; Replace</strong>. Server-only
+features such as staff-only filters, project suggestions, favourites, and sync conflicts stay hidden. Use <strong>Export TSV</strong>
+in the toolbar's export menu to write the file back out to Files at any time. The same menu has <strong>Name Cupcake in the
+SDRF</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-03-editor.webp" alt="The standalone SDRF editor validates required cells offline and provides Export TSV and Attach to Job actions in the toolbar." loading="lazy" tabindex="0" role="button" aria-label="The standalone SDRF editor validates required cells offline and provides Export TSV and Attach to Job actions in the toolbar. Click to zoom."><figcaption>The standalone SDRF editor validates required cells offline and provides Export TSV and Attach to Job actions in the toolbar.</figcaption></figure>
+<h3 id="attaching-a-local-sdrf-file-to-a-job">Attaching a local SDRF file to a job</h3>
+<p>Once you are signed in to a Cupcake server, open your local SDRF document and tap <strong>Attach to Job</strong> in the toolbar.
+You can pick an existing cached job or create a new job (even while offline). A warning icon marks jobs that already
+have a metadata table or a pending local file.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-04-attach-sheet.webp" alt="Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table." loading="lazy" tabindex="0" role="button" aria-label="Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table. Click to zoom."><figcaption>Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table.</figcaption></figure>
+<p>If the chosen job already has a metadata table or a pending local file, Cupcake always asks before replacing it.
+Attaching replaces the job's submitter columns and sample rows with your file. Columns that core staff marked
+staff-only, and their values, are always kept. If your file has values in columns that are staff-only on that job, the
+prompt names them, and those values are not uploaded.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-05-replace-prompt.webp" alt="Cupcake always asks before replacing a job&#x27;s existing metadata table." loading="lazy" tabindex="0" role="button" aria-label="Cupcake always asks before replacing a job&#x27;s existing metadata table. Click to zoom."><figcaption>Cupcake always asks before replacing a job&#x27;s existing metadata table.</figcaption></figure>
+<p>The upload queues in the outbox and the local file shows <strong>Waiting to attach</strong> until it runs. You can keep editing the
+file in the meantime.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-06-waiting.webp" alt="Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy." loading="lazy" tabindex="0" role="button" aria-label="Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy. Click to zoom."><figcaption>Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy.</figcaption></figure>
+<p>Opening the job shows the local file as its pending table. <strong>Open Pending SDRF Editor</strong> opens the same file, and edits
+you make there update the queued upload automatically.</p>
+<figure class="shot"><img src="img/steps-ios--local-sdrf-07-pending-job.webp" alt="While the upload is queued, the job shows the local file as its pending table and opens it in the editor." loading="lazy" tabindex="0" role="button" aria-label="While the upload is queued, the job shows the local file as its pending table and opens it in the editor. Click to zoom."><figcaption>While the upload is queued, the job shows the local file as its pending table and opens it in the editor.</figcaption></figure>
+<ul>
+<li>When the device is online, Cupcake creates the job's metadata table if needed and imports the SDRF file. Once
+  uploaded, the job switches to the server table, any edits made during upload are carried over, and the local copy
+  stays on your device marked <strong>Attached to</strong> the job.</li>
+<li>If the job turns out to have a metadata table on the server that your device had not seen yet, the upload stops and
+  moves to <strong>Sync Issues</strong>. <strong>Retry</strong> replaces the server table with your file; <strong>Discard</strong> keeps the server table.</li>
+<li>If the server rejects the file or you no longer have access to the job, the upload moves to <strong>Sync Issues</strong> with
+  <strong>Retry</strong> and <strong>Discard</strong>, and the local file returns to an unattached copy.</li>
+<li>Deleting a local file that is waiting to attach also cancels its queued upload.</li>
+</ul>
 <h2 id="using-metadata-from-a-project-session">Using metadata from a project session</h2>
 <p>Choose a <strong>Project</strong> when creating the job, or change it from the job details. In <strong>Edit Session</strong>, select the same
 project under <strong>Projects</strong>. A session can belong to several projects.</p>
 <figure class="shot"><img src="img/steps-ios--job-project-assignment.webp" alt="The job belongs to the same project as the session." loading="lazy" tabindex="0" role="button" aria-label="The job belongs to the same project as the session. Click to zoom."><figcaption>The job belongs to the same project as the session.</figcaption></figure>
-<p>Open a column in the job's metadata table. Under <strong>Project Session Annotations</strong>, choose the value from an
-annotation in the same project. For example, <strong>Homo sapiens</strong> fills the organism field. Check the value and select
-<strong>Save</strong> to apply it to the job.</p>
+<p>Tap <strong>Open Editor</strong>, then open a column in the job's metadata table. Under <strong>Project Session Annotations</strong>, choose the
+value from an annotation in the same project. For example, <strong>Homo sapiens</strong> fills the organism field. Check the value
+and select <strong>Save</strong> to apply it to the job.</p>
 <figure class="shot"><img src="img/steps-ios--job-project-suggestions.webp" alt="Project Session Annotations offers the organism value from the session." loading="lazy" tabindex="0" role="button" aria-label="Project Session Annotations offers the organism value from the session. Click to zoom."><figcaption>Project Session Annotations offers the organism value from the session.</figcaption></figure>
 <figure class="shot"><img src="img/steps-ios--job-project-suggestion-saved.webp" alt="The job metadata shows the organism value after saving." loading="lazy" tabindex="0" role="button" aria-label="The job metadata shows the organism value after saving. Click to zoom."><figcaption>The job metadata shows the organism value after saving.</figcaption></figure>
+<h2 id="job-notes">Job notes</h2>
+<p>The <strong>Notes</strong> section at the bottom of a job is shared between the person who requested the job and the core staff
+assigned to it. Use it for handover details, such as where the samples are or which gradient to run. Each note shows
+who wrote it and when, with a coloured dot for whether it came from the <strong>Requester</strong> (blue) or <strong>Core Staff</strong>
+(orange). The key below the notes shows which colour is which, and VoiceOver reads the role aloud.</p>
+<p>If you are both the requester and assigned staff, choose who you are posting as under <strong>Post As</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--job-notes-01-empty.webp" alt="Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as." loading="lazy" tabindex="0" role="button" aria-label="Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as. Click to zoom."><figcaption>Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as.</figcaption></figure>
+<p>Tap <strong>Add Note...</strong> and choose <strong>Text</strong>, <strong>Photo</strong>, <strong>Video</strong>, <strong>Sketch</strong> or <strong>Audio</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--job-notes-02-add.webp" alt="Add Note offers text, photos, video, sketches and audio recordings." loading="lazy" tabindex="0" role="button" aria-label="Add Note offers text, photos, video, sketches and audio recordings. Click to zoom."><figcaption>Add Note offers text, photos, video, sketches and audio recordings.</figcaption></figure>
+<p>Audio and video notes are transcribed on the device, the same way as session notes (see <strong>Dictation</strong>). Notes work
+offline. They are kept in the notebook and sent when the device reconnects, and they are included in notebook backups.
+Swipe left on a note, or touch and hold it, to cross it out or delete it.</p>
+<figure class="shot"><img src="img/steps-ios--job-notes-03-notes.webp" alt="The requester&#x27;s note and the core staff recording, with its on-device transcript." loading="lazy" tabindex="0" role="button" aria-label="The requester&#x27;s note and the core staff recording, with its on-device transcript. Click to zoom."><figcaption>The requester&#x27;s note and the core staff recording, with its on-device transcript.</figcaption></figure>
 <h2 id="submitting-or-cancelling-a-job">Submitting or cancelling a job</h2>
 <p>Tap <strong>Submit</strong> to send the job for processing. Its status changes from <strong>Draft</strong> to <strong>Submitted</strong>, and its assigned
 staff (or the lab group's members when none are assigned) take it from there. <strong>Cancel Job</strong> cancels an active job.</p>

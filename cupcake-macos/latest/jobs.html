@@ -64,21 +64,160 @@ and <strong>Status</strong> filters.</p>
 <figure class="shot"><img src="img/steps-macos--job-06-create-table.webp" alt="Creating a metadata table from a template with 13 samples." loading="lazy" tabindex="0" role="button" aria-label="Creating a metadata table from a template with 13 samples. Click to zoom."><figcaption>Creating a metadata table from a template with 13 samples.</figcaption></figure>
 </li>
 </ol>
-<h2 id="the-metadata-table">The metadata table</h2>
-<p>Click <strong>Open Full Table View</strong> to open the <strong>Metadata Table</strong> in its own window, where you can switch between <strong>List</strong>
-and <strong>Table</strong> layouts, filter columns, and edit individual cells with ontology autocomplete.</p>
-<figure class="shot"><img src="img/steps-macos--job-07-metadata-populated.webp" alt="The Metadata Table window showing the populated SDRF sample rows." loading="lazy" tabindex="0" role="button" aria-label="The Metadata Table window showing the populated SDRF sample rows. Click to zoom."><figcaption>The Metadata Table window showing the populated SDRF sample rows.</figcaption></figure>
-<p>The export menu in the window toolbar writes the table out as an <strong>SDRF</strong> file or an <strong>Excel</strong> spreadsheet.</p>
+<h2 id="metadata-editor">Metadata editor</h2>
+<p>Once a metadata table is attached, the job detail shows a summary card with the table name, sample count, column count,
+required empty cells, and staff-only column count instead of listing every column inline.</p>
+<figure class="shot"><img src="img/steps-macos--metadata-editor-01-summary.webp" alt="The job detail shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor." loading="lazy" tabindex="0" role="button" aria-label="The job detail shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor. Click to zoom."><figcaption>The job detail shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor.</figcaption></figure>
+<p>Click <strong>Open Editor</strong> to open the <strong>Metadata Table</strong> in its own window.</p>
+<h3 id="grid-and-grouped-layouts">Grid and Grouped layouts</h3>
+<p>Switch between <strong>Grid</strong> and <strong>Grouped</strong> layouts from the window toolbar (your choice is remembered on this Mac):</p>
+<ul>
+<li>
+<p><strong>Grid</strong> displays a spreadsheet with a frozen sample-name column and a pinned column header row so headers stay in
+  view while scrolling large tables. Click a cell to edit it with ontology autocomplete, favourites, and project
+  session suggestions, or use <code>Shift</code>-click and <strong>Select Range</strong> to work across multiple cells.</p>
+<figure class="shot"><img src="img/steps-macos--metadata-editor-02-grid.webp" alt="The Metadata Table window in Grid layout with a frozen sample column, pinned headers, spreadsheet tools, and Edit menu shortcuts." loading="lazy" tabindex="0" role="button" aria-label="The Metadata Table window in Grid layout with a frozen sample column, pinned headers, spreadsheet tools, and Edit menu shortcuts. Click to zoom."><figcaption>The Metadata Table window in Grid layout with a frozen sample column, pinned headers, spreadsheet tools, and Edit menu shortcuts.</figcaption></figure>
+</li>
+<li>
+<p><strong>Grouped</strong> organizes each column by its distinct values and the sample ranges that share them. Columns where every
+  sample differs collapse into a single expandable row such as <strong>13 different values</strong>.</p>
+<figure class="shot"><img src="img/steps-macos--metadata-editor-03-grouped.webp" alt="Grouped layout organizes each column by its distinct values while keeping the same filters, tools, and value editor." loading="lazy" tabindex="0" role="button" aria-label="Grouped layout organizes each column by its distinct values while keeping the same filters, tools, and value editor. Click to zoom."><figcaption>Grouped layout organizes each column by its distinct values while keeping the same filters, tools, and value editor.</figcaption></figure>
+</li>
+</ul>
+<h3 id="column-rules-validation-and-needs-attention">Column rules, validation, and Needs attention</h3>
+<ul>
+<li>Locked tables open read-only. Read-only, hidden, and staff-only columns stay locked unless you have permission to
+  edit staff-only metadata on the job.</li>
+<li>Required cells are flagged when empty, and values are validated against column validators, allowed choices, units,
+  and any imported offline ontology packs.</li>
+<li>Toggle <strong>Needs attention</strong> to show only columns with empty required cells, invalid values, or sync conflicts.</li>
+<li>Use <strong>Filter columns</strong> to search by column name, or the staff-only filter when staff-only columns are present.</li>
+</ul>
+<h3 id="staff-only-and-submitter-columns">Staff-only and submitter columns</h3>
+<p>Every column in a job's metadata table is either a submitter column or a staff-only column. <strong>Submitter columns</strong>
+describe the samples, and the person who requested the job fills them in. <strong>Staff-only columns</strong> hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.</p>
+<p>Staff-only columns usually come from the table template, so set them once and every new job table inherits them:</p>
+<ol>
+<li>
+<p>Choose <strong>Window &gt; Metadata Table Templates</strong> (or <strong>Table Templates</strong> in the Jobs toolbar) and pick a template. Click
+   <strong>Edit</strong>, then <strong>Select</strong>, and tick the columns core staff fill in.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-01-template-select.webp" alt="In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings." loading="lazy" tabindex="0" role="button" aria-label="In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings. Click to zoom."><figcaption>In the template editor, Select turns on multi-select. Pick the columns core staff fill in, such as the instrument settings.</figcaption></figure>
+</li>
+<li>
+<p>Click <strong>Staff Only</strong>. The columns get an orange shield. Click <strong>Done</strong> to leave multi-select. <strong>Clear Staff Only</strong>
+   turns the setting off again.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-02-template-marked.webp" alt="Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting." loading="lazy" tabindex="0" role="button" aria-label="Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting. Click to zoom."><figcaption>Staff Only marks the selected columns with an orange shield. Tables created from this template copy the setting.</figcaption></figure>
+</li>
+<li>
+<p>Job tables created from the template afterwards copy the setting. The job's metadata summary counts its staff-only
+   columns.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-03-summary.webp" alt="The submitter&#x27;s job summary counts the staff-only columns that came from the template." loading="lazy" tabindex="0" role="button" aria-label="The submitter&#x27;s job summary counts the staff-only columns that came from the template. Click to zoom."><figcaption>The submitter&#x27;s job summary counts the staff-only columns that came from the template.</figcaption></figure>
+</li>
+<li>
+<p>As the submitter, open the editor and choose <strong>Staff</strong> under <strong>Show</strong>. Staff-only cells show a lock and their values
+   cannot be changed. Every other column stays editable.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-04-submitter-view.webp" alt="The submitter sees the staff-only columns but cannot edit them. Every other column stays editable." loading="lazy" tabindex="0" role="button" aria-label="The submitter sees the staff-only columns but cannot edit them. Every other column stays editable. Click to zoom."><figcaption>The submitter sees the staff-only columns but cannot edit them. Every other column stays editable.</figcaption></figure>
+</li>
+<li>
+<p>As core staff on the job, the same columns are editable. <strong>User</strong> shows only the submitter columns.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-05-staff-view.webp" alt="Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns." loading="lazy" tabindex="0" role="button" aria-label="Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns. Click to zoom."><figcaption>Assigned core staff can fill in the staff-only columns. The Show picker switches between all, user, and staff columns.</figcaption></figure>
+</li>
+</ol>
+<p>Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
+submitter only write submitter columns, so staff-only columns and their values are kept.</p>
+<h3 id="spreadsheet-tools-and-keyboard-shortcuts">Spreadsheet tools and keyboard shortcuts</h3>
+<p>The spreadsheet tools bar and the macOS <strong>Edit</strong> menu work together on the grid:</p>
+<ul>
+<li><strong>Select Range</strong>, <strong>Fill Down</strong> (<code>⌘D</code>, copying from the top of a range or from the cell above when a single cell is
+  selected), <strong>Fill Series</strong> (numbering samples in sequence), and <strong>Clear</strong> (<code>Delete</code>).</li>
+<li>
+<p><strong>Copy TSV</strong> (<code>⌘C</code>) and <strong>Paste TSV</strong> (<code>⌘V</code>) exchange tab-separated values with Excel or other spreadsheets. Pasting
+  opens a preview that flags invalid or locked cells before anything is written.</p>
+<figure class="shot"><img src="img/steps-macos--metadata-editor-04-paste-preview.webp" alt="Paste TSV previews parsed cells from Excel or another spreadsheet and flags ontology or validator errors before applying." loading="lazy" tabindex="0" role="button" aria-label="Paste TSV previews parsed cells from Excel or another spreadsheet and flags ontology or validator errors before applying. Click to zoom."><figcaption>Paste TSV previews parsed cells from Excel or another spreadsheet and flags ontology or validator errors before applying.</figcaption></figure>
+</li>
+<li>
+<p><strong>Find &amp; Replace</strong> (<code>⌘F</code>) previews every matching cell across the current column or the whole table before replacing.</p>
+<figure class="shot"><img src="img/steps-macos--metadata-editor-05-find-replace.webp" alt="Find &amp; Replace previews every matching cell across the current column or whole table before applying changes." loading="lazy" tabindex="0" role="button" aria-label="Find &amp; Replace previews every matching cell across the current column or whole table before applying changes. Click to zoom."><figcaption>Find &amp; Replace previews every matching cell across the current column or whole table before applying changes.</figcaption></figure>
+</li>
+<li>
+<p><strong>Undo</strong> (<code>⌘Z</code>) and <strong>Redo</strong> (<code>⇧⌘Z</code>) step back and forward through edits made during the session. Arrow keys, <code>Tab</code>,
+  <code>Return</code>, <code>Escape</code>, and <code>⌘A</code> move and act on the grid selection without interfering with text entry when typing in
+  the column filter field.</p>
+</li>
+</ul>
+<p>Edits apply locally immediately and merge into one queued bulk change per column while offline, marking only the edited
+cells as waiting to sync. If a column changed on the server before your edit syncs, <strong>Sync Issues</strong> offers <strong>Keep Mine</strong> to
+send your changes anyway, or <strong>Use Server</strong> to take the server's version.</p>
+<p>Use <strong>Sample Pools</strong>, the import menu, and the export menu in the window toolbar to pool samples, import SDRF files, or
+export the table as an <strong>SDRF</strong> file or an <strong>Excel</strong> spreadsheet.</p>
+<p>Turn on <strong>Name Cupcake in the SDRF</strong> in the export menu to record the app in the exported file: every row's
+<code>comment[sdrf annotation tool]</code> gets the app and its version, such as <code>cupcake-macos v1.1</code>, as the SDRF specification
+asks annotation tools to be named. A tool already named in the file, including the older <code>comment[tool metadata]</code>
+column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.</p>
 <figure class="shot"><img src="img/steps-macos--job-08-export-menu.webp" alt="Exporting the metadata table as an SDRF file or Excel spreadsheet." loading="lazy" tabindex="0" role="button" aria-label="Exporting the metadata table as an SDRF file or Excel spreadsheet. Click to zoom."><figcaption>Exporting the metadata table as an SDRF file or Excel spreadsheet.</figcaption></figure>
+<h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
+<p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on your Mac without signing in to a Cupcake server. Click
+<strong>SDRF Metadata Editor</strong> next to <strong>Continue Offline</strong> on the sign-in screen, choose <strong>File &gt; SDRF Metadata Editor...</strong>,
+or click the local SDRF files button in the <strong>Jobs</strong> toolbar when signed in.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-01-browser.webp" alt="The standalone SDRF Metadata Editor opens in its own window without signing in. Start from bundled templates or open a local SDRF file, and your local files are listed with their attach status." loading="lazy" tabindex="0" role="button" aria-label="The standalone SDRF Metadata Editor opens in its own window without signing in. Start from bundled templates or open a local SDRF file, and your local files are listed with their attach status. Click to zoom."><figcaption>The standalone SDRF Metadata Editor opens in its own window without signing in. Start from bundled templates or open a local SDRF file, and your local files are listed with their attach status.</figcaption></figure>
+<p>Click <strong>New from SDRF Template</strong> to start offline from one of the 14 bundled <code>sdrf-pipelines</code> schemas, <strong>New Blank
+SDRF</strong> for a minimal table, or <strong>Open SDRF File...</strong> to open a normal <code>.sdrf.tsv</code> document from Finder.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-02-template.webp" alt="Choose from bundled sdrf-pipelines templates and set the sample count offline." loading="lazy" tabindex="0" role="button" aria-label="Choose from bundled sdrf-pipelines templates and set the sample count offline. Click to zoom."><figcaption>Choose from bundled sdrf-pipelines templates and set the sample count offline.</figcaption></figure>
+<p>Standalone documents open in the same <strong>Grid</strong> and <strong>Grouped</strong> editor with offline column validation, imported ontology
+pack checks, <strong>Needs attention</strong>, spreadsheet tools, keyboard shortcuts, and an export menu in the toolbar with <strong>Export
+TSV</strong> and <strong>Name Cupcake in the SDRF</strong>. Server-only controls such as staff-only filters, project suggestions,
+favourites, and sync conflicts stay hidden.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-03-editor.webp" alt="Standalone SDRF documents open in the full Grid and Grouped editor with offline validation, TSV export, and Attach to Job." loading="lazy" tabindex="0" role="button" aria-label="Standalone SDRF documents open in the full Grid and Grouped editor with offline validation, TSV export, and Attach to Job. Click to zoom."><figcaption>Standalone SDRF documents open in the full Grid and Grouped editor with offline validation, TSV export, and Attach to Job.</figcaption></figure>
+<h3 id="attaching-a-local-sdrf-file-to-a-job">Attaching a local SDRF file to a job</h3>
+<p>Once you are signed in to a Cupcake server, click <strong>Attach to Job</strong> in the document window toolbar. Choose an existing
+cached job or create a new job (including offline). A warning icon marks jobs that already have a metadata table or a
+pending local file.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-04-attach-sheet.webp" alt="Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table." loading="lazy" tabindex="0" role="button" aria-label="Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table. Click to zoom."><figcaption>Attach to Job lists your cached jobs and can create a new one. A warning icon marks jobs that already have a metadata table.</figcaption></figure>
+<p>If the target job already has a metadata table or a pending local file, Cupcake always asks before replacing it.
+Attaching replaces the job's submitter columns and sample rows with your file. Columns that core staff marked
+staff-only, and their values, are always kept. If your file has values in columns that are staff-only on that job, the
+prompt names them, and those values are not uploaded.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-05-replace-prompt.webp" alt="Cupcake always asks before replacing a job&#x27;s existing metadata table." loading="lazy" tabindex="0" role="button" aria-label="Cupcake always asks before replacing a job&#x27;s existing metadata table. Click to zoom."><figcaption>Cupcake always asks before replacing a job&#x27;s existing metadata table.</figcaption></figure>
+<p>The attach operation queues in the outbox and the document window shows <strong>Waiting to attach</strong> until it runs. You can
+keep editing the file in the meantime.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-06-waiting.webp" alt="Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy." loading="lazy" tabindex="0" role="button" aria-label="Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy. Click to zoom."><figcaption>Until the upload runs, the file shows Waiting to attach and keeps working as a normal editable copy.</figcaption></figure>
+<p>The job detail shows the local file as its pending table. <strong>Open Pending SDRF Editor</strong> opens the same file, and edits
+you make before upload update the queued snapshot.</p>
+<figure class="shot"><img src="img/steps-macos--local-sdrf-07-pending-job.webp" alt="While the upload is queued, the job shows the local file as its pending table and opens it in the editor." loading="lazy" tabindex="0" role="button" aria-label="While the upload is queued, the job shows the local file as its pending table and opens it in the editor. Click to zoom."><figcaption>While the upload is queued, the job shows the local file as its pending table and opens it in the editor.</figcaption></figure>
+<ul>
+<li>When the Mac is online, Cupcake creates the job's metadata table if needed and imports the SDRF file. Once complete,
+  the job switches to the server table, edits made while the upload was in flight are carried over, and the local copy
+  stays on your Mac marked <strong>Attached to</strong> the job.</li>
+<li>If the job turns out to have a metadata table on the server that your Mac had not seen yet, the operation stops and
+  moves to <strong>Sync Issues</strong>. <strong>Retry</strong> replaces the server table with your file; <strong>Discard</strong> keeps the server table.</li>
+<li>If the server rejects the file or you do not have permission on the job, the operation moves to <strong>Sync Issues</strong> with
+  <strong>Retry</strong> and <strong>Discard</strong>, and the local file reverts to an unattached copy.</li>
+<li>Deleting a local file that is waiting to attach also cancels its queued upload.</li>
+</ul>
 <h2 id="using-metadata-from-a-project-session">Using metadata from a project session</h2>
 <p>Choose a <strong>Project</strong> when creating the job, or change it from the job details. In <strong>Edit Session</strong>, select the same
 project under <strong>Projects</strong>. A session can belong to several projects.</p>
 <figure class="shot"><img src="img/steps-macos--job-project-assignment.webp" alt="The job belongs to the same project as the session." loading="lazy" tabindex="0" role="button" aria-label="The job belongs to the same project as the session. Click to zoom."><figcaption>The job belongs to the same project as the session.</figcaption></figure>
-<p>Open a column in the job's metadata table. Under <strong>Project Session Annotations</strong>, choose the value from an
-annotation in the same project. For example, <strong>Homo sapiens</strong> fills the organism field. Check the value and select
-<strong>Save</strong> to apply it to the job.</p>
+<p>Click <strong>Open Editor</strong>, then open a column in the job's metadata table. Under <strong>Project Session Annotations</strong>, choose
+the value from an annotation in the same project. For example, <strong>Homo sapiens</strong> fills the organism field. Check the
+value and select <strong>Save</strong> to apply it to the job.</p>
 <figure class="shot"><img src="img/steps-macos--job-project-suggestions.webp" alt="Project Session Annotations offers the organism value from the session." loading="lazy" tabindex="0" role="button" aria-label="Project Session Annotations offers the organism value from the session. Click to zoom."><figcaption>Project Session Annotations offers the organism value from the session.</figcaption></figure>
 <figure class="shot"><img src="img/steps-macos--job-project-suggestion-saved.webp" alt="The job metadata shows the organism value after saving." loading="lazy" tabindex="0" role="button" aria-label="The job metadata shows the organism value after saving. Click to zoom."><figcaption>The job metadata shows the organism value after saving.</figcaption></figure>
+<h2 id="job-notes">Job notes</h2>
+<p>The <strong>Notes</strong> section at the bottom of a job is shared between the person who requested the job and the core staff
+assigned to it. Use it for handover details, such as where the samples are or which gradient to run. Each note shows
+who wrote it and when, with a coloured dot for whether it came from the <strong>Requester</strong> or <strong>Core Staff</strong>. The
+key below the notes shows which colour is which; hover over a dot to see its role.</p>
+<p>If you are both the requester and assigned staff, choose who you are posting as under <strong>Post As</strong>.</p>
+<figure class="shot"><img src="img/steps-macos--job-notes-01-empty.webp" alt="Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as." loading="lazy" tabindex="0" role="button" aria-label="Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as. Click to zoom."><figcaption>Notes at the bottom of a job. Someone who is both the requester and assigned staff chooses which one they post as.</figcaption></figure>
+<p>Click <strong>Add Note...</strong> and choose <strong>Text</strong>, <strong>Photo</strong>, <strong>Video</strong>, <strong>Sketch</strong> or <strong>Audio</strong>.</p>
+<figure class="shot"><img src="img/steps-macos--job-notes-02-add.webp" alt="Add Note offers text, photos, video, sketches and audio recordings." loading="lazy" tabindex="0" role="button" aria-label="Add Note offers text, photos, video, sketches and audio recordings. Click to zoom."><figcaption>Add Note offers text, photos, video, sketches and audio recordings.</figcaption></figure>
+<p>Audio and video notes are transcribed on this Mac, the same way as session notes (see <strong>Dictation</strong>). Notes work
+offline. They are kept in the notebook and sent when the Mac reconnects, and they are included in notebook backups.
+Right-click a note to cross it out or delete it.</p>
+<figure class="shot"><img src="img/steps-macos--job-notes-03-notes.webp" alt="The requester&#x27;s note and the core staff recording, with its on-device transcript." loading="lazy" tabindex="0" role="button" aria-label="The requester&#x27;s note and the core staff recording, with its on-device transcript. Click to zoom."><figcaption>The requester&#x27;s note and the core staff recording, with its on-device transcript.</figcaption></figure>
 <h2 id="submitting-or-cancelling-a-job">Submitting or cancelling a job</h2>
 <p>Click <strong>Submit</strong> to send the job for processing. Its status changes from <strong>Draft</strong> to <strong>Submitted</strong>, and its assigned
 staff (or the lab group's members when none are assigned) take it from there. <strong>Cancel Job</strong> cancels an active job.</p>

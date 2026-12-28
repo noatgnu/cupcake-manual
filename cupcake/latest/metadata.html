@@ -113,8 +113,39 @@ from vocabularies and favourites, and tables are imported and exported as SDRF o
 <p>To delete a favourite, click its delete button and confirm.</p>
 <figure class="shot"><img src="img/steps-cupcake--favourite-03-delete.webp" alt="Deleting a favourite asks for confirmation" loading="lazy" tabindex="0" role="button" aria-label="Deleting a favourite asks for confirmation. Click to zoom."><figcaption>Deleting a favourite asks for confirmation</figcaption></figure>
 <p>In a job's metadata table, <strong>Import</strong> reads an SDRF or Excel file, <strong>Export</strong> writes one, <strong>Validate SDRF</strong> checks the
-table, and <strong>Search &amp; Replace</strong> replaces values. Columns marked <strong>Staff Only</strong> are filled in by staff. The Cupcake
-Vanilla manual describes these tables in detail.</p></article>
+table, and <strong>Search &amp; Replace</strong> replaces values. The Cupcake Vanilla manual describes these tables in detail.</p>
+<p>The <strong>Export</strong> menu has <strong>Name Cupcake in the SDRF</strong>. When it is on, every row of an exported SDRF file gets the
+server's Cupcake and its version in <code>comment[sdrf annotation tool]</code>, such as <code>cupcake v0.0.54</code>, as the SDRF
+specification asks annotation tools to be named. A tool already named in the table, including the older <code>comment[tool
+metadata]</code> column, is replaced. Your browser remembers the choice, and it is off until you turn it on.</p>
+<h2 id="staff-only-and-submitter-columns">Staff-only and submitter columns <span class="apps" role="img" aria-label="Available in: Web, Desktop app"><span class="app-icon app-web" title="Web"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.75 8h12.5M8 1.75c1.9 2 2.6 4 2.6 6.25S9.9 12.25 8 14.25M8 1.75C6.1 3.75 5.4 5.75 5.4 8s.7 4.25 2.6 6.25" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="app-icon app-desktop" title="Desktop app"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="1.75" y="2.5" width="12.5" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13.75h5M8 11v2.75" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></span></h2>
+<p>Every column in a job's metadata table is either a submitter column or a staff-only column. <strong>Submitter columns</strong>
+describe the samples, and the person who requested the job fills them in. <strong>Staff-only columns</strong> hold what the core
+facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
+group processing the job can edit them. Everyone working on the job can see both.</p>
+<p>Staff-only columns usually come from the table template, so every job table created from it inherits them:</p>
+<ol>
+<li>
+<p>Open <strong>Table Templates</strong>, click <strong>Edit template</strong> on the template, and tick the columns the core facility fills in.
+   The bar above the columns shows how many are selected.</p>
+<figure class="shot"><img src="img/steps-cupcake--staff-columns-01-template-select.webp" alt="Selecting the columns the core facility fills in, with Mark Staff Only above the template&#x27;s columns" loading="lazy" tabindex="0" role="button" aria-label="Selecting the columns the core facility fills in, with Mark Staff Only above the template&#x27;s columns. Click to zoom."><figcaption>Selecting the columns the core facility fills in, with Mark Staff Only above the template&#x27;s columns</figcaption></figure>
+</li>
+<li>
+<p>Click <strong>Mark Staff Only</strong>. The columns get a shield. <strong>Mark User Visible</strong> turns them back into submitter columns,
+   and a single column's <strong>Staff Only</strong> setting is also in its settings.</p>
+<figure class="shot"><img src="img/steps-cupcake--staff-columns-02-template-marked.webp" alt="Staff-only columns carry a shield; tables made from the template copy the setting" loading="lazy" tabindex="0" role="button" aria-label="Staff-only columns carry a shield; tables made from the template copy the setting. Click to zoom."><figcaption>Staff-only columns carry a shield; tables made from the template copy the setting</figcaption></figure>
+</li>
+<li>
+<p>Job tables created from the template afterwards copy the setting. Tables created before the change keep their columns
+   as they were.</p>
+</li>
+</ol>
+<p>In the job's table, staff-only columns carry a shield. For staff, <strong>User Only</strong> and <strong>Staff Only</strong> above the columns
+show only one kind, and selecting columns offers <strong>Mark Staff Only</strong> and <strong>Mark User Visible</strong>.</p>
+<p>When the submitter imports a file, only the submitter columns are imported, and staff-only columns and their values are
+kept. Staff choose the scope under <strong>Columns to Import</strong> in the <strong>Import</strong> menu: <strong>All columns</strong> or <strong>Submitter
+columns</strong>.</p>
+<figure class="shot"><img src="img/steps-cupcake--staff-columns-03-import-scope.webp" alt="Staff choose whether an import fills all columns or only the submitter columns" loading="lazy" tabindex="0" role="button" aria-label="Staff choose whether an import fills all columns or only the submitter columns. Click to zoom."><figcaption>Staff choose whether an import fills all columns or only the submitter columns</figcaption></figure></article>
 </div>
     </main>
   </div>

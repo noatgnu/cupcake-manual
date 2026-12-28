@@ -36,18 +36,49 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Using a tablet</h1>
-<article class="manual"><p>On a tablet, Cupcake adapts its navigation and its list screens to make use of the extra width.</p>
+<article class="manual"><p>On a tablet, or on a foldable or large phone held in landscape, Cupcake uses the extra width to show more at once.
+Everything works the same way as on a phone: the layout changes, the features do not.</p>
 <h2 id="navigation-rail">Navigation rail</h2>
 <p>The bottom tab bar used on a phone becomes a side navigation rail on a tablet, keeping Protocols, Sessions, Jobs,
 Storage and More reachable with a single tap without taking up width that could otherwise show more content.</p>
 <figure class="shot"><img src="img/gui-android-tablet--tablet-protocols.webp" alt="On a tablet, the navigation moves to a side rail, and Protocols shows the list and an empty detail pane side by side." loading="lazy" tabindex="0" role="button" aria-label="On a tablet, the navigation moves to a side rail, and Protocols shows the list and an empty detail pane side by side. Click to zoom."><figcaption>On a tablet, the navigation moves to a side rail, and Protocols shows the list and an empty detail pane side by side.</figcaption></figure>
 <h2 id="two-pane-lists">Two-pane lists</h2>
-<p>Protocols, Sessions, Jobs, Storage and Instruments show their list and the selected item's detail side by side,
-instead of the detail covering the list. Selecting a different item just updates the detail pane.</p>
-<figure class="shot"><img src="img/gui-android-tablet--tablet-protocol-detail.webp" alt="Selecting a protocol shows its detail alongside the list, instead of covering it." loading="lazy" tabindex="0" role="button" aria-label="Selecting a protocol shows its detail alongside the list, instead of covering it. Click to zoom."><figcaption>Selecting a protocol shows its detail alongside the list, instead of covering it.</figcaption></figure>
-<p>The same applies to Jobs, including its metadata table.</p>
+<p>Lists and the selected item's detail sit side by side instead of the detail covering the list. Selecting a different
+item just updates the detail pane, and the back button or back gesture clears the selection before leaving the screen.</p>
+<h3 id="protocols">Protocols</h3>
+<p>Selecting a protocol shows its sections, durations and sync state next to the list. <strong>Start Session</strong>, editing and the
+overflow menu all work from the detail pane. See <a href="./protocols.html">Protocols</a>.</p>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-protocol-detail.webp" alt="Selecting a protocol shows its sections alongside the list, instead of covering it." loading="lazy" tabindex="0" role="button" aria-label="Selecting a protocol shows its sections alongside the list, instead of covering it. Click to zoom."><figcaption>Selecting a protocol shows its sections alongside the list, instead of covering it.</figcaption></figure>
+<h3 id="sessions">Sessions</h3>
+<p>The session list stays visible beside the open session, so you can move between runs without losing your place. Steps,
+reagent checklists, timers and annotations work exactly as on a phone. See <a href="./sessions.html">Sessions</a>.</p>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-session-detail.webp" alt="Sessions keeps the session list beside the open session, so you can switch runs without losing your place." loading="lazy" tabindex="0" role="button" aria-label="Sessions keeps the session list beside the open session, so you can switch runs without losing your place. Click to zoom."><figcaption>Sessions keeps the session list beside the open session, so you can switch runs without losing your place.</figcaption></figure>
+<h3 id="jobs">Jobs</h3>
+<p>Jobs shows its list beside the selected job's funding, lab group, staff and metadata summary card. Tapping <strong>Open Editor</strong> opens the metadata editor full screen across the tablet in <strong>Grid</strong> layout with a frozen sample column, pinned column headers, and spreadsheet tools, plus a toolbar toggle for <strong>Grouped</strong> layout. See <a href="./jobs.html#metadata-editor">Metadata editor</a>.</p>
 <figure class="shot"><img src="img/gui-android-tablet--tablet-jobs.webp" alt="Jobs also adapts to a two-pane layout on a tablet." loading="lazy" tabindex="0" role="button" aria-label="Jobs also adapts to a two-pane layout on a tablet. Click to zoom."><figcaption>Jobs also adapts to a two-pane layout on a tablet.</figcaption></figure>
-<figure class="shot"><img src="img/gui-android-tablet--tablet-job-detail.webp" alt="Selecting a job shows its detail alongside the list." loading="lazy" tabindex="0" role="button" aria-label="Selecting a job shows its detail alongside the list. Click to zoom."><figcaption>Selecting a job shows its detail alongside the list.</figcaption></figure></article>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-job-detail.webp" alt="Selecting a job shows its funding, lab group, staff and metadata table alongside the list." loading="lazy" tabindex="0" role="button" aria-label="Selecting a job shows its funding, lab group, staff and metadata table alongside the list. Click to zoom."><figcaption>Selecting a job shows its funding, lab group, staff and metadata table alongside the list.</figcaption></figure>
+<figure class="shot"><img src="img/gui-android-tablet--metadata-editor-grid.webp" alt="On an Android tablet, the full-screen metadata editor opens in Grid layout with a frozen sample column, pinned column headers, and spreadsheet tools." loading="lazy" tabindex="0" role="button" aria-label="On an Android tablet, the full-screen metadata editor opens in Grid layout with a frozen sample column, pinned column headers, and spreadsheet tools. Click to zoom."><figcaption>On an Android tablet, the full-screen metadata editor opens in Grid layout with a frozen sample column, pinned column headers, and spreadsheet tools.</figcaption></figure>
+<figure class="shot"><img src="img/gui-android-tablet--metadata-editor-grouped.webp" alt="Switch the toolbar toggle to Grouped to review and edit shared values per column." loading="lazy" tabindex="0" role="button" aria-label="Switch the toolbar toggle to Grouped to review and edit shared values per column. Click to zoom."><figcaption>Switch the toolbar toggle to Grouped to review and edit shared values per column.</figcaption></figure>
+<h3 id="storage">Storage</h3>
+<p>Storage shows the current location's sub-locations and reagents beside the selected reagent's quantity, history,
+metadata and documents. See <a href="./storage.html">Storage</a>.</p>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-storage.webp" alt="Storage shows a location&#x27;s sub-locations and reagents beside the selected reagent&#x27;s details." loading="lazy" tabindex="0" role="button" aria-label="Storage shows a location&#x27;s sub-locations and reagents beside the selected reagent&#x27;s details. Click to zoom."><figcaption>Storage shows a location&#x27;s sub-locations and reagents beside the selected reagent&#x27;s details.</figcaption></figure>
+<h3 id="instruments-projects-and-lab-groups">Instruments, Projects and Lab Groups</h3>
+<p>Screens opened from <strong>More</strong>, such as Instruments, Projects, Lab Groups and session folders, open as full-screen pages
+with the same list and detail layout. Use back to return to the navigation rail. See
+<a href="./instruments.html">Instruments</a>.</p>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-instruments.webp" alt="Instruments lists bookable instruments beside the selected instrument&#x27;s details and bookings." loading="lazy" tabindex="0" role="button" aria-label="Instruments lists bookable instruments beside the selected instrument&#x27;s details and bookings. Click to zoom."><figcaption>Instruments lists bookable instruments beside the selected instrument&#x27;s details and bookings.</figcaption></figure>
+<figure class="shot"><img src="img/gui-android-tablet--tablet-projects.webp" alt="Projects, Lab Groups and session folders follow the same list and detail layout." loading="lazy" tabindex="0" role="button" aria-label="Projects, Lab Groups and session folders follow the same list and detail layout. Click to zoom."><figcaption>Projects, Lab Groups and session folders follow the same list and detail layout.</figcaption></figure>
+<h2 id="bench-mode">Bench Mode</h2>
+<p>Bench Mode splits into two panes on a tablet: the current step's instructions, timer and <strong>Mark Step Done</strong> on the left,
+and live status, hotkeys and controllers, and recent step notes on the right. The command bar stays at
+the bottom. See <a href="./bench-mode.html">Bench Mode</a>.</p>
+<figure class="shot"><img src="img/gui-android-tablet--bench-mode-tablet.webp" alt="On Android tablets, Bench Mode uses a two-pane layout with step instructions and timers on the left and live status, hotkeys and recent step notes on the right." loading="lazy" tabindex="0" role="button" aria-label="On Android tablets, Bench Mode uses a two-pane layout with step instructions and timers on the left and live status, hotkeys and recent step notes on the right. Click to zoom."><figcaption>On Android tablets, Bench Mode uses a two-pane layout with step instructions and timers on the left and live status, hotkeys and recent step notes on the right.</figcaption></figure>
+<h2 id="keyboards-keypads-and-foot-pedals">Keyboards, keypads and foot pedals</h2>
+<p>A tablet on a stand works well with a hardware keyboard or a Bluetooth keypad. The session screen has its own
+<a href="./sessions.html#keyboard-shortcuts">keyboard shortcuts</a>, and Bench Mode accepts
+<a href="./bench-mode.html#hardware-triggers-and-hid-hotkeys">hardware triggers and HID hotkeys</a> from keyboards, macro pads,
+foot pedals and headset buttons.</p></article>
 </div>
     </main>
   </div>

@@ -73,7 +73,7 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 </tr>
 <tr>
 <td>Notes &amp; Audio</td>
-<td><em>"Note: pellets lysed cleanly on ice"</em>, <em>"Record audio"</em></td>
+<td><em>"Note: culture fully opaque in the morning"</em>, <em>"Record audio"</em></td>
 <td>Appends a local step annotation or opens audio capture</td>
 </tr>
 <tr>
@@ -88,7 +88,7 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 </tr>
 <tr>
 <td>Variations</td>
-<td><em>"Variation: incubated 25 minutes instead of 20"</em></td>
+<td><em>"Variation: shaken at 200 rpm instead of 180"</em></td>
 <td>Proposes a step variation for confirmation</td>
 </tr>
 <tr>
@@ -122,7 +122,7 @@ protocol's reagents, cached Favourites, and offline ontologies.</p>
 <li>
 <p>State-changing commands such as variations, reagent reservations, and metadata edits show a <strong>Confirm / Cancel</strong> banner
    before saving. Press <code>C</code>, say <em>"Confirm"</em>, or click <strong>Confirm</strong> to commit, or press <code>Escape</code> to cancel.</p>
-<figure class="shot"><img src="img/steps-macos--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent reservations, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-03-confirmation.webp" alt="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval." loading="lazy" tabindex="0" role="button" aria-label="State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval. Click to zoom."><figcaption>State-changing commands such as variations, reagent deductions, and metadata edits require explicit Confirm (C) or Cancel (Esc) approval.</figcaption></figure>
 </li>
 </ol>
 <h2 id="free-form-multi-entity-narration-on-device-slm-experimental">Free-Form Multi-Entity Narration (On-Device SLM, Experimental)</h2>
@@ -158,7 +158,7 @@ toolbar menu or <strong>Settings &gt; Transcription &gt; Bench Mode On-Device SL
   actions before saving offline. Your verbatim transcript is preserved in action notes, variations, and <strong>Voice &amp;
   Command Log</strong>.</li>
 </ul>
-<figure class="shot"><img src="img/steps-macos--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent reservations, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-10-slm-proposal.webp" alt="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved." loading="lazy" tabindex="0" role="button" aria-label="Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved. Click to zoom."><figcaption>Experimental on-device SLM breaks free-form multi-clause narration into a reviewable checklist of reagent deductions, variations, notes, and timers with the verbatim transcript preserved.</figcaption></figure>
 <h2 id="instrument-display-ocr-and-continuous-webvtt-streams">Instrument Display OCR and Continuous WebVTT Streams</h2>
 <p>Click the viewfinder button (<strong>Instrument OCR</strong>) in the Bench Mode toolbar, or issue a command such as <em>"Read balance"</em>,
 <em>"Read pH"</em>, or <em>"Record pH"</em>, to read digital lab displays offline with on-device Apple Vision in a two-column desktop
@@ -176,7 +176,7 @@ sheet.</p>
 <li>Review the parsed values in the right-hand inspector and click <strong>Save Note + Proof Image</strong> to save both a structured
    step note and the cropped proof image to the current step.</li>
 </ol>
-<figure class="shot"><img src="img/steps-macos--bench-06-ocr-static.webp" alt="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image." loading="lazy" tabindex="0" role="button" aria-label="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image. Click to zoom."><figcaption>Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and SI units on-device, and saves both the reading note and cropped proof image.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-06-ocr-static.webp" alt="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and units on-device, and saves both the reading note and cropped proof image." loading="lazy" tabindex="0" role="button" aria-label="Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and units on-device, and saves both the reading note and cropped proof image. Click to zoom."><figcaption>Static Display OCR frames multiple readout regions (pH and Temp), parses numeric values and units on-device, and saves both the reading note and cropped proof image.</figcaption></figure>
 <h3 id="continuous-stream-to-webvtt">Continuous Stream to WebVTT</h3>
 <p>For titrations, temperature ramps, or overnight equilibration runs, switch to <strong>Stream -&gt; WebVTT</strong> to attach a video
 annotation whose WebVTT subtitle track records timestamped instrument readings:</p>
@@ -194,7 +194,7 @@ annotation whose WebVTT subtitle track records timestamped instrument readings:<
   CSV</strong> to export a <code>start_s,end_s,&lt;ROI labels...&gt;</code> table, with one column per Region of Interest (for example <code>pH</code>,
   <code>Temp</code>).</li>
 </ul>
-<figure class="shot"><img src="img/steps-macos--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records or analyzes video at configurable intervals, filters LCD/LED flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-07-ocr-stream.webp" alt="Continuous Stream OCR records from built-in or external USB/Continuity cameras (or imported video), filters flicker, and saves synchronized WebVTT captions with CSV export." loading="lazy" tabindex="0" role="button" aria-label="Continuous Stream OCR records from built-in or external USB/Continuity cameras (or imported video), filters flicker, and saves synchronized WebVTT captions with CSV export. Click to zoom."><figcaption>Continuous Stream OCR records from built-in or external USB/Continuity cameras (or imported video), filters flicker, and saves synchronized WebVTT captions with CSV export.</figcaption></figure>
 <h2 id="bluetooth-low-energy-ble-lab-instruments">Bluetooth Low Energy (BLE) Lab Instruments</h2>
 <p>Connect Bluetooth Low Energy lab instruments directly from the Bench Mode window to stream and log measurements offline
 without manual transcription. Choose <strong>BLE Lab Sensors</strong> from the top-right Bench Mode toolbar menu, or issue a voice
@@ -261,7 +261,7 @@ the fly:</p>
 <li><strong>Free-Form SLM Narration (Experimental)</strong>: Toggle opt-in multi-entity narration parsing on or off during a session.</li>
 <li><strong>BLE Lab Sensors</strong>: Scan, connect, and stream readings from standard Bluetooth SIG sensors and generic ASCII serial UART BLE adapters.</li>
 </ul>
-<figure class="shot"><img src="img/steps-macos--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle on-device wake word, enable experimental SLM narration, or open Scan Stand directly from the Bench Mode window toolbar.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--bench-04-controls-menu.webp" alt="Switch audio feedback verbosity, toggle wake word or experimental SLM narration, and open Scan Stand or BLE Lab Sensors directly from the Bench Mode window toolbar." loading="lazy" tabindex="0" role="button" aria-label="Switch audio feedback verbosity, toggle wake word or experimental SLM narration, and open Scan Stand or BLE Lab Sensors directly from the Bench Mode window toolbar. Click to zoom."><figcaption>Switch audio feedback verbosity, toggle wake word or experimental SLM narration, and open Scan Stand or BLE Lab Sensors directly from the Bench Mode window toolbar.</figcaption></figure>
 <h2 id="hardware-triggers-and-hid-hotkey-customization">Hardware triggers and HID hotkey customization</h2>
 <p>Every bench action is mapped to a single keystroke so you can control the window with your Mac keyboard, a compact USB
 or Bluetooth keypad, a programmable macro pad, or a USB foot pedal:</p>
