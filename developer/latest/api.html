@@ -163,13 +163,14 @@ the file it produced, valid for 10 minutes. From <code>async_files.py</code>:</p
 </code></pre></div>
 <p><code>async-export/sdrf_file/</code> exports an SDRF file the same way, and <code>async-import/excel_file/</code> imports an Excel file sent
 as a form upload with <code>metadata_table_id</code>.</p>
-<p>An SDRF export, <code>async-export/sdrf_file/</code> or <code>metadata-management/export_sdrf_file/</code>, names the application that
-produced it when sent <code>"include_annotation_tool": true</code>. Every row then gets <code>annotation_tool</code> in
-<code>comment[sdrf annotation tool]</code>, or <code>cupcake v&lt;version&gt;</code> without it, where the version is the backend's
-<code>CUPCAKE_VERSION</code>. <code>annotation_tool</code> must match <code>^[\w-]+ v[\d.]+[\w.-]*$</code>, the SDRF specification's pattern, or the
-request is answered 400. The apps send their own name, such as <code>cupcake-ios v1.4.0</code>. An existing
-<code>comment[sdrf annotation tool]</code> column, or the older <code>comment[tool metadata]</code>, is replaced by a single column; otherwise
-the column goes before the first <code>factor value[...]</code> column. <code>_with_annotation_tool</code> in <code>ccv/utils.py</code> does this.</p>
+<p>An SDRF export, <code>async-export/sdrf_file/</code>, <code>async-export/multiple_sdrf_files/</code> or
+<code>metadata-management/export_sdrf_file/</code>, names the application that produced it when sent
+<code>"include_annotation_tool": true</code>. Every row then gets <code>annotation_tool</code> in <code>comment[sdrf annotation tool]</code>, or
+<code>cupcake v&lt;version&gt;</code> without it, where the version is the backend's <code>CUPCAKE_VERSION</code>. <code>annotation_tool</code> must match
+<code>^[\w-]+ v[\d.]+[\w.-]*$</code>, the SDRF specification's pattern, or the request is answered 400. The apps send their own
+name, such as <code>cupcake-ios v1.4.0</code>. An existing <code>comment[sdrf annotation tool]</code> column, or the older
+<code>comment[tool metadata]</code>, is replaced by a single column; otherwise the column goes before the first <code>factor value[...]</code>
+column. <code>_with_annotation_tool</code> in <code>ccv/utils.py</code> does this.</p>
 <h2 id="the-schema">The schema</h2>
 <p>The backend serves its OpenAPI schema at <code>/api/schema/</code> and Swagger at <code>/api/docs/</code> to signed-in users. Each backend
 release attaches the schema as <code>openapi.yaml</code>, exported by the <code>openapi</code> job of <code>publish-images.yml</code>:</p>
