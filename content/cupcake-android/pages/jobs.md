@@ -112,6 +112,25 @@ from that template copy the setting:
 Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
 submitter only write submitter columns, so staff-only columns and their values are kept.
 
+### Importing an SDRF file
+
+To fill a job's table from an SDRF file:
+
+1. In the metadata editor, open the **⋮** menu and choose **Import SDRF File…**. On a tablet, use the import button in
+   the toolbar.
+2. Turn on **Replace Existing Data** to replace the table's columns with the file's. Leave it off to merge the file's
+   values into the table.
+3. Tap **Choose File** and pick the file.
+
+The import runs on the server, and the table refreshes when it finishes. **Async Tasks** shows its progress. An
+import needs a connection.
+
+As core staff on the job, you also choose which columns the import may change under **Columns to Import**: **User
+Columns Only**, **Staff Columns Only**, or **All Columns**. It starts at **User Columns Only**, so an import never
+overwrites the staff-only columns unless you ask for it.
+
+![](shot:steps-android/staff-columns-06-import-scope)
+
 ### Spreadsheet tools and offline editing
 
 Session **Undo** and **Redo** sit in the top bar on phones (and in the tools bar on tablets). On phones, the overflow

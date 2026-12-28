@@ -28,6 +28,21 @@ steps, and can keep the screen on during an active session.
 **API Tokens** issues long-lived tokens other devices or scripts can use to call the API directly without signing
 in.
 
+## Deleted and unavailable records
+
+When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known
+name and marks it **Missing** instead of dropping it. A job's project, a session's protocols and a step's reagents show
+the name with **Missing** next to it, for example "Rab10 antibody · Missing", and so does the top of an instrument,
+protocol or stored reagent page. Tap the badge to see why. When the server knows who deleted the record, it reads
+"Deleted on" with the date and the person; otherwise it says the record is no longer available to you.
+
+![](shot:steps-android/missing-record-badge)
+
+Missing records leave lists and pickers, and their pages offer no editing. Cupcake only marks a record missing during a
+sync, after the server confirms it is gone, so working offline never marks anything. If the record comes back or you
+get access again, the next sync clears the mark. A stored reagent that moved to a storage location this device has not
+opened yet leaves the old location's list until you open the new one.
+
 ## protocols.io
 
 Connect a protocols.io account to browse, import and export protocols with it.

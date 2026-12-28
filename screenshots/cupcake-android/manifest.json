@@ -961,10 +961,22 @@
       "caption": "Assigned core staff can fill in the staff-only columns. The User and Staff buttons filter between submitter and staff columns."
     },
     {
+      "name": "staff-columns-06-import-scope",
+      "lineup": "steps-android",
+      "file": "steps-android/staff-columns-06-import-scope.png",
+      "caption": "Staff choose which columns an import may change under Columns to Import: User Columns Only, Staff Columns Only, or All Columns."
+    },
+    {
       "name": "sdrf-export-annotation-tool",
       "lineup": "steps-android",
       "file": "steps-android/sdrf-export-annotation-tool.png",
       "caption": "With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]."
+    },
+    {
+      "name": "missing-record-badge",
+      "lineup": "steps-android",
+      "file": "steps-android/missing-record-badge.png",
+      "caption": "A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when."
     }
   ]
 }

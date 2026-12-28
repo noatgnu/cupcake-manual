@@ -33,6 +33,19 @@ Each app keeps a local notebook per server account: SwiftData on Apple, a Room d
 notebook, never the server. A record made on the device has a client ID, a UUID, from the start, and a server ID once
 the server has it. A metadata table or column made offline has a negative ID until the server gives it a real one.
 
+Sync never deletes a cached instrument, project, protocol, reagent or stored reagent because a list left it out: some
+records are readable one at a time but not listed, such as an instrument booked in a session you can read. After a
+complete list download, each cached row the list did not return gets one direct request. A 404 sets its `missingSince`,
+a normal answer refreshes it, and a lost connection or other error leaves it as it is. Any fresh copy from the server
+clears the mark. Lists and pickers leave missing rows out; references to them show `MissingResourceBadge`. The check is
+`MissingResourceSweep.swift` in CupcakeSync and `data/sync/MissingRecordCheck.kt`. Android has no reagent table, and a
+stored reagent that moved to a location the device has not cached is removed from the old location.
+
+Changing a notebook model's stored shape needs a new schema version: on Apple a `CupcakeNotebookSchemaV` entry with
+frozen copies of the previous shape in `CupcakeNotebookFrozenModels.swift` and a migration stage, checked by
+`NotebookSchemaVersionTests`; on Android a Room version bump, a migration in `NotebookMigrations.kt` and the exported
+schema JSON. `missingSince` is Apple schema 9.0.0 and Android version 32.
+
 ## The outbox
 
 A change made offline, or one whose direct request fails on the network, is saved to the notebook and queued in the

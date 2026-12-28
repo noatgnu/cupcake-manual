@@ -1,5 +1,5 @@
 {
-  "label": "2026-12-27T18:36:35+0000",
+  "label": "2026-12-28T17:51:55+0000",
   "screenshots": [
     {
       "name": "settings-transcription",
@@ -936,6 +936,12 @@
       "lineup": "steps-ios",
       "file": "steps-ios/staff-columns-06-import-scope.png",
       "caption": "Core staff choose in the import menu whether an import fills the user columns, the staff columns, or all columns."
+    },
+    {
+      "name": "missing-record-badge",
+      "lineup": "steps-ios",
+      "file": "steps-ios/missing-record-badge.png",
+      "caption": "A deleted project and instrument keep their names with a Missing badge. Tap the badge to see why."
     }
   ]
 }
