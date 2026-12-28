@@ -80,9 +80,17 @@ started by hand with a tag.</p>
 </tr>
 </tbody>
 </table>
+<p>The release tag goes into <code>cupcake-vanilla</code> as the build argument and environment variable <code>CUPCAKE_VERSION</code>, which
+settings read and SDRF exports write. A backend run without it, such as one started with <code>runserver</code>, uses the package
+version, 1.0.0, instead.</p>
 <p>A build that fails on a download, such as a prebuilt binary that GitHub does not serve that moment, can be run again
 on its own:</p>
 <div class="highlight"><pre><span></span><code>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="w"> </span>publish-images.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span>
+gh<span class="w"> </span>run<span class="w"> </span>rerun<span class="w"> </span>&lt;run<span class="w"> </span>id&gt;<span class="w"> </span>--failed
+</code></pre></div>
+<p>A push can also hang without failing, so its retries never start; a normal push takes under a minute. Cancel the run,
+then rerun its failed jobs: cancelled jobs count as failed, and the layers come from the build cache.</p>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>run<span class="w"> </span>cancel<span class="w"> </span>&lt;run<span class="w"> </span>id&gt;
 gh<span class="w"> </span>run<span class="w"> </span>rerun<span class="w"> </span>&lt;run<span class="w"> </span>id&gt;<span class="w"> </span>--failed
 </code></pre></div>
 <h2 id="npm-libraries">npm libraries</h2>

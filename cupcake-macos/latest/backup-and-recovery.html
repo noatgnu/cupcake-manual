@@ -34,10 +34,9 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Backup, restore and recovery</h1>
-<article class="manual"><p>Cupcake for Mac stores your local notebook inside the app's local storage, including offline protocols, sessions,
-annotations, metadata tables, and cached lab data. Exporting encrypted <code>.cupcakebackup</code> files off your Mac protects your
-work against hardware failure or accidental deletion and lets you move notebooks between macOS, iOS, iPadOS, and Android
-devices.</p>
+<article class="manual"><p>Export an encrypted <code>.cupcakebackup</code> file to back up local protocols, sessions, annotations,
+metadata tables and cached lab data. Save the file outside the app. The backup can be restored
+on Apple and Android devices.</p>
 <blockquote>
 <p><strong>Using the Cupcake Desktop (Wails) app on macOS, Windows, or Linux?</strong> Cupcake Desktop runs a bundled local Django
 server with SQLite and backs up via <strong>Management &gt; Database Setup</strong> (<code>Database Backup</code>, <code>Media Backup</code>, <code>Restore
@@ -143,7 +142,7 @@ Unavailable</strong> view instead of wiping your data:</p>
 <li>Open <strong>Settings…</strong> (⌘,) -&gt; <strong>Backup &amp; Restore</strong>.</li>
 <li>Click <strong>Recover from Recovery ZIP…</strong> and select the saved <code>.zip</code> file.</li>
 <li>Cupcake validates the archive, imports the notebook into an isolated restored offline copy, and opens it so you can
-   inspect your work and export a portable encrypted <code>.cupcakebackup</code> file.</li>
+   review the restored notebook and export a portable encrypted <code>.cupcakebackup</code> file.</li>
 </ol></article>
 </div>
     </main>

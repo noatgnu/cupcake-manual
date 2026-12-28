@@ -36,7 +36,7 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Instrument jobs</h1>
-<article class="manual"><p>An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+<article class="manual"><p>Use an instrument job to request sample analysis. Each job has a metadata table describing
 its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them, searchable by name, with a status filter.</p>
 <figure class="shot"><img src="img/gui-android--jobs-list.webp" alt="Jobs: submitting samples for instrument analysis and tracking metadata." loading="lazy" tabindex="0" role="button" aria-label="Jobs: submitting samples for instrument analysis and tracking metadata. Click to zoom."><figcaption>Jobs: submitting samples for instrument analysis and tracking metadata.</figcaption></figure>
 <h2 id="creating-a-job">Creating a job</h2>
@@ -217,6 +217,7 @@ from here.</p>
 <code>comment[sdrf annotation tool]</code> gets the app and its version, such as <code>cupcake-android v1.1</code>, as the SDRF specification
 asks annotation tools to be named. A tool already named in the file, including the older <code>comment[tool metadata]</code>
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.</p>
+<figure class="shot"><img src="img/steps-android--sdrf-export-annotation-tool.webp" alt="With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]." loading="lazy" tabindex="0" role="button" aria-label="With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]. Click to zoom."><figcaption>With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool].</figcaption></figure>
 <figure class="shot"><img src="img/gui-android--jobs-export-menu.webp" alt="Exporting a metadata table as Excel or SDRF." loading="lazy" tabindex="0" role="button" aria-label="Exporting a metadata table as Excel or SDRF. Click to zoom."><figcaption>Exporting a metadata table as Excel or SDRF.</figcaption></figure>
 <h2 id="job-notes">Job notes</h2>
 <p>The <strong>Notes</strong> section below Submit is shared between the person who requested the job and the core staff assigned to

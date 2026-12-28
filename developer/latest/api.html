@@ -125,6 +125,30 @@ an SDRF file sent as a form upload. From the <code>study_table</code> fixture in
                           <span class="n">files</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;liver.sdrf.tsv&quot;</span><span class="p">,</span> <span class="n">handle</span><span class="p">,</span> <span class="s2">&quot;text/tab-separated-values&quot;</span><span class="p">)},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
 <span class="n">table</span> <span class="o">=</span> <span class="n">owner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;metadata-tables/</span><span class="si">{</span><span class="n">table</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 </code></pre></div>
+<p><code>override_sample_count</code> sets the table's sample count to the file's number of rows; without it the table keeps the
+larger of the two. <code>import_type</code> says which columns the import may write:</p>
+<table>
+<thead>
+<tr>
+<th><code>import_type</code></th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_metadata</code></td>
+<td>Only the columns that are not <code>staff_only</code>; staff-only columns and their values are kept, even with <code>replace_existing</code></td>
+</tr>
+<tr>
+<td><code>staff_metadata</code>, <code>both</code></td>
+<td>Every column</td>
+</tr>
+</tbody>
+</table>
+<p>The default is <code>user_metadata</code>, except for chunked uploads (<code>/api/v1/chunked-upload/</code>), where it is <code>both</code>. The server
+narrows the value with <code>_effective_import_type</code>: anyone outside the staff side of the table's job, and any value other
+than the three above, gets <code>user_metadata</code>. The same applies to <code>async-import/sdrf_file/</code>, <code>async-import/excel_file/</code>
+and chunked uploads.</p>
 <h2 id="background-tasks">Background tasks</h2>
 <p>Exports and large imports run as background tasks. The request answers with a <code>task_id</code>; the task is read at
 <code>/api/v1/async-tasks/&lt;id&gt;/</code> until its <code>status</code> is <code>SUCCESS</code> or <code>FAILURE</code>, and <code>download_url/</code> gives a signed link to
@@ -139,6 +163,13 @@ the file it produced, valid for 10 minutes. From <code>async_files.py</code>:</p
 </code></pre></div>
 <p><code>async-export/sdrf_file/</code> exports an SDRF file the same way, and <code>async-import/excel_file/</code> imports an Excel file sent
 as a form upload with <code>metadata_table_id</code>.</p>
+<p>An SDRF export, <code>async-export/sdrf_file/</code> or <code>metadata-management/export_sdrf_file/</code>, names the application that
+produced it when sent <code>"include_annotation_tool": true</code>. Every row then gets <code>annotation_tool</code> in
+<code>comment[sdrf annotation tool]</code>, or <code>cupcake v&lt;version&gt;</code> without it, where the version is the backend's
+<code>CUPCAKE_VERSION</code>. <code>annotation_tool</code> must match <code>^[\w-]+ v[\d.]+[\w.-]*$</code>, the SDRF specification's pattern, or the
+request is answered 400. The apps send their own name, such as <code>cupcake-ios v1.4.0</code>. An existing
+<code>comment[sdrf annotation tool]</code> column, or the older <code>comment[tool metadata]</code>, is replaced by a single column; otherwise
+the column goes before the first <code>factor value[...]</code> column. <code>_with_annotation_tool</code> in <code>ccv/utils.py</code> does this.</p>
 <h2 id="the-schema">The schema</h2>
 <p>The backend serves its OpenAPI schema at <code>/api/schema/</code> and Swagger at <code>/api/docs/</code> to signed-in users. Each backend
 release attaches the schema as <code>openapi.yaml</code>, exported by the <code>openapi</code> job of <code>publish-images.yml</code>:</p>

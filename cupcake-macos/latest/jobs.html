@@ -34,7 +34,7 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Instrument jobs</h1>
-<article class="manual"><p>An instrument job asks the staff running an instrument to run your samples. Each job has a metadata table describing
+<article class="manual"><p>Use an instrument job to request sample analysis. Each job has a metadata table describing
 its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them in the sidebar, searchable by name, with <strong>Mode</strong>
 and <strong>Status</strong> filters.</p>
 <figure class="shot"><img src="img/gui-macos--jobs-list.webp" alt="Jobs: submitting samples for instrument analysis and tracking metadata." loading="lazy" tabindex="0" role="button" aria-label="Jobs: submitting samples for instrument analysis and tracking metadata. Click to zoom."><figcaption>Jobs: submitting samples for instrument analysis and tracking metadata.</figcaption></figure>
@@ -127,6 +127,10 @@ group processing the job can edit them. Everyone working on the job can see both
 </ol>
 <p>Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
 submitter only write submitter columns, so staff-only columns and their values are kept.</p>
+<p>As core staff on the job, you choose what an import writes. In the import menu in the window toolbar, <strong>Columns to
+Import</strong> offers <strong>User Columns Only</strong>, <strong>Staff Columns Only</strong>, or <strong>All Columns</strong>. It starts at <strong>User Columns Only</strong>,
+so an import never overwrites the staff-only columns unless you ask for it.</p>
+<figure class="shot"><img src="img/steps-macos--staff-columns-06-import-scope.webp" alt="Core staff choose under Columns to Import whether an import fills all columns or only the submitter columns." loading="lazy" tabindex="0" role="button" aria-label="Core staff choose under Columns to Import whether an import fills all columns or only the submitter columns. Click to zoom."><figcaption>Core staff choose under Columns to Import whether an import fills all columns or only the submitter columns.</figcaption></figure>
 <h3 id="spreadsheet-tools-and-keyboard-shortcuts">Spreadsheet tools and keyboard shortcuts</h3>
 <p>The spreadsheet tools bar and the macOS <strong>Edit</strong> menu work together on the grid:</p>
 <ul>
@@ -156,7 +160,7 @@ export the table as an <strong>SDRF</strong> file or an <strong>Excel</strong> s
 <code>comment[sdrf annotation tool]</code> gets the app and its version, such as <code>cupcake-macos v1.1</code>, as the SDRF specification
 asks annotation tools to be named. A tool already named in the file, including the older <code>comment[tool metadata]</code>
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.</p>
-<figure class="shot"><img src="img/steps-macos--job-08-export-menu.webp" alt="Exporting the metadata table as an SDRF file or Excel spreadsheet." loading="lazy" tabindex="0" role="button" aria-label="Exporting the metadata table as an SDRF file or Excel spreadsheet. Click to zoom."><figcaption>Exporting the metadata table as an SDRF file or Excel spreadsheet.</figcaption></figure>
+<figure class="shot"><img src="img/steps-macos--job-08-export-menu.webp" alt="Exporting the metadata table as an SDRF file or Excel spreadsheet, with the app named in the SDRF file." loading="lazy" tabindex="0" role="button" aria-label="Exporting the metadata table as an SDRF file or Excel spreadsheet, with the app named in the SDRF file. Click to zoom."><figcaption>Exporting the metadata table as an SDRF file or Excel spreadsheet, with the app named in the SDRF file.</figcaption></figure>
 <h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
 <p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on your Mac without signing in to a Cupcake server. Click
 <strong>SDRF Metadata Editor</strong> next to <strong>Continue Offline</strong> on the sign-in screen, choose <strong>File &gt; SDRF Metadata Editor...</strong>,

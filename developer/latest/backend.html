@@ -77,6 +77,11 @@ has the settings:</p>
 a <code>visibility</code> of <code>private</code>, <code>group</code> or <code>public</code>, and <code>is_active</code> and <code>is_locked</code>. A model answers who may see or
 change it with <code>can_view(user)</code> and <code>can_edit(user)</code>; viewsets and permission classes in each app's
 <code>permissions.py</code> call them.</p>
+<p>A job adds its own rule once it leaves draft. Site staff, the job's assigned staff and members of its lab group work on
+it: they can view and edit the job, edit its metadata table (<code>_can_edit_job_table</code>, which <code>MetadataTable.can_edit</code> falls
+back on), post staff notes, and complete or cancel it. The submitter keeps their own access. All of these call
+<code>_can_edit_job_staff_only_columns</code> in <code>ccv/permissions.py</code>, so a change to who counts as a job's staff is made there
+once.</p>
 <h2 id="an-endpoint">An endpoint</h2>
 <p>An action on a viewset, with a request serializer, its OpenAPI schema and a permission check. From
 <code>MetadataTableViewSet</code> in <code>ccv/viewsets.py</code>:</p>

@@ -201,8 +201,28 @@ they are:</p>
 </tr>
 <tr>
 <td>Metadata values and columns</td>
-<td><code>updateMetadataColumnValue</code>, <code>addMetadataColumn</code></td>
+<td><code>updateMetadataColumnValue</code>, <code>bulkUpdateMetadataColumnValues</code>, <code>addMetadataColumn</code></td>
 <td>the same</td>
+</tr>
+<tr>
+<td>A local SDRF file attached to a job</td>
+<td><code>attachLocalSdrfToJob</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A job's notes</td>
+<td><code>createInstrumentJobTextNote</code>, <code>createInstrumentJobFileNote</code>, <code>updateInstrumentJobNoteTranscription</code>, <code>requestInstrumentJobNoteTranscription</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Dictionary terms for transcription</td>
+<td><code>createTranscriptionTerm</code>, <code>updateTranscriptionTerm</code>, <code>deleteTranscriptionTerm</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A note's transcription</td>
+<td><code>updateStepAnnotationTranscription</code>, <code>updateSessionAnnotationTranscription</code>, <code>requestStepAnnotationTranscription</code>, <code>requestSessionAnnotationTranscription</code></td>
+<td><code>updateAnnotationTranscription</code>, <code>requestServerTranscription</code></td>
 </tr>
 <tr>
 <td>Stock and its actions</td>
@@ -249,6 +269,51 @@ they are:</p>
 <p>A value Bench Mode writes into a session note's metadata table is queued by column name, not column ID:
 <code>setSessionAnnotationMetadataValue</code> carries <code>{"columnName": ..., "value": ...}</code>. Its replay finds the column in the
 note's table on the server, or adds it.</p>
+<h2 id="the-metadata-editor">The metadata editor</h2>
+<p>One spreadsheet engine edits both a job's table on the server and a standalone SDRF file on the device.
+<code>MetadataSpreadsheetEngine</code> and <code>MetadataSpreadsheetSession</code> (<code>Cupcake/Features/Jobs/MetadataSpreadsheetEngine.swift</code>,
+<code>metadata/data/MetadataSpreadsheetEngine.kt</code>) hold selection, fill, paste, find and replace, and undo. They read and
+write through a <code>MetadataSpreadsheetEditBackend</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Apple</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A job's table on the server</td>
+<td><code>ServerMetadataSpreadsheetBackend</code> in <code>MetadataTableDetailView.swift</code></td>
+<td><code>makeServerBackend</code> in <code>MetadataTableEditorViewModel.kt</code></td>
+</tr>
+<tr>
+<td>A local SDRF file</td>
+<td><code>LocalSDRFSpreadsheetBackend</code></td>
+<td><code>LocalSdrfSpreadsheetBackend</code></td>
+</tr>
+</tbody>
+</table>
+<p>A new editing feature goes into the engine, so both kinds of table get it; only what differs between the server and a
+file belongs in a backend.</p>
+<p><code>LocalSDRFDocumentStore</code> (<code>LocalSdrfDocumentStore</code> on Android) keeps each local file as its <code>.sdrf.tsv</code> and a
+<code>.meta.json</code> beside it, and writes back to the file the user opened or exported, through a security-scoped bookmark on
+Apple and a content URI on Android. <code>LocalSDRFTSVCodec</code> reads and writes the TSV: quoted fields, a byte order mark, CRLF
+line ends and repeated column names survive a round trip.</p>
+<p>New files start from <code>sdrf_bundled_templates.json</code>, in <code>Cupcake/Resources/</code> and <code>app/src/main/assets/</code>, so the editor
+works offline. It holds the built-in SDRF schemas of a cupcake-webgui release: <code>build-appliance-images.yml</code> runs
+<code>sync_schemas</code>, and <code>export_mobile_snapshot</code> publishes them with the release as the snapshot's <code>schema</code> dataset.</p>
+<p><strong>Attach to Job</strong> queues an <code>attachLocalSdrfToJob</code> entry carrying a snapshot of the file (<code>LocalSDRFAttachCoordinator</code>,
+<code>LocalSdrfAttachCoordinator</code>). Its replay finds or creates the job's table, refuses a table that already has columns
+unless the user chose to replace it, and imports the snapshot with <code>replace_existing</code>, <code>override_sample_count</code> and
+<code>import_type</code> <code>user_metadata</code>, so staff-only columns are kept. The import's <code>Idempotency-Key</code> is the entry ID with the
+snapshot's version, so edits made while the entry waits are sent as a new version.</p>
+<p>An exported SDRF file can name the app in <code>comment[sdrf annotation tool]</code>. <code>SDRFAnnotationTool</code> (<code>SdrfAnnotationTool</code> on
+Android) builds the value, <code>cupcake-ios</code>, <code>cupcake-macos</code> or <code>cupcake-android</code> with the app's version, and writes it
+into a local file's export. For a server table it is sent as the export's <code>annotation_tool</code>. The
+<strong>Name Cupcake in the SDRF</strong> choice is stored on the device and starts off; the Apple app's UI test runs reset it at
+launch.</p>
 <h2 id="backups">Backups</h2>
 <p>A backup is a <code>.cupcakebackup</code> file: an encrypted envelope around a payload of NDJSON record files and attachments,
 described in <code>spec/</code> of the format repository. Its pending operations are restored paused; a restored notebook never

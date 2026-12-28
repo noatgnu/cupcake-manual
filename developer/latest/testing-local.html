@@ -46,8 +46,8 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Testing on a local stack</h1>
-<article class="manual"><p>When no instance or appliance is free, the client tests run against a local stack: the backend on SQLite, an RQ
-worker, Redis, and both apps served by nginx. The screens only an appliance has are skipped.</p>
+<article class="manual"><p>Run the client tests against a local stack with the backend on SQLite, an RQ worker,
+Redis and both apps served by nginx. The local run skips appliance-only screens.</p>
 <h2 id="backend">Backend</h2>
 <p>A settings module on top of the desktop app's settings, which use SQLite, with the messaging app's API on and the
 host name nginx uses:</p>

@@ -36,10 +36,9 @@
       <p id="manual-older" class="notice" hidden></p>
       <div id="manual-results" hidden></div>
       <div id="manual-content"><h1>Backup, restore and recovery</h1>
-<article class="manual"><p>Cupcake for Android stores your local notebook on your phone or tablet, including offline protocols, sessions,
-annotations, metadata tables, and cached lab data. Because app storage is deleted if you uninstall the app or lose the
-device, exporting encrypted <code>.cupcakebackup</code> files off your device protects your work and lets you move notebooks
-between Android and Apple devices.</p>
+<article class="manual"><p>Export an encrypted <code>.cupcakebackup</code> file to back up local protocols, sessions, annotations,
+metadata tables and cached lab data. Save the file outside the app. The backup can be restored
+on Apple and Android devices.</p>
 <h2 id="exporting-an-encrypted-backup">Exporting an encrypted backup</h2>
 <ol>
 <li>
@@ -132,14 +131,14 @@ instead of wiping your data:</p>
 <li>Tap <strong>Try again</strong> first if the issue may be temporary (for example, low free storage).</li>
 <li>Tap <strong>Save recovery copy</strong> to export the recovery ZIP through the system file picker to a private location. Note that
    a recovery ZIP contains unencrypted notebook data, so store it somewhere private.</li>
-<li>Tap <strong>Choose another notebook</strong> if you want to switch to another saved notebook on the device.</li>
+<li>Tap <strong>Choose another notebook</strong> to open another saved notebook.</li>
 </ol>
 <p>To recover a saved recovery ZIP once Cupcake is open:</p>
 <ol>
 <li>Open <strong>More</strong> -&gt; <strong>Backup &amp; Restore</strong>.</li>
 <li>Tap <strong>Recover from Recovery ZIP</strong> and select the saved <code>.zip</code> file.</li>
 <li>Cupcake validates the archive, runs any needed database upgrade on a staged copy, imports the notebook into an
-   isolated restored offline copy, and opens it so you can inspect your work and export a portable encrypted
+   isolated restored offline copy, and opens it so you can review the restored notebook and export a portable encrypted
    <code>.cupcakebackup</code> file.</li>
 </ol></article>
 </div>
