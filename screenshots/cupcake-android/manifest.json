@@ -977,6 +977,24 @@
       "lineup": "steps-android",
       "file": "steps-android/missing-record-badge.png",
       "caption": "A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when."
+    },
+    {
+      "name": "metadata-tables-01-browser",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-tables-01-browser.png",
+      "caption": "The Metadata Tables browser, searched for a table."
+    },
+    {
+      "name": "metadata-tables-02-edit",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-tables-02-edit.png",
+      "caption": "Editing a table's name, sample count, lab group and status."
+    },
+    {
+      "name": "metadata-advanced-autofill-01-dialog",
+      "lineup": "steps-android",
+      "file": "steps-android/metadata-advanced-autofill-01-dialog.png",
+      "caption": "Advanced Autofill with a fraction range and a TMT label list."
     }
   ]
 }

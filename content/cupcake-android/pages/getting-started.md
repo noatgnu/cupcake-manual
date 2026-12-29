@@ -28,6 +28,20 @@ steps, and can keep the screen on during an active session.
 **API Tokens** issues long-lived tokens other devices or scripts can use to call the API directly without signing
 in.
 
+## Lab group permissions
+
+**More > Lab Groups** lists your lab groups. On a group you manage, whether you created it or were given Manage,
+**Manage Permissions…** below the member list opens a page with one row per member and four toggles:
+
+- **View**: see the group's details and members.
+- **Invite**: invite new members.
+- **Manage**: change the group's settings and its members' permissions.
+- **Process Jobs**: be assigned as staff on the group's instrument jobs. Only site staff can change this one, so it is
+  greyed out for other managers.
+
+Tap a toggle to turn it on or off. The change is saved to the server at once. If it can't be saved, for example
+when you are offline, the toggle goes back and a message says why. Permissions can only be changed while signed in.
+
 ## Deleted and unavailable records
 
 When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known

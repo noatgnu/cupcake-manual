@@ -51,6 +51,14 @@ session fills in that link for booking notes made on the web or another device: 
 cached) is fetched and cached. The server deletes the usage and link along with the instrument, so the link has to be
 cached while the instrument still exists.
 
+Android version 34 adds the job's `instrumentServerId` and a `job_bookings` table, the booking-type job annotations
+that the job notes list leaves out. Jobs work the same way as sessions: opening a job requests
+`instrument-usage-job-annotations/?instrument_job_annotation=<id>` for each unlinked booking, and on Apple the
+booking annotations in `CachedInstrumentJobAnnotation` get the same refresh. Booking from a job sets the job's
+instrument, creates the usage and a `booking` job annotation, links the two, and caches the usage. Notebook backups
+carry job bookings as `instrument_job_annotations` records and the job's instrument as `instrumentId` and
+`instrumentServerId`.
+
 ## The outbox
 
 A change made offline, or one whose direct request fails on the network, is saved to the notebook and queued in the

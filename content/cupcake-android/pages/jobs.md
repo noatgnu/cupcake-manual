@@ -149,6 +149,28 @@ options:
 - In tablet **Grid** layout, the tools bar adds **Select Range**, **Fill Down** (copying from the top of a range, or
   from the row above on a single cell), **Fill Series**, **Clear**, and hardware keyboard navigation (arrow keys,
   `Tab`, `Enter`, `Delete`, and `Ctrl` shortcuts).
+- **Fill Series** numbers the selected cells. `{n}` in the template counts up from **Start** by **Step**, so
+  `fraction {n}` gives `fraction 1`, `fraction 2`, and so on. `{sample_index}` (or `{index}`) is each row's own sample
+  number instead, so `run {sample_index}.raw` on samples 5 to 8 gives `run 5.raw` to `run 8.raw`. **Pad** adds leading
+  zeros to both.
+
+### Advanced Autofill
+
+**Advanced Autofill** fills several columns at once for a whole run of samples, such as every combination of fraction
+and TMT label. Open it from **⋮** on a phone, or the wand button in the toolbar on a tablet. It works on the server, so
+you need to be online.
+
+1. **Samples to Fill** is how many samples to fill, from sample 1. It starts at the table's sample count.
+2. Pick a **Fill Strategy**. **Cartesian Product** goes through every combination of the variations in turn.
+   **Sequential** cycles each column through its own values. **Interleaved** is like **Sequential**, but the whole
+   pattern starts again after the longest variation.
+3. Add a variation for each column to fill: choose the **Column**, then a **Range** (start, end and step), a **List** of
+   values separated by commas, or a **Pattern** such as `F{i}` with a count, which gives `F1`, `F2`, and so on.
+
+    ![](shot:steps-android/metadata-advanced-autofill-01-dialog)
+
+4. Tap **Apply**. Cupcake shows how many samples and columns were filled and reloads the table. The values replace
+   what those samples had in those columns. Other samples and columns keep their values.
 
 Edits apply locally straight away and merge into one queued bulk change per column while offline, marking only the
 edited cells as waiting to sync. If a column changed on the server before your edit syncs, **Sync Issues** offers
@@ -156,6 +178,32 @@ edited cells as waiting to sync. If a column changed on the server before your e
 
 Inside the metadata editor, **Add Metadata Field** and **Sample Pools** let you add columns and pool samples, and the
 export options write the table out as an Excel spreadsheet or an SDRF file.
+
+## Metadata tables on the server
+
+Metadata tables that aren't attached to a job, such as plate maps or templates you keep on the server, are listed in
+the **Metadata Tables** browser. Open it with the table button at the top of the **Jobs** tab while signed in.
+
+![](shot:steps-android/metadata-tables-01-browser)
+
+The list shows your own tables. Search by name, description or owner, or narrow it with:
+
+- **Lab Group**: only tables that belong to that lab group.
+- **Shared With Me**: also include tables other people have shared with you or with your lab groups.
+- **Admin View (All Tables)**: every table on the server. Only site staff see this filter.
+- **Search by Column Content**: find tables that have a column with a given name, value or type. **Exact Match** looks
+  for the whole value rather than part of it.
+
+Each row shows the table's columns, sample range and owner, with a lock for a locked table and a badge for a published
+one. Tap a table to open it in the metadata editor, with the same tools as a job's table. Site staff can edit its
+staff-only columns there.
+
+On a table you can edit, the **⋮** menu has **Edit…** and **Delete**. **Edit…** changes the name, description, sample
+count, lab group, and whether the table is published or locked. Lowering the sample count removes the values in the
+samples past the new count, so Cupcake asks you to confirm first. **Delete** removes the table and all of its values
+from the server after you confirm.
+
+![](shot:steps-android/metadata-tables-02-edit)
 
 ## Standalone SDRF files without signing in
 
@@ -244,6 +292,17 @@ asks annotation tools to be named. A tool already named in the file, including t
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.
 
 ![](shot:steps-android/sdrf-export-annotation-tool)
+
+## Booking an instrument for a job
+
+The **Bookings** section, above the notes, lists the instrument time booked for the job, with each booking's
+instrument and start time. To add one, tap **Book Instrument**, pick the instrument, set the start and end time, and enter a
+description. Only instruments that are enabled and accept bookings are offered. Saving books the instrument and sets
+it as the job's instrument, so the **Instrument** line near the top of the job names it.
+
+Booking needs the job to be synced, to have a metadata table, and to belong to one of your lab groups. A booking made
+on another device or in the web app appears here the next time the job is opened. If the booked instrument is later
+deleted, the booking shows a Missing badge instead of its name.
 
 ## Job notes
 

@@ -124,6 +124,13 @@ The spreadsheet tools bar and the macOS **Edit** menu work together on the grid:
 
     ![](shot:steps-macos/metadata-editor-05-find-replace)
 
+- **Autofill**, in a column header's menu, fills that column. **Basic** writes a **Template** into the samples you
+  choose, where `{sample_index}` (or `{index}`, `{n}`) is each sample's number, as in `run {sample_index}.raw`, or a
+  **Range** that counts up from a start value. **Advanced** fills several columns at once for the first samples of the
+  table from **Variations** (a range, a list of values, or a pattern such as `F{i}`), combined by the **Fill Strategy**:
+  every combination in turn, each column cycling through its own values, or interleaved. **Advanced** works on the
+  server, so you need to be online.
+
 - **Undo** (`⌘Z`) and **Redo** (`⇧⌘Z`) step back and forward through edits made during the session. Arrow keys, `Tab`,
   `Return`, `Escape`, and `⌘A` move and act on the grid selection without interfering with text entry when typing in
   the column filter field.
@@ -210,6 +217,17 @@ value and select **Save** to apply it to the job.
 ![](shot:steps-macos/job-project-suggestions)
 
 ![](shot:steps-macos/job-project-suggestion-saved)
+
+## Booking an instrument for a job
+
+The **Bookings** section, above the notes, lists the instrument time booked for the job, with each booking's
+instrument and start time. To add one, click **Book Instrument**, pick the instrument, set the start and end time, and enter a
+description. Only instruments that are enabled and accept bookings are offered. Saving books the instrument and sets
+it as the job's instrument, so the **Instrument** line near the top of the job names it.
+
+Booking needs the job to be synced, to have a metadata table, and to belong to one of your lab groups. A booking made
+on another device or in the web app appears here the next time the job is opened. If the booked instrument is later
+deleted, the booking shows a Missing badge instead of its name.
 
 ## Job notes
 
