@@ -45,7 +45,11 @@ Changing a notebook model's stored shape needs a new schema version: on Apple a 
 frozen copies of the previous shape in `CupcakeNotebookFrozenModels.swift` and a migration stage, checked by
 `NotebookSchemaVersionTests`; on Android a Room version bump, a migration in `NotebookMigrations.kt` and the exported
 schema JSON. `missingSince` is Apple schema 9.0.0 and Android version 32. Android version 33 adds
-`instrumentUsageServerId` to step annotations, so a booking made from a session can show its instrument as missing.
+`instrumentUsageServerId` to step annotations, so a session's booking can show its instrument as missing. Opening a
+session fills in that link for booking notes made on the web or another device: each unlinked note gets one
+`instrument-usage-step-annotations/?step_annotation=<id>` request, then its usage (and the instrument, if it is not
+cached) is fetched and cached. The server deletes the usage and link along with the instrument, so the link has to be
+cached while the instrument still exists.
 
 ## The outbox
 
