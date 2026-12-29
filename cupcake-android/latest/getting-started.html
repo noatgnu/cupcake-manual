@@ -51,6 +51,17 @@ steps, and can keep the screen on during an active session.</p>
 <figure class="shot"><img src="img/gui-android--settings-api-tokens.webp" alt="API Tokens: long-lived tokens for scripts and other devices to call the API directly." loading="lazy" tabindex="0" role="button" aria-label="API Tokens: long-lived tokens for scripts and other devices to call the API directly. Click to zoom."><figcaption>API Tokens: long-lived tokens for scripts and other devices to call the API directly.</figcaption></figure>
 <p><strong>API Tokens</strong> issues long-lived tokens other devices or scripts can use to call the API directly without signing
 in.</p>
+<h2 id="deleted-and-unavailable-records">Deleted and unavailable records</h2>
+<p>When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known
+name and marks it <strong>Missing</strong> instead of dropping it. A job's project, a session's protocols, a step's reagents and the
+instrument on a booking made from a session show the name with <strong>Missing</strong> next to it, for example "Rab10 antibody ·
+Missing", and so do the job and session lists and the top of an instrument, protocol or stored reagent page. Tap the badge to see why. When the server knows who deleted the record, it reads
+"Deleted on" with the date and the person; otherwise it says the record is no longer available to you.</p>
+<figure class="shot"><img src="img/steps-android--missing-record-badge.webp" alt="A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when." loading="lazy" tabindex="0" role="button" aria-label="A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when. Click to zoom."><figcaption>A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when.</figcaption></figure>
+<p>Missing records leave lists and pickers, and their pages offer no editing. Cupcake only marks a record missing during a
+sync, after the server confirms it is gone, so working offline never marks anything. If the record comes back or you
+get access again, the next sync clears the mark. A stored reagent that moved to a storage location this device has not
+opened yet leaves the old location's list until you open the new one.</p>
 <h2 id="protocolsio">protocols.io</h2>
 <p>Connect a protocols.io account to browse, import and export protocols with it.</p>
 <figure class="shot"><img src="img/gui-android--settings-protocols-io.webp" alt="Connecting a protocols.io account to import and export protocols." loading="lazy" tabindex="0" role="button" aria-label="Connecting a protocols.io account to import and export protocols. Click to zoom."><figcaption>Connecting a protocols.io account to import and export protocols.</figcaption></figure>

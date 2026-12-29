@@ -133,6 +133,21 @@ from that template copy the setting:</p>
 </ol>
 <p>Changing a template only affects tables created from it afterwards. Imports and attached local SDRF files from the
 submitter only write submitter columns, so staff-only columns and their values are kept.</p>
+<h3 id="importing-an-sdrf-file">Importing an SDRF file</h3>
+<p>To fill a job's table from an SDRF file:</p>
+<ol>
+<li>In the metadata editor, open the <strong>⋮</strong> menu and choose <strong>Import SDRF File…</strong>. On a tablet, use the import button in
+   the toolbar.</li>
+<li>Turn on <strong>Replace Existing Data</strong> to replace the table's columns with the file's. Leave it off to merge the file's
+   values into the table.</li>
+<li>Tap <strong>Choose File</strong> and pick the file.</li>
+</ol>
+<p>The import runs on the server, and the table refreshes when it finishes. <strong>Async Tasks</strong> shows its progress. An
+import needs a connection.</p>
+<p>As core staff on the job, you also choose which columns the import may change under <strong>Columns to Import</strong>: <strong>User
+Columns Only</strong>, <strong>Staff Columns Only</strong>, or <strong>All Columns</strong>. It starts at <strong>User Columns Only</strong>, so an import never
+overwrites the staff-only columns unless you ask for it.</p>
+<figure class="shot"><img src="img/steps-android--staff-columns-06-import-scope.webp" alt="Staff choose which columns an import may change under Columns to Import: User Columns Only, Staff Columns Only, or All Columns." loading="lazy" tabindex="0" role="button" aria-label="Staff choose which columns an import may change under Columns to Import: User Columns Only, Staff Columns Only, or All Columns. Click to zoom."><figcaption>Staff choose which columns an import may change under Columns to Import: User Columns Only, Staff Columns Only, or All Columns.</figcaption></figure>
 <h3 id="spreadsheet-tools-and-offline-editing">Spreadsheet tools and offline editing</h3>
 <p>Session <strong>Undo</strong> and <strong>Redo</strong> sit in the top bar on phones (and in the tools bar on tablets). On phones, the overflow
 menu (<code>⋮</code>) opens <strong>Find &amp; Replace</strong>, <strong>Paste TSV</strong>, <strong>Copy TSV</strong>, <strong>Remove Samples</strong>, <strong>Share Table</strong>, and export
