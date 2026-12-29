@@ -162,6 +162,14 @@ history:</p>
   row above on a single cell), <strong>Fill Series</strong> (numbering samples in sequence), <strong>Clear</strong>, and hardware keyboard
   navigation (arrow keys, <code>Tab</code>, <code>Return</code>, and <code>Delete</code>).</p>
 </li>
+<li>
+<p><strong>Autofill</strong>, in a column header's menu, fills that column. <strong>Basic</strong> writes a <strong>Template</strong> into the samples you
+  choose, where <code>{sample_index}</code> (or <code>{index}</code>, <code>{n}</code>) is each sample's number, as in <code>run {sample_index}.raw</code>, or a
+  <strong>Range</strong> that counts up from a start value. <strong>Advanced</strong> fills several columns at once for the first samples of the
+  table from <strong>Variations</strong> (a range, a list of values, or a pattern such as <code>F{i}</code>), combined by the <strong>Fill Strategy</strong>:
+  every combination in turn, each column cycling through its own values, or interleaved. <strong>Advanced</strong> works on the
+  server, so you need to be online.</p>
+</li>
 </ul>
 <p>Edits apply locally straight away and merge into one queued bulk change per column while offline, marking only the
 edited cells as waiting to sync. If someone else changed the same column on the server before your edit syncs, <strong>Sync
@@ -222,6 +230,14 @@ value from an annotation in the same project. For example, <strong>Homo sapiens<
 and select <strong>Save</strong> to apply it to the job.</p>
 <figure class="shot"><img src="img/steps-ios--job-project-suggestions.webp" alt="Project Session Annotations offers the organism value from the session." loading="lazy" tabindex="0" role="button" aria-label="Project Session Annotations offers the organism value from the session. Click to zoom."><figcaption>Project Session Annotations offers the organism value from the session.</figcaption></figure>
 <figure class="shot"><img src="img/steps-ios--job-project-suggestion-saved.webp" alt="The job metadata shows the organism value after saving." loading="lazy" tabindex="0" role="button" aria-label="The job metadata shows the organism value after saving. Click to zoom."><figcaption>The job metadata shows the organism value after saving.</figcaption></figure>
+<h2 id="booking-an-instrument-for-a-job">Booking an instrument for a job</h2>
+<p>The <strong>Bookings</strong> section, above the notes, lists the instrument time booked for the job, with each booking's
+instrument and start time. To add one, tap <strong>Book Instrument</strong>, pick the instrument, set the start and end time, and enter a
+description. Only instruments that are enabled and accept bookings are offered. Saving books the instrument and sets
+it as the job's instrument, so the <strong>Instrument</strong> line near the top of the job names it.</p>
+<p>Booking needs the job to be synced, to have a metadata table, and to belong to one of your lab groups. A booking made
+on another device or in the web app appears here the next time the job is opened. If the booked instrument is later
+deleted, the booking shows a Missing badge instead of its name.</p>
 <h2 id="job-notes">Job notes</h2>
 <p>The <strong>Notes</strong> section at the bottom of a job is shared between the person who requested the job and the core staff
 assigned to it. Use it for handover details, such as where the samples are or which gradient to run. Each note shows

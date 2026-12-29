@@ -167,12 +167,55 @@ options:</p>
   from the row above on a single cell), <strong>Fill Series</strong>, <strong>Clear</strong>, and hardware keyboard navigation (arrow keys,
   <code>Tab</code>, <code>Enter</code>, <code>Delete</code>, and <code>Ctrl</code> shortcuts).</p>
 </li>
+<li><strong>Fill Series</strong> numbers the selected cells. <code>{n}</code> in the template counts up from <strong>Start</strong> by <strong>Step</strong>, so
+  <code>fraction {n}</code> gives <code>fraction 1</code>, <code>fraction 2</code>, and so on. <code>{sample_index}</code> (or <code>{index}</code>) is each row's own sample
+  number instead, so <code>run {sample_index}.raw</code> on samples 5 to 8 gives <code>run 5.raw</code> to <code>run 8.raw</code>. <strong>Pad</strong> adds leading
+  zeros to both.</li>
 </ul>
+<h3 id="advanced-autofill">Advanced Autofill</h3>
+<p><strong>Advanced Autofill</strong> fills several columns at once for a whole run of samples, such as every combination of fraction
+and TMT label. Open it from <strong>⋮</strong> on a phone, or the wand button in the toolbar on a tablet. It works on the server, so
+you need to be online.</p>
+<ol>
+<li><strong>Samples to Fill</strong> is how many samples to fill, from sample 1. It starts at the table's sample count.</li>
+<li>Pick a <strong>Fill Strategy</strong>. <strong>Cartesian Product</strong> goes through every combination of the variations in turn.
+   <strong>Sequential</strong> cycles each column through its own values. <strong>Interleaved</strong> is like <strong>Sequential</strong>, but the whole
+   pattern starts again after the longest variation.</li>
+<li>
+<p>Add a variation for each column to fill: choose the <strong>Column</strong>, then a <strong>Range</strong> (start, end and step), a <strong>List</strong> of
+   values separated by commas, or a <strong>Pattern</strong> such as <code>F{i}</code> with a count, which gives <code>F1</code>, <code>F2</code>, and so on.</p>
+<figure class="shot"><img src="img/steps-android--metadata-advanced-autofill-01-dialog.webp" alt="Advanced Autofill with a fraction range and a TMT label list." loading="lazy" tabindex="0" role="button" aria-label="Advanced Autofill with a fraction range and a TMT label list. Click to zoom."><figcaption>Advanced Autofill with a fraction range and a TMT label list.</figcaption></figure>
+</li>
+<li>
+<p>Tap <strong>Apply</strong>. Cupcake shows how many samples and columns were filled and reloads the table. The values replace
+   what those samples had in those columns. Other samples and columns keep their values.</p>
+</li>
+</ol>
 <p>Edits apply locally straight away and merge into one queued bulk change per column while offline, marking only the
 edited cells as waiting to sync. If a column changed on the server before your edit syncs, <strong>Sync Issues</strong> offers
 <strong>Keep Mine</strong> to send your version anyway, or <strong>Use Server</strong> to take the server's version.</p>
 <p>Inside the metadata editor, <strong>Add Metadata Field</strong> and <strong>Sample Pools</strong> let you add columns and pool samples, and the
 export options write the table out as an Excel spreadsheet or an SDRF file.</p>
+<h2 id="metadata-tables-on-the-server">Metadata tables on the server</h2>
+<p>Metadata tables that aren't attached to a job, such as plate maps or templates you keep on the server, are listed in
+the <strong>Metadata Tables</strong> browser. Open it with the table button at the top of the <strong>Jobs</strong> tab while signed in.</p>
+<figure class="shot"><img src="img/steps-android--metadata-tables-01-browser.webp" alt="The Metadata Tables browser, searched for a table." loading="lazy" tabindex="0" role="button" aria-label="The Metadata Tables browser, searched for a table. Click to zoom."><figcaption>The Metadata Tables browser, searched for a table.</figcaption></figure>
+<p>The list shows your own tables. Search by name, description or owner, or narrow it with:</p>
+<ul>
+<li><strong>Lab Group</strong>: only tables that belong to that lab group.</li>
+<li><strong>Shared With Me</strong>: also include tables other people have shared with you or with your lab groups.</li>
+<li><strong>Admin View (All Tables)</strong>: every table on the server. Only site staff see this filter.</li>
+<li><strong>Search by Column Content</strong>: find tables that have a column with a given name, value or type. <strong>Exact Match</strong> looks
+  for the whole value rather than part of it.</li>
+</ul>
+<p>Each row shows the table's columns, sample range and owner, with a lock for a locked table and a badge for a published
+one. Tap a table to open it in the metadata editor, with the same tools as a job's table. Site staff can edit its
+staff-only columns there.</p>
+<p>On a table you can edit, the <strong>⋮</strong> menu has <strong>Edit…</strong> and <strong>Delete</strong>. <strong>Edit…</strong> changes the name, description, sample
+count, lab group, and whether the table is published or locked. Lowering the sample count removes the values in the
+samples past the new count, so Cupcake asks you to confirm first. <strong>Delete</strong> removes the table and all of its values
+from the server after you confirm.</p>
+<figure class="shot"><img src="img/steps-android--metadata-tables-02-edit.webp" alt="Editing a table&#x27;s name, sample count, lab group and status." loading="lazy" tabindex="0" role="button" aria-label="Editing a table&#x27;s name, sample count, lab group and status. Click to zoom."><figcaption>Editing a table&#x27;s name, sample count, lab group and status.</figcaption></figure>
 <h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
 <p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on Android without signing in to a Cupcake server. Tap
 <strong>SDRF Metadata Editor</strong> (or <strong>SDRF Editor</strong> on tablets) next to <strong>Continue Offline</strong> on the start screen, or tap the
@@ -234,6 +277,14 @@ choose <strong>Export as Excel</strong> or <strong>Export as SDRF</strong>. On a
 asks annotation tools to be named. A tool already named in the file, including the older <code>comment[tool metadata]</code>
 column, is replaced. Cupcake remembers the choice, and it is off until you turn it on.</p>
 <figure class="shot"><img src="img/steps-android--sdrf-export-annotation-tool.webp" alt="With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]." loading="lazy" tabindex="0" role="button" aria-label="With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool]. Click to zoom."><figcaption>With Name Cupcake in the SDRF ticked, the exported SDRF file records Cupcake and its version in comment[sdrf annotation tool].</figcaption></figure>
+<h2 id="booking-an-instrument-for-a-job">Booking an instrument for a job</h2>
+<p>The <strong>Bookings</strong> section, above the notes, lists the instrument time booked for the job, with each booking's
+instrument and start time. To add one, tap <strong>Book Instrument</strong>, pick the instrument, set the start and end time, and enter a
+description. Only instruments that are enabled and accept bookings are offered. Saving books the instrument and sets
+it as the job's instrument, so the <strong>Instrument</strong> line near the top of the job names it.</p>
+<p>Booking needs the job to be synced, to have a metadata table, and to belong to one of your lab groups. A booking made
+on another device or in the web app appears here the next time the job is opened. If the booked instrument is later
+deleted, the booking shows a Missing badge instead of its name.</p>
 <h2 id="job-notes">Job notes</h2>
 <p>The <strong>Notes</strong> section below Submit is shared between the person who requested the job and the core staff assigned to
 it. Use it for handover details, such as where the samples are or which gradient to run. Each note shows who wrote it

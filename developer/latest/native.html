@@ -126,7 +126,18 @@ stored reagent that moved to a location the device has not cached is removed fro
 frozen copies of the previous shape in <code>CupcakeNotebookFrozenModels.swift</code> and a migration stage, checked by
 <code>NotebookSchemaVersionTests</code>; on Android a Room version bump, a migration in <code>NotebookMigrations.kt</code> and the exported
 schema JSON. <code>missingSince</code> is Apple schema 9.0.0 and Android version 32. Android version 33 adds
-<code>instrumentUsageServerId</code> to step annotations, so a booking made from a session can show its instrument as missing.</p>
+<code>instrumentUsageServerId</code> to step annotations, so a session's booking can show its instrument as missing. Opening a
+session fills in that link for booking notes made on the web or another device: each unlinked note gets one
+<code>instrument-usage-step-annotations/?step_annotation=&lt;id&gt;</code> request, then its usage (and the instrument, if it is not
+cached) is fetched and cached. The server deletes the usage and link along with the instrument, so the link has to be
+cached while the instrument still exists.</p>
+<p>Android version 34 adds the job's <code>instrumentServerId</code> and a <code>job_bookings</code> table, the booking-type job annotations
+that the job notes list leaves out. Jobs work the same way as sessions: opening a job requests
+<code>instrument-usage-job-annotations/?instrument_job_annotation=&lt;id&gt;</code> for each unlinked booking, and on Apple the
+booking annotations in <code>CachedInstrumentJobAnnotation</code> get the same refresh. Booking from a job sets the job's
+instrument, creates the usage and a <code>booking</code> job annotation, links the two, and caches the usage. Notebook backups
+carry job bookings as <code>instrument_job_annotations</code> records and the job's instrument as <code>instrumentId</code> and
+<code>instrumentServerId</code>.</p>
 <h2 id="the-outbox">The outbox</h2>
 <p>A change made offline, or one whose direct request fails on the network, is saved to the notebook and queued in the
 outbox. Sync replays the outbox in order. Each operation sends its outbox entry's ID as its <code>Idempotency-Key</code>, so the

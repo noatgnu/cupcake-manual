@@ -51,10 +51,22 @@ steps, and can keep the screen on during an active session.</p>
 <figure class="shot"><img src="img/gui-android--settings-api-tokens.webp" alt="API Tokens: long-lived tokens for scripts and other devices to call the API directly." loading="lazy" tabindex="0" role="button" aria-label="API Tokens: long-lived tokens for scripts and other devices to call the API directly. Click to zoom."><figcaption>API Tokens: long-lived tokens for scripts and other devices to call the API directly.</figcaption></figure>
 <p><strong>API Tokens</strong> issues long-lived tokens other devices or scripts can use to call the API directly without signing
 in.</p>
+<h2 id="lab-group-permissions">Lab group permissions</h2>
+<p><strong>More &gt; Lab Groups</strong> lists your lab groups. On a group you manage, whether you created it or were given Manage,
+<strong>Manage Permissions…</strong> below the member list opens a page with one row per member and four toggles:</p>
+<ul>
+<li><strong>View</strong>: see the group's details and members.</li>
+<li><strong>Invite</strong>: invite new members.</li>
+<li><strong>Manage</strong>: change the group's settings and its members' permissions.</li>
+<li><strong>Process Jobs</strong>: be assigned as staff on the group's instrument jobs. Only site staff can change this one, so it is
+  greyed out for other managers.</li>
+</ul>
+<p>Tap a toggle to turn it on or off. The change is saved to the server at once. If it can't be saved, for example
+when you are offline, the toggle goes back and a message says why. Permissions can only be changed while signed in.</p>
 <h2 id="deleted-and-unavailable-records">Deleted and unavailable records</h2>
 <p>When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known
 name and marks it <strong>Missing</strong> instead of dropping it. A job's project, a session's protocols, a step's reagents and the
-instrument on a booking made from a session show the name with <strong>Missing</strong> next to it, for example "Rab10 antibody ·
+instrument on a session's booking show the name with <strong>Missing</strong> next to it, for example "Rab10 antibody ·
 Missing", and so do the job and session lists and the top of an instrument, protocol or stored reagent page. Tap the badge to see why. When the server knows who deleted the record, it reads
 "Deleted on" with the date and the person; otherwise it says the record is no longer available to you.</p>
 <figure class="shot"><img src="img/steps-android--missing-record-badge.webp" alt="A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when." loading="lazy" tabindex="0" role="button" aria-label="A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when. Click to zoom."><figcaption>A deleted protocol keeps its name with a Missing badge. Tap the badge to see who deleted it and when.</figcaption></figure>
