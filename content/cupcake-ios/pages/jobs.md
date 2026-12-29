@@ -141,6 +141,8 @@ history:
   row above on a single cell), **Fill Series** (numbering samples in sequence), **Clear**, and hardware keyboard
   navigation (arrow keys, `Tab`, `Return`, and `Delete`).
 
+- **Settings**, in a column header's menu, changes the column's SDRF name, type and ontology type, and its
+  **Mandatory**, **Hidden**, **Read Only** and **Staff Only** flags.
 - **Autofill**, in a column header's menu, fills that column. **Basic** writes a **Template** into the samples you
   choose, where `{sample_index}` (or `{index}`, `{n}`) is each sample's number, as in `run {sample_index}.raw`, or a
   **Range** that counts up from a start value. **Advanced** fills several columns at once for the first samples of the

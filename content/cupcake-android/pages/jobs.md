@@ -93,8 +93,8 @@ describe the samples, and the person who requested the job fills them in. **Staf
 facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
 group processing the job can edit them. Everyone working on the job can see both.
 
-Staff-only columns are set on the table template in the web app or the iPhone, iPad, and Mac app, and job tables created
-from that template copy the setting:
+Staff-only columns are usually set on the table template (see [Table templates](#table-templates)), and job tables
+created from that template copy the setting. A single column can also be switched in its **Settings**:
 
 1. The job's metadata summary counts its staff-only columns.
 
@@ -154,6 +154,20 @@ options:
   number instead, so `run {sample_index}.raw` on samples 5 to 8 gives `run 5.raw` to `run 8.raw`. **Pad** adds leading
   zeros to both.
 
+### Column settings
+
+Each column's **⋮** menu has **Settings** while you can edit the table. It changes the column's SDRF name, its type,
+and its ontology type (the vocabulary its values are checked against; leave it empty for none), and four flags:
+
+- **Mandatory**: the column must have a value in every sample.
+- **Hidden**: the column is left out of SDRF exports and Excel exports keep it apart, and its cells can't be edited.
+- **Read Only**: values can't be changed until the flag is turned off.
+- **Staff Only**: only staff on the job can change the values. Only staff see **Settings** on a staff-only column.
+
+![](shot:steps-android/metadata-column-settings-01)
+
+Tap **Save** to send the change to the server. Column settings need a connection.
+
 ### Advanced Autofill
 
 **Advanced Autofill** fills several columns at once for a whole run of samples, such as every combination of fraction
@@ -204,6 +218,52 @@ samples past the new count, so Cupcake asks you to confirm first. **Delete** rem
 from the server after you confirm.
 
 ![](shot:steps-android/metadata-tables-02-edit)
+
+### Table templates
+
+A table template is the set of columns a new metadata table starts with. Open the **⋮** menu in the **Metadata
+Tables** browser and choose **Table Templates** to manage the templates you can edit.
+
+![](shot:steps-android/table-templates-01-list)
+
+- Tap **+** for a new template. **Blank** starts empty. **From Schema** starts with the columns of the SDRF schemas you
+  tick (import **SDRF Schemas** in Offline Ontology Data first). Pick a lab group to share it with that group.
+- A template's **⋮** menu has **Duplicate**, which makes a private copy, and **Delete**.
+
+Tap a template to edit it:
+
+1. Change its name, description, or **Visibility** (**Private**, **Lab Group** with the group, or **Public**), then tap
+   **Save Details**.
+2. Under **Columns**, tap a column to open its [settings](#column-settings), use the arrows to move it, or use its
+   **⋮** menu to **Duplicate** or **Delete** it. **Add Column** adds one with a name, type, ontology type and default
+   value. **Auto-Reorder Using Linked Schemas** places it where the template's schemas expect it.
+3. Tap **Select**, tick columns, then tap **Staff Only**, **Clear Staff Only**, or **Delete** to change them together.
+   Staff-only columns show a shield.
+
+    ![](shot:steps-android/table-templates-02-editor)
+
+4. A template made from schemas lists them under **Created From**. **Sync from Schemas** adds and updates columns
+   from the current schema versions.
+
+Changes apply to tables created from the template afterwards, not to existing tables.
+
+### Column templates
+
+A column template is a saved column (name, type, ontology type, default value) that **Add Metadata Field** offers in
+its search. Open **Column Templates** from the same **⋮** menu to manage yours.
+
+![](shot:steps-android/column-templates-01-list)
+
+- **My Templates** lists the column templates you own. Search by name or column, and narrow or sort the list with
+  **Lab Group**, **Visibility** and **Sort By**. **Grouped** searches every schema's columns by name (3 or more
+  characters) and shows each schema's version of a column.
+- Tap **+** for a new template, or tap one to edit it. Besides the column itself you can set a category, tags,
+  a default position, **Enable Typeahead**, **Not Available by Default**, **Excel Dropdown Validation**, and its
+  visibility.
+- A template's **⋮** menu has **Duplicate**, **Share**, and **Delete**. **Share** searches for a person and gives them
+  **View**, **Use**, or **Edit** access. Change or remove a share from the list at the top.
+
+    ![](shot:steps-android/column-templates-02-share)
 
 ## Standalone SDRF files without signing in
 
