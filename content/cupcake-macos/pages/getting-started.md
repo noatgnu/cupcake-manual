@@ -33,6 +33,8 @@ protocols and a step's reagents show the name with **Missing** next to it, for e
 the badge to see why. When the server knows who deleted the record, it reads "Deleted on" with the date and the person;
 otherwise it says the record is no longer available to you.
 
+![](shot:steps-macos/missing-record-badge)
+
 Missing records leave lists and pickers, and their pages offer no editing. Cupcake only marks a record missing during a
 sync, after the server confirms it is gone, so working offline never marks anything. If the record comes back or you
 get access again, the next sync clears the mark.

@@ -768,6 +768,12 @@
       "lineup": "steps-macos",
       "file": "steps-macos/staff-columns-06-import-scope.png",
       "caption": "Core staff choose under Columns to Import whether an import fills all columns or only the submitter columns."
+    },
+    {
+      "name": "missing-record-badge",
+      "lineup": "steps-macos",
+      "file": "steps-macos/missing-record-badge.png",
+      "caption": "A deleted project and instrument keep their names with a Missing badge. Click the badge to see why."
     }
   ]
 }

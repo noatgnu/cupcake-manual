@@ -31,9 +31,9 @@ in.
 ## Deleted and unavailable records
 
 When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known
-name and marks it **Missing** instead of dropping it. A job's project, a session's protocols and a step's reagents show
-the name with **Missing** next to it, for example "Rab10 antibody · Missing", and so does the top of an instrument,
-protocol or stored reagent page. Tap the badge to see why. When the server knows who deleted the record, it reads
+name and marks it **Missing** instead of dropping it. A job's project, a session's protocols, a step's reagents and the
+instrument on a booking made from a session show the name with **Missing** next to it, for example "Rab10 antibody ·
+Missing", and so do the job and session lists and the top of an instrument, protocol or stored reagent page. Tap the badge to see why. When the server knows who deleted the record, it reads
 "Deleted on" with the date and the person; otherwise it says the record is no longer available to you.
 
 ![](shot:steps-android/missing-record-badge)

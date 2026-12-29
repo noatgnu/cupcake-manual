@@ -44,7 +44,8 @@ stored reagent that moved to a location the device has not cached is removed fro
 Changing a notebook model's stored shape needs a new schema version: on Apple a `CupcakeNotebookSchemaV` entry with
 frozen copies of the previous shape in `CupcakeNotebookFrozenModels.swift` and a migration stage, checked by
 `NotebookSchemaVersionTests`; on Android a Room version bump, a migration in `NotebookMigrations.kt` and the exported
-schema JSON. `missingSince` is Apple schema 9.0.0 and Android version 32.
+schema JSON. `missingSince` is Apple schema 9.0.0 and Android version 32. Android version 33 adds
+`instrumentUsageServerId` to step annotations, so a booking made from a session can show its instrument as missing.
 
 ## The outbox
 
