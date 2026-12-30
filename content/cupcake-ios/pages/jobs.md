@@ -33,6 +33,18 @@ its samples, following the SDRF format. The **Jobs** tab lists them, searchable 
 
     ![](shot:steps-ios/job-06-create-table)
 
+## Changing job details
+
+Tap **Edit Job Details…** on a job to change its name, number of samples, search engine and version, method, and
+location. It needs a connection to the server. If you can't edit the job, the details are shown read-only.
+
+The button next to **Search Engine** and **Version** lists the values you used on your earlier jobs. Pick one or type a
+new value. Leave a field empty to clear it, then tap **Save**.
+
+![](shot:steps-ios/job-details-01-suggestions)
+
+![](shot:steps-ios/job-details-02-filled)
+
 ## Metadata editor
 
 Once a metadata table is attached, the job screen shows a summary card with the table name, sample count, column count,

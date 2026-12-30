@@ -48,6 +48,18 @@ empty cells, and staff-only column count.
 
 ![](shot:steps-android/metadata-editor-01-summary)
 
+## Changing job details
+
+Tap **Edit Job Details** on a job to change its name, number of samples, search engine and version, method, and
+location. It needs a connection to the server. If you can't edit the job, the details are shown read-only.
+
+The button next to **Search Engine** and **Version** lists the values you used on your earlier jobs. Pick one or type a
+new value. Leave a field empty to clear it, then tap **Save**.
+
+![](shot:steps-android/job-details-01-suggestions)
+
+![](shot:steps-android/job-details-02-filled)
+
 ## Metadata editor
 
 Tap **Open Editor** on the summary card to open the full-screen metadata editor.

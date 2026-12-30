@@ -1097,6 +1097,18 @@
       "lineup": "steps-android",
       "file": "steps-android/table-from-template-02.png",
       "caption": "The new table opens with the template's columns, ready to fill in."
+    },
+    {
+      "name": "job-details-01-suggestions",
+      "lineup": "steps-android",
+      "file": "steps-android/job-details-01-suggestions.png",
+      "caption": "Search engines and versions you used on earlier jobs are offered as suggestions."
+    },
+    {
+      "name": "job-details-02-filled",
+      "lineup": "steps-android",
+      "file": "steps-android/job-details-02-filled.png",
+      "caption": "Job Details: name, number of samples, search engine and version, method and location."
     }
   ]
 }
