@@ -114,8 +114,8 @@ a <strong>Grid / Grouped</strong> switcher in the toolbar (remembered per device
 describe the samples, and the person who requested the job fills them in. <strong>Staff-only columns</strong> hold what the core
 facility records, such as instrument settings. Only site staff, the staff assigned to the job, and members of the lab
 group processing the job can edit them. Everyone working on the job can see both.</p>
-<p>Staff-only columns are set on the table template in the web app or the iPhone, iPad, and Mac app, and job tables created
-from that template copy the setting:</p>
+<p>Staff-only columns are usually set on the table template (see <a href="#table-templates">Table templates</a>), and job tables
+created from that template copy the setting. A single column can also be switched in its <strong>Settings</strong>:</p>
 <ol>
 <li>
 <p>The job's metadata summary counts its staff-only columns.</p>
@@ -172,6 +172,52 @@ options:</p>
   number instead, so <code>run {sample_index}.raw</code> on samples 5 to 8 gives <code>run 5.raw</code> to <code>run 8.raw</code>. <strong>Pad</strong> adds leading
   zeros to both.</li>
 </ul>
+<h3 id="validating-against-sdrf-schemas">Validating against SDRF schemas</h3>
+<p><strong>Validate SDRF</strong> in the overflow menu (<code>⋮</code>) asks the server to check the table against the SDRF schemas you tick.
+<strong>MS Proteomics</strong> is ticked to start with. <strong>Check SDRF format</strong> also checks column names and value formats,
+<strong>Include sample pools</strong> checks the pooled samples too, and <strong>Skip ontology lookups</strong> is faster but does not check
+ontology terms. Tap <strong>Validate with N schemas</strong>.</p>
+<figure class="shot"><img src="img/steps-android--table-tools-01-validate-setup.webp" alt="Validate SDRF: choose the schemas to check against and the checks to run." loading="lazy" tabindex="0" role="button" aria-label="Validate SDRF: choose the schemas to check against and the checks to run. Click to zoom."><figcaption>Validate SDRF: choose the schemas to check against and the checks to run.</figcaption></figure>
+<p>The check runs on the server, so you can close the screen while it works. The report shows how many schemas passed,
+then every problem under its schema with the row, column, value, and a suggested fix where the schema gives one. Open
+it again later with the task's <strong>View report</strong> button in <strong>Async Tasks</strong>.</p>
+<figure class="shot"><img src="img/steps-android--table-tools-02-validate-report.webp" alt="The report lists each problem with its row, column and a suggested fix." loading="lazy" tabindex="0" role="button" aria-label="The report lists each problem with its row, column and a suggested fix. Click to zoom."><figcaption>The report lists each problem with its row, column and a suggested fix.</figcaption></figure>
+<h3 id="overriding-columns-from-a-file">Overriding columns from a file</h3>
+<p><strong>Override Columns from File…</strong> replaces whole columns with the values in a TSV, CSV, or Excel file that has one row per
+sample, in the same order as the table.</p>
+<ol>
+<li>Under <strong>Initial mapping</strong>, choose <strong>Match by column name</strong>, <strong>Match by position</strong>, or <strong>Map nothing</strong> to map every
+   column yourself. Choose whether to <strong>Update default values</strong>, <strong>Update per-sample values</strong>, and <strong>Normalise ontology
+   terms when applying</strong>, then tap <strong>Choose File…</strong>.</li>
+<li>
+<p>Each file column shows where it will go. Tap it to send it into a different table column, <strong>Create new column</strong>,
+   or <strong>Ignore</strong> it. A table column can only take one file column.</p>
+<figure class="shot"><img src="img/steps-android--table-tools-03-override-mapping.webp" alt="Each file column maps to a table column, a new column, or is ignored." loading="lazy" tabindex="0" role="button" aria-label="Each file column maps to a table column, a new column, or is ignored. Click to zoom."><figcaption>Each file column maps to a table column, a new column, or is ignored.</figcaption></figure>
+</li>
+<li>
+<p><strong>Preview Changes</strong> lists the columns that will change and the columns that will be added, with any warnings, such
+   as the file and table having different numbers of samples. Nothing is saved yet.</p>
+<figure class="shot"><img src="img/steps-android--table-tools-04-override-preview.webp" alt="The preview shows which columns change and which are added before anything is saved." loading="lazy" tabindex="0" role="button" aria-label="The preview shows which columns change and which are added before anything is saved. Click to zoom."><figcaption>The preview shows which columns change and which are added before anything is saved.</figcaption></figure>
+</li>
+<li>
+<p><strong>Apply Changes</strong> saves them and reloads the table.</p>
+</li>
+</ol>
+<h3 id="reordering-columns-by-schema">Reordering columns by schema</h3>
+<p><strong>Reorder by Schema…</strong> puts the columns in the order the ticked SDRF schemas define. Columns no schema mentions keep
+their order at the end. Table templates have the same action in their top bar.</p>
+<figure class="shot"><img src="img/steps-android--table-tools-05-reorder.webp" alt="Reorder by Schema puts the columns in the order the chosen schemas define." loading="lazy" tabindex="0" role="button" aria-label="Reorder by Schema puts the columns in the order the chosen schemas define. Click to zoom."><figcaption>Reorder by Schema puts the columns in the order the chosen schemas define.</figcaption></figure>
+<h3 id="column-settings">Column settings</h3>
+<p>Each column's <strong>⋮</strong> menu has <strong>Settings</strong> while you can edit the table. It changes the column's SDRF name, its type,
+and its ontology type (the vocabulary its values are checked against; leave it empty for none), and four flags:</p>
+<ul>
+<li><strong>Mandatory</strong>: the column must have a value in every sample.</li>
+<li><strong>Hidden</strong>: the column is left out of SDRF exports and Excel exports keep it apart, and its cells can't be edited.</li>
+<li><strong>Read Only</strong>: values can't be changed until the flag is turned off.</li>
+<li><strong>Staff Only</strong>: only staff on the job can change the values. Only staff see <strong>Settings</strong> on a staff-only column.</li>
+</ul>
+<figure class="shot"><img src="img/steps-android--metadata-column-settings-01.webp" alt="Column Settings: the SDRF name, type, ontology type and flags." loading="lazy" tabindex="0" role="button" aria-label="Column Settings: the SDRF name, type, ontology type and flags. Click to zoom."><figcaption>Column Settings: the SDRF name, type, ontology type and flags.</figcaption></figure>
+<p>Tap <strong>Save</strong> to send the change to the server. Column settings need a connection.</p>
 <h3 id="advanced-autofill">Advanced Autofill</h3>
 <p><strong>Advanced Autofill</strong> fills several columns at once for a whole run of samples, such as every combination of fraction
 and TMT label. Open it from <strong>⋮</strong> on a phone, or the wand button in the toolbar on a tablet. It works on the server, so
@@ -216,6 +262,50 @@ count, lab group, and whether the table is published or locked. Lowering the sam
 samples past the new count, so Cupcake asks you to confirm first. <strong>Delete</strong> removes the table and all of its values
 from the server after you confirm.</p>
 <figure class="shot"><img src="img/steps-android--metadata-tables-02-edit.webp" alt="Editing a table&#x27;s name, sample count, lab group and status." loading="lazy" tabindex="0" role="button" aria-label="Editing a table&#x27;s name, sample count, lab group and status. Click to zoom."><figcaption>Editing a table&#x27;s name, sample count, lab group and status.</figcaption></figure>
+<h3 id="table-templates">Table templates</h3>
+<p>A table template is the set of columns a new metadata table starts with. Open the <strong>⋮</strong> menu in the <strong>Metadata
+Tables</strong> browser and choose <strong>Table Templates</strong> to manage the templates you can edit.</p>
+<figure class="shot"><img src="img/steps-android--table-templates-01-list.webp" alt="Table Templates, searched for a template." loading="lazy" tabindex="0" role="button" aria-label="Table Templates, searched for a template. Click to zoom."><figcaption>Table Templates, searched for a template.</figcaption></figure>
+<ul>
+<li>Tap <strong>+</strong> for a new template. <strong>Blank</strong> starts empty. <strong>From Schema</strong> starts with the columns of the SDRF schemas you
+  tick (import <strong>SDRF Schemas</strong> in Offline Ontology Data first). Pick a lab group to share it with that group.</li>
+<li>A template's <strong>⋮</strong> menu has <strong>Duplicate</strong>, which makes a private copy, and <strong>Delete</strong>.</li>
+</ul>
+<p>Tap a template to edit it:</p>
+<ol>
+<li>Change its name, description, or <strong>Visibility</strong> (<strong>Private</strong>, <strong>Lab Group</strong> with the group, or <strong>Public</strong>), then tap
+   <strong>Save Details</strong>.</li>
+<li>Under <strong>Columns</strong>, tap a column to open its <a href="#column-settings">settings</a>, use the arrows to move it, or use its
+   <strong>⋮</strong> menu to <strong>Duplicate</strong> or <strong>Delete</strong> it. <strong>Add Column</strong> adds one with a name, type, ontology type and default
+   value. <strong>Auto-Reorder Using Linked Schemas</strong> places it where the template's schemas expect it.</li>
+<li>
+<p>Tap <strong>Select</strong>, tick columns, then tap <strong>Staff Only</strong>, <strong>Clear Staff Only</strong>, or <strong>Delete</strong> to change them together.
+   Staff-only columns show a shield.</p>
+<figure class="shot"><img src="img/steps-android--table-templates-02-editor.webp" alt="A table template&#x27;s details, visibility and columns, with two staff-only columns." loading="lazy" tabindex="0" role="button" aria-label="A table template&#x27;s details, visibility and columns, with two staff-only columns. Click to zoom."><figcaption>A table template&#x27;s details, visibility and columns, with two staff-only columns.</figcaption></figure>
+</li>
+<li>
+<p>A template made from schemas lists them under <strong>Created From</strong>. <strong>Sync from Schemas</strong> adds and updates columns
+   from the current schema versions.</p>
+</li>
+</ol>
+<p>Changes apply to tables created from the template afterwards, not to existing tables.</p>
+<h3 id="column-templates">Column templates</h3>
+<p>A column template is a saved column (name, type, ontology type, default value) that <strong>Add Metadata Field</strong> offers in
+its search. Open <strong>Column Templates</strong> from the same <strong>⋮</strong> menu to manage yours.</p>
+<figure class="shot"><img src="img/steps-android--column-templates-01-list.webp" alt="My Column Templates, searched for a template." loading="lazy" tabindex="0" role="button" aria-label="My Column Templates, searched for a template. Click to zoom."><figcaption>My Column Templates, searched for a template.</figcaption></figure>
+<ul>
+<li><strong>My Templates</strong> lists the column templates you own. Search by name or column, and narrow or sort the list with
+  <strong>Lab Group</strong>, <strong>Visibility</strong> and <strong>Sort By</strong>. <strong>Grouped</strong> searches every schema's columns by name (3 or more
+  characters) and shows each schema's version of a column.</li>
+<li>Tap <strong>+</strong> for a new template, or tap one to edit it. Besides the column itself you can set a category, tags,
+  a default position, <strong>Enable Typeahead</strong>, <strong>Not Available by Default</strong>, <strong>Excel Dropdown Validation</strong>, and its
+  visibility.</li>
+<li>
+<p>A template's <strong>⋮</strong> menu has <strong>Duplicate</strong>, <strong>Share</strong>, and <strong>Delete</strong>. <strong>Share</strong> searches for a person and gives them
+  <strong>View</strong>, <strong>Use</strong>, or <strong>Edit</strong> access. Change or remove a share from the list at the top.</p>
+<figure class="shot"><img src="img/steps-android--column-templates-02-share.webp" alt="Sharing a column template with one person." loading="lazy" tabindex="0" role="button" aria-label="Sharing a column template with one person. Click to zoom."><figcaption>Sharing a column template with one person.</figcaption></figure>
+</li>
+</ul>
 <h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
 <p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on Android without signing in to a Cupcake server. Tap
 <strong>SDRF Metadata Editor</strong> (or <strong>SDRF Editor</strong> on tablets) next to <strong>Continue Offline</strong> on the start screen, or tap the
