@@ -65,6 +65,7 @@ These services may log standard request information such as your IP address unde
 ## Data retention and deletion
 
 - **Local device data**: you can delete local data at any time by signing out, removing a server account inside the app, resetting tutorials, clearing app data in Android Settings, or uninstalling the app.
+- **Sign-in on the server**: signing out, or removing a server account, also asks the server to cancel the device token this app signed in with, so a copy of it stops working. If the device is offline at the time, remove the token from your profile's device token list in Cupcake on the web.
 - **Self-hosted server data**: retention, export, and deletion of data synced to your self-hosted Cupcake server are managed by your server's administrator.
 
 ## Children's privacy

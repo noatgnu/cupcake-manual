@@ -57,6 +57,16 @@ Manufacturer Contact** to add a person or desk with an email address and phone n
 
 ![](shot:steps-android/instrument-support-01)
 
+## Instrument files
+
+The folder icon in the instrument's top bar opens its documents, sorted into **Manuals**, **Certificates**, and
+**Maintenance**. Pick a folder to see its files, and tap **Open** to view or download one.
+
+If you own or manage the instrument, type an optional description and tap **Upload to Manuals** (or whichever folder you
+picked) to add a document. The bin deletes a file after you confirm. Only site staff can upload to **Maintenance**.
+
+![](shot:steps-android/instrument-files-01)
+
 ## Instrument access
 
 If you own or manage an instrument, the person icon in its top bar opens **Instrument Access**. Search for a user and

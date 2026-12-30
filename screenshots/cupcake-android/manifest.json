@@ -544,7 +544,7 @@
       "name": "timer-04-reset",
       "lineup": "steps-android",
       "file": "steps-android/timer-04-reset.png",
-      "caption": "Reset restores the timer to the step\u2019s original 20:00 duration."
+      "caption": "Reset restores the timer to the step’s original 20:00 duration."
     },
     {
       "name": "bench-01-open",
@@ -946,7 +946,7 @@
       "name": "staff-columns-03-summary",
       "lineup": "steps-android",
       "file": "steps-android/staff-columns-03-summary.png",
-      "caption": "The submitter\u2019s job summary counts the staff-only columns that came from the template."
+      "caption": "The submitter’s job summary counts the staff-only columns that came from the template."
     },
     {
       "name": "staff-columns-04-submitter-view",
@@ -1079,6 +1079,24 @@
       "lineup": "steps-android",
       "file": "steps-android/table-tools-05-reorder.png",
       "caption": "Reorder by Schema puts the columns in the order the chosen schemas define."
+    },
+    {
+      "name": "instrument-files-01",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-files-01.png",
+      "caption": "Instrument Files keeps manuals, certificates and maintenance documents for the instrument."
+    },
+    {
+      "name": "table-from-template-01",
+      "lineup": "steps-android",
+      "file": "steps-android/table-from-template-01.png",
+      "caption": "New Table from Template: pick a template, then name the table and set its samples and lab group."
+    },
+    {
+      "name": "table-from-template-02",
+      "lineup": "steps-android",
+      "file": "steps-android/table-from-template-02.png",
+      "caption": "The new table opens with the template's columns, ready to fill in."
     }
   ]
 }

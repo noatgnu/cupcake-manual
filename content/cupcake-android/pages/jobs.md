@@ -261,6 +261,19 @@ from the server after you confirm.
 
 ![](shot:steps-android/metadata-tables-02-edit)
 
+### Creating a table from a template
+
+The **+** at the top of the **Metadata Tables** browser starts a new table from a table template.
+
+1. Pick the **Template**, type a **Table Name**, and set the **Number of Samples**. A description is optional. Choose a
+   **Lab Group** to share the table with that group.
+
+    ![](shot:steps-android/table-from-template-01)
+
+2. **Create** makes the table with the template's columns and opens it in the metadata editor, ready to fill in.
+
+    ![](shot:steps-android/table-from-template-02)
+
 ### Table templates
 
 A table template is the set of columns a new metadata table starts with. Open the **⋮** menu in the **Metadata

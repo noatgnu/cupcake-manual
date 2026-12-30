@@ -996,6 +996,24 @@
       "lineup": "steps-ios",
       "file": "steps-ios/instrument-support-01.png",
       "caption": "Support lists the vendor, manufacturer, serial number, service interval, warranty and contacts."
+    },
+    {
+      "name": "instrument-files-01",
+      "lineup": "steps-ios",
+      "file": "steps-ios/instrument-files-01.png",
+      "caption": "Instrument Files keeps manuals, certificates and maintenance documents for the instrument."
+    },
+    {
+      "name": "table-from-template-01",
+      "lineup": "steps-ios",
+      "file": "steps-ios/table-from-template-01.png",
+      "caption": "New Table from Template: pick a template, then name the table and set its samples and lab group."
+    },
+    {
+      "name": "table-from-template-02",
+      "lineup": "steps-ios",
+      "file": "steps-ios/table-from-template-02.png",
+      "caption": "The new table opens with the template's columns, ready to fill in."
     }
   ]
 }

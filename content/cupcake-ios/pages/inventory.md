@@ -176,6 +176,16 @@ Contact** or **Add Manufacturer Contact** to add a person or desk with an email 
 
 ![](shot:steps-ios/instrument-support-01)
 
+## Instrument files
+
+**Files…** in the instrument's **More** menu opens its documents, sorted into **Manuals**, **Certificates**, and
+**Maintenance**. Pick a folder to see its files, and tap **Open** to view or download one.
+
+If you own or manage the instrument, type an optional description and tap **Upload to Manuals…** (or whichever folder
+you picked) to add a document. The bin deletes a file after you confirm. Only site staff can upload to **Maintenance**.
+
+![](shot:steps-ios/instrument-files-01)
+
 ## Instrument access
 
 If you own or manage an instrument, **Manage Access…** in its overflow menu (`...`) opens **Instrument Access**. Search

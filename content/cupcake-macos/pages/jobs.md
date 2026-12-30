@@ -193,6 +193,22 @@ their order at the end. Table templates have the same action in their toolbar.
 
 ![](shot:steps-macos/table-tools-05-reorder)
 
+## Creating a table from a template
+
+A table template gives a new metadata table its starting columns. To start a table that isn't attached to a job, open
+**Metadata Tables** in the **Jobs** toolbar, then click the **+** above the table list.
+
+1. Pick the **Template**, type a **Table Name**, and set the **Number of Samples**. A description is optional. Choose a
+   **Lab Group** to share the table with that group.
+
+    ![](shot:steps-macos/table-from-template-01)
+
+2. **Create** makes the table with the template's columns and opens it, ready to fill in.
+
+    ![](shot:steps-macos/table-from-template-02)
+
+A template you open from **Table Templates** has the same action in its toolbar, with that template already picked.
+
 ## Standalone SDRF files without signing in
 
 You can open, create, edit, and validate `.sdrf.tsv` files on your Mac without signing in to a Cupcake server. Click
