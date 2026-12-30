@@ -193,3 +193,20 @@ for a user and tap **Grant** to let them view and book it. Turn on **Manage** to
 **Book** to let them only view it. **Remove** takes their access away. Staff and the owner always have access.
 
 ![](shot:steps-ios/instrument-access-01)
+
+## Notifications
+
+The server sends alerts about the things in **Inventory**: maintenance that is due or completed on an instrument,
+approved bookings, and reagents that are running low, have expired or are about to expire. The bell in the tab bar
+shows how many alerts you haven't read. Tap it to open the list. On iPad it opens in its own window.
+
+![](shot:steps-ios/notifications-01-inbox)
+
+Unread alerts are in bold with a dot. Choose **All** or **Unread** to filter the list. Tapping an alert marks it as
+read, and if it is about an instrument or a reagent, Cupcake opens that item.
+
+![](shot:steps-ios/notifications-02-opened)
+
+To mark an alert as read without opening it, swipe left on it and tap **Read**. **Mark All Read** marks the whole list
+as read. The list shows only alerts from the server: messages other people send you aren't shown, and **Mark All Read**
+leaves them unread. Notifications need a connection to the server and appear only if your server has them turned on.

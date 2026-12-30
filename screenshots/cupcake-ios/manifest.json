@@ -1026,6 +1026,18 @@
       "lineup": "steps-ios",
       "file": "steps-ios/job-details-02-filled.png",
       "caption": "Job Details: name, number of samples, search engine and version, method and location."
+    },
+    {
+      "name": "notifications-01-inbox",
+      "lineup": "steps-ios",
+      "file": "steps-ios/notifications-01-inbox.png",
+      "caption": "Notifications shows maintenance, booking and reagent alerts from the server. Unread ones are marked with a dot."
+    },
+    {
+      "name": "notifications-02-opened",
+      "lineup": "steps-ios",
+      "file": "steps-ios/notifications-02-opened.png",
+      "caption": "Opening a reagent alert opens that reagent."
     }
   ]
 }

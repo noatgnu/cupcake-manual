@@ -49,6 +49,23 @@ On a group you manage, **Pending Invitations** lists the invitations nobody has 
 
 ![](shot:steps-android/lab-group-invitations-01)
 
+## Notifications
+
+The server sends alerts about your storage and instruments: maintenance that is due or completed on an instrument,
+approved bookings, and reagents that are running low, have expired or are about to expire. When you have unread
+alerts, the **More** tab shows how many. Open **More > Notifications** to see the list.
+
+![](shot:steps-android/notifications-01-inbox)
+
+Unread alerts are in bold with a dot. Choose **All** or **Unread** to filter the list. Tapping an alert marks it as
+read, and if it is about an instrument or a reagent, Cupcake opens that item. Go back to return to the list.
+
+![](shot:steps-android/notifications-02-opened)
+
+**Mark All Read** marks the whole list as read. The list shows only alerts from the server: messages other people send
+you aren't shown, and **Mark All Read** leaves them unread. Notifications need a connection to the server and appear
+only if your server has them turned on.
+
 ## Deleted and unavailable records
 
 When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known
