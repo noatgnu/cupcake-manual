@@ -126,6 +126,12 @@ description and notes. **Save** records the entry under **Maintenance**.
 
 ![](shot:steps-macos/instrument-03-maintenance)
 
+**Notes & Files** under a maintenance entry opens its notes and attachments. Type a note and click **Add Note**, or
+click **Attach File…** to attach a file such as a service report. **Open** shows an attached file, and the bin deletes
+a note or file.
+
+![](shot:steps-macos/instrument-maintenance-files-01)
+
 ### Adding SDRF metadata
 
 Each instrument has its own metadata table for standard SDRF specifications (such as its PSI-MS instrument ontology
@@ -150,3 +156,22 @@ term), which can be carried into instrument jobs that use the machine.
 4. **Save** stores the term under **Metadata** alongside the instrument's bookings and maintenance history.
 
     ![](shot:steps-macos/instrument-07-metadata-saved)
+
+## Support information and contacts
+
+**Support** on an instrument lists its vendor, manufacturer, serial number, service interval, location, and warranty.
+A warranty ending within 60 days is marked **ending soon**, and one that has ended is marked **expired**. Under each
+entry are the vendor and manufacturer contacts. Click an email address or phone number to write or call.
+
+Site staff can click **Add Support Information…**, right-click an entry to **Edit** or **Delete** it, and use **Add Vendor
+Contact** or **Add Manufacturer Contact** to add a person or desk with an email address and phone number.
+
+![](shot:steps-macos/instrument-support-01)
+
+## Instrument access
+
+If you own or manage an instrument, **Manage Access…** in its overflow menu (`...`) opens **Instrument Access**. Search
+for a user and click **Grant** to let them view and book it. Turn on **Manage** to let them manage it too, or turn off
+**Book** to let them only view it. **Remove** takes their access away. Staff and the owner always have access.
+
+![](shot:steps-macos/instrument-access-01)

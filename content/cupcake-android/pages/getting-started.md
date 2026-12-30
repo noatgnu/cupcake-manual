@@ -42,6 +42,13 @@ in.
 Tap a toggle to turn it on or off. The change is saved to the server at once. If it can't be saved, for example
 when you are offline, the toggle goes back and a message says why. Permissions can only be changed while signed in.
 
+### Pending invitations
+
+On a group you manage, **Pending Invitations** lists the invitations nobody has answered yet, with who sent each one.
+**Cancel Invite** withdraws an invitation after you confirm, so the link in that email no longer joins the group.
+
+![](shot:steps-android/lab-group-invitations-01)
+
 ## Deleted and unavailable records
 
 When something your notebook refers to is deleted on the server, or you lose access to it, Cupcake keeps its last known

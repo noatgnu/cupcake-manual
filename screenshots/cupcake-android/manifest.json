@@ -1025,6 +1025,60 @@
       "lineup": "steps-android",
       "file": "steps-android/column-templates-02-share.png",
       "caption": "Sharing a column template with one person."
+    },
+    {
+      "name": "table-tools-01-validate-setup",
+      "lineup": "steps-android",
+      "file": "steps-android/table-tools-01-validate-setup.png",
+      "caption": "Validate SDRF: choose the schemas to check against and the checks to run."
+    },
+    {
+      "name": "table-tools-02-validate-report",
+      "lineup": "steps-android",
+      "file": "steps-android/table-tools-02-validate-report.png",
+      "caption": "The report lists each problem with its row, column and a suggested fix."
+    },
+    {
+      "name": "table-tools-03-override-mapping",
+      "lineup": "steps-android",
+      "file": "steps-android/table-tools-03-override-mapping.png",
+      "caption": "Each file column maps to a table column, a new column, or is ignored."
+    },
+    {
+      "name": "table-tools-04-override-preview",
+      "lineup": "steps-android",
+      "file": "steps-android/table-tools-04-override-preview.png",
+      "caption": "The preview shows which columns change and which are added before anything is saved."
+    },
+    {
+      "name": "instrument-support-01",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-support-01.png",
+      "caption": "Support lists the vendor, manufacturer, serial number, service interval, warranty and contacts."
+    },
+    {
+      "name": "instrument-access-01",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-access-01.png",
+      "caption": "Instrument Access: who can view, book and manage this instrument."
+    },
+    {
+      "name": "instrument-maintenance-files-01",
+      "lineup": "steps-android",
+      "file": "steps-android/instrument-maintenance-files-01.png",
+      "caption": "Notes & Files on a maintenance log: written notes and attached reports."
+    },
+    {
+      "name": "lab-group-invitations-01",
+      "lineup": "steps-android",
+      "file": "steps-android/lab-group-invitations-01.png",
+      "caption": "Pending Invitations lists the invitations nobody has answered yet."
+    },
+    {
+      "name": "table-tools-05-reorder",
+      "lineup": "steps-android",
+      "file": "steps-android/table-tools-05-reorder.png",
+      "caption": "Reorder by Schema puts the columns in the order the chosen schemas define."
     }
   ]
 }

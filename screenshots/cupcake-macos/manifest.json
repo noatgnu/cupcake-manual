@@ -774,6 +774,60 @@
       "lineup": "steps-macos",
       "file": "steps-macos/missing-record-badge.png",
       "caption": "A deleted project and instrument keep their names with a Missing badge. Click the badge to see why."
+    },
+    {
+      "name": "table-tools-05-reorder",
+      "lineup": "steps-macos",
+      "file": "steps-macos/table-tools-05-reorder.png",
+      "caption": "Reorder by Schema puts the columns in the order the chosen schemas define."
+    },
+    {
+      "name": "table-tools-04-override-preview",
+      "lineup": "steps-macos",
+      "file": "steps-macos/table-tools-04-override-preview.png",
+      "caption": "The preview shows which columns change and which are added before anything is saved."
+    },
+    {
+      "name": "table-tools-03-override-mapping",
+      "lineup": "steps-macos",
+      "file": "steps-macos/table-tools-03-override-mapping.png",
+      "caption": "Each file column maps to a table column, a new column, or is ignored."
+    },
+    {
+      "name": "table-tools-02-validate-report",
+      "lineup": "steps-macos",
+      "file": "steps-macos/table-tools-02-validate-report.png",
+      "caption": "The report lists each problem with its row, column and a suggested fix."
+    },
+    {
+      "name": "table-tools-01-validate-setup",
+      "lineup": "steps-macos",
+      "file": "steps-macos/table-tools-01-validate-setup.png",
+      "caption": "Validate SDRF: choose the schemas to check against and the checks to run."
+    },
+    {
+      "name": "lab-group-invitations-01",
+      "lineup": "steps-macos",
+      "file": "steps-macos/lab-group-invitations-01.png",
+      "caption": "Pending Invitations lists the invitations nobody has answered yet."
+    },
+    {
+      "name": "instrument-access-01",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-access-01.png",
+      "caption": "Instrument Access: who can view, book and manage this instrument."
+    },
+    {
+      "name": "instrument-maintenance-files-01",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-maintenance-files-01.png",
+      "caption": "Notes & Files on a maintenance log: written notes and attached reports."
+    },
+    {
+      "name": "instrument-support-01",
+      "lineup": "steps-macos",
+      "file": "steps-macos/instrument-support-01.png",
+      "caption": "Support lists the vendor, manufacturer, serial number, service interval, warranty and contacts."
     }
   ]
 }

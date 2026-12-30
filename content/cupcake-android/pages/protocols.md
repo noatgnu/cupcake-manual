@@ -77,11 +77,14 @@ browsing your connected **protocols.io** account.
 
 ## Rating, sharing and managing a protocol
 
-The overflow menu (⋮) on a protocol's detail screen holds **Rate protocol**, **Manage access**, **Export to
-protocols.io**, and **Delete protocol**.
+The overflow menu (⋮) on a protocol's detail screen holds **Export as HTML**, **Rate protocol**, **Manage access**,
+**Export to protocols.io**, and **Delete protocol**.
 
 ![](shot:steps-android/protocol-09-overflow)
 
+- **Export as HTML** gets a link to a printable HTML copy of the protocol and opens the share sheet, so you can open
+  it in a browser, save it, or send it. The link stops working after a short time, 10 minutes unless your site
+  changed it.
 - **Rate protocol** scores the protocol's complexity and duration accuracy from 0 to 10.
 
     ![](shot:steps-android/protocol-10-rate)

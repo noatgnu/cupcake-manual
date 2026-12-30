@@ -151,6 +151,48 @@ column, is replaced. Cupcake remembers the choice, and it is off until you turn 
 
 ![](shot:steps-macos/job-08-export-menu)
 
+### Validating against SDRF schemas
+
+the **Table Tools** menu (the wrench) in the Metadata Table window's toolbar, or under the toolbar's overflow button when the window is narrow holds three tools for the whole table. **Validate SDRF…** asks the server to check the table against the
+SDRF schemas you pick. **Ms Proteomics** is picked to start with. **Check SDRF format** also checks column names and
+value formats, **Include sample pools** checks the pooled samples too, and **Skip ontology lookups (faster)** does not
+check ontology terms. Click **Validate**.
+
+![](shot:steps-macos/table-tools-01-validate-setup)
+
+The check runs on the server, so you can close the sheet while it works. The report shows how many schemas passed,
+then every problem under its schema with the row, column, value, and a suggested fix where the schema gives one. Open
+it again later from **Async Tasks** with **View Report** on the finished task.
+
+![](shot:steps-macos/table-tools-02-validate-report)
+
+### Overriding columns from a file
+
+**Override Columns from File…** replaces whole columns with the values in a TSV, CSV, or Excel file that has one row
+per sample, in the same order as the table.
+
+1. Under **Initial mapping**, choose **Match by column name**, **Match by position**, or **Map nothing (choose each
+   column)**. Choose whether to **Update default values**, **Update per-sample values**, and **Normalise ontology terms
+   when applying**, then click **Choose File…**.
+2. Each file column shows where it will go. Pick a different table column, **Create new column**, or **Ignore**. A
+   table column can only take one file column.
+
+    ![](shot:steps-macos/table-tools-03-override-mapping)
+
+3. **Preview** lists the columns that will change and the columns that will be added, with any warnings, such as the
+   file and table having different numbers of samples. Nothing is saved yet.
+
+    ![](shot:steps-macos/table-tools-04-override-preview)
+
+4. **Apply** saves the changes and reloads the table.
+
+### Reordering columns by schema
+
+**Reorder by Schema…** puts the columns in the order the chosen SDRF schemas define. Columns no schema mentions keep
+their order at the end. Table templates have the same action in their toolbar.
+
+![](shot:steps-macos/table-tools-05-reorder)
+
 ## Standalone SDRF files without signing in
 
 You can open, create, edit, and validate `.sdrf.tsv` files on your Mac without signing in to a Cupcake server. Click
@@ -219,6 +261,18 @@ value and select **Save** to apply it to the job.
 ![](shot:steps-macos/job-project-suggestions)
 
 ![](shot:steps-macos/job-project-suggestion-saved)
+
+## Lab groups
+
+Click the lab groups button (three people) in the **Jobs** toolbar to open the **Lab Groups** window, then select a group to see its members and settings.
+
+### Pending invitations
+
+On a group you manage, **Pending Invitations** lists the invitations nobody has answered yet, with who sent each one.
+**Cancel Invite** withdraws an invitation after you confirm with **Cancel Invitation**, so the link in that email no
+longer joins the group.
+
+![](shot:steps-macos/lab-group-invitations-01)
 
 ## Booking an instrument for a job
 

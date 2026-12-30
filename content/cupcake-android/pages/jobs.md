@@ -154,6 +154,48 @@ options:
   number instead, so `run {sample_index}.raw` on samples 5 to 8 gives `run 5.raw` to `run 8.raw`. **Pad** adds leading
   zeros to both.
 
+### Validating against SDRF schemas
+
+**Validate SDRF** in the overflow menu (`⋮`) asks the server to check the table against the SDRF schemas you tick.
+**MS Proteomics** is ticked to start with. **Check SDRF format** also checks column names and value formats,
+**Include sample pools** checks the pooled samples too, and **Skip ontology lookups** is faster but does not check
+ontology terms. Tap **Validate with N schemas**.
+
+![](shot:steps-android/table-tools-01-validate-setup)
+
+The check runs on the server, so you can close the screen while it works. The report shows how many schemas passed,
+then every problem under its schema with the row, column, value, and a suggested fix where the schema gives one. Open
+it again later with the task's **View report** button in **Async Tasks**.
+
+![](shot:steps-android/table-tools-02-validate-report)
+
+### Overriding columns from a file
+
+**Override Columns from File…** replaces whole columns with the values in a TSV, CSV, or Excel file that has one row per
+sample, in the same order as the table.
+
+1. Under **Initial mapping**, choose **Match by column name**, **Match by position**, or **Map nothing** to map every
+   column yourself. Choose whether to **Update default values**, **Update per-sample values**, and **Normalise ontology
+   terms when applying**, then tap **Choose File…**.
+2. Each file column shows where it will go. Tap it to send it into a different table column, **Create new column**,
+   or **Ignore** it. A table column can only take one file column.
+
+    ![](shot:steps-android/table-tools-03-override-mapping)
+
+3. **Preview Changes** lists the columns that will change and the columns that will be added, with any warnings, such
+   as the file and table having different numbers of samples. Nothing is saved yet.
+
+    ![](shot:steps-android/table-tools-04-override-preview)
+
+4. **Apply Changes** saves them and reloads the table.
+
+### Reordering columns by schema
+
+**Reorder by Schema…** puts the columns in the order the ticked SDRF schemas define. Columns no schema mentions keep
+their order at the end. Table templates have the same action in their top bar.
+
+![](shot:steps-android/table-tools-05-reorder)
+
 ### Column settings
 
 Each column's **⋮** menu has **Settings** while you can edit the table. It changes the column's SDRF name, its type,
