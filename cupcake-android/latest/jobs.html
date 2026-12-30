@@ -74,6 +74,13 @@ its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them
 <p>Once created, the job screen shows a metadata summary card with the table name, sample count, column count, required
 empty cells, and staff-only column count.</p>
 <figure class="shot"><img src="img/steps-android--metadata-editor-01-summary.webp" alt="The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor." loading="lazy" tabindex="0" role="button" aria-label="The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor. Click to zoom."><figcaption>The job screen shows a metadata summary card with table name, sample count, column count, required empty cells, staff-only columns, and Open Editor.</figcaption></figure>
+<h2 id="changing-job-details">Changing job details</h2>
+<p>Tap <strong>Edit Job Details</strong> on a job to change its name, number of samples, search engine and version, method, and
+location. It needs a connection to the server. If you can't edit the job, the details are shown read-only.</p>
+<p>The button next to <strong>Search Engine</strong> and <strong>Version</strong> lists the values you used on your earlier jobs. Pick one or type a
+new value. Leave a field empty to clear it, then tap <strong>Save</strong>.</p>
+<figure class="shot"><img src="img/steps-android--job-details-01-suggestions.webp" alt="Search engines and versions you used on earlier jobs are offered as suggestions." loading="lazy" tabindex="0" role="button" aria-label="Search engines and versions you used on earlier jobs are offered as suggestions. Click to zoom."><figcaption>Search engines and versions you used on earlier jobs are offered as suggestions.</figcaption></figure>
+<figure class="shot"><img src="img/steps-android--job-details-02-filled.webp" alt="Job Details: name, number of samples, search engine and version, method and location." loading="lazy" tabindex="0" role="button" aria-label="Job Details: name, number of samples, search engine and version, method and location. Click to zoom."><figcaption>Job Details: name, number of samples, search engine and version, method and location.</figcaption></figure>
 <h2 id="metadata-editor">Metadata editor</h2>
 <p>Tap <strong>Open Editor</strong> on the summary card to open the full-screen metadata editor.</p>
 <h3 id="views-on-phones-and-tablets">Views on phones and tablets</h3>
@@ -262,6 +269,19 @@ count, lab group, and whether the table is published or locked. Lowering the sam
 samples past the new count, so Cupcake asks you to confirm first. <strong>Delete</strong> removes the table and all of its values
 from the server after you confirm.</p>
 <figure class="shot"><img src="img/steps-android--metadata-tables-02-edit.webp" alt="Editing a table&#x27;s name, sample count, lab group and status." loading="lazy" tabindex="0" role="button" aria-label="Editing a table&#x27;s name, sample count, lab group and status. Click to zoom."><figcaption>Editing a table&#x27;s name, sample count, lab group and status.</figcaption></figure>
+<h3 id="creating-a-table-from-a-template">Creating a table from a template</h3>
+<p>The <strong>+</strong> at the top of the <strong>Metadata Tables</strong> browser starts a new table from a table template.</p>
+<ol>
+<li>
+<p>Pick the <strong>Template</strong>, type a <strong>Table Name</strong>, and set the <strong>Number of Samples</strong>. A description is optional. Choose a
+   <strong>Lab Group</strong> to share the table with that group.</p>
+<figure class="shot"><img src="img/steps-android--table-from-template-01.webp" alt="New Table from Template: pick a template, then name the table and set its samples and lab group." loading="lazy" tabindex="0" role="button" aria-label="New Table from Template: pick a template, then name the table and set its samples and lab group. Click to zoom."><figcaption>New Table from Template: pick a template, then name the table and set its samples and lab group.</figcaption></figure>
+</li>
+<li>
+<p><strong>Create</strong> makes the table with the template's columns and opens it in the metadata editor, ready to fill in.</p>
+<figure class="shot"><img src="img/steps-android--table-from-template-02.webp" alt="The new table opens with the template&#x27;s columns, ready to fill in." loading="lazy" tabindex="0" role="button" aria-label="The new table opens with the template&#x27;s columns, ready to fill in. Click to zoom."><figcaption>The new table opens with the template&#x27;s columns, ready to fill in.</figcaption></figure>
+</li>
+</ol>
 <h3 id="table-templates">Table templates</h3>
 <p>A table template is the set of columns a new metadata table starts with. Open the <strong>⋮</strong> menu in the <strong>Metadata
 Tables</strong> browser and choose <strong>Table Templates</strong> to manage the templates you can edit.</p>

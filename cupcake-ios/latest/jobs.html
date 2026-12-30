@@ -64,6 +64,13 @@ its samples, following the SDRF format. The <strong>Jobs</strong> tab lists them
 <figure class="shot"><img src="img/steps-ios--job-06-create-table.webp" alt="Creating a metadata table from a template with 13 samples." loading="lazy" tabindex="0" role="button" aria-label="Creating a metadata table from a template with 13 samples. Click to zoom."><figcaption>Creating a metadata table from a template with 13 samples.</figcaption></figure>
 </li>
 </ol>
+<h2 id="changing-job-details">Changing job details</h2>
+<p>Tap <strong>Edit Job Details…</strong> on a job to change its name, number of samples, search engine and version, method, and
+location. It needs a connection to the server. If you can't edit the job, the details are shown read-only.</p>
+<p>The button next to <strong>Search Engine</strong> and <strong>Version</strong> lists the values you used on your earlier jobs. Pick one or type a
+new value. Leave a field empty to clear it, then tap <strong>Save</strong>.</p>
+<figure class="shot"><img src="img/steps-ios--job-details-01-suggestions.webp" alt="Search engines and versions you used on earlier jobs are offered as suggestions." loading="lazy" tabindex="0" role="button" aria-label="Search engines and versions you used on earlier jobs are offered as suggestions. Click to zoom."><figcaption>Search engines and versions you used on earlier jobs are offered as suggestions.</figcaption></figure>
+<figure class="shot"><img src="img/steps-ios--job-details-02-filled.webp" alt="Job Details: name, number of samples, search engine and version, method and location." loading="lazy" tabindex="0" role="button" aria-label="Job Details: name, number of samples, search engine and version, method and location. Click to zoom."><figcaption>Job Details: name, number of samples, search engine and version, method and location.</figcaption></figure>
 <h2 id="metadata-editor">Metadata editor</h2>
 <p>Once a metadata table is attached, the job screen shows a summary card with the table name, sample count, column count,
 required empty cells, and staff-only column count instead of listing every column inline.</p>
@@ -218,6 +225,21 @@ per sample, in the same order as the table.</p>
 <p><strong>Reorder by Schema…</strong> puts the columns in the order the chosen SDRF schemas define. Columns no schema mentions keep
 their order at the end. Table templates have the same action in their toolbar.</p>
 <figure class="shot"><img src="img/steps-ios--table-tools-05-reorder.webp" alt="Reorder by Schema puts the columns in the order the chosen schemas define." loading="lazy" tabindex="0" role="button" aria-label="Reorder by Schema puts the columns in the order the chosen schemas define. Click to zoom."><figcaption>Reorder by Schema puts the columns in the order the chosen schemas define.</figcaption></figure>
+<h2 id="creating-a-table-from-a-template">Creating a table from a template</h2>
+<p>A table template gives a new metadata table its starting columns. To start a table that isn't attached to a job, open
+<strong>Metadata Tables</strong> in the <strong>Jobs</strong> toolbar, then tap <strong>New Table from Template…</strong> in its toolbar.</p>
+<ol>
+<li>
+<p>Pick the <strong>Template</strong>, type a <strong>Table Name</strong>, and set the <strong>Number of Samples</strong>. A description is optional. Choose a
+   <strong>Lab Group</strong> to share the table with that group.</p>
+<figure class="shot"><img src="img/steps-ios--table-from-template-01.webp" alt="New Table from Template: pick a template, then name the table and set its samples and lab group." loading="lazy" tabindex="0" role="button" aria-label="New Table from Template: pick a template, then name the table and set its samples and lab group. Click to zoom."><figcaption>New Table from Template: pick a template, then name the table and set its samples and lab group.</figcaption></figure>
+</li>
+<li>
+<p><strong>Create</strong> makes the table with the template's columns and opens it, ready to fill in.</p>
+<figure class="shot"><img src="img/steps-ios--table-from-template-02.webp" alt="The new table opens with the template&#x27;s columns, ready to fill in." loading="lazy" tabindex="0" role="button" aria-label="The new table opens with the template&#x27;s columns, ready to fill in. Click to zoom."><figcaption>The new table opens with the template&#x27;s columns, ready to fill in.</figcaption></figure>
+</li>
+</ol>
+<p>A template you open from <strong>Table Templates</strong> has the same action in its toolbar, with that template already picked.</p>
 <h2 id="standalone-sdrf-files-without-signing-in">Standalone SDRF files without signing in</h2>
 <p>You can open, create, edit, and validate <code>.sdrf.tsv</code> files on your iPhone or iPad without signing in to a Cupcake
 server. Tap <strong>SDRF Metadata Editor</strong> next to <strong>Continue Offline</strong> on the sign-in screen (or tap the local SDRF files
