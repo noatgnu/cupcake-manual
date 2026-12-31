@@ -140,6 +140,22 @@ offline, reconciles restored notebooks with a server, and recovers saved upgrade
 
 Use the [guided tutorials]({filename}tutorials.md) to practise in an offline notebook with sample data.
 
+## FOSS version
+
+The FOSS version of Cupcake is built without Google Play Services or prebuilt closed-source libraries. It is not yet
+available on F-Droid; for now you build it from the source code with `./gradlew assembleFossRelease`. It uses ZXing
+for barcode and QR scanning and Tesseract for Bench Mode instrument display OCR. The first time you run OCR in the FOSS
+build, Cupcake performs a one-time ~4 MB download of Tesseract English data (`eng.traineddata`, Apache-2.0) from GitHub
+(`tesseract-ocr/tessdata_fast` 4.1.0, verified by SHA-256), so an internet connection is needed on first use.
+
+Compared to the Google Play version, the FOSS build leaves out these four features and hides their controls:
+
+- **Wear OS watch sync** (pinning sessions or pushing Bench Mode updates to a watch)
+- **On-device translation** to English when recording non-English audio notes
+- **On-device wake-word spotting** in Bench Mode
+- **Downloadable MediaPipe language model** (free-form Bench Mode narration still works using the built-in structured
+  parser)
+
 ## Open source licenses
 
 In the **More** tab, choose **Help > Open Source Licenses** to see the open source software Cupcake is built with. Select a library to read its version, authors, and full license text. The list is generated from the app's dependencies each time the app is built, so it always matches the version you have installed.
