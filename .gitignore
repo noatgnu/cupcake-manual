@@ -6,4 +6,6 @@ __pycache__/
 site/
 content/developer/pages/api/
 content/developer/pages/api-reference.md
+content/*/pages/tutorial/
 api/
+cupcake-tutorials/

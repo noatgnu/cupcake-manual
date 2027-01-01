@@ -30,6 +30,10 @@ poetry run python -m manual --app cupcake-master --title "cupcake-master manual"
   --screenshots <folder with manifest.json> --out dist/cupcake-master --archive dist/cupcake-master.tar.gz
 ```
 
+For native app manuals (`cupcake-ios`, `cupcake-macos`, `cupcake-android`), pass `--tutorials <path to cupcake-tutorials or its dist/>`
+(and optionally `--tutorial-target <target>`) to render the tutorial catalog and per-tutorial walkthrough pages directly
+from `cupcake-tutorials` using each target's token fallbacks.
+
 The build stops on a missing screenshot or a broken link. It writes the site, `screens.json` (which page explains each
 screen) and `search-index.js` (offline search), and converts the screenshots it uses to WebP.
 

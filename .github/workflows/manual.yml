@@ -66,6 +66,21 @@ jobs:
             echo "The newest backend release has no openapi.yaml; the developer manual is built without the API reference" >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Fetch tutorial content
+        id: tutorials_checkout
+        if: contains(steps.which.outputs.apps, 'cupcake-ios') || contains(steps.which.outputs.apps, 'cupcake-macos') || contains(steps.which.outputs.apps, 'cupcake-android')
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: noatgnu/cupcake-tutorials
+          ref: v1.2.0
+          path: cupcake-tutorials
+
+      - name: Warn if tutorial checkout failed
+        if: (contains(steps.which.outputs.apps, 'cupcake-ios') || contains(steps.which.outputs.apps, 'cupcake-macos') || contains(steps.which.outputs.apps, 'cupcake-android')) && steps.tutorials_checkout.outcome != 'success'
+        run: |
+          echo "The cupcake-tutorials checkout (v1.2.0) failed; native manuals were built with the static tutorial list" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build the manuals
         env:
           APPS: ${{ steps.which.outputs.apps }}
@@ -79,8 +94,12 @@ jobs:
               poetry run python -m manual --app "$app" --title "${titles[$app]}" --version "$VERSION" \
                 "${openapi[@]}" --out "publish/$app/$VERSION"
             else
+              tutorials=()
+              if [ -d cupcake-tutorials/content/tutorials ] && [[ "$app" == cupcake-ios || "$app" == cupcake-macos || "$app" == cupcake-android ]]; then
+                tutorials=(--tutorials cupcake-tutorials)
+              fi
               poetry run python -m manual --app "$app" --title "${titles[$app]}" --version "$VERSION" \
-                --screenshots "screenshots/$app" --out "publish/$app/$VERSION" --archive "$app-manual.tar.gz"
+                --screenshots "screenshots/$app" "${tutorials[@]}" --out "publish/$app/$VERSION" --archive "$app-manual.tar.gz"
             fi
           done
 

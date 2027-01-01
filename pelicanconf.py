@@ -37,6 +37,7 @@ PLUGIN_PATHS = ["plugins"]
 PLUGINS = ["cupcake_manual"]
 MARKDOWN = {
     "extension_configs": {
+        "cupcake_manual.tutorials:TutorialCatalogExtension": {},
         "cupcake_manual.shots:ShotExtension": {},
         "markdown.extensions.tables": {},
         "pymdownx.superfences": {},

@@ -180,3 +180,282 @@ def test_apps_that_do_not_fit_stop_the_build(project, monkeypatch, text):
     monkeypatch.setenv("MANUAL_PLATFORMS", "web,desktop")
     write(pages, "sessions", text)
     assert build(shots, out) != 0
+
+
+def _write_tutorial_dist(dist_root, target, tutorials, token_fallbacks):
+    tutorials_dir = dist_root / target / "tutorials"
+    tutorials_dir.mkdir(parents=True, exist_ok=True)
+    (tutorials_dir / "index.json").write_text(json.dumps({
+        "version": 2,
+        "target": target,
+        "language": "en",
+        "languages": ["en"],
+        "tutorials": [item["id"] for item in tutorials],
+        "seedVersion": 1,
+        "seedSHA256": "0" * 64,
+        "tokenFallbacks": token_fallbacks,
+    }), encoding="utf-8")
+    for item in tutorials:
+        (tutorials_dir / f"{item['id']}.json").write_text(json.dumps(item), encoding="utf-8")
+
+
+def test_tutorials_render_per_target_from_built_dist_using_token_fallbacks(project, tmp_path):
+    _, pages, out = project
+    write(
+        pages,
+        "tutorials",
+        "Title: Tutorials\nOrder: 11\nSummary: Practice tutorials.\n\n"
+        "## Open a tutorial\n\nOpen Settings.\n\n"
+        "## Topics covered\n\nStatic placeholder.\n\n"
+        "## Finish\n\nDone.\n",
+    )
+    dist = tmp_path / "tutorials-dist"
+    _write_tutorial_dist(
+        dist,
+        "ios",
+        [
+            {
+                "id": "rich-media-notes",
+                "version": 2,
+                "language": "en",
+                "title": "Sketches and media notes",
+                "summary": "Transcribe with {{transcription.engines}}.",
+                "topic": "Sessions",
+                "estimatedMinutes": 4,
+                "steps": [
+                    {
+                        "id": "overview",
+                        "title": "Offline transcription",
+                        "body": "Transcribe locally with {{transcription.engines}}. {{transcription.modelsHint}}",
+                        "completion": {"kind": "manual"},
+                    }
+                ],
+            }
+        ],
+        {
+            "transcription.engines": "Apple Speech and Whisper",
+            "transcription.modelsHint": "Download a WhisperKit model in Settings or use Apple Speech.",
+        },
+    )
+
+    assert main([
+        "--app", "test-app",
+        "--title", "Test manual",
+        "--tutorials", str(dist),
+        "--tutorial-target", "ios",
+        "--out", str(out),
+    ]) == 0
+
+    tutorials_html = (out / "tutorials.html").read_text(encoding="utf-8")
+    assert "Static placeholder." not in tutorials_html
+    assert "Sketches and media notes" in tutorials_html
+    assert "Apple Speech and Whisper" in tutorials_html
+    assert "{{" not in tutorials_html
+    assert 'href="./tutorial-rich-media-notes.html"' in tutorials_html or 'href="tutorial-rich-media-notes.html"' in tutorials_html
+
+    detail_html = (out / "tutorial-rich-media-notes.html").read_text(encoding="utf-8")
+    assert "Download a WhisperKit model in Settings or use Apple Speech." in detail_html
+    assert "{{" not in detail_html
+    navigation = tutorials_html.split('aria-label="Manual pages"')[1].split("</nav>")[0]
+    assert "tutorials.html" in navigation and "tutorial-rich-media-notes.html" not in navigation
+    assert "Apple Speech and Whisper" in (out / "search-index.js").read_text(encoding="utf-8")
+
+    assert main(["--app", "test-app", "--title", "Test manual", "--out", str(out)]) == 0
+    assert "Static placeholder." in (out / "tutorials.html").read_text(encoding="utf-8")
+    assert not (out / "tutorial-rich-media-notes.html").exists()
+
+
+def test_tutorials_render_source_repo_and_secondary_target_differences(tmp_path):
+    from manual.tutorials import load_tutorials
+
+    repo = tmp_path / "cupcake-tutorials"
+    (repo / "contract").mkdir(parents=True)
+    (repo / "content" / "tutorials").mkdir(parents=True)
+    (repo / "contract" / "targets.json").write_text(json.dumps({
+        "version": 2,
+        "platforms": ["android", "windows"],
+        "targets": {
+            "android-play": {
+                "platform": "android",
+                "description": "Play",
+                "capabilities": {"watch": True, "feature.benchMode": True},
+            },
+            "android-foss": {
+                "platform": "android",
+                "description": "FOSS",
+                "capabilities": {"watch": False, "feature.benchMode": True},
+            },
+            "windows": {
+                "platform": "windows",
+                "description": "Windows",
+                "capabilities": {"watch": False, "feature.benchMode": False},
+            },
+        },
+    }), encoding="utf-8")
+    (repo / "contract" / "capabilities.json").write_text(json.dumps({
+        "version": 2,
+        "capabilities": {
+            "watch": {"kind": "static", "description": "Watch"},
+            "feature.benchMode": {"kind": "static", "description": "Bench Mode"},
+        },
+        "tokens": {
+            "transcription.engines": {
+                "valueKind": "list",
+                "description": "Engines",
+                "example": "Whisper",
+                "fallback": {
+                    "android-play": "Whisper and on-device speech recognition",
+                    "android-foss": "Whisper and on-device speech recognition",
+                    "windows": "on-device speech recognition",
+                },
+            }
+        },
+    }), encoding="utf-8")
+    (repo / "content" / "tutorials" / "order.json").write_text(json.dumps(["bench-mode"]), encoding="utf-8")
+    (repo / "content" / "tutorials" / "bench-mode.json").write_text(json.dumps({
+        "id": "bench-mode",
+        "version": 2,
+        "title": "Bench Mode",
+        "summary": "Hands-free bench steps.",
+        "topic": "Bench Mode",
+        "estimatedMinutes": 5,
+        "requires": "feature.benchMode",
+        "steps": [
+            {
+                "id": "wearables",
+                "title": "Sensors and wearables",
+                "body": "Use Wear OS and {{transcription.engines}}.",
+                "variants": [
+                    {
+                        "id": "no-watch",
+                        "when": {"not": "watch"},
+                        "title": "Sensors",
+                        "body": "Use {{transcription.engines}} without a watch.",
+                    }
+                ],
+                "completion": {"kind": "manual"},
+            }
+        ],
+    }), encoding="utf-8")
+
+    android = load_tutorials(repo, "android-play", extra_targets=("android-foss",))
+    assert len(android) == 1
+    step = android[0].steps[0]
+    assert step.body == "Use Wear OS and Whisper and on-device speech recognition."
+    assert step.variant_notes == [
+        ("android-foss", "Sensors", "Use Whisper and on-device speech recognition without a watch.")
+    ]
+
+    windows = load_tutorials(repo, "windows")
+    assert windows == []
+
+
+def test_source_repo_prefers_content_over_stale_dist(tmp_path):
+    from manual.tutorials import load_tutorials
+
+    repo = tmp_path / "cupcake-tutorials"
+    (repo / "contract").mkdir(parents=True)
+    (repo / "content" / "tutorials").mkdir(parents=True)
+    (repo / "contract" / "targets.json").write_text(json.dumps({
+        "version": 2,
+        "platforms": ["android"],
+        "targets": {
+            "android-foss": {
+                "platform": "android",
+                "description": "FOSS",
+                "capabilities": {"translation.onDevice": True},
+            },
+        },
+    }), encoding="utf-8")
+    (repo / "contract" / "capabilities.json").write_text(json.dumps({
+        "version": 2,
+        "capabilities": {
+            "translation.onDevice": {"kind": "static", "description": "Translation"},
+        },
+        "tokens": {},
+    }), encoding="utf-8")
+    (repo / "content" / "tutorials" / "order.json").write_text(json.dumps(["notes"]), encoding="utf-8")
+    (repo / "content" / "tutorials" / "notes.json").write_text(json.dumps({
+        "id": "notes",
+        "version": 2,
+        "title": "Notes",
+        "summary": "Current summary.",
+        "topic": "Sessions",
+        "estimatedMinutes": 2,
+        "steps": [
+            {
+                "id": "s1",
+                "title": "Step",
+                "body": "Fresh source wording.",
+                "completion": {"kind": "manual"},
+            }
+        ],
+    }), encoding="utf-8")
+
+    _write_tutorial_dist(
+        repo / "dist",
+        "android-foss",
+        [
+            {
+                "id": "notes",
+                "version": 1,
+                "language": "en",
+                "title": "Notes",
+                "summary": "Stale summary.",
+                "topic": "Sessions",
+                "estimatedMinutes": 2,
+                "steps": [
+                    {
+                        "id": "s1",
+                        "title": "Step",
+                        "body": "Stale dist wording.",
+                        "completion": {"kind": "manual"},
+                    }
+                ],
+            }
+        ],
+        {},
+    )
+
+    from_repo = load_tutorials(repo, "android-foss")
+    assert from_repo[0].steps[0].body == "Fresh source wording."
+
+    from_dist = load_tutorials(repo / "dist", "android-foss")
+    assert from_dist[0].steps[0].body == "Stale dist wording."
+
+
+def test_python_resolver_matches_cupcake_tutorials_v2_conformance_fixtures():
+    import os
+    from manual.tutorials import resolve_at_runtime, resolve_for_target
+
+    candidates = []
+    if os.environ.get("CUPCAKE_TUTORIALS_REPO"):
+        candidates.append(Path(os.environ["CUPCAKE_TUTORIALS_REPO"]))
+    candidates += [ROOT / "cupcake-tutorials", ROOT.parent / "cupcake-tutorials"]
+    repo = next((p for p in candidates if (p / "fixtures" / "v2" / "manifest.json").is_file()), None)
+    if repo is None:
+        pytest.skip("cupcake-tutorials checkout not present")
+
+    targets = json.loads((repo / "contract" / "targets.json").read_text(encoding="utf-8"))["targets"]
+    capabilities = json.loads((repo / "contract" / "capabilities.json").read_text(encoding="utf-8"))["capabilities"]
+    manifest = json.loads((repo / "fixtures" / "v2" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["version"] == 2
+    assert manifest["cases"]
+
+    for case in manifest["cases"]:
+        source = json.loads((repo / "fixtures" / "v2" / case["tutorialFile"]).read_text(encoding="utf-8"))
+        target_id = case["target"]
+        target_def = targets[target_id]
+        runtime_caps = case["runtimeCapabilities"]
+        expected = case["expected"]
+
+        direct = resolve_at_runtime(source, target_id, target_def, capabilities, runtime_caps)
+        assert direct == expected, f"direct mismatch for {case['id']}"
+
+        built = resolve_for_target(source, target_id, target_def, capabilities)
+        two_stage = (
+            None
+            if built is None
+            else resolve_at_runtime(built, target_id, target_def, capabilities, runtime_caps)
+        )
+        assert two_stage == expected, f"two-stage mismatch for {case['id']}"
