@@ -1,7 +1,7 @@
 {
  "app": "cupcake-vanilla",
  "version": "latest",
- "built": "2027-01-01T17:51:02+00:00",
+ "built": "2027-01-02T03:36:53+00:00",
  "screenshots_label": "0.0.34",
  "screens": {
   "login": "getting-started.html",
